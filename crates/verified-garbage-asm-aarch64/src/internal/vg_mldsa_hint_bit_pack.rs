@@ -11,7 +11,14 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_hint_bit_pack() {
     core::arch::naked_asm!(
-        r".inst 0x8b040062,0xd100c042,0x6f00e400,0xad000060,0x3d800860,0xad000040,0x3d800840,0xd348fc2c
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x11
+.cfi_same_value x13
+.cfi_same_value x14
+.inst 0x8b040062,0xd100c042,0x6f00e400,0xad000060,0x3d800860,0xad000040,0x3d800840,0xd348fc2c
 .inst 0x91000065,0xd2800009,0xd2822226,0xf2a22226,0xf2c22226,0xf2e22226
 20:
 .inst 0xd2800007
@@ -27,6 +34,7 @@ cbnz x10, 21b
 .inst 0xcb0300aa,0x93c92149,0xd100058c
 cbnz x12, 20b
 .inst 0xd280000f,0x390000af,0xf940144a,0xaa0a012a,0xf900144a,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

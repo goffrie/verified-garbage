@@ -5,13 +5,16 @@
 // gives.
 
 vg_ed448_verify_core:
+	.cfi_startproc
 	lsr x9, x2, #8
 	cbz x9, 20f
 	movz x0, #0, lsl #0
 	b 21f
 20:
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #320
+	.cfi_def_cfa_offset 336
 	add x15, sp, #256
 	str x0, [x15, #0]
 	add x15, sp, #264
@@ -61,6 +64,7 @@ vg_ed448_verify_core:
 	ldr x5, [sp, #248]
 	add x5, x5, #256
 	ldr x16, [sp, #336]
+	.cfi_offset x30, -16
 	blr x16
 	add x2, x0, #0
 	ldr x0, [sp, #248]
@@ -139,9 +143,33 @@ vg_ed448_verify_core:
 	add x2, sp, #136
 	ldr x3, [sp, #248]
 	add x3, x3, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_ed448_verify_equation}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add sp, sp, #320
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

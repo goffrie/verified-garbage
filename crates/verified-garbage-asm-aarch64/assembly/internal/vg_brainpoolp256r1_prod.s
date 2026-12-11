@@ -5,6 +5,11 @@
 // gives.
 
 vg_brainpoolp256r1_prod:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x6
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x7, #0, lsl #0
 	ldr x4, [x23, #0]
 	ldr x5, [x23, #8]
@@ -177,4 +182,5 @@ vg_brainpoolp256r1_prod:
 	str x8, [x21, #16]
 	str x9, [x21, #24]
 	ret
+	.cfi_endproc
 	.p2align 6

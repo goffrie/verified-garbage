@@ -11,7 +11,22 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem_absorb_136() {
     core::arch::naked_asm!(
-        r".inst 0xf9400029,0xf940038a,0xca0a0129,0xf9000389,0xf9400429,0xf940078a,0xca0a0129,0xf9000789
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf9400029,0xf940038a,0xca0a0129,0xf9000389,0xf9400429,0xf940078a,0xca0a0129,0xf9000789
 .inst 0xf9400829,0xf9400b8a,0xca0a0129,0xf9000b89,0xf9400c29,0xf9400f8a,0xca0a0129,0xf9000f89
 .inst 0xf9401029,0xf940138a,0xca0a0129,0xf9001389,0xf9401429,0xf940178a,0xca0a0129,0xf9001789
 .inst 0xf9401829,0xf9401b8a,0xca0a0129,0xf9001b89,0xf9401c29,0xf9401f8a,0xca0a0129,0xf9001f89
@@ -20,6 +35,7 @@ pub(crate) unsafe extern "C" fn vg_mlkem_absorb_136() {
 .inst 0xf9403029,0xf940338a,0xca0a0129,0xf9003389,0xf9403429,0xf940378a,0xca0a0129,0xf9003789
 .inst 0xf9403829,0xf9403b8a,0xca0a0129,0xf9003b89,0xf9403c29,0xf9403f8a,0xca0a0129,0xf9003f89
 .inst 0xf9404029,0xf940438a,0xca0a0129,0xf9004389,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

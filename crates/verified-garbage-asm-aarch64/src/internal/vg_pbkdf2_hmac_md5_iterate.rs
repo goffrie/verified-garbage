@@ -11,12 +11,26 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_pbkdf2_hmac_md5_iterate() {
     core::arch::naked_asm!(
-        r".inst 0x11000042,0xf9002093,0xf9002494,0xf9002895,0xf9002c96,0xf9003097,0xf9003498,0xf900389e
-.inst 0x9101e093,0x91000094,0x91022095,0x91000077,0x91000058,0xa9402829,0xa9002aa9,0xd2801009
-.inst 0xb90012a9,0xd2800009,0xb90016a9,0xb9001aa9,0xb9001ea9,0xb90022a9,0xb90026a9,0xb9002aa9
-.inst 0xb9002ea9,0xb90032a9,0xb90036a9,0xd2800a16,0x8b1602c9,0x8b090129,0x8b090129,0xf9002669
-.inst 0x91000016
+        r".cfi_startproc
+.cfi_same_value x8
+.cfi_same_value x11
+.inst 0x11000042,0xf9002093,0xf9002494,0xf9002895,0xf9002c96,0xf9003097,0xf9003498,0xf900389e
+.inst 0x9101e093
+.cfi_escape 0x10, 19, 2, 131, 72
+.inst 0x91000094
+.cfi_escape 0x10, 20, 2, 131, 80
+.inst 0x91022095
+.cfi_escape 0x10, 21, 2, 131, 88
+.inst 0x91000077
+.cfi_escape 0x10, 23, 2, 131, 104
+.inst 0x91000058
+.cfi_escape 0x10, 24, 2, 131, 112
+.inst 0xa9402829,0xa9002aa9,0xd2801009,0xb90012a9,0xd2800009,0xb90016a9,0xb9001aa9,0xb9001ea9
+.inst 0xb90022a9,0xb90026a9,0xb9002aa9,0xb9002ea9,0xb90032a9,0xb90036a9,0xd2800a16
+.cfi_escape 0x10, 22, 2, 131, 96
+.inst 0x8b1602c9,0x8b090129,0x8b090129,0xf9002669,0x91000016
 cbz x24, 20f
+.cfi_escape 0x10, 30, 2, 131, 120
 21:
 .inst 0xb94002c9,0xb9000269,0xb94006c9,0xb9000669,0xb9400ac9,0xb9000a69,0xb9400ec9,0xb9000e69
 .inst 0x910002a1,0x91000260,0xd2800022,0x91000283
@@ -31,7 +45,27 @@ bl {vg_md5_compress}
 .inst 0xd1000718
 cbnz x24, 21b
 20:
-.inst 0xf9403a9e,0xf9402293,0xf9402a95,0xf9402e96,0xf9403297,0xf9403698,0xf9402694,0xd65f03c0
+.inst 0xf9403a9e
+.cfi_restore x30
+.inst 0xf9402293
+.cfi_restore x19
+.cfi_escape 0x10, 20, 3, 132, 200, 0
+.cfi_escape 0x10, 21, 3, 132, 208, 0
+.cfi_escape 0x10, 22, 3, 132, 216, 0
+.cfi_escape 0x10, 23, 3, 132, 224, 0
+.cfi_escape 0x10, 24, 3, 132, 232, 0
+.inst 0xf9402a95
+.cfi_restore x21
+.inst 0xf9402e96
+.cfi_restore x22
+.inst 0xf9403297
+.cfi_restore x23
+.inst 0xf9403698
+.cfi_restore x24
+.inst 0xf9402694
+.cfi_restore x20
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_md5_compress = sym crate::md5::vg_md5_compress::vg_md5_compress,
     )

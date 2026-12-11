@@ -5,6 +5,14 @@
 // gives.
 
 vg_mont_square_wide:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x12
+	.cfi_same_value x15
 	add x16, x8, #0
 	add x14, x12, x12
 	add x14, x14, #2
@@ -117,4 +125,5 @@ vg_mont_square_wide:
 	cbnz x14, 28b
 	str x5, [x16, #0]
 	ret
+	.cfi_endproc
 	.p2align 6

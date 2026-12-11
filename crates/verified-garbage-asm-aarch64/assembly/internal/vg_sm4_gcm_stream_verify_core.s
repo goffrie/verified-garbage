@@ -5,7 +5,9 @@
 // gives.
 
 vg_sm4_gcm_stream_verify_core:
+	.cfi_startproc
 	sub sp, sp, #768
+	.cfi_def_cfa_offset 768
 	add x6, sp, #0
 	stp x20, x21, [x6, #136]
 	stp x22, x23, [x6, #152]
@@ -14,11 +16,17 @@ vg_sm4_gcm_stream_verify_core:
 	stp x28, x30, [x6, #200]
 	str x19, [x6, #128]
 	add x19, x6, #0
+	.cfi_offset x19, -640
 	add x20, x1, #0
+	.cfi_offset x20, -632
 	add x21, x0, #0
+	.cfi_offset x21, -624
 	add x26, x2, #0
+	.cfi_offset x26, -584
 	add x27, x3, #0
+	.cfi_offset x27, -576
 	add x28, x5, #0
+	.cfi_offset x28, -568
 	add x12, x4, #0
 	sub x10, x28, #4
 	movz x9, #13, lsl #0
@@ -48,10 +56,13 @@ vg_sm4_gcm_stream_verify_core:
 	cbz x27, 26f
 	movz x9, #15, lsl #0
 	and x25, x27, x9
+	.cfi_offset x25, -592
 	b 27f
+	.cfi_restore x25
 26:
 	movz x9, #15, lsl #0
 	and x25, x26, x9
+	.cfi_offset x25, -592
 27:
 	add x12, x20, #32
 	movz x9, #0, lsl #0
@@ -112,6 +123,7 @@ vg_sm4_gcm_stream_verify_core:
 	add x4, x19, #512
 	add x2, x19, #96
 	ldr x16, [sp, #768]
+	.cfi_offset x30, -560
 	blr x16
 	lsl x9, x26, #3
 	rev x9, x9
@@ -195,15 +207,29 @@ vg_sm4_gcm_stream_verify_core:
 	movz x0, #1, lsl #0
 	sub x0, x0, x10
 	b 21f
+	.cfi_restore x25
+	.cfi_restore x30
 20:
 	movz x0, #0, lsl #0
+	.cfi_offset x25, -592
+	.cfi_offset x30, -560
 21:
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #768
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

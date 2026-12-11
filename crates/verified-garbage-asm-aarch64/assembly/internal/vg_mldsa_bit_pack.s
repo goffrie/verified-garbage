@@ -5,6 +5,14 @@
 // gives.
 
 vg_mldsa_bit_pack:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
 	sub x9, x4, #576
 	cbz x9, 20f
 	sub x9, x4, #640
@@ -349,4 +357,5 @@ vg_mldsa_bit_pack:
 	cbnz x15, 218b
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

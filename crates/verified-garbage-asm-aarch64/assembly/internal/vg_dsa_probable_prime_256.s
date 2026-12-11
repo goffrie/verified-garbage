@@ -5,7 +5,9 @@
 // gives.
 
 vg_dsa_probable_prime_256:
+	.cfi_startproc
 	sub sp, sp, #272
+	.cfi_def_cfa_offset 272
 	str x30, [sp, #144]
 	str x0, [sp, #40]
 	str x2, [sp, #112]
@@ -67,6 +69,17 @@ vg_dsa_probable_prime_256:
 	movz x4, #0, lsl #0
 	add x3, x3, x4
 	str x3, [x0, #216]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -128
 	bl {vg_dsa_prime_bytes}
 	ldr x3, [x0, #216]
 	ldr x4, [sp, #136]
@@ -75,6 +88,9 @@ vg_dsa_probable_prime_256:
 	lsr x3, x0, #1
 	sub x0, x0, x3
 	ldr x30, [sp, #144]
+	.cfi_restore x30
 	add sp, sp, #272
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

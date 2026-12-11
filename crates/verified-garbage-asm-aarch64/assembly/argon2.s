@@ -5,15 +5,25 @@
 // gives.
 
 vg_argon2:
+	.cfi_startproc
 	str x19, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	str x20, [sp, #-16]!
+	.cfi_def_cfa_offset 32
 	str x21, [sp, #-16]!
+	.cfi_def_cfa_offset 48
 	str x22, [sp, #-16]!
+	.cfi_def_cfa_offset 64
 	str x23, [sp, #-16]!
+	.cfi_def_cfa_offset 80
 	str x24, [sp, #-16]!
+	.cfi_def_cfa_offset 96
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 112
 	sub sp, sp, #272
+	.cfi_def_cfa_offset 384
 	add x19, sp, #0
+	.cfi_offset x19, -16
 	ldr x8, [sp, #384]
 	str x8, [x19, #192]
 	ldr x8, [sp, #392]
@@ -47,6 +57,7 @@ vg_argon2:
 	str x6, [x19, #176]
 	str x7, [x19, #184]
 	ldr x24, [x19, #248]
+	.cfi_offset x24, -96
 	ldr x8, [x19, #192]
 	orr w8, w8, w8
 	str x8, [x19, #192]
@@ -80,6 +91,7 @@ vg_argon2:
 	sub x15, x15, #1
 	cbnz x15, 20b
 	add x21, x5, #0
+	.cfi_offset x21, -48
 	add x21, x21, x21
 	add x15, x21, #0
 	add x21, x21, x21
@@ -89,6 +101,7 @@ vg_argon2:
 	add x2, x24, #0
 	add x2, x2, #832
 	movz x3, #0, lsl #0
+	.cfi_offset x30, -112
 	bl {vg_blake2b_init}
 	ldr x8, [x19, #184]
 	str w8, [x24, #768]
@@ -111,7 +124,9 @@ vg_argon2:
 	add x4, x4, #192
 	bl {vg_blake2b_update_scratch}
 	movz x20, #24, lsl #0
+	.cfi_offset x20, -32
 	ldr x22, [x19, #96]
+	.cfi_offset x22, -64
 	str w22, [x24, #792]
 	add x1, x20, #0
 	add x2, x24, #0
@@ -245,6 +260,7 @@ vg_argon2:
 	ldr x22, [x19, #232]
 	movz x20, #0, lsl #0
 	ldr x23, [x19, #184]
+	.cfi_offset x23, -80
 	add x21, x21, x21
 	add x15, x21, #0
 	add x21, x21, x21
@@ -1665,18 +1681,36 @@ vg_argon2:
 	ldr x4, [x19, #248]
 	bl {vg_argon2_hprime}
 	add sp, sp, #272
+	.cfi_def_cfa_offset 112
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 96
+	.cfi_restore x30
 	ldr x24, [sp], #16
+	.cfi_def_cfa_offset 80
+	.cfi_restore x24
 	ldr x23, [sp], #16
+	.cfi_def_cfa_offset 64
+	.cfi_restore x23
 	ldr x22, [sp], #16
+	.cfi_def_cfa_offset 48
+	.cfi_restore x22
 	ldr x21, [sp], #16
+	.cfi_def_cfa_offset 32
+	.cfi_restore x21
 	ldr x20, [sp], #16
+	.cfi_def_cfa_offset 16
+	.cfi_restore x20
 	ldr x19, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x19
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #400
+	.cfi_def_cfa_offset 400
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #6, lsl #0
@@ -1690,5 +1724,7 @@ vg_argon2:
 	cbnz x10, 232b
 	str q31, [x9, #0]
 	add sp, sp, #400
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

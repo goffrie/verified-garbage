@@ -5,6 +5,14 @@
 // gives.
 
 vg_mldsa_bit_unpack:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
 	movz x13, #57345, lsl #0
 	movk x13, #127, lsl #16
 	sub x9, x1, #96
@@ -375,4 +383,5 @@ vg_mldsa_bit_unpack:
 	cbnz x11, 212b
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

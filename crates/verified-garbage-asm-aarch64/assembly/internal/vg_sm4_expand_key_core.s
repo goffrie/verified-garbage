@@ -5,6 +5,14 @@
 // gives.
 
 vg_sm4_expand_key_core:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x13
+	.cfi_same_value x14
 	movz x6, #37078, lsl #0
 	movk x6, #65257, lsl #16
 	movk x6, #57804, lsl #32
@@ -290,4 +298,5 @@ vg_sm4_expand_key_core:
 	sub x12, x12, #1
 	cbnz x12, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,7 +5,9 @@
 // gives.
 
 vg_sm4_ctr32:
+	.cfi_startproc
 	sub sp, sp, #3264
+	.cfi_def_cfa_offset 3264
 	add x4, sp, #0
 	add x13, x3, #2
 	lsr x13, x13, #3
@@ -36,7 +38,9 @@ vg_sm4_ctr32:
 	str x7, [x1, #8]
 	str x6, [x1, #0]
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	dup v28.2d, x30
 	dup v27.2d, x5
 	dup v29.2d, x23
@@ -44,9 +48,11 @@ vg_sm4_ctr32:
 	movz x1, #0, lsl #0
 	add x2, x5, #0
 	movz x3, #396, lsl #0
+	.cfi_undefined x30
 	bl {vg_sm4_prepare_keys}
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	cbz x24, 22f
@@ -190,9 +196,12 @@ vg_sm4_ctr32:
 	dup v30.2d, x24
 	add x0, x5, #0
 	movz x1, #396, lsl #0
+	.cfi_undefined x30
 	bl {vg_sm4_crypt_prepared}
+	.cfi_register x30, x1
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	lsr x13, x24, #4
@@ -228,7 +237,9 @@ vg_sm4_ctr32:
 	ldr x21, [x5, #3184]
 	ldr x22, [x5, #3192]
 	ldr x23, [x5, #3200]
+	.cfi_restore x23
 	ldr x24, [x5, #3208]
+	.cfi_restore x24
 	ldr x25, [x5, #3216]
 	ldr x26, [x5, #3224]
 	ldr x27, [x5, #3232]
@@ -261,10 +272,16 @@ vg_sm4_ctr32:
 	str x7, [x1, #8]
 	str x6, [x1, #0]
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	add x20, x30, #0
+	.cfi_offset x20, -88
+	.cfi_offset x21, -80
+	.cfi_register x30, x20
 	bl {vg_sm4_serial_prepare}
 	add x30, x20, #0
+	.cfi_restore x30
 	cbz x24, 27f
 28:
 	ldr x6, [x5, #3248]
@@ -283,8 +300,10 @@ vg_sm4_ctr32:
 	add x14, x5, #256
 	movz x21, #4, lsl #0
 	add x20, x30, #0
+	.cfi_register x30, x20
 	bl {vg_sm4_serial_crypt}
 	add x30, x20, #0
+	.cfi_restore x30
 	lsr x13, x24, #0
 	cbnz x13, 29f
 	add x16, x24, #0
@@ -315,10 +334,14 @@ vg_sm4_ctr32:
 27:
 	ldr x19, [x5, #3168]
 	ldr x20, [x5, #3176]
+	.cfi_restore x20
 	ldr x21, [x5, #3184]
+	.cfi_restore x21
 	ldr x22, [x5, #3192]
 	ldr x23, [x5, #3200]
+	.cfi_restore x23
 	ldr x24, [x5, #3208]
+	.cfi_restore x24
 	ldr x25, [x5, #3216]
 	ldr x26, [x5, #3224]
 	ldr x27, [x5, #3232]
@@ -537,5 +560,7 @@ vg_sm4_ctr32:
 	stp x17, x17, [x16, #160]
 	stp x17, x17, [x16, #176]
 	add sp, sp, #3264
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -11,20 +11,94 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_hmac_sha512_224_finalize_scratch() {
     core::arch::naked_asm!(
-        r".inst 0xf9015893,0xf9015c94,0xf9016095,0xf9016496,0xf9016898,0xf9016c9e,0xf9017097,0x91000013
-.inst 0x91000034,0x91000075,0x91000097,0x91000041,0x910ba2e2,0x910002e3
+        r".cfi_startproc
+.inst 0xf9015893,0xf9015c94,0xf9016095,0xf9016496,0xf9016898,0xf9016c9e,0xf9017097,0x91000013
+.cfi_escape 0x10, 19, 3, 116, 176, 5
+.inst 0x91000034
+.cfi_escape 0x10, 20, 3, 116, 184, 5
+.inst 0x91000075
+.cfi_escape 0x10, 21, 3, 116, 192, 5
+.inst 0x91000097
+.cfi_escape 0x10, 23, 3, 135, 224, 5
+.inst 0x91000041,0x910ba2e2,0x910002e3
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_sha512_finalize_scratch}
+.cfi_escape 0x10, 19, 3, 135, 176, 5
+.cfi_escape 0x10, 20, 3, 135, 184, 5
+.cfi_escape 0x10, 21, 3, 135, 192, 5
+.cfi_restore x22
+.cfi_escape 0x10, 23, 3, 135, 224, 5
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_escape 0x10, 30, 3, 135, 216, 5
 .inst 0xa9402a89,0xa9002a69,0xa9412a89,0xa9012a69,0xa9422a89,0xa9022a69,0xa9432a89,0xa9032a69
 .inst 0xf94176e9,0xf9417aea,0xa9042a69,0xf9417ee9,0xf9002a69,0xb94302e9,0xb9005a69,0x910002b8
+.cfi_escape 0x10, 24, 3, 135, 208, 5
 .inst 0x91010275,0x910002f4,0xd2801009,0xb9001ea9,0xd2800009,0xd280000a,0xa9022aaa,0xa9032aaa
-.inst 0xa9042aaa,0xa9052aaa,0xa9062aaa,0xd2801396,0xd37dfec9,0xdac00d29,0xf9005a69,0x8b1602c9
-.inst 0x8b090129,0x8b090129,0xdac00d29,0xf9005e69,0x910002a1,0x91000260,0xd2800022,0x91000283
+.inst 0xa9042aaa,0xa9052aaa,0xa9062aaa,0xd2801396
+.cfi_escape 0x10, 22, 3, 132, 200, 5
+.inst 0xd37dfec9,0xdac00d29,0xf9005a69,0x8b1602c9,0x8b090129,0x8b090129,0xdac00d29,0xf9005e69
+.inst 0x910002a1,0x91000260,0xd2800022,0x91000283
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_sha512_compress}
+.cfi_escape 0x10, 19, 3, 132, 176, 5
+.cfi_escape 0x10, 20, 3, 132, 184, 5
+.cfi_escape 0x10, 21, 3, 132, 192, 5
+.cfi_escape 0x10, 22, 3, 132, 200, 5
+.cfi_escape 0x10, 23, 3, 132, 224, 5
+.cfi_escape 0x10, 24, 3, 132, 208, 5
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_escape 0x10, 30, 3, 132, 216, 5
 .inst 0xf9400269,0xdac00d29,0xf90002a9,0xf9400669,0xdac00d29,0xf90006a9,0xf9400a69,0xdac00d29
 .inst 0xf9000aa9,0xf9400e69,0xdac00d29,0xf9000ea9,0xf9401269,0xdac00d29,0xf90012a9,0xf9401669
 .inst 0xdac00d29,0xf90016a9,0xf9401a69,0xdac00d29,0xf9001aa9,0xf9401e69,0xdac00d29,0xf9001ea9
-.inst 0xa9402aa9,0xa9002b09,0xf9400aa9,0xf9000b09,0xb9401aa9,0xb9001b09,0xf9415af3,0xf9415ef4
-.inst 0xf94162f5,0xf94166f6,0xf9416af8,0xf9416efe,0xf94172f7,0xd65f03c0
+.inst 0xa9402aa9,0xa9002b09,0xf9400aa9,0xf9000b09,0xb9401aa9,0xb9001b09,0xf9415af3
+.cfi_restore x19
+.inst 0xf9415ef4
+.cfi_restore x20
+.cfi_escape 0x10, 21, 3, 135, 192, 5
+.cfi_escape 0x10, 22, 3, 135, 200, 5
+.cfi_escape 0x10, 23, 3, 135, 224, 5
+.cfi_escape 0x10, 24, 3, 135, 208, 5
+.cfi_escape 0x10, 30, 3, 135, 216, 5
+.inst 0xf94162f5
+.cfi_restore x21
+.inst 0xf94166f6
+.cfi_restore x22
+.inst 0xf9416af8
+.cfi_restore x24
+.inst 0xf9416efe
+.cfi_restore x30
+.inst 0xf94172f7
+.cfi_restore x23
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha512_finalize_scratch = sym crate::sha512::vg_sha512_finalize_scratch::vg_sha512_finalize_scratch,
         vg_sha512_compress = sym crate::sha512::vg_sha512_compress::vg_sha512_compress,

@@ -5,6 +5,8 @@
 // gives.
 
 vg_p521_check_point:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v24.d[0], x21
 	mov v24.d[1], x22
 	mov v25.d[0], x23
@@ -78,38 +80,130 @@ vg_p521_check_point:
 	movz x1, #2512, lsl #0
 	movz x2, #2440, lsl #0
 	movz x3, #2872, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p521_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2584, lsl #0
 	movz x2, #2656, lsl #0
 	movz x3, #2872, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p521_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2728, lsl #0
 	movz x2, #2584, lsl #0
 	movz x3, #2584, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p521_sqr_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #3016, lsl #0
 	movz x2, #2512, lsl #0
 	movz x3, #2512, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p521_sqr_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #3088, lsl #0
 	movz x2, #3016, lsl #0
 	movz x3, #2512, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p521_prod_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #3016, lsl #0
 	movz x2, #496, lsl #0
 	movz x3, #2512, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p521_prod_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x8, [x0, #3088]
 	ldr x9, [x0, #3096]
 	ldr x10, [x0, #3104]
@@ -119,6 +213,7 @@ vg_p521_check_point:
 	ldr x14, [x0, #3136]
 	ldr x15, [x0, #3144]
 	ldr x21, [x0, #3152]
+	.cfi_undefined x21
 	movz x7, #0, lsl #0
 	ldr x2, [x0, #3016]
 	adds x8, x8, x2
@@ -412,9 +507,11 @@ vg_p521_check_point:
 	eor x1, x1, x2
 	str x1, [x0, #3224]
 	umov x21, v24.d[0]
+	.cfi_restore x21
 	umov x22, v24.d[1]
 	umov x23, v25.d[0]
 	umov x24, v25.d[1]
 	umov x25, v26.d[0]
 	ret
+	.cfi_endproc
 	.p2align 6

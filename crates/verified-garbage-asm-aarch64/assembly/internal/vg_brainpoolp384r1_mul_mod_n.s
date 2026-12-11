@@ -5,6 +5,8 @@
 // gives.
 
 vg_brainpoolp384r1_mul_mod_n:
+	.cfi_startproc
+	.cfi_same_value x0
 	add w1, w1, #0
 	add w2, w2, #0
 	add w3, w3, #0
@@ -12,8 +14,11 @@ vg_brainpoolp384r1_mul_mod_n:
 	mov v16.d[1], x27
 	mov v17.d[0], x28
 	add x28, x0, x1
+	.cfi_undefined x28
 	add x26, x0, x2
+	.cfi_undefined x26
 	add x27, x0, x3
+	.cfi_undefined x27
 	movz x1, #25957, lsl #0
 	movk x1, #59652, lsl #16
 	movk x1, #12802, lsl #32
@@ -507,7 +512,11 @@ vg_brainpoolp384r1_mul_mod_n:
 	str x10, [x28, #32]
 	str x11, [x28, #40]
 	umov x26, v16.d[0]
+	.cfi_restore x26
 	umov x27, v16.d[1]
+	.cfi_restore x27
 	umov x28, v17.d[0]
+	.cfi_restore x28
 	ret
+	.cfi_endproc
 	.p2align 6

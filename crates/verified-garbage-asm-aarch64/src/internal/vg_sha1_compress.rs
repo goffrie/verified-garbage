@@ -11,9 +11,22 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha1_compress() {
     core::arch::naked_asm!(
-        r"cbz x2, 20f
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x3
+cbz x2, 20f
 .inst 0x4e081e72,0x4e181e92,0x4e081eb3,0x4e181ed3,0x4e081ef4,0x4e181f14,0x4e081f35,0x4e181f55
 .inst 0x4e081f76,0x4e181f96
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
 21:
 .inst 0xf940002d,0xdac00dad,0xd360fdac,0xf940042f,0xdac00def,0xd360fdee,0xf9400831,0xdac00e31
 .inst 0xd360fe30,0xf9400c34,0xdac00e94,0xd360fe93,0xf9401036,0xdac00ed6,0xd360fed5,0xf9401438
@@ -143,10 +156,29 @@ pub(crate) unsafe extern "C" fn vg_sha1_compress() {
 .inst 0x0b0b00c6,0x0b0c00e7,0x0b0d0108,0xb9000004,0xb9000405,0xb9000806,0xb9000c07,0xb9001008
 .inst 0x91010021,0xd1000442
 cbnz x2, 21b
-.inst 0x4e083e53,0x4e183e54,0x4e083e75,0x4e183e76,0x4e083e97,0x4e183e98,0x4e083eb9,0x4e183eba
-.inst 0x4e083edb,0x4e183edc
+.inst 0x4e083e53
+.cfi_restore x19
+.inst 0x4e183e54
+.cfi_restore x20
+.inst 0x4e083e75
+.cfi_restore x21
+.inst 0x4e183e76
+.cfi_restore x22
+.inst 0x4e083e97
+.cfi_restore x23
+.inst 0x4e183e98
+.cfi_restore x24
+.inst 0x4e083eb9
+.cfi_restore x25
+.inst 0x4e183eba
+.cfi_restore x26
+.inst 0x4e083edb
+.cfi_restore x27
+.inst 0x4e183edc
+.cfi_restore x28
 20:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

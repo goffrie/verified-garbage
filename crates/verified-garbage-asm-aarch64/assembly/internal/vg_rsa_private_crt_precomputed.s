@@ -5,6 +5,7 @@
 // gives.
 
 vg_rsa_private_crt_precomputed:
+	.cfi_startproc
 	ldr x8, [sp, #64]
 	str x0, [x8, #128]
 	str x2, [x8, #136]
@@ -180,27 +181,45 @@ vg_rsa_private_crt_precomputed:
 	lsr x3, x3, #63
 	cbz x3, 212f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_pub}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 213f
 212:
 	ldr x12, [x0, #48]
 	sub x13, x12, #2
 	cbz x13, 214f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_norm}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 215f
 214:
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_start}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x13, #6, lsl #0
 	str x13, [x0, #208]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 216:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_4_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x13, [x0, #208]
 	sub x13, x13, #1
 	str x13, [x0, #208]
@@ -208,8 +227,10 @@ vg_rsa_private_crt_precomputed:
 215:
 213:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	add x5, x0, #0
 	ldr x4, [x5, #120]
 	ldr x6, [x5, #48]
@@ -571,8 +592,10 @@ vg_rsa_private_crt_precomputed:
 	add x16, x8, x16
 	str x9, [x16, #0]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	b 238f
 237:
 	ldr x3, [x0, #248]
@@ -589,12 +612,16 @@ vg_rsa_private_crt_precomputed:
 240:
 	str x9, [x0, #208]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 242:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #248]
 	ldr x4, [x0, #208]
 	and x3, x3, x4
@@ -672,12 +699,16 @@ vg_rsa_private_crt_precomputed:
 248:
 	str x9, [x0, #208]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 250:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #248]
 	ldr x4, [x0, #208]
 	and x3, x3, x4
@@ -785,11 +816,15 @@ vg_rsa_private_crt_precomputed:
 	sub x3, x3, x12
 	str x3, [x0, #176]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_4_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x9, [x0, #96]
 	ldr x17, [x0, #104]
 	ldr x10, [x0, #64]
@@ -857,8 +892,10 @@ vg_rsa_private_crt_precomputed:
 	cbnz x14, 263b
 	ldr x0, [x0, #128]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_5_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x0, [x0, #240]
 	ldr x8, [x0, #96]
 	ldr x12, [x0, #48]
@@ -905,11 +942,15 @@ vg_rsa_private_crt_precomputed:
 	sub x3, x3, x12
 	str x3, [x0, #176]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_4_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x9, [x0, #96]
 	ldr x17, [x0, #104]
 	ldr x10, [x0, #64]
@@ -1021,8 +1062,10 @@ vg_rsa_private_crt_precomputed:
 	str x3, [x0, #160]
 274:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_5_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #208]
 	ldr x4, [x0, #48]
 	add x4, x4, #2
@@ -1085,64 +1128,80 @@ vg_rsa_private_crt_precomputed:
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #30
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #25
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #20
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #15
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #10
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #5
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #0
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #152]
 	add x3, x3, #5
 	str x3, [x0, #152]
@@ -1184,8 +1243,10 @@ vg_rsa_private_crt_precomputed:
 	b 283f
 282:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 283:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -1203,8 +1264,10 @@ vg_rsa_private_crt_precomputed:
 	b 285f
 284:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 285:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -1222,8 +1285,10 @@ vg_rsa_private_crt_precomputed:
 	b 287f
 286:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 287:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -1241,8 +1306,10 @@ vg_rsa_private_crt_precomputed:
 	b 289f
 288:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 289:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -1260,8 +1327,10 @@ vg_rsa_private_crt_precomputed:
 	b 291f
 290:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 291:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -1279,8 +1348,10 @@ vg_rsa_private_crt_precomputed:
 	b 293f
 292:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 293:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -1298,8 +1369,10 @@ vg_rsa_private_crt_precomputed:
 	b 295f
 294:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 295:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -1317,8 +1390,10 @@ vg_rsa_private_crt_precomputed:
 	b 297f
 296:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 297:
 	ldr x3, [x0, #152]
 	add x3, x3, #1
@@ -1334,8 +1409,10 @@ vg_rsa_private_crt_precomputed:
 298:
 2100:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #160]
 	sub x3, x3, #1
 	str x3, [x0, #160]
@@ -1478,12 +1555,16 @@ vg_rsa_private_crt_precomputed:
 2106:
 2102:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_5}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 299:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x0, [x0, #128]
 	ldr x5, [x0, #232]
 	ldr x5, [x5, #48]
@@ -1529,8 +1610,10 @@ vg_rsa_private_crt_precomputed:
 	add x16, x8, x16
 	str x9, [x16, #0]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	b 2115f
 2114:
 	ldr x3, [x0, #248]
@@ -1547,12 +1630,16 @@ vg_rsa_private_crt_precomputed:
 2117:
 	str x9, [x0, #208]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 2119:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #248]
 	ldr x4, [x0, #208]
 	and x3, x3, x4
@@ -1630,12 +1717,16 @@ vg_rsa_private_crt_precomputed:
 2125:
 	str x9, [x0, #208]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 2127:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #248]
 	ldr x4, [x0, #208]
 	and x3, x3, x4
@@ -1743,11 +1834,15 @@ vg_rsa_private_crt_precomputed:
 	sub x3, x3, x12
 	str x3, [x0, #176]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_4_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x9, [x0, #96]
 	ldr x17, [x0, #104]
 	ldr x10, [x0, #64]
@@ -1837,14 +1932,20 @@ vg_rsa_private_crt_precomputed:
 	sub x14, x14, #1
 	cbnz x14, 2142b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_1_1_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_1_1_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_5_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x0, [x0, #232]
 	ldr x8, [x0, #96]
 	ldr x12, [x0, #48]
@@ -1891,11 +1992,15 @@ vg_rsa_private_crt_precomputed:
 	sub x3, x3, x12
 	str x3, [x0, #176]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_4_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x9, [x0, #96]
 	ldr x17, [x0, #104]
 	ldr x10, [x0, #64]
@@ -2007,8 +2112,10 @@ vg_rsa_private_crt_precomputed:
 	str x3, [x0, #160]
 2153:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_5_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #208]
 	ldr x4, [x0, #48]
 	add x4, x4, #2
@@ -2071,64 +2178,80 @@ vg_rsa_private_crt_precomputed:
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #30
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #25
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #20
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #15
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #10
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #5
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsr x3, x3, #0
 	movz x4, #31, lsl #0
 	and x3, x3, x4
 	str x3, [x0, #216]
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #152]
 	add x3, x3, #5
 	str x3, [x0, #152]
@@ -2170,8 +2293,10 @@ vg_rsa_private_crt_precomputed:
 	b 2162f
 2161:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 2162:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -2189,8 +2314,10 @@ vg_rsa_private_crt_precomputed:
 	b 2164f
 2163:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 2164:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -2208,8 +2335,10 @@ vg_rsa_private_crt_precomputed:
 	b 2166f
 2165:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 2166:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -2227,8 +2356,10 @@ vg_rsa_private_crt_precomputed:
 	b 2168f
 2167:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 2168:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -2246,8 +2377,10 @@ vg_rsa_private_crt_precomputed:
 	b 2170f
 2169:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 2170:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -2265,8 +2398,10 @@ vg_rsa_private_crt_precomputed:
 	b 2172f
 2171:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 2172:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -2284,8 +2419,10 @@ vg_rsa_private_crt_precomputed:
 	b 2174f
 2173:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 2174:
 	ldr x3, [x0, #216]
 	lsl x3, x3, #1
@@ -2303,8 +2440,10 @@ vg_rsa_private_crt_precomputed:
 	b 2176f
 2175:
 	mov v7.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_window5}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 2176:
 	ldr x3, [x0, #152]
 	add x3, x3, #1
@@ -2320,8 +2459,10 @@ vg_rsa_private_crt_precomputed:
 2177:
 2179:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #160]
 	sub x3, x3, #1
 	str x3, [x0, #160]
@@ -2464,8 +2605,10 @@ vg_rsa_private_crt_precomputed:
 2185:
 2181:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_5}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 2178:
 	ldr x0, [x0, #128]
 	ldr x0, [x0, #232]
@@ -2514,11 +2657,15 @@ vg_rsa_private_crt_precomputed:
 	sub x3, x3, x12
 	str x3, [x0, #176]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_4_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x9, [x0, #96]
 	ldr x17, [x0, #104]
 	ldr x10, [x0, #64]
@@ -2651,8 +2798,10 @@ vg_rsa_private_crt_precomputed:
 	sub x14, x14, #1
 	cbnz x14, 2203b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_5_1}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x0, [x0, #128]
 	ldr x16, [x0, #80]
 	ldr x12, [x0, #48]
@@ -2740,6 +2889,16 @@ vg_rsa_private_crt_precomputed:
 	movz x3, #1, lsl #0
 	and x0, x0, x3
 	b 23f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 22:
 	ldr x3, [x0, #144]
 	add x12, x3, #7
@@ -2870,27 +3029,45 @@ vg_rsa_private_crt_precomputed:
 	lsr x3, x3, #63
 	cbz x3, 2219f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_pub}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 2220f
 2219:
 	ldr x12, [x0, #48]
 	sub x13, x12, #2
 	cbz x13, 2221f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_norm}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 2222f
 2221:
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_start}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x13, #6, lsl #0
 	str x13, [x0, #208]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 2223:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_4_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x13, [x0, #208]
 	sub x13, x13, #1
 	str x13, [x0, #208]
@@ -2898,8 +3075,10 @@ vg_rsa_private_crt_precomputed:
 2222:
 2220:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	add x5, x0, #0
 	ldr x4, [x5, #120]
 	ldr x6, [x5, #48]
@@ -3261,8 +3440,10 @@ vg_rsa_private_crt_precomputed:
 	add x16, x8, x16
 	str x9, [x16, #0]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	b 2245f
 2244:
 	ldr x3, [x0, #248]
@@ -3279,12 +3460,16 @@ vg_rsa_private_crt_precomputed:
 2247:
 	str x9, [x0, #208]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 2249:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #248]
 	ldr x4, [x0, #208]
 	and x3, x3, x4
@@ -3362,12 +3547,16 @@ vg_rsa_private_crt_precomputed:
 2255:
 	str x9, [x0, #208]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 2257:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #248]
 	ldr x4, [x0, #208]
 	and x3, x3, x4
@@ -3475,11 +3664,15 @@ vg_rsa_private_crt_precomputed:
 	sub x3, x3, x12
 	str x3, [x0, #176]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_4_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x9, [x0, #96]
 	ldr x17, [x0, #104]
 	ldr x10, [x0, #64]
@@ -3547,8 +3740,10 @@ vg_rsa_private_crt_precomputed:
 	cbnz x14, 2270b
 	ldr x0, [x0, #128]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_5_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x0, [x0, #240]
 	ldr x8, [x0, #96]
 	ldr x12, [x0, #48]
@@ -3595,11 +3790,15 @@ vg_rsa_private_crt_precomputed:
 	sub x3, x3, x12
 	str x3, [x0, #176]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_4_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x9, [x0, #96]
 	ldr x17, [x0, #104]
 	ldr x10, [x0, #64]
@@ -3711,8 +3910,10 @@ vg_rsa_private_crt_precomputed:
 	str x3, [x0, #160]
 2281:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_5_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #208]
 	ldr x4, [x0, #48]
 	add x4, x4, #2
@@ -3744,17 +3945,25 @@ vg_rsa_private_crt_precomputed:
 	str x3, [x0, #160]
 2284:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsl x4, x3, #4
 	str x4, [x0, #168]
@@ -3900,8 +4109,10 @@ vg_rsa_private_crt_precomputed:
 2290:
 2286:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_5}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #160]
 	sub x3, x3, #1
 	str x3, [x0, #160]
@@ -3913,8 +4124,10 @@ vg_rsa_private_crt_precomputed:
 	sub x3, x4, x3
 	cbnz x3, 2283b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x0, [x0, #128]
 	ldr x5, [x0, #232]
 	ldr x5, [x5, #48]
@@ -3960,8 +4173,10 @@ vg_rsa_private_crt_precomputed:
 	add x16, x8, x16
 	str x9, [x16, #0]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	b 2299f
 2298:
 	ldr x3, [x0, #248]
@@ -3978,12 +4193,16 @@ vg_rsa_private_crt_precomputed:
 2301:
 	str x9, [x0, #208]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 2303:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #248]
 	ldr x4, [x0, #208]
 	and x3, x3, x4
@@ -4061,12 +4280,16 @@ vg_rsa_private_crt_precomputed:
 2309:
 	str x9, [x0, #208]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 2311:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #248]
 	ldr x4, [x0, #208]
 	and x3, x3, x4
@@ -4174,11 +4397,15 @@ vg_rsa_private_crt_precomputed:
 	sub x3, x3, x12
 	str x3, [x0, #176]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_4_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x9, [x0, #96]
 	ldr x17, [x0, #104]
 	ldr x10, [x0, #64]
@@ -4268,14 +4495,20 @@ vg_rsa_private_crt_precomputed:
 	sub x14, x14, #1
 	cbnz x14, 2326b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_1_1_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_1_1_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_5_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x0, [x0, #232]
 	ldr x8, [x0, #96]
 	ldr x12, [x0, #48]
@@ -4322,11 +4555,15 @@ vg_rsa_private_crt_precomputed:
 	sub x3, x3, x12
 	str x3, [x0, #176]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_4_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x9, [x0, #96]
 	ldr x17, [x0, #104]
 	ldr x10, [x0, #64]
@@ -4438,8 +4675,10 @@ vg_rsa_private_crt_precomputed:
 	str x3, [x0, #160]
 2337:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_5_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #208]
 	ldr x4, [x0, #48]
 	add x4, x4, #2
@@ -4471,17 +4710,25 @@ vg_rsa_private_crt_precomputed:
 	str x3, [x0, #160]
 2340:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsl x4, x3, #4
 	str x4, [x0, #168]
@@ -4627,8 +4874,10 @@ vg_rsa_private_crt_precomputed:
 2346:
 2342:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_5}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #160]
 	sub x3, x3, #1
 	str x3, [x0, #160]
@@ -4686,11 +4935,15 @@ vg_rsa_private_crt_precomputed:
 	sub x3, x3, x12
 	str x3, [x0, #176]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_4_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x9, [x0, #96]
 	ldr x17, [x0, #104]
 	ldr x10, [x0, #64]
@@ -4823,8 +5076,10 @@ vg_rsa_private_crt_precomputed:
 	sub x14, x14, #1
 	cbnz x14, 2364b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_5_1}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x0, [x0, #128]
 	ldr x16, [x0, #80]
 	ldr x12, [x0, #48]
@@ -4913,6 +5168,16 @@ vg_rsa_private_crt_precomputed:
 	and x0, x0, x3
 23:
 	b 21f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 20:
 	ldr x1, [x0, #128]
 	ldr x2, [x0, #144]
@@ -4923,6 +5188,17 @@ vg_rsa_private_crt_precomputed:
 	sub x2, x2, #1
 	cbnz x2, 2372b
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

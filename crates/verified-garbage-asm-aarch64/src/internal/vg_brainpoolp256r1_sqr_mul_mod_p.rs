@@ -11,7 +11,15 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_brainpoolp256r1_sqr_mul_mod_p() {
     core::arch::naked_asm!(
-        r".inst 0x4e081e70,0x4e181eb0,0x4e081ed1,0x91000033,0xd10f8055
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x4e081e70,0x4e181eb0,0x4e081ed1,0x91000033
+.cfi_undefined x19
+.inst 0xd10f8055
+.cfi_undefined x21
+.cfi_undefined x22
 20:
 .inst 0xd1000a61,0xd37ffc21,0x9b157c21,0x910f8016,0x8b0102d6,0xd2800007,0xf94002c4,0xf94006c5
 .inst 0xf9400ad0,0xf9400ed1,0xd2913726,0xf2b9dfa6,0xf2cab206,0xf2f8d4e6,0xd280000c,0xd280000d
@@ -41,7 +49,14 @@ pub(crate) unsafe extern "C" fn vg_brainpoolp256r1_sqr_mul_mod_p() {
 .inst 0xfa020104,0xf9402c02,0xfa020125,0xfa070142,0x9a8c202c,0x9a8d206d,0x9a882088,0x9a8920a9
 .inst 0xf901f00c,0xf901f40d,0xf901f808,0xf901fc09,0xd1000673
 cbnz x19, 20b
-.inst 0x4e083e13,0x4e183e15,0x4e083e36,0xd65f03c0
+.inst 0x4e083e13
+.cfi_restore x19
+.inst 0x4e183e15
+.cfi_restore x21
+.inst 0x4e083e36
+.cfi_restore x22
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

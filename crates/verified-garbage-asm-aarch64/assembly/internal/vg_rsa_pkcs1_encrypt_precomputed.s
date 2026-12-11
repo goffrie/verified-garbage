@@ -5,8 +5,11 @@
 // gives.
 
 vg_rsa_pkcs1_encrypt_precomputed:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #1072
+	.cfi_def_cfa_offset 1088
 	ldr x10, [sp, #1104]
 	ldr x11, [sp, #1112]
 	add x9, sp, #0
@@ -53,6 +56,17 @@ vg_rsa_pkcs1_encrypt_precomputed:
 	orr x7, x3, x3
 	ldr x2, [sp, #1120]
 	ldr x3, [sp, #1128]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 	bl {vg_rsa_public_precomputed_checked}
 	ldr x14, [sp, #32]
 	bic x0, x0, x14, ror #0
@@ -70,6 +84,10 @@ vg_rsa_pkcs1_encrypt_precomputed:
 	sub x12, x12, #1
 	cbnz x12, 24b
 	add sp, sp, #1072
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

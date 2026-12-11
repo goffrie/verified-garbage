@@ -5,6 +5,19 @@
 // gives.
 
 vg_poly1305_init:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr x2, [x1, #0]
 	ldr x3, [x1, #8]
 	ldr x4, [x1, #16]
@@ -21,10 +34,13 @@ vg_poly1305_init:
 	movz x4, #0, lsl #0
 	movz x5, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_poly1305_update:
+	.cfi_startproc
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	add x4, sp, #0
 	movz x16, #65535, lsl #0
 	movk x16, #4095, lsl #16
@@ -194,6 +210,7 @@ vg_poly1305_update:
 	str x5, [x0, #8]
 	str x6, [x0, #16]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -214,6 +231,7 @@ vg_poly1305_update:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -225,11 +243,15 @@ vg_poly1305_update:
 	str q31, [x9, #96]
 	str q31, [x9, #112]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_poly1305_update_neon:
+	.cfi_startproc
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	add x4, sp, #0
 	movz x16, #65535, lsl #0
 	movk x16, #4095, lsl #16
@@ -931,6 +953,7 @@ vg_poly1305_update_neon:
 	str x5, [x0, #8]
 	str x6, [x0, #16]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -982,6 +1005,7 @@ vg_poly1305_update_neon:
 	mov v14.d[1], x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -993,11 +1017,15 @@ vg_poly1305_update_neon:
 	str q31, [x9, #96]
 	str q31, [x9, #112]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_poly1305_finalize:
+	.cfi_startproc
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	add x3, sp, #0
 	add x3, x2, #0
 	movz x2, #15, lsl #0
@@ -1096,6 +1124,7 @@ vg_poly1305_finalize:
 	str x4, [x3, #0]
 	str x5, [x3, #8]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1116,6 +1145,7 @@ vg_poly1305_finalize:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -1127,5 +1157,7 @@ vg_poly1305_finalize:
 	str q31, [x9, #96]
 	str q31, [x9, #112]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

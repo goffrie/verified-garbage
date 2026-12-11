@@ -11,7 +11,18 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_encrypt_blocks_aes() {
     core::arch::naked_asm!(
-        r".inst 0x3dc00010,0x3dc00411,0x3dc00812,0x3dc00c13,0x3dc01014,0x3dc01415,0x3dc01816,0x3dc01c17
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x3dc00010,0x3dc00411,0x3dc00812,0x3dc00c13,0x3dc01014,0x3dc01415,0x3dc01816,0x3dc01c17
 .inst 0x3dc02018,0x3dc02419,0x3dc0281a,0x3dc02c1b,0x3dc0301c,0xd37cec29,0x8b090009,0x3dc0013e
 .inst 0xd1002826,0xd1003027,0xd343fc6d,0xd1004129,0x3dc0013d
 cbz x13, 20f
@@ -68,6 +79,7 @@ cbz x7, 27f
 cbnz x3, 25b
 24:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

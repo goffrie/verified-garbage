@@ -11,7 +11,9 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mont_r2_norm() {
     core::arch::naked_asm!(
-        r".inst 0xf940300b,0xf9402009,0xf9402c06,0xf940180c,0xd2800007,0xd37df18d,0xd10061ad,0x8b0d012d
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0xf940300b,0xf9402009,0xf9402c06,0xf940180c,0xd2800007,0xd37df18d,0xd10061ad,0x8b0d012d
 .inst 0xf94009af,0xf94005a3,0xf94001a4,0xd280002a,0xd28007ed
 20:
 .inst 0x8b0f01f0,0x8b0a0151,0xea0f01ff,0x9a8f520f,0x9a8a522a,0xd10005ad
@@ -55,6 +57,7 @@ cbnz x14, 26b
 .inst 0xf940680d,0xd10005ad,0xf900680d
 cbnz x13, 23b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

@@ -5,7 +5,9 @@
 // gives.
 
 vg_sm4_gcm_stream_encrypt_core:
+	.cfi_startproc
 	sub sp, sp, #768
+	.cfi_def_cfa_offset 768
 	add x6, sp, #0
 	stp x20, x21, [x6, #136]
 	stp x22, x23, [x6, #152]
@@ -14,13 +16,20 @@ vg_sm4_gcm_stream_encrypt_core:
 	stp x28, x30, [x6, #200]
 	str x19, [x6, #128]
 	add x19, x6, #0
+	.cfi_offset x19, -640
 	add x20, x1, #0
+	.cfi_offset x20, -632
 	add x21, x0, #0
+	.cfi_offset x21, -624
 	add x26, x5, #0
+	.cfi_offset x26, -584
 	add x27, x3, #0
+	.cfi_offset x27, -576
 	add x28, x4, #0
+	.cfi_offset x28, -568
 	movz x9, #15, lsl #0
 	and x25, x2, x9
+	.cfi_offset x25, -592
 	cbz x26, 20f
 	cbz x27, 22f
 	movz x25, #0, lsl #0
@@ -88,11 +97,14 @@ vg_sm4_gcm_stream_encrypt_core:
 	add x4, x19, #512
 	add x2, x19, #96
 	ldr x16, [sp, #768]
+	.cfi_offset x30, -560
 	blr x16
 	movz x9, #15, lsl #0
 	and x25, x27, x9
 	add x23, x28, #0
+	.cfi_offset x23, -608
 	add x24, x26, #0
+	.cfi_offset x24, -600
 	cbz x25, 214f
 	movz x9, #16, lsl #0
 	sub x9, x9, x25
@@ -312,11 +324,23 @@ vg_sm4_gcm_stream_encrypt_core:
 242:
 233:
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #768
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

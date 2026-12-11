@@ -11,10 +11,22 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sub4_mod() {
     core::arch::naked_asm!(
-        r".inst 0xd2800007,0xf94002c8,0xf94006c9,0xf9400aca,0xf9400ecb,0xf94002e2,0xeb020108,0xf94006e2
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd2800007,0xf94002c8,0xf94006c9,0xf9400aca,0xf9400ecb,0xf94002e2,0xeb020108,0xf94006e2
 .inst 0xfa020129,0xf9400ae2,0xfa02014a,0xf9400ee2,0xfa02016b,0xda0700f1,0xf9402002,0x8a110042
 .inst 0xab020108,0xf9402402,0x8a110042,0xba020129,0xf9402802,0x8a110042,0xba02014a,0xf9402c02
 .inst 0x8a110042,0xba02016b,0xf90002a8,0xf90006a9,0xf9000aaa,0xf9000eab,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

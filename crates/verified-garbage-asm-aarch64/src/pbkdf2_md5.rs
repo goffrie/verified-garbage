@@ -20,13 +20,26 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_pbkdf2_hmac_md5(password: *const u8, password_len: usize, salt: *const u8, salt_len: usize, c: u32, out: *mut u8, out_len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd11003ff,0x910003e7,0x9100008a,0x910000e4,0xf900c093,0xf900c494,0xf900c895,0xf900cc96
-.inst 0xf900d098,0xf900d49e,0xf900d897,0x91000097,0xf900dee5,0x51000549,0xf900e2e9,0xf900e6e6
-.inst 0x91000013,0x91000034,0x91000055,0x91000076,0xd346fe89
+        r".cfi_startproc
+.inst 0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x910003e7,0x9100008a,0x910000e4,0xf900c093,0xf900c494,0xf900c895,0xf900cc96,0xf900d098
+.inst 0xf900d49e,0xf900d897,0x91000097
+.cfi_offset x23, -592
+.inst 0xf900dee5,0x51000549,0xf900e2e9,0xf900e6e6,0x91000013
+.cfi_offset x19, -640
+.inst 0x91000034
+.cfi_offset x20, -632
+.inst 0x91000055
+.cfi_offset x21, -624
+.inst 0x91000076
+.cfi_offset x22, -616
+.inst 0xd346fe89
 cbz x9, 20f
 .inst 0xd1010289
 cbz x9, 22f
 .inst 0x910b02e0
+.cfi_offset x30, -600
 bl {vg_md5_init}
 .inst 0x910b02e0,0xd2800001,0x91000262,0x91000283,0x910002e4
 bl {vg_md5_update_scratch}
@@ -34,12 +47,16 @@ bl {vg_md5_update_scratch}
 bl {vg_md5_finalize_scratch}
 .inst 0x910cc2e2,0xd2800203
 b 23f
+.cfi_restore x30
 22:
 .inst 0x91000262,0x91000283
+.cfi_offset x30, -600
 23:
 b 21f
+.cfi_restore x30
 20:
 .inst 0x91000262,0x91000283
+.cfi_offset x30, -600
 21:
 .inst 0x910742e0,0x910882e1,0x910002e4
 bl {vg_hmac_md5_init_scratch}
@@ -49,6 +66,7 @@ bl {vg_hmac_md5_init_scratch}
 bl {vg_md5_update_scratch}
 .inst 0x910002d4,0xf940def6,0xf940e6f5,0xd2800033
 cbz x21, 24f
+.cfi_offset x24, -608
 25:
 .inst 0x9109c2ec,0x910b02ed,0xa9402989,0xa90029a9,0xa9412989,0xa90129a9,0xa9422989,0xa90229a9
 .inst 0xa9432989,0xa90329a9,0xa9442989,0xa90429a9,0x5ac00a69,0xb90342e9,0x910b02e0,0x91010281
@@ -70,14 +88,37 @@ cbnz x11, 27b
 .inst 0x8b1802d6,0x91000673,0xcb1802b5
 cbnz x21, 25b
 24:
-.inst 0xf940c2f3,0xf940c6f4,0xf940caf5,0xf940cef6,0xf940d2f8,0xf940d6fe,0xf940daf7,0x911003ff
+.inst 0xf940c2f3
+.cfi_restore x19
+.inst 0xf940c6f4
+.cfi_restore x20
+.inst 0xf940caf5
+.cfi_restore x21
+.inst 0xf940cef6
+.cfi_restore x22
+.inst 0xf940d2f8
+.cfi_restore x24
+.inst 0xf940d6fe
+.cfi_restore x30
+.inst 0xf940daf7
+.cfi_restore x23
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
 .inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd11043ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd11043ff
+.cfi_def_cfa_offset 1040
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 28:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 28b
-.inst 0x3d80013f,0x911043ff,0xd65f03c0
+.inst 0x3d80013f,0x911043ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_md5_init = sym super::md5::vg_md5_init,
         vg_md5_update_scratch = sym super::md5::vg_md5_update_scratch::vg_md5_update_scratch,

@@ -5,6 +5,20 @@
 // gives.
 
 vg_triple_des_expand_key:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	adrp x6, {VG_TRIPLE_DES_KEY_SELECT}
 	add x6, x6, {VG_TRIPLE_DES_KEY_SELECT}
 	ldr x4, [x0, #0]
@@ -657,10 +671,13 @@ vg_triple_des_expand_key:
 	movi v18.2d, #0
 	movi v19.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_triple_des_ecb_encrypt:
+	.cfi_startproc
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	add x3, sp, #0
 	add x13, x2, #5
 	lsr x13, x13, #4
@@ -687,8 +704,10 @@ vg_triple_des_ecb_encrypt:
 	add x5, x0, #0
 	movz x7, #8, lsl #0
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_triple_des_batch}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsr x10, x2, #7
 	cbz x10, 27f
 	add x1, x1, #1024
@@ -715,16 +734,29 @@ vg_triple_des_ecb_encrypt:
 	add x15, x3, #0
 	cbz x2, 210f
 	add x9, x30, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_register x30, x9
 	bl {vg_triple_des_prep}
 	add x30, x9, #0
+	.cfi_restore x30
 211:
 	ldr x5, [x1, #0]
 	rev x5, x5
 	add x10, x15, #0
 	movz x13, #8, lsl #0
 	dup v7.2d, x30
+	.cfi_undefined x30
 	bl {vg_triple_des_crypt}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	rev x5, x5
 	str x5, [x1, #0]
 	add x1, x1, #8
@@ -742,11 +774,15 @@ vg_triple_des_ecb_encrypt:
 210:
 21:
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -759,11 +795,15 @@ vg_triple_des_ecb_encrypt:
 	sub x10, x10, #1
 	cbnz x10, 212b
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_triple_des_ecb_decrypt:
+	.cfi_startproc
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	add x3, sp, #0
 	add x13, x2, #5
 	lsr x13, x13, #4
@@ -791,8 +831,10 @@ vg_triple_des_ecb_decrypt:
 	movz x7, #0, lsl #0
 	sub x7, x7, #8
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_triple_des_batch}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsr x10, x2, #7
 	cbz x10, 27f
 	add x1, x1, #1024
@@ -819,8 +861,19 @@ vg_triple_des_ecb_decrypt:
 	add x15, x3, #0
 	cbz x2, 210f
 	add x9, x30, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_register x30, x9
 	bl {vg_triple_des_prep}
 	add x30, x9, #0
+	.cfi_restore x30
 211:
 	ldr x5, [x1, #0]
 	rev x5, x5
@@ -828,8 +881,10 @@ vg_triple_des_ecb_decrypt:
 	movz x13, #0, lsl #0
 	sub x13, x13, #8
 	dup v7.2d, x30
+	.cfi_undefined x30
 	bl {vg_triple_des_crypt}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	rev x5, x5
 	str x5, [x1, #0]
 	add x1, x1, #8
@@ -847,11 +902,15 @@ vg_triple_des_ecb_decrypt:
 210:
 21:
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -864,5 +923,7 @@ vg_triple_des_ecb_decrypt:
 	sub x10, x10, #1
 	cbnz x10, 212b
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

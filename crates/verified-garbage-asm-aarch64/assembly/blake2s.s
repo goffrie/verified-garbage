@@ -5,6 +5,18 @@
 // gives.
 
 vg_blake2s_init:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x9, #44677, lsl #0
 	movk x9, #47975, lsl #16
 	movk x9, #0, lsl #32
@@ -69,12 +81,16 @@ vg_blake2s_init:
 20:
 	movz x9, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_blake2s_update:
+	.cfi_startproc
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	add x4, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 128
 	str x19, [x4, #56]
 	str x20, [x4, #64]
 	str x21, [x4, #72]
@@ -82,11 +98,17 @@ vg_blake2s_update:
 	str x23, [x4, #88]
 	str x24, [x4, #96]
 	add x19, x0, #0
+	.cfi_offset x19, -56
 	add x20, x4, #0
+	.cfi_offset x20, -48
 	add x21, x2, #0
+	.cfi_offset x21, -40
 	add x22, x3, #0
+	.cfi_offset x22, -32
 	add x24, x1, #0
+	.cfi_offset x24, -16
 	sub x23, x24, #1
+	.cfi_offset x23, -24
 	movz x9, #63, lsl #0
 	and x23, x23, x9
 	add x23, x23, #1
@@ -130,6 +152,7 @@ vg_blake2s_update:
 	add x3, x24, #0
 	movz x4, #0, lsl #0
 	add x5, x20, #0
+	.cfi_offset x30, -128
 	bl {vg_blake2s_compress}
 	movz x23, #0, lsl #0
 210:
@@ -168,13 +191,22 @@ vg_blake2s_update:
 211:
 22:
 	ldr x19, [x20, #56]
+	.cfi_restore x19
 	ldr x21, [x20, #72]
+	.cfi_restore x21
 	ldr x22, [x20, #80]
+	.cfi_restore x22
 	ldr x23, [x20, #88]
+	.cfi_restore x23
 	ldr x24, [x20, #96]
+	.cfi_restore x24
 	ldr x20, [x20, #64]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 112
+	.cfi_restore x30
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -195,6 +227,7 @@ vg_blake2s_update:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -206,13 +239,18 @@ vg_blake2s_update:
 	str q31, [x9, #96]
 	str q31, [x9, #112]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_blake2s_finalize:
+	.cfi_startproc
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	add x3, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 128
 	str x19, [x3, #56]
 	str x20, [x3, #64]
 	str x21, [x3, #72]
@@ -220,10 +258,15 @@ vg_blake2s_finalize:
 	str x23, [x3, #88]
 	str x24, [x3, #96]
 	add x19, x0, #0
+	.cfi_offset x19, -56
 	add x20, x3, #0
+	.cfi_offset x20, -48
 	add x21, x2, #0
+	.cfi_offset x21, -40
 	add x24, x1, #0
+	.cfi_offset x24, -16
 	sub x23, x24, #1
+	.cfi_offset x23, -24
 	movz x9, #63, lsl #0
 	and x23, x23, x9
 	add x23, x23, #1
@@ -249,6 +292,7 @@ vg_blake2s_finalize:
 	add x3, x24, #0
 	movz x4, #1, lsl #0
 	add x5, x20, #0
+	.cfi_offset x30, -128
 	bl {vg_blake2s_compress}
 	ldr x9, [x19, #0]
 	str x9, [x21, #0]
@@ -259,13 +303,21 @@ vg_blake2s_finalize:
 	ldr x9, [x19, #24]
 	str x9, [x21, #24]
 	ldr x19, [x20, #56]
+	.cfi_restore x19
 	ldr x21, [x20, #72]
+	.cfi_restore x21
 	ldr x22, [x20, #80]
 	ldr x23, [x20, #88]
+	.cfi_restore x23
 	ldr x24, [x20, #96]
+	.cfi_restore x24
 	ldr x20, [x20, #64]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 112
+	.cfi_restore x30
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -286,6 +338,7 @@ vg_blake2s_finalize:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -297,5 +350,7 @@ vg_blake2s_finalize:
 	str q31, [x9, #96]
 	str q31, [x9, #112]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

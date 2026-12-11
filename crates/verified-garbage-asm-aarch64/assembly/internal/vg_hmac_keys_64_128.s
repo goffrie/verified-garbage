@@ -5,6 +5,15 @@
 // gives.
 
 vg_hmac_keys_64_128:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
 	movz x14, #13878, lsl #0
 	movk x14, #13878, lsl #16
 	movk x14, #13878, lsl #32
@@ -91,4 +100,5 @@ vg_hmac_keys_64_128:
 	str x9, [x21, #184]
 	add x1, x19, #64
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,9 @@
 // gives.
 
 vg_mldsa_hint_bit_unpack:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x4
 	lsr x12, x4, #8
 	sub x2, x1, x12
 	lsr x8, x4, #4
@@ -82,4 +85,5 @@ vg_mldsa_hint_bit_unpack:
 	lsr x10, x10, #63
 	eor x0, x10, x15
 	ret
+	.cfi_endproc
 	.p2align 6

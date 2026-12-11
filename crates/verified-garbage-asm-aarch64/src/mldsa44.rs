@@ -26,7 +26,10 @@ pub const VG_MLDSA44_KEYGEN_SHA3_FEATURES: verified_garbage_cpu::Features = veri
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_keygen_sha3(seed: *const [u8; 32], pk: *mut [u8; 1312], sk: *mut [u8; 2560], scratch: *mut [u64; 5376]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10103ff,0xf9001bfe",
+        r".cfi_startproc
+.inst 0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0xf9001bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa_mask3_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa_mask3_sha3}")),
         r".inst 0xf90003f0",
@@ -45,11 +48,33 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_keygen_sha3(seed: *const [u8; 32], pk
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa_rej_ntt_poly_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa_rej_ntt_poly_sha3}")),
         r".inst 0xf90017f0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_keygen_core}
-.inst 0xf9401bfe,0x910103ff,0x910003c9
+.inst 0xf9401bfe
+.cfi_restore x30
+.inst 0x910103ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10143ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f
-.inst 0x910143ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10143ff
+.cfi_def_cfa_offset 80
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f,0x910143ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_keygen_core = sym super::mldsa44::vg_mldsa44_keygen_core::vg_mldsa44_keygen_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -85,7 +110,10 @@ pub const VG_MLDSA44_KEYGEN_X2_SHA3_FEATURES: verified_garbage_cpu::Features = v
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_keygen_x2_sha3(seed: *const [u8; 32], pk: *mut [u8; 1312], sk: *mut [u8; 2560], scratch: *mut [u64; 5376]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10103ff,0xf9001bfe",
+        r".cfi_startproc
+.inst 0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0xf9001bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa_mask3_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa_mask3_sha3}")),
         r".inst 0xf90003f0",
@@ -104,11 +132,33 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_keygen_x2_sha3(seed: *const [u8; 32],
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa_rej_ntt_poly}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa_rej_ntt_poly}")),
         r".inst 0xf90017f0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_keygen_core}
-.inst 0xf9401bfe,0x910103ff,0x910003c9
+.inst 0xf9401bfe
+.cfi_restore x30
+.inst 0x910103ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10143ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f
-.inst 0x910143ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10143ff
+.cfi_def_cfa_offset 80
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f,0x910143ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_keygen_core = sym super::mldsa44::vg_mldsa44_keygen_core::vg_mldsa44_keygen_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -140,7 +190,10 @@ bl {vg_clear_regs_hi}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_keygen(seed: *const [u8; 32], pk: *mut [u8; 1312], sk: *mut [u8; 2560], scratch: *mut [u64; 5376]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10103ff,0xf9001bfe",
+        r".cfi_startproc
+.inst 0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0xf9001bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa_mask3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa_mask3}")),
         r".inst 0xf90003f0",
@@ -159,11 +212,43 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_keygen(seed: *const [u8; 32], pk: *mu
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa_rej_ntt_poly}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa_rej_ntt_poly}")),
         r".inst 0xf90017f0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_keygen_core}
-.inst 0xf9401bfe,0x910103ff,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9401bfe
+.cfi_restore x30
+.inst 0x910103ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10143ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f
-.inst 0x910143ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10143ff
+.cfi_def_cfa_offset 80
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f,0x910143ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_keygen_core = sym super::mldsa44::vg_mldsa44_keygen_core::vg_mldsa44_keygen_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -197,19 +282,52 @@ pub const VG_MLDSA44_PK_TR_SHA3_FEATURES: verified_garbage_cpu::Features = verif
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_pk_tr_sha3(pk: *const [u8; 1312], tr: *mut [u8; 64], scratch: *mut [u64; 9728]) {
     core::arch::naked_asm!(
-        r".inst 0x91000043,0xf901a478,0xf901a879,0xf901ac7a,0xf901b07b,0xf901b47c,0xf901b87e,0x91000019
-.inst 0x9100003a,0x9100005b,0x9100007c,0xd2800038,0x91000380,0xd2800009,0xa9002409,0xa9012409
-.inst 0xa9022409,0xa9032409,0xa9042409,0xa9052409,0xa9062409,0xa9072409,0xa9082409,0xa9092409
-.inst 0xa90a2409,0xa90b2409,0xf9006009,0xd2800002,0x91000380,0xd2801101,0x91032385,0x91000323
-.inst 0xd280a404
+        r".cfi_startproc
+.inst 0x91000043,0xf901a478,0xf901a879,0xf901ac7a,0xf901b07b,0xf901b47c,0xf901b87e,0x91000019
+.cfi_escape 0x10, 25, 3, 114, 208, 6
+.inst 0x9100003a
+.cfi_escape 0x10, 26, 3, 114, 216, 6
+.inst 0x9100005b
+.cfi_escape 0x10, 27, 3, 139, 224, 6
+.inst 0x9100007c
+.cfi_escape 0x10, 28, 3, 139, 232, 6
+.inst 0xd2800038
+.cfi_escape 0x10, 24, 3, 139, 200, 6
+.inst 0x91000380,0xd2800009,0xa9002409,0xa9012409,0xa9022409,0xa9032409,0xa9042409,0xa9052409
+.inst 0xa9062409,0xa9072409,0xa9082409,0xa9092409,0xa90a2409,0xa90b2409,0xf9006009,0xd2800002
+.cfi_escape 0x10, 25, 3, 139, 208, 6
+.cfi_escape 0x10, 26, 3, 139, 216, 6
+.inst 0x91000380,0xd2801101,0x91032385,0x91000323,0xd280a404
+.cfi_escape 0x10, 30, 3, 139, 240, 6
 bl {vg_keccak_absorb_scratch_sha3}
 .inst 0x91000002,0x91000380,0xd2801101,0x91032384,0xd28003e3
 bl {vg_keccak_pad_scratch_sha3}
 .inst 0xd2800002,0x91000380,0xd2801101,0x91032385,0x91000343,0xd2800804
 bl {vg_keccak_squeeze_scratch_sha3}
-.inst 0x91000300,0xf941bb9e,0xf941a798,0xf941ab99,0xf941af9a,0xf941b39b,0xf941b79c,0x910003c9
+.inst 0x91000300,0xf941bb9e
+.cfi_restore x30
+.inst 0xf941a798
+.cfi_restore x24
+.inst 0xf941ab99
+.cfi_restore x25
+.inst 0xf941af9a
+.cfi_restore x26
+.inst 0xf941b39b
+.cfi_restore x27
+.cfi_escape 0x10, 28, 3, 140, 232, 6
+.inst 0xf941b79c
+.cfi_restore x28
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0xd2800000,0xd10043ff,0x6f00e41f,0x910003e9,0x3d80013f,0x910043ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd10043ff
+.cfi_def_cfa_offset 16
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x910043ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_keccak_absorb_scratch_sha3 = sym super::ed448::vg_keccak_absorb_scratch_sha3::vg_keccak_absorb_scratch_sha3,
         vg_keccak_pad_scratch_sha3 = sym super::ed448::vg_keccak_pad_scratch_sha3::vg_keccak_pad_scratch_sha3,
@@ -235,19 +353,117 @@ bl {vg_clear_regs_hi}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_pk_tr(pk: *const [u8; 1312], tr: *mut [u8; 64], scratch: *mut [u64; 9728]) {
     core::arch::naked_asm!(
-        r".inst 0x91000043,0xf901a478,0xf901a879,0xf901ac7a,0xf901b07b,0xf901b47c,0xf901b87e,0x91000019
-.inst 0x9100003a,0x9100005b,0x9100007c,0xd2800038,0x91000380,0xd2800009,0xa9002409,0xa9012409
-.inst 0xa9022409,0xa9032409,0xa9042409,0xa9052409,0xa9062409,0xa9072409,0xa9082409,0xa9092409
-.inst 0xa90a2409,0xa90b2409,0xf9006009,0xd2800002,0x91000380,0xd2801101,0x91032385,0x91000323
-.inst 0xd280a404
+        r".cfi_startproc
+.inst 0x91000043,0xf901a478,0xf901a879,0xf901ac7a,0xf901b07b,0xf901b47c,0xf901b87e,0x91000019
+.cfi_escape 0x10, 25, 3, 114, 208, 6
+.inst 0x9100003a
+.cfi_escape 0x10, 26, 3, 114, 216, 6
+.inst 0x9100005b
+.cfi_escape 0x10, 27, 3, 139, 224, 6
+.inst 0x9100007c
+.cfi_escape 0x10, 28, 3, 139, 232, 6
+.inst 0xd2800038
+.cfi_escape 0x10, 24, 3, 139, 200, 6
+.inst 0x91000380,0xd2800009,0xa9002409,0xa9012409,0xa9022409,0xa9032409,0xa9042409,0xa9052409
+.inst 0xa9062409,0xa9072409,0xa9082409,0xa9092409,0xa90a2409,0xa90b2409,0xf9006009,0xd2800002
+.cfi_escape 0x10, 25, 3, 139, 208, 6
+.cfi_escape 0x10, 26, 3, 139, 216, 6
+.inst 0x91000380,0xd2801101,0x91032385,0x91000323,0xd280a404
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_keccak_absorb_scratch}
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_escape 0x10, 24, 3, 139, 200, 6
+.cfi_escape 0x10, 25, 3, 139, 208, 6
+.cfi_escape 0x10, 26, 3, 139, 216, 6
+.cfi_escape 0x10, 27, 3, 139, 224, 6
+.cfi_escape 0x10, 28, 3, 139, 232, 6
+.cfi_escape 0x10, 30, 3, 139, 240, 6
 .inst 0x91000002,0x91000380,0xd2801101,0x91032384,0xd28003e3
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_keccak_pad_scratch}
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_escape 0x10, 24, 3, 139, 200, 6
+.cfi_escape 0x10, 25, 3, 139, 208, 6
+.cfi_escape 0x10, 26, 3, 139, 216, 6
+.cfi_escape 0x10, 27, 3, 139, 224, 6
+.cfi_escape 0x10, 28, 3, 139, 232, 6
+.cfi_escape 0x10, 30, 3, 139, 240, 6
 .inst 0xd2800002,0x91000380,0xd2801101,0x91032385,0x91000343,0xd2800804
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_keccak_squeeze_scratch}
-.inst 0x91000300,0xf941bb9e,0xf941a798,0xf941ab99,0xf941af9a,0xf941b39b,0xf941b79c,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_escape 0x10, 24, 3, 139, 200, 6
+.cfi_escape 0x10, 25, 3, 139, 208, 6
+.cfi_escape 0x10, 26, 3, 139, 216, 6
+.cfi_escape 0x10, 27, 3, 139, 224, 6
+.cfi_escape 0x10, 28, 3, 139, 232, 6
+.cfi_escape 0x10, 30, 3, 139, 240, 6
+.inst 0x91000300,0xf941bb9e
+.cfi_restore x30
+.inst 0xf941a798
+.cfi_restore x24
+.inst 0xf941ab99
+.cfi_restore x25
+.inst 0xf941af9a
+.cfi_restore x26
+.inst 0xf941b39b
+.cfi_restore x27
+.cfi_escape 0x10, 28, 3, 140, 232, 6
+.inst 0xf941b79c
+.cfi_restore x28
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd10043ff,0x6f00e41f,0x910003e9,0x3d80013f,0x910043ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd10043ff
+.cfi_def_cfa_offset 16
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x910043ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_keccak_absorb_scratch = sym super::ed448::vg_keccak_absorb_scratch::vg_keccak_absorb_scratch,
         vg_keccak_pad_scratch = sym super::ed448::vg_keccak_pad_scratch::vg_keccak_pad_scratch,
@@ -273,12 +489,27 @@ bl {vg_clear_regs}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_prepare_verifying_key(pk: *const [u8; 1312], prepared: *mut [u8; 5408], scratch: *mut [u64; 128]) {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ff9,0xf81f0ffa,0xf81f0ffc,0xf81f0ffe,0x91000019,0x9100003a,0x9100005c,0x91000340
-.inst 0x91000321,0xd2800a42
+        r".cfi_startproc
+.inst 0xf81f0ff9
+.cfi_def_cfa_offset 16
+.inst 0xf81f0ffa
+.cfi_def_cfa_offset 32
+.inst 0xf81f0ffc
+.cfi_def_cfa_offset 48
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 64
+.inst 0x91000019
+.cfi_offset x25, -16
+.inst 0x9100003a
+.cfi_offset x26, -32
+.inst 0x9100005c
+.cfi_offset x28, -48
+.inst 0x91000340,0x91000321,0xd2800a42
 20:
 .inst 0x3dc00020,0x3d800000,0x91004000,0x91004021,0xd1000442
 cbnz x2, 20b
 .inst 0x91008320,0x91148341
+.cfi_offset x30, -64
 bl {vg_mldsa_unpack_t1}
 .inst 0x91148340,0x91000381
 bl {vg_mldsa_ntt}
@@ -294,10 +525,29 @@ bl {vg_mldsa_ntt}
 bl {vg_mldsa_unpack_t1}
 .inst 0xd2822400,0x8b000340,0x91000381
 bl {vg_mldsa_ntt}
-.inst 0xf84107fe,0xf84107fc,0xf84107fa,0xf84107f9,0x910003c9
+.inst 0xf84107fe
+.cfi_def_cfa_offset 48
+.cfi_restore x30
+.inst 0xf84107fc
+.cfi_def_cfa_offset 32
+.cfi_restore x28
+.inst 0xf84107fa
+.cfi_def_cfa_offset 16
+.cfi_restore x26
+.inst 0xf84107f9
+.cfi_def_cfa_offset 0
+.cfi_restore x25
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd10143ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f
-.inst 0x910143ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd10143ff
+.cfi_def_cfa_offset 80
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f,0x910143ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa_unpack_t1 = sym super::mldsa44::vg_mldsa_unpack_t1::vg_mldsa_unpack_t1,
         vg_mldsa_ntt = sym super::mldsa44::vg_mldsa_ntt::vg_mldsa_ntt,
@@ -323,12 +573,27 @@ bl {vg_clear_regs}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_prepare_signing_key(sk: *const [u8; 2560], prepared: *mut [u8; 14848], scratch: *mut [u64; 128]) {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ff9,0xf81f0ffa,0xf81f0ffc,0xf81f0ffe,0x91000019,0x9100003a,0x9100005c,0x91000340
-.inst 0x91000321,0xd2801402
+        r".cfi_startproc
+.inst 0xf81f0ff9
+.cfi_def_cfa_offset 16
+.inst 0xf81f0ffa
+.cfi_def_cfa_offset 32
+.inst 0xf81f0ffc
+.cfi_def_cfa_offset 48
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 64
+.inst 0x91000019
+.cfi_offset x25, -16
+.inst 0x9100003a
+.cfi_offset x26, -32
+.inst 0x9100005c
+.cfi_offset x28, -48
+.inst 0x91000340,0x91000321,0xd2801402
 20:
 .inst 0x3dc00020,0x3d800000,0x91004000,0x91004021,0xd1000442
 cbnz x2, 20b
 .inst 0x91020320,0xd2800c01,0xd2800042,0xd2800043,0x91280344
+.cfi_offset x30, -64
 bl {vg_mldsa_bit_unpack}
 .inst 0x91280340,0x91000381
 bl {vg_mldsa_ntt}
@@ -376,10 +641,29 @@ bl {vg_mldsa_ntt}
 bl {vg_mldsa_bit_unpack}
 .inst 0xd286c000,0x8b000340,0x91000381
 bl {vg_mldsa_ntt}
-.inst 0xf84107fe,0xf84107fc,0xf84107fa,0xf84107f9,0x910003c9
+.inst 0xf84107fe
+.cfi_def_cfa_offset 48
+.cfi_restore x30
+.inst 0xf84107fc
+.cfi_def_cfa_offset 32
+.cfi_restore x28
+.inst 0xf84107fa
+.cfi_def_cfa_offset 16
+.cfi_restore x26
+.inst 0xf84107f9
+.cfi_def_cfa_offset 0
+.cfi_restore x25
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd10143ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f
-.inst 0x910143ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd10143ff
+.cfi_def_cfa_offset 80
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f,0x910143ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa_bit_unpack = sym super::mldsa44::vg_mldsa_bit_unpack::vg_mldsa_bit_unpack,
         vg_mldsa_ntt = sym super::mldsa44::vg_mldsa_ntt::vg_mldsa_ntt,
@@ -412,12 +696,34 @@ pub const VG_MLDSA44_SIGN_SHA3_FEATURES: verified_garbage_cpu::Features = verifi
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign_sha3(sk: *const [u8; 2560], mu: *const [u8; 64], rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91000005,0xd2800006
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91000005,0xd2800006
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_with_cache_sha3}
-.inst 0xf84107fe,0x910003c9
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_with_cache_sha3 = sym super::mldsa44::vg_mldsa44_sign_with_cache_sha3::vg_mldsa44_sign_with_cache_sha3,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -450,12 +756,34 @@ pub const VG_MLDSA44_SIGN_PREPARED_SHA3_FEATURES: verified_garbage_cpu::Features
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign_prepared_sha3(sk: *const [u8; 14848], mu: *const [u8; 64], rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91280005,0xd2860006
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91280005,0xd2860006
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_with_cache_sha3}
-.inst 0xf84107fe,0x910003c9
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_with_cache_sha3 = sym super::mldsa44::vg_mldsa44_sign_with_cache_sha3::vg_mldsa44_sign_with_cache_sha3,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -487,12 +815,34 @@ pub const VG_MLDSA44_SIGN_X2_SHA3_FEATURES: verified_garbage_cpu::Features = ver
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign_x2_sha3(sk: *const [u8; 2560], mu: *const [u8; 64], rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91000005,0xd2800006
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91000005,0xd2800006
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_with_cache_x2_sha3}
-.inst 0xf84107fe,0x910003c9
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_with_cache_x2_sha3 = sym super::mldsa44::vg_mldsa44_sign_with_cache_x2_sha3::vg_mldsa44_sign_with_cache_x2_sha3,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -525,12 +875,34 @@ pub const VG_MLDSA44_SIGN_PREPARED_X2_SHA3_FEATURES: verified_garbage_cpu::Featu
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign_prepared_x2_sha3(sk: *const [u8; 14848], mu: *const [u8; 64], rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91280005,0xd2860006
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91280005,0xd2860006
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_with_cache_x2_sha3}
-.inst 0xf84107fe,0x910003c9
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_with_cache_x2_sha3 = sym super::mldsa44::vg_mldsa44_sign_with_cache_x2_sha3::vg_mldsa44_sign_with_cache_x2_sha3,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -558,12 +930,42 @@ bl {vg_clear_regs_hi}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign(sk: *const [u8; 2560], mu: *const [u8; 64], rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91000005,0xd2800006
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91000005,0xd2800006
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_with_cache}
-.inst 0xf84107fe,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_with_cache = sym super::mldsa44::vg_mldsa44_sign_with_cache::vg_mldsa44_sign_with_cache,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -592,12 +994,42 @@ bl {vg_clear_regs_hi}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign_prepared(sk: *const [u8; 14848], mu: *const [u8; 64], rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91280005,0xd2860006
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91280005,0xd2860006
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_with_cache}
-.inst 0xf84107fe,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_with_cache = sym super::mldsa44::vg_mldsa44_sign_with_cache::vg_mldsa44_sign_with_cache,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -630,7 +1062,10 @@ pub const VG_MLDSA44_SIGN_MESSAGE_SHA3_FEATURES: verified_garbage_cpu::Features 
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message_sha3(sk: *const [u8; 2560], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9856]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch_sha3}")),
         r".inst 0xf90003f0",
@@ -643,11 +1078,31 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message_sha3(sk: *const [u8; 256
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_sign_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_sign_sha3}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_message_core = sym super::mldsa44::vg_mldsa44_sign_message_core::vg_mldsa44_sign_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -685,7 +1140,10 @@ pub const VG_MLDSA44_SIGN_MESSAGE_PREPARED_SHA3_FEATURES: verified_garbage_cpu::
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message_prepared_sha3(sk: *const [u8; 14848], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9856]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch_sha3}")),
         r".inst 0xf90003f0",
@@ -698,11 +1156,31 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message_prepared_sha3(sk: *const
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_sign_prepared_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_sign_prepared_sha3}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_message_core = sym super::mldsa44::vg_mldsa44_sign_message_core::vg_mldsa44_sign_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -739,7 +1217,10 @@ pub const VG_MLDSA44_SIGN_MESSAGE_X2_SHA3_FEATURES: verified_garbage_cpu::Featur
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message_x2_sha3(sk: *const [u8; 2560], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9856]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch}")),
         r".inst 0xf90003f0",
@@ -752,11 +1233,35 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message_x2_sha3(sk: *const [u8; 
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_sign_x2_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_sign_x2_sha3}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x21
+.cfi_restore x22
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_message_core = sym super::mldsa44::vg_mldsa44_sign_message_core::vg_mldsa44_sign_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -794,7 +1299,10 @@ pub const VG_MLDSA44_SIGN_MESSAGE_PREPARED_X2_SHA3_FEATURES: verified_garbage_cp
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message_prepared_x2_sha3(sk: *const [u8; 14848], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9856]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch}")),
         r".inst 0xf90003f0",
@@ -807,11 +1315,35 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message_prepared_x2_sha3(sk: *co
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_sign_prepared_x2_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_sign_prepared_x2_sha3}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x21
+.cfi_restore x22
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_message_core = sym super::mldsa44::vg_mldsa44_sign_message_core::vg_mldsa44_sign_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -844,7 +1376,10 @@ bl {vg_clear_regs_hi}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message(sk: *const [u8; 2560], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9856]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch}")),
         r".inst 0xf90003f0",
@@ -857,11 +1392,42 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message(sk: *const [u8; 2560], m
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_sign}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_sign}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_message_core = sym super::mldsa44::vg_mldsa44_sign_message_core::vg_mldsa44_sign_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -895,7 +1461,10 @@ bl {vg_clear_regs_hi}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message_prepared(sk: *const [u8; 14848], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, rnd: *const [u8; 32], sig: *mut [u8; 2420], scratch: *mut [u64; 9856]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch}")),
         r".inst 0xf90003f0",
@@ -908,11 +1477,42 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_sign_message_prepared(sk: *const [u8;
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_sign_prepared}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_sign_prepared}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_sign_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_sign_message_core = sym super::mldsa44::vg_mldsa44_sign_message_core::vg_mldsa44_sign_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -945,12 +1545,34 @@ pub const VG_MLDSA44_VERIFY_SHA3_FEATURES: verified_garbage_cpu::Features = veri
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify_sha3(pk: *const [u8; 1312], mu: *const [u8; 64], sig: *const [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91000004,0xd2800005
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91000004,0xd2800005
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_with_cache_sha3}
-.inst 0xf84107fe,0x910003c9
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_with_cache_sha3 = sym super::mldsa44::vg_mldsa44_verify_with_cache_sha3::vg_mldsa44_verify_with_cache_sha3,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -980,12 +1602,34 @@ pub const VG_MLDSA44_VERIFY_PREPARED_SHA3_FEATURES: verified_garbage_cpu::Featur
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify_prepared_sha3(pk: *const [u8; 5408], mu: *const [u8; 64], sig: *const [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91148004,0xd2820005
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91148004,0xd2820005
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_with_cache_sha3}
-.inst 0xf84107fe,0x910003c9
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_with_cache_sha3 = sym super::mldsa44::vg_mldsa44_verify_with_cache_sha3::vg_mldsa44_verify_with_cache_sha3,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -1014,12 +1658,34 @@ pub const VG_MLDSA44_VERIFY_X2_SHA3_FEATURES: verified_garbage_cpu::Features = v
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify_x2_sha3(pk: *const [u8; 1312], mu: *const [u8; 64], sig: *const [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91000004,0xd2800005
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91000004,0xd2800005
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_with_cache_x2_sha3}
-.inst 0xf84107fe,0x910003c9
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_with_cache_x2_sha3 = sym super::mldsa44::vg_mldsa44_verify_with_cache_x2_sha3::vg_mldsa44_verify_with_cache_x2_sha3,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -1049,12 +1715,34 @@ pub const VG_MLDSA44_VERIFY_PREPARED_X2_SHA3_FEATURES: verified_garbage_cpu::Fea
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify_prepared_x2_sha3(pk: *const [u8; 5408], mu: *const [u8; 64], sig: *const [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91148004,0xd2820005
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91148004,0xd2820005
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_with_cache_x2_sha3}
-.inst 0xf84107fe,0x910003c9
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_with_cache_x2_sha3 = sym super::mldsa44::vg_mldsa44_verify_with_cache_x2_sha3::vg_mldsa44_verify_with_cache_x2_sha3,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -1079,12 +1767,42 @@ bl {vg_clear_regs_hi}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify(pk: *const [u8; 1312], mu: *const [u8; 64], sig: *const [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91000004,0xd2800005
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91000004,0xd2800005
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_with_cache}
-.inst 0xf84107fe,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_with_cache = sym super::mldsa44::vg_mldsa44_verify_with_cache::vg_mldsa44_verify_with_cache,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -1110,12 +1828,42 @@ bl {vg_clear_regs_hi}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify_prepared(pk: *const [u8; 5408], mu: *const [u8; 64], sig: *const [u8; 2420], scratch: *mut [u64; 9728]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x91148004,0xd2820005
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x91148004,0xd2820005
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_with_cache}
-.inst 0xf84107fe,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10103ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x910103ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_with_cache = sym super::mldsa44::vg_mldsa44_verify_with_cache::vg_mldsa44_verify_with_cache,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -1147,7 +1895,10 @@ pub const VG_MLDSA44_VERIFY_MESSAGE_CACHED_SHA3_FEATURES: verified_garbage_cpu::
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_cached_sha3(pk: *const [u8; 1312], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, sig: *const [u8; 2420], scratch: *mut [u64; 9856], tr: *const [u8; 64]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch_sha3}")),
         r".inst 0xf90003f0",
@@ -1160,11 +1911,31 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_cached_sha3(pk: *const
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_verify_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_verify_sha3}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_message_core = sym super::mldsa44::vg_mldsa44_verify_message_core::vg_mldsa44_verify_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -1201,7 +1972,10 @@ pub const VG_MLDSA44_VERIFY_MESSAGE_PREPARED_SHA3_FEATURES: verified_garbage_cpu
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_prepared_sha3(pk: *const [u8; 5408], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, sig: *const [u8; 2420], scratch: *mut [u64; 9856], tr: *const [u8; 64]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch_sha3}")),
         r".inst 0xf90003f0",
@@ -1214,11 +1988,31 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_prepared_sha3(pk: *con
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_verify_prepared_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_verify_prepared_sha3}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_message_core = sym super::mldsa44::vg_mldsa44_verify_message_core::vg_mldsa44_verify_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -1254,7 +2048,10 @@ pub const VG_MLDSA44_VERIFY_MESSAGE_CACHED_X2_SHA3_FEATURES: verified_garbage_cp
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_cached_x2_sha3(pk: *const [u8; 1312], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, sig: *const [u8; 2420], scratch: *mut [u64; 9856], tr: *const [u8; 64]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch}")),
         r".inst 0xf90003f0",
@@ -1267,11 +2064,35 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_cached_x2_sha3(pk: *co
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_verify_x2_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_verify_x2_sha3}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x21
+.cfi_restore x22
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_message_core = sym super::mldsa44::vg_mldsa44_verify_message_core::vg_mldsa44_verify_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -1308,7 +2129,10 @@ pub const VG_MLDSA44_VERIFY_MESSAGE_PREPARED_X2_SHA3_FEATURES: verified_garbage_
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_prepared_x2_sha3(pk: *const [u8; 5408], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, sig: *const [u8; 2420], scratch: *mut [u64; 9856], tr: *const [u8; 64]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch}")),
         r".inst 0xf90003f0",
@@ -1321,11 +2145,35 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_prepared_x2_sha3(pk: *
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_verify_prepared_x2_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_verify_prepared_x2_sha3}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x21
+.cfi_restore x22
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_message_core = sym super::mldsa44::vg_mldsa44_verify_message_core::vg_mldsa44_verify_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -1357,7 +2205,10 @@ bl {vg_clear_regs_hi}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_cached(pk: *const [u8; 1312], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, sig: *const [u8; 2420], scratch: *mut [u64; 9856], tr: *const [u8; 64]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch}")),
         r".inst 0xf90003f0",
@@ -1370,11 +2221,42 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_cached(pk: *const [u8;
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_verify}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_verify}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_message_core = sym super::mldsa44::vg_mldsa44_verify_message_core::vg_mldsa44_verify_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -1407,7 +2289,10 @@ bl {vg_clear_regs_hi}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_prepared(pk: *const [u8; 5408], msg: *const u8, msg_len: usize, ctx: *const u8, ctx_len: usize, sig: *const [u8; 2420], scratch: *mut [u64; 9856], tr: *const [u8; 64]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch}")),
         r".inst 0xf90003f0",
@@ -1420,11 +2305,42 @@ pub(crate) unsafe extern "C" fn vg_mldsa44_verify_message_prepared(pk: *const [u
         concat!("adrp x16, ", vg_sym_page!("{vg_mldsa44_verify_prepared}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_mldsa44_verify_prepared}")),
         r".inst 0xf9000ff0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mldsa44_verify_message_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd101c3ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x3d80193f,0x9101c3ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x3d80193f,0x9101c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa44_verify_message_core = sym super::mldsa44::vg_mldsa44_verify_message_core::vg_mldsa44_verify_message_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,

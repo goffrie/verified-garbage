@@ -5,6 +5,7 @@
 // gives.
 
 vg_mlkem_reject_both_w16:
+	.cfi_startproc
 	movz x9, #256, lsl #0
 	movk x9, #513, lsl #16
 	movk x9, #1027, lsl #32
@@ -38,6 +39,9 @@ vg_mlkem_reject_both_w16:
 	str x9, [x19, #1408]
 	adrp x16, {VG_MLKEM_REJ_SHUFFLE}
 	add x16, x16, {VG_MLKEM_REJ_SHUFFLE}
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
 20:
 	add x2, x20, #0
 	add x3, x21, #0
@@ -206,4 +210,5 @@ vg_mlkem_reject_both_w16:
 	cbnz x6, 20b
 	add x6, x22, #0
 	ret
+	.cfi_endproc
 	.p2align 6

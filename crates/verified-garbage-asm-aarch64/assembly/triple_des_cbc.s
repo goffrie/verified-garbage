@@ -5,14 +5,27 @@
 // gives.
 
 vg_triple_des_cbc_encrypt_chained:
+	.cfi_startproc
 	sub sp, sp, #464
+	.cfi_def_cfa_offset 464
 	add x4, sp, #0
 	add x14, x0, #0
 	add x15, x4, #0
 	cbz x3, 20f
 	add x9, x30, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_register x30, x9
 	bl {vg_triple_des_prep}
 	add x30, x9, #0
+	.cfi_restore x30
 21:
 	ldr x5, [x1, #0]
 	ldr x6, [x2, #0]
@@ -21,8 +34,10 @@ vg_triple_des_cbc_encrypt_chained:
 	add x10, x15, #0
 	movz x13, #8, lsl #0
 	dup v7.2d, x30
+	.cfi_undefined x30
 	bl {vg_triple_des_crypt}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	rev x5, x5
 	str x5, [x2, #0]
 	str x5, [x1, #0]
@@ -40,11 +55,15 @@ vg_triple_des_cbc_encrypt_chained:
 	ldr x27, [x15, #448]
 20:
 	add sp, sp, #464
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #464
+	.cfi_def_cfa_offset 464
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #7, lsl #0
@@ -58,11 +77,15 @@ vg_triple_des_cbc_encrypt_chained:
 	cbnz x10, 22b
 	str q31, [x9, #0]
 	add sp, sp, #464
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_triple_des_cbc_decrypt_chained:
+	.cfi_startproc
 	sub sp, sp, #1120
+	.cfi_def_cfa_offset 1120
 	add x4, sp, #0
 	add x13, x3, #5
 	lsr x13, x13, #4
@@ -88,7 +111,9 @@ vg_triple_des_cbc_decrypt_chained:
 	str x6, [x1, #0]
 22:
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	cbz x24, 23f
 24:
 	lsr x13, x24, #7
@@ -115,8 +140,10 @@ vg_triple_des_cbc_decrypt_chained:
 	movz x7, #0, lsl #0
 	sub x7, x7, #8
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_triple_des_batch}
 	add x30, x14, #0
+	.cfi_restore x30
 	add x5, x15, #0
 	lsr x13, x24, #7
 	cbnz x13, 28f
@@ -151,7 +178,9 @@ vg_triple_des_cbc_decrypt_chained:
 	ldr x21, [x5, #1040]
 	ldr x22, [x5, #1048]
 	ldr x23, [x5, #1056]
+	.cfi_restore x23
 	ldr x24, [x5, #1064]
+	.cfi_restore x24
 	ldr x25, [x5, #1072]
 	ldr x26, [x5, #1080]
 	ldr x27, [x5, #1088]
@@ -162,8 +191,19 @@ vg_triple_des_cbc_decrypt_chained:
 	add x15, x4, #0
 	cbz x3, 211f
 	add x9, x30, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_register x30, x9
 	bl {vg_triple_des_prep}
 	add x30, x9, #0
+	.cfi_restore x30
 212:
 	ldr x5, [x2, #0]
 	rev x5, x5
@@ -171,8 +211,10 @@ vg_triple_des_cbc_decrypt_chained:
 	movz x13, #0, lsl #0
 	sub x13, x13, #8
 	dup v7.2d, x30
+	.cfi_undefined x30
 	bl {vg_triple_des_crypt}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	rev x5, x5
 	ldr x6, [x1, #0]
 	eor x5, x5, x6
@@ -194,11 +236,15 @@ vg_triple_des_cbc_decrypt_chained:
 211:
 21:
 	add sp, sp, #1120
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1120
+	.cfi_def_cfa_offset 1120
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #17, lsl #0
@@ -213,5 +259,7 @@ vg_triple_des_cbc_decrypt_chained:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #1120
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

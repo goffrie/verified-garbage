@@ -5,6 +5,7 @@
 // gives.
 
 vg_ecdh_p224:
+	.cfi_startproc
 	add x4, x3, #0
 	add x6, x2, #0
 	add x3, x1, #0
@@ -14,6 +15,7 @@ vg_ecdh_p224:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	add x17, x3, #20
 	ldr x5, [x17, #0]
@@ -222,6 +224,7 @@ vg_ecdh_p224:
 	movn x1, #0, lsl #48
 	str x1, [x0, #1472]
 	movz x19, #32, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -311,8 +314,11 @@ vg_ecdh_p224:
 	and x1, x1, x2
 	str x1, [x0, #1472]
 	mov v28.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_check_point}
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	movz x1, #34952, lsl #0
 	movk x1, #34952, lsl #16
 	movk x1, #34952, lsl #32
@@ -376,6 +382,7 @@ vg_ecdh_p224:
 	strb w2, [x17, #1831]
 	cbnz x19, 21b
 	mov v29.d[1], x30
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_window}
 	umov x30, v29.d[1]
 	ldr x1, [x0, #64]
@@ -495,9 +502,12 @@ vg_ecdh_p224:
 	strb w2, [x20, #2]
 	strb w1, [x20, #3]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x30
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	movz x1, #0, lsl #0
@@ -523,4 +533,5 @@ vg_ecdh_p224:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6

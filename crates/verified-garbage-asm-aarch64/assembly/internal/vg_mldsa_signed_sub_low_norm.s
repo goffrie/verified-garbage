@@ -5,6 +5,16 @@
 // gives.
 
 vg_mldsa_signed_sub_low_norm:
+	.cfi_startproc
+	.cfi_same_value x4
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add w3, w3, #0
 	movz w5, #65280, lsl #0
 	movk w5, #3, lsl #16
@@ -338,4 +348,5 @@ vg_mldsa_signed_sub_low_norm:
 	add w0, w0, #1
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

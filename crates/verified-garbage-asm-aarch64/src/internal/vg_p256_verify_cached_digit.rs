@@ -11,7 +11,9 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_p256_verify_cached_digit() {
     core::arch::naked_asm!(
-        r".inst 0x4e081fdf,0x8b130010,0x395c8202
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0x4e081fdf,0x8b130010,0x395c8202
 cbnz x2, 20f
 b 21f
 20:
@@ -37,6 +39,16 @@ cbnz x2, 24f
 .inst 0xd2800007,0xf9418001,0xf9418402,0xaa020021,0xf9418802,0xaa020021,0xf9418c02,0xaa020021
 .inst 0xd2800025,0xeb050030,0xda0700e2
 cbnz x2, 26f
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_p256_cached_add_head}
 .inst 0xd2800007,0xf941c001,0xf941c402,0xaa020021,0xf941c802,0xaa020021,0xf941cc02,0xaa020021
 .inst 0xd2800025,0xeb050030,0xda0700e2
@@ -119,22 +131,65 @@ bl {vg_p256_mul4_mod_p}
 211:
 29:
 b 27f
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_restore x30
 26:
 .inst 0xf9410001,0xf9013001,0xf9410401,0xf9013401,0xf9410801,0xf9013801,0xf9410c01,0xf9013c01
 .inst 0xf9411001,0xf9014001,0xf9411401,0xf9014401,0xf9411801,0xf9014801,0xf9411c01,0xf9014c01
 .inst 0xf9412001,0xf9015001,0xf9412401,0xf9015401,0xf9412801,0xf9015801,0xf9412c01,0xf9015c01
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 27:
 b 25f
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_restore x30
 24:
 .inst 0xf9416001,0xf9013001,0xf9416401,0xf9013401,0xf9416801,0xf9013801,0xf9416c01,0xf9013c01
 .inst 0xf9417001,0xf9014001,0xf9417401,0xf9014401,0xf9417801,0xf9014801,0xf9417c01,0xf9014c01
 .inst 0xf9418001,0xf9015001,0xf9418401,0xf9015401,0xf9418801,0xf9015801,0xf9418c01,0xf9015c01
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 25:
 .inst 0xf9413001,0xf9010001,0xf9413401,0xf9010401,0xf9413801,0xf9010801,0xf9413c01,0xf9010c01
 .inst 0xf9414001,0xf9011001,0xf9414401,0xf9011401,0xf9414801,0xf9011801,0xf9414c01,0xf9011c01
 .inst 0xf9415001,0xf9012001,0xf9415401,0xf9012401,0xf9415801,0xf9012801,0xf9415c01,0xf9012c01
 21:
-.inst 0x4e083ffe,0xd65f03c0
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_p256_cached_add_head = sym crate::ecdh_p256::vg_p256_cached_add_head::vg_p256_cached_add_head,
         vg_p256_cached_add_tail = sym crate::ecdh_p256::vg_p256_cached_add_tail::vg_p256_cached_add_tail,

@@ -5,6 +5,9 @@
 // gives.
 
 vg_sm4_crypt_prepared:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x2
 	add x5, x0, #0
 	str x19, [x5, #3072]
 	str x20, [x5, #3080]
@@ -32,10 +35,12 @@ vg_sm4_crypt_prepared:
 	movk x17, #21845, lsl #32
 	movk x17, #21845, lsl #48
 	movz x19, #13107, lsl #0
+	.cfi_escape 0x10, 19, 3, 112, 128, 24
 	movk x19, #13107, lsl #16
 	movk x19, #13107, lsl #32
 	movk x19, #13107, lsl #48
 	movz x20, #3855, lsl #0
+	.cfi_escape 0x10, 20, 3, 112, 136, 24
 	movk x20, #3855, lsl #16
 	movk x20, #3855, lsl #32
 	movk x20, #3855, lsl #48
@@ -48,6 +53,7 @@ vg_sm4_crypt_prepared:
 	ldr x9, [x5, #816]
 	ldr x13, [x5, #944]
 	eor x21, x6, x6, ror #16
+	.cfi_escape 0x10, 21, 3, 112, 144, 24
 	and x21, x21, x14
 	eor x6, x6, x21
 	eor x6, x6, x21, ror #48
@@ -681,6 +687,14 @@ vg_sm4_crypt_prepared:
 	str x13, [x5, #760]
 	add x4, x5, #0
 	add x4, x4, #1024
+	.cfi_escape 0x10, 22, 3, 112, 152, 24
+	.cfi_escape 0x10, 23, 3, 112, 160, 24
+	.cfi_escape 0x10, 24, 3, 112, 168, 24
+	.cfi_escape 0x10, 25, 3, 112, 176, 24
+	.cfi_escape 0x10, 26, 3, 112, 184, 24
+	.cfi_escape 0x10, 27, 3, 112, 192, 24
+	.cfi_escape 0x10, 28, 3, 112, 200, 24
+	.cfi_register x30, x1
 20:
 	ldr x6, [x5, #576]
 	ldr x21, [x5, #640]
@@ -1902,15 +1916,27 @@ vg_sm4_crypt_prepared:
 	str x9, [x5, #888]
 	str x13, [x5, #1016]
 	add x30, x1, #0
+	.cfi_restore x30
 	ldr x19, [x5, #3072]
+	.cfi_restore x19
 	ldr x20, [x5, #3080]
+	.cfi_restore x20
 	ldr x21, [x5, #3088]
+	.cfi_restore x21
 	ldr x22, [x5, #3096]
+	.cfi_restore x22
 	ldr x23, [x5, #3104]
+	.cfi_restore x23
 	ldr x24, [x5, #3112]
+	.cfi_restore x24
 	ldr x25, [x5, #3120]
+	.cfi_restore x25
 	ldr x26, [x5, #3128]
+	.cfi_restore x26
 	ldr x27, [x5, #3136]
+	.cfi_restore x27
 	ldr x28, [x5, #3144]
+	.cfi_restore x28
 	ret
+	.cfi_endproc
 	.p2align 6

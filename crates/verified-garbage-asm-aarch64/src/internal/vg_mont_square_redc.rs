@@ -11,7 +11,15 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mont_square_redc() {
     core::arch::naked_asm!(
-        r".inst 0x9100018d,0xd2800005
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x7
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x15
+.inst 0x9100018d,0xd2800005
 20:
 .inst 0xf9400103,0x9b0f7c61,0x91000110,0x91000151,0xab0700e2,0xd342fd8e
 cbnz x14, 21f
@@ -38,6 +46,7 @@ cbnz x14, 26b
 .inst 0xd10005ad
 cbnz x13, 20b
 .inst 0x91002210,0xf9000205,0xf9000607,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

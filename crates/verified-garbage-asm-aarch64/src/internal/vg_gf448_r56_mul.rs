@@ -11,11 +11,39 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_gf448_r56_mul() {
     core::arch::naked_asm!(
-        r".inst 0x4e081fd5,0x4e181eb5,0x4e081ed6,0x4e181ef6,0x4e081f17,0x4e181f37,0x4e081f58,0x4e181f78
+        r".cfi_startproc
+.inst 0x4e081fd5,0x4e181eb5,0x4e081ed6,0x4e181ef6,0x4e081f17,0x4e181f37,0x4e081f58,0x4e181f78
 .inst 0x4e081f99,0x8b02000a,0x8b03000c,0x8b010001,0x91000003
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_gf448_r56_prod}
-.inst 0x4e083ebe,0x4e183eb5,0x4e083ed6,0x4e183ed7,0x4e083ef8,0x4e183ef9,0x4e083f1a,0x4e183f1b
-.inst 0x4e083f3c,0xd65f03c0
+.inst 0x4e083ebe
+.cfi_restore x30
+.inst 0x4e183eb5
+.cfi_restore x21
+.inst 0x4e083ed6
+.cfi_restore x22
+.inst 0x4e183ed7
+.cfi_restore x23
+.inst 0x4e083ef8
+.cfi_restore x24
+.inst 0x4e183ef9
+.cfi_restore x25
+.inst 0x4e083f1a
+.cfi_restore x26
+.inst 0x4e183f1b
+.cfi_restore x27
+.inst 0x4e083f3c
+.cfi_restore x28
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_gf448_r56_prod = sym crate::ed448::vg_gf448_r56_prod::vg_gf448_r56_prod,
     )

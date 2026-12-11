@@ -5,6 +5,8 @@
 // gives.
 
 vg_p256_verify_mixed_add:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v31.d[0], x30
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #576]
@@ -52,20 +54,30 @@ vg_p256_verify_mixed_add:
 	mul x16, x1, x13
 	ldr x17, [x0, #600]
 	mul x20, x4, x17
+	.cfi_undefined x20
 	umulh x21, x4, x17
+	.cfi_undefined x21
 	movk x7, #65535, lsl #32
 	umulh x22, x1, x13
+	.cfi_undefined x22
 	mul x23, x1, x17
+	.cfi_undefined x23
 	mul x4, x4, x13
 	adds x16, x11, x16
 	movk x7, #65535, lsl #48
 	lsl x24, x9, #32
+	.cfi_undefined x24
 	mul x25, x2, x2
+	.cfi_undefined x25
 	adcs x23, x23, x22
 	umulh x26, x12, x7
+	.cfi_undefined x26
 	umulh x27, x1, x17
+	.cfi_undefined x27
 	mul x28, x2, x13
+	.cfi_undefined x28
 	umulh x30, x2, x13
+	.cfi_undefined x30
 	mul x11, x2, x17
 	adcs x11, x27, x11
 	umulh x22, x2, x17
@@ -1862,6 +1874,16 @@ vg_p256_verify_mixed_add:
 25:
 23:
 	b 21f
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 20:
 	ldr x1, [x0, #704]
 	str x1, [x0, #608]
@@ -1887,7 +1909,19 @@ vg_p256_verify_mixed_add:
 	str x1, [x0, #688]
 	ldr x1, [x0, #792]
 	str x1, [x0, #696]
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 21:
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

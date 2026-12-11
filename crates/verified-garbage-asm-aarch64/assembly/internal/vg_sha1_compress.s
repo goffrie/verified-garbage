@@ -5,6 +5,9 @@
 // gives.
 
 vg_sha1_compress:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x3
 	cbz x2, 20f
 	mov v18.d[0], x19
 	mov v18.d[1], x20
@@ -16,6 +19,16 @@ vg_sha1_compress:
 	mov v21.d[1], x26
 	mov v22.d[0], x27
 	mov v22.d[1], x28
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 21:
 	ldr x13, [x1, #0]
 	rev x13, x13
@@ -1029,15 +1042,26 @@ vg_sha1_compress:
 	sub x2, x2, #1
 	cbnz x2, 21b
 	umov x19, v18.d[0]
+	.cfi_restore x19
 	umov x20, v18.d[1]
+	.cfi_restore x20
 	umov x21, v19.d[0]
+	.cfi_restore x21
 	umov x22, v19.d[1]
+	.cfi_restore x22
 	umov x23, v20.d[0]
+	.cfi_restore x23
 	umov x24, v20.d[1]
+	.cfi_restore x24
 	umov x25, v21.d[0]
+	.cfi_restore x25
 	umov x26, v21.d[1]
+	.cfi_restore x26
 	umov x27, v22.d[0]
+	.cfi_restore x27
 	umov x28, v22.d[1]
+	.cfi_restore x28
 20:
 	ret
+	.cfi_endproc
 	.p2align 6

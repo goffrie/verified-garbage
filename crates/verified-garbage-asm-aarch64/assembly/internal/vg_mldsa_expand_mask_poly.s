@@ -5,13 +5,17 @@
 // gives.
 
 vg_mldsa_expand_mask_poly:
+	.cfi_startproc
 	str x25, [x3, #2016]
 	str x26, [x3, #2024]
 	str x27, [x3, #2032]
 	str x30, [x3, #2040]
 	add x25, x3, #0
+	.cfi_escape 0x10, 25, 3, 137, 224, 15
 	add x26, x2, #0
+	.cfi_escape 0x10, 26, 3, 137, 232, 15
 	add w27, w1, #0
+	.cfi_escape 0x10, 27, 3, 137, 240, 15
 	add x3, x0, #0
 	movz x4, #66, lsl #0
 	movz x9, #0, lsl #0
@@ -32,20 +36,86 @@ vg_mldsa_expand_mask_poly:
 	movz x1, #136, lsl #0
 	movz x2, #0, lsl #0
 	add x5, x25, #200
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_absorb_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_escape 0x10, 25, 3, 137, 224, 15
+	.cfi_escape 0x10, 26, 3, 137, 232, 15
+	.cfi_escape 0x10, 27, 3, 137, 240, 15
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 137, 248, 15
 	add x2, x0, #0
 	add x0, x25, #0
 	movz x1, #136, lsl #0
 	movz x3, #31, lsl #0
 	add x4, x25, #200
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_pad_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_escape 0x10, 25, 3, 137, 224, 15
+	.cfi_escape 0x10, 26, 3, 137, 232, 15
+	.cfi_escape 0x10, 27, 3, 137, 240, 15
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 137, 248, 15
 	add x0, x25, #0
 	movz x1, #136, lsl #0
 	movz x2, #0, lsl #0
 	add x3, x25, #840
 	movz x4, #640, lsl #0
 	add x5, x25, #200
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_squeeze_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_escape 0x10, 25, 3, 137, 224, 15
+	.cfi_escape 0x10, 26, 3, 137, 232, 15
+	.cfi_escape 0x10, 27, 3, 137, 240, 15
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 137, 248, 15
 	lsr x9, x27, #18
 	cbz x9, 20f
 	add x2, x25, #840
@@ -131,8 +201,13 @@ vg_mldsa_expand_mask_poly:
 	cbnz x5, 23b
 21:
 	ldr x30, [x25, #2040]
+	.cfi_restore x30
 	ldr x26, [x25, #2024]
+	.cfi_restore x26
 	ldr x27, [x25, #2032]
+	.cfi_restore x27
 	ldr x25, [x25, #2016]
+	.cfi_restore x25
 	ret
+	.cfi_endproc
 	.p2align 6

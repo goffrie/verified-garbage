@@ -11,7 +11,8 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_dsa_prime_bytes() {
     core::arch::naked_asm!(
-        r".inst 0xf940180c,0xf940700b,0x91040008,0xd2800007,0x91000110,0x9100098e
+        r".cfi_startproc
+.inst 0xf940180c,0xf940700b,0x91040008,0xd2800007,0x91000110,0x9100098e
 20:
 .inst 0xf9000207,0x91002210,0xd10005ce
 cbnz x14, 20b
@@ -25,15 +26,31 @@ b 23f
 23:
 cbnz x2, 21b
 .inst 0x4e081fdc
+.cfi_undefined x30
 bl {vg_dsa_trial}
 .inst 0x4e083f9e
+.cfi_restore x30
 cbz x1, 24f
 .inst 0xd2800063,0xf9007c03
 b 25f
 24:
 .inst 0x4e081fdc
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_dsa_prime_setup}
-.inst 0x4e083f9e,0xd2800023,0xf9005003,0xd2800003,0xf9005403
+.inst 0x4e083f9e
+.cfi_restore x30
+.inst 0xd2800023,0xf9005003,0xd2800003,0xf9005403
+.cfi_undefined x30
 26:
 .inst 0xf9406403,0xf9406c04,0xcb040063,0xf9404804,0xeb040063,0xd2800007,0xd2800024,0x9a872085
 cbz x5, 27f
@@ -112,6 +129,7 @@ b 28f
 cbz x3, 26b
 25:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_dsa_trial = sym crate::dsa::vg_dsa_trial::vg_dsa_trial,
         vg_dsa_prime_setup = sym crate::dsa::vg_dsa_prime_setup::vg_dsa_prime_setup,

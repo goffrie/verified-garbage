@@ -11,13 +11,30 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem_prf_block() {
     core::arch::naked_asm!(
-        r".inst 0xf9400029,0xf9000389,0xf9400429,0xf9000789,0xf9400829,0xf9000b89,0xf9400c29,0xf9000f89
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf9400029,0xf9000389,0xf9400429,0xf9000789,0xf9400829,0xf9000b89,0xf9400c29,0xf9000f89
 .inst 0x91000049,0xf9001389,0xd2800009,0xf9001789,0xd2800009,0xf9001b89,0xd2800009,0xf9001f89
 .inst 0xd2800009,0xf9002389,0xd2800009,0xf9002789,0xd2800009,0xf9002b89,0xd2800009,0xf9002f89
 .inst 0xd2800009,0xf9003389,0xd2800009,0xf9003789,0xd2800009,0xf9003b89,0xd2800009,0xf9003f89
 .inst 0xd2f00009,0xf9004389,0xd2800009,0xf9004789,0xd2800009,0xf9004b89,0xd2800009,0xf9004f89
 .inst 0xd2800009,0xf9005389,0xd2800009,0xf9005789,0xd2800009,0xf9005b89,0xd2800009,0xf9005f89
 .inst 0xd2800009,0xf9006389,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

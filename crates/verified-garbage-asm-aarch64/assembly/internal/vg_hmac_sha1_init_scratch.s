@@ -5,6 +5,7 @@
 // gives.
 
 vg_hmac_sha1_init_scratch:
+	.cfi_startproc
 	str x19, [x4, #160]
 	str x20, [x4, #168]
 	str x21, [x4, #176]
@@ -13,12 +14,19 @@ vg_hmac_sha1_init_scratch:
 	str x30, [x4, #200]
 	str x23, [x4, #208]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 116, 160, 1
 	add x20, x4, #0
+	.cfi_escape 0x10, 20, 3, 132, 168, 1
 	add x21, x1, #0
+	.cfi_escape 0x10, 21, 3, 132, 176, 1
 	add x22, x2, #0
+	.cfi_escape 0x10, 22, 3, 132, 184, 1
 	add x23, x4, #0
+	.cfi_escape 0x10, 23, 3, 132, 208, 1
 	add x24, x3, #0
+	.cfi_escape 0x10, 24, 3, 132, 192, 1
 	add x0, x19, #0
+	.cfi_escape 0x10, 30, 3, 132, 200, 1
 	bl {vg_sha1_init}
 	add x0, x21, #0
 	bl {vg_sha1_init}
@@ -26,19 +34,50 @@ vg_hmac_sha1_init_scratch:
 	add x0, x19, #0
 	movz x2, #1, lsl #0
 	add x3, x20, #0
+	.cfi_escape 0x10, 19, 3, 115, 160, 1
+	.cfi_escape 0x10, 20, 3, 115, 168, 1
+	.cfi_escape 0x10, 21, 3, 115, 176, 1
+	.cfi_escape 0x10, 22, 3, 115, 184, 1
+	.cfi_escape 0x10, 23, 3, 115, 208, 1
+	.cfi_escape 0x10, 24, 3, 115, 192, 1
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 3, 115, 200, 1
 	bl {vg_sha1_compress}
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add x19, x21, #0
 	add x1, x21, #20
 	add x0, x19, #0
 	movz x2, #1, lsl #0
 	add x3, x20, #0
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha1_compress}
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x19, [x23, #160]
+	.cfi_restore x19
 	ldr x20, [x23, #168]
+	.cfi_restore x20
 	ldr x21, [x23, #176]
+	.cfi_restore x21
 	ldr x22, [x23, #184]
+	.cfi_restore x22
 	ldr x24, [x23, #192]
+	.cfi_restore x24
 	ldr x30, [x23, #200]
+	.cfi_restore x30
 	ldr x23, [x23, #208]
+	.cfi_restore x23
 	ret
+	.cfi_endproc
 	.p2align 6

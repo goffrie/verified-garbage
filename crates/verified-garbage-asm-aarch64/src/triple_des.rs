@@ -19,6 +19,20 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_triple_des_expand_key(key: *const u8, key_len: usize, schedule: *mut [u8; 384]) {
     core::arch::naked_asm!(
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15",
         concat!("adrp x6, ", vg_sym_page!("{VG_TRIPLE_DES_KEY_SELECT}")),
         concat!("add x6, x6, ", vg_sym_pageoff!("{VG_TRIPLE_DES_KEY_SELECT}")),
         r".inst 0xf9400004,0xd341fc85,0x4e081c90,0x4e181cb0,0x6f7e0611,0x6f7c0612,0x6f7a0613,0x3dc000c0
@@ -106,6 +120,7 @@ b 21f
 21:
 .inst 0xd2800004,0xd2800005,0xd2800006,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404
 .inst 0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_TRIPLE_DES_KEY_SELECT = sym super::consts::VG_TRIPLE_DES_KEY_SELECT,
     )
@@ -126,7 +141,10 @@ b 21f
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_triple_des_ecb_encrypt(schedule: *const [u8; 384], data: *mut [u8; 8], n: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd11003ff,0x910003e3,0x9100144d,0xd344fdad
+        r".cfi_startproc
+.inst 0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x910003e3,0x9100144d,0xd344fdad
 cbz x13, 20f
 cbz x2, 22f
 23:
@@ -142,8 +160,11 @@ cbnz x13, 26b
 .inst 0x91000064
 25:
 .inst 0x91000005,0xd2800107,0x910003ce
+.cfi_register x30, x14
 bl {vg_triple_des_batch}
-.inst 0x910001de,0xd347fc4a
+.inst 0x910001de
+.cfi_restore x30
+.inst 0xd347fc4a
 cbz x10, 27f
 .inst 0x91100021,0xd1020042
 b 28f
@@ -161,24 +182,48 @@ b 21f
 .inst 0x9100000e,0x9100006f
 cbz x2, 210f
 .inst 0x910003c9
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_register x30, x9
 bl {vg_triple_des_prep}
 .inst 0x9100013e
+.cfi_restore x30
 211:
 .inst 0xf9400025,0xdac00ca5,0x910001ea,0xd280010d,0x4e080fc7
+.cfi_undefined x30
 bl {vg_triple_des_crypt}
-.inst 0x4e083cfe,0xdac00ca5,0xf9000025,0x91002021,0xd1000442
+.inst 0x4e083cfe
+.cfi_restore x30
+.inst 0xdac00ca5,0xf9000025,0x91002021,0xd1000442
 cbnz x2, 211b
 .inst 0xf940c1f3,0xf940c5f4,0xf940c9f5,0xf940cdf6,0xf940d1f7,0xf940d5f8,0xf940d9f9,0xf940ddfa
 .inst 0xf940e1fb
 210:
 21:
-.inst 0x911003ff,0x910003c9
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd11003ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 212:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 212b
-.inst 0x911003ff,0xd65f03c0
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_triple_des_batch = sym super::triple_des::vg_triple_des_batch::vg_triple_des_batch,
         vg_triple_des_prep = sym super::triple_des::vg_triple_des_prep::vg_triple_des_prep,
@@ -202,7 +247,10 @@ cbnz x10, 212b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_triple_des_ecb_decrypt(schedule: *const [u8; 384], data: *mut [u8; 8], n: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd11003ff,0x910003e3,0x9100144d,0xd344fdad
+        r".cfi_startproc
+.inst 0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x910003e3,0x9100144d,0xd344fdad
 cbz x13, 20f
 cbz x2, 22f
 23:
@@ -218,8 +266,11 @@ cbnz x13, 26b
 .inst 0x91000064
 25:
 .inst 0x9105e005,0xd2800007,0xd10020e7,0x910003ce
+.cfi_register x30, x14
 bl {vg_triple_des_batch}
-.inst 0x910001de,0xd347fc4a
+.inst 0x910001de
+.cfi_restore x30
+.inst 0xd347fc4a
 cbz x10, 27f
 .inst 0x91100021,0xd1020042
 b 28f
@@ -237,24 +288,48 @@ b 21f
 .inst 0x9100000e,0x9100006f
 cbz x2, 210f
 .inst 0x910003c9
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_register x30, x9
 bl {vg_triple_des_prep}
 .inst 0x9100013e
+.cfi_restore x30
 211:
 .inst 0xf9400025,0xdac00ca5,0x9105e1ea,0xd280000d,0xd10021ad,0x4e080fc7
+.cfi_undefined x30
 bl {vg_triple_des_crypt}
-.inst 0x4e083cfe,0xdac00ca5,0xf9000025,0x91002021,0xd1000442
+.inst 0x4e083cfe
+.cfi_restore x30
+.inst 0xdac00ca5,0xf9000025,0x91002021,0xd1000442
 cbnz x2, 211b
 .inst 0xf940c1f3,0xf940c5f4,0xf940c9f5,0xf940cdf6,0xf940d1f7,0xf940d5f8,0xf940d9f9,0xf940ddfa
 .inst 0xf940e1fb
 210:
 21:
-.inst 0x911003ff,0x910003c9
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd11003ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 212:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 212b
-.inst 0x911003ff,0xd65f03c0
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_triple_des_batch = sym super::triple_des::vg_triple_des_batch::vg_triple_des_batch,
         vg_triple_des_prep = sym super::triple_des::vg_triple_des_prep::vg_triple_des_prep,

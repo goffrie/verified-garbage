@@ -5,7 +5,9 @@
 // gives.
 
 vg_seed_expand_key:
+	.cfi_startproc
 	sub sp, sp, #976
+	.cfi_def_cfa_offset 976
 	add x2, sp, #0
 	add x5, x2, #0
 	str x19, [x5, #896]
@@ -207,10 +209,22 @@ vg_seed_expand_key:
 	str w14, [x5, #508]
 	ror x4, x4, #56
 	movz x3, #2, lsl #0
+	.cfi_offset x19, -80
+	.cfi_offset x20, -72
+	.cfi_offset x21, -64
+	.cfi_offset x22, -56
+	.cfi_offset x23, -48
+	.cfi_offset x24, -40
+	.cfi_offset x25, -32
+	.cfi_offset x26, -24
+	.cfi_offset x27, -16
+	.cfi_offset x28, -8
 20:
 	add x2, x30, #0
+	.cfi_register x30, x2
 	bl {vg_seed_g16}
 	add x30, x2, #0
+	.cfi_restore x30
 	ldr w14, [x5, #384]
 	str w14, [x1, #0]
 	ldr w14, [x5, #388]
@@ -283,21 +297,35 @@ vg_seed_expand_key:
 22:
 	cbnz x3, 20b
 	ldr x19, [x5, #896]
+	.cfi_restore x19
 	ldr x20, [x5, #904]
+	.cfi_restore x20
 	ldr x21, [x5, #912]
+	.cfi_restore x21
 	ldr x22, [x5, #920]
+	.cfi_restore x22
 	ldr x23, [x5, #928]
+	.cfi_restore x23
 	ldr x24, [x5, #936]
+	.cfi_restore x24
 	ldr x25, [x5, #944]
+	.cfi_restore x25
 	ldr x26, [x5, #952]
+	.cfi_restore x26
 	ldr x27, [x5, #960]
+	.cfi_restore x27
 	ldr x28, [x5, #968]
+	.cfi_restore x28
 	add sp, sp, #976
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #976
+	.cfi_def_cfa_offset 976
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #15, lsl #0
@@ -311,19 +339,27 @@ vg_seed_expand_key:
 	cbnz x10, 23b
 	str q31, [x9, #0]
 	add sp, sp, #976
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_seed_ecb_encrypt:
+	.cfi_startproc
 	sub sp, sp, #1456
+	.cfi_def_cfa_offset 1456
 	add x3, sp, #0
 	add x13, x2, #1
 	lsr x13, x13, #3
 	cbz x13, 20f
 	movz x4, #0, lsl #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 1472
+	.cfi_offset x30, -1472
 	bl {vg_seed_blocks}
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 1456
+	.cfi_restore x30
 	b 21f
 20:
 	add x5, x3, #0
@@ -338,7 +374,9 @@ vg_seed_ecb_encrypt:
 	str x27, [x5, #1424]
 	str x28, [x5, #1432]
 	add x23, x1, #0
+	.cfi_offset x23, -64
 	add x24, x2, #0
+	.cfi_offset x24, -56
 	ldr x6, [x0, #0]
 	str x6, [x5, #1232]
 	ldr x6, [x0, #8]
@@ -372,6 +410,9 @@ vg_seed_ecb_encrypt:
 	ldr x6, [x0, #120]
 	str x6, [x5, #1352]
 	cbz x24, 22f
+	.cfi_offset x19, -96
+	.cfi_offset x20, -88
+	.cfi_offset x21, -80
 23:
 	lsr x13, x24, #0
 	cbnz x13, 24f
@@ -396,8 +437,10 @@ vg_seed_ecb_encrypt:
 	add x21, x5, #1232
 	movz x20, #8, lsl #0
 	add x19, x30, #0
+	.cfi_register x30, x19
 	bl {vg_seed_serial_crypt}
 	add x30, x19, #0
+	.cfi_restore x30
 	lsr x13, x24, #0
 	cbnz x13, 27f
 	add x16, x24, #0
@@ -423,22 +466,31 @@ vg_seed_ecb_encrypt:
 	cbnz x24, 23b
 22:
 	ldr x19, [x5, #1360]
+	.cfi_restore x19
 	ldr x20, [x5, #1368]
+	.cfi_restore x20
 	ldr x21, [x5, #1376]
+	.cfi_restore x21
 	ldr x22, [x5, #1384]
 	ldr x23, [x5, #1392]
+	.cfi_restore x23
 	ldr x24, [x5, #1400]
+	.cfi_restore x24
 	ldr x25, [x5, #1408]
 	ldr x26, [x5, #1416]
 	ldr x27, [x5, #1424]
 	ldr x28, [x5, #1432]
 21:
 	add sp, sp, #1456
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1472
+	.cfi_def_cfa_offset 1472
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #23, lsl #0
@@ -451,19 +503,27 @@ vg_seed_ecb_encrypt:
 	sub x10, x10, #1
 	cbnz x10, 210b
 	add sp, sp, #1472
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_seed_ecb_decrypt:
+	.cfi_startproc
 	sub sp, sp, #1456
+	.cfi_def_cfa_offset 1456
 	add x3, sp, #0
 	add x13, x2, #1
 	lsr x13, x13, #3
 	cbz x13, 20f
 	movz x4, #120, lsl #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 1472
+	.cfi_offset x30, -1472
 	bl {vg_seed_blocks}
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 1456
+	.cfi_restore x30
 	b 21f
 20:
 	add x5, x3, #0
@@ -478,7 +538,9 @@ vg_seed_ecb_decrypt:
 	str x27, [x5, #1424]
 	str x28, [x5, #1432]
 	add x23, x1, #0
+	.cfi_offset x23, -64
 	add x24, x2, #0
+	.cfi_offset x24, -56
 	ldr x6, [x0, #0]
 	str x6, [x5, #1232]
 	ldr x6, [x0, #8]
@@ -512,6 +574,9 @@ vg_seed_ecb_decrypt:
 	ldr x6, [x0, #120]
 	str x6, [x5, #1352]
 	cbz x24, 22f
+	.cfi_offset x19, -96
+	.cfi_offset x20, -88
+	.cfi_offset x21, -80
 23:
 	lsr x13, x24, #0
 	cbnz x13, 24f
@@ -537,8 +602,10 @@ vg_seed_ecb_decrypt:
 	movz x20, #0, lsl #0
 	sub x20, x20, #8
 	add x19, x30, #0
+	.cfi_register x30, x19
 	bl {vg_seed_serial_crypt}
 	add x30, x19, #0
+	.cfi_restore x30
 	lsr x13, x24, #0
 	cbnz x13, 27f
 	add x16, x24, #0
@@ -564,22 +631,31 @@ vg_seed_ecb_decrypt:
 	cbnz x24, 23b
 22:
 	ldr x19, [x5, #1360]
+	.cfi_restore x19
 	ldr x20, [x5, #1368]
+	.cfi_restore x20
 	ldr x21, [x5, #1376]
+	.cfi_restore x21
 	ldr x22, [x5, #1384]
 	ldr x23, [x5, #1392]
+	.cfi_restore x23
 	ldr x24, [x5, #1400]
+	.cfi_restore x24
 	ldr x25, [x5, #1408]
 	ldr x26, [x5, #1416]
 	ldr x27, [x5, #1424]
 	ldr x28, [x5, #1432]
 21:
 	add sp, sp, #1456
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1472
+	.cfi_def_cfa_offset 1472
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #23, lsl #0
@@ -592,5 +668,7 @@ vg_seed_ecb_decrypt:
 	sub x10, x10, #1
 	cbnz x10, 210b
 	add sp, sp, #1472
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

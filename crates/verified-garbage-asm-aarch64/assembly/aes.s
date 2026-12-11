@@ -5,7 +5,15 @@
 // gives.
 
 vg_aes_expand_key:
+	.cfi_startproc
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #512
+	.cfi_def_cfa_offset 512
 	add x3, sp, #0
 	adrp x6, {VG_AES_SBOX}
 	add x6, x6, {VG_AES_SBOX}
@@ -163,6 +171,7 @@ vg_aes_expand_key:
 	stp x17, x17, [x16, #480]
 	stp x17, x17, [x16, #496]
 	add sp, sp, #512
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x8, #0, lsl #0
 	movi v0.2d, #0
@@ -170,10 +179,18 @@ vg_aes_expand_key:
 	movi v2.2d, #0
 	movi v3.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_expand_key_aes:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #512
+	.cfi_def_cfa_offset 512
 	add x3, sp, #0
 	movi v0.2d, #0
 	sub x9, x1, #24
@@ -676,6 +693,7 @@ vg_aes_expand_key_aes:
 	stp x17, x17, [x16, #480]
 	stp x17, x17, [x16, #496]
 	add sp, sp, #512
+	.cfi_def_cfa_offset 0
 	movz x4, #0, lsl #0
 	movz x5, #0, lsl #0
 	movz x6, #0, lsl #0
@@ -687,4 +705,5 @@ vg_aes_expand_key_aes:
 	movz x13, #0, lsl #0
 	movi v1.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6

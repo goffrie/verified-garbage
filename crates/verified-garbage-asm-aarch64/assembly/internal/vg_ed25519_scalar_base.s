@@ -5,6 +5,7 @@
 // gives.
 
 vg_ed25519_scalar_base:
+	.cfi_startproc
 	str x19, [x2, #0]
 	str x20, [x2, #8]
 	str x21, [x2, #16]
@@ -175,11 +176,21 @@ vg_ed25519_scalar_base:
 	strb w8, [x0, #830]
 	strb w9, [x0, #831]
 	dup v0.2d, x30
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_undefined x30
 	bl {vg_ed25519_comb}
 	umov x30, v0.d[0]
+	.cfi_restore x30
 	add x21, x30, #0
+	.cfi_register x30, x21
 	bl {vg_gf25519_r64_invert}
 	add x30, x21, #0
+	.cfi_restore x30
 	movz w10, #0, lsl #0
 	ldr x12, [x0, #544]
 	ldr x13, [x0, #552]
@@ -452,15 +463,28 @@ vg_ed25519_scalar_base:
 	add x7, x7, x19
 	add x2, x0, #0
 	ldr x0, [x0, #48]
+	.cfi_escape 0x10, 19, 2, 114, 0
+	.cfi_escape 0x10, 20, 2, 114, 8
+	.cfi_escape 0x10, 21, 2, 114, 16
+	.cfi_escape 0x10, 22, 2, 114, 24
+	.cfi_escape 0x10, 23, 2, 114, 32
+	.cfi_escape 0x10, 24, 2, 114, 40
 	ldr x19, [x2, #0]
+	.cfi_restore x19
 	ldr x20, [x2, #8]
+	.cfi_restore x20
 	ldr x21, [x2, #16]
+	.cfi_restore x21
 	ldr x22, [x2, #24]
+	.cfi_restore x22
 	ldr x23, [x2, #32]
+	.cfi_restore x23
 	ldr x24, [x2, #40]
+	.cfi_restore x24
 	str x4, [x0, #0]
 	str x5, [x0, #8]
 	str x6, [x0, #16]
 	str x7, [x0, #24]
 	ret
+	.cfi_endproc
 	.p2align 6

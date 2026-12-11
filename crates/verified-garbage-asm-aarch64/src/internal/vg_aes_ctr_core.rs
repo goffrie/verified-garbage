@@ -11,9 +11,25 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_ctr_core() {
     core::arch::naked_asm!(
-        r".inst 0xf90408b3,0xf9040cb4,0xf90410b5,0xf90414b6,0xf90418b7,0xf9041cbe,0xf90420b8,0x91000013
-.inst 0x91000034,0x91000055,0x91000076,0x91000097,0x910000b8
+        r".cfi_startproc
+.cfi_same_value x7
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf90408b3,0xf9040cb4,0xf90410b5,0xf90414b6,0xf90418b7,0xf9041cbe,0xf90420b8,0x91000013
+.cfi_escape 0x10, 19, 3, 117, 144, 16
+.inst 0x91000034
+.cfi_escape 0x10, 20, 3, 117, 152, 16
+.inst 0x91000055
+.cfi_escape 0x10, 21, 3, 117, 160, 16
+.inst 0x91000076
+.cfi_escape 0x10, 22, 3, 117, 168, 16
+.inst 0x91000097
+.cfi_escape 0x10, 23, 3, 117, 176, 16
+.inst 0x910000b8
+.cfi_escape 0x10, 24, 3, 136, 192, 16
 cbz x23, 20f
+.cfi_escape 0x10, 30, 3, 136, 184, 16
 21:
 .inst 0xb9400ea9,0x5ac00929,0xd2c0002a,0xcb09014a,0xeb0a02eb,0x9a97214a,0xf904030a,0x91000260
 .inst 0x91000281,0x910002a2,0x910002c3,0x91000144,0x91000305
@@ -27,7 +43,22 @@ b 23f
 23:
 cbnz x23, 21b
 20:
-.inst 0xf9440b13,0xf9440f14,0xf9441315,0xf9441716,0xf9441b17,0xf9441f1e,0xf9442318,0xd65f03c0
+.inst 0xf9440b13
+.cfi_restore x19
+.inst 0xf9440f14
+.cfi_restore x20
+.inst 0xf9441315
+.cfi_restore x21
+.inst 0xf9441716
+.cfi_restore x22
+.inst 0xf9441b17
+.cfi_restore x23
+.inst 0xf9441f1e
+.cfi_restore x30
+.inst 0xf9442318
+.cfi_restore x24
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_aes_ctr32 = sym crate::aes::vg_aes_ctr32::vg_aes_ctr32,
     )

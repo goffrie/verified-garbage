@@ -5,13 +5,17 @@
 // gives.
 
 vg_mldsa_sample_in_ball:
+	.cfi_startproc
 	str x25, [x4, #2016]
 	str x26, [x4, #2024]
 	str x27, [x4, #2032]
 	str x30, [x4, #2040]
 	add x25, x4, #0
+	.cfi_escape 0x10, 25, 3, 137, 224, 15
 	add x26, x3, #0
+	.cfi_escape 0x10, 26, 3, 137, 232, 15
 	add w27, w2, #0
+	.cfi_escape 0x10, 27, 3, 137, 240, 15
 	add x3, x0, #0
 	add x4, x1, #0
 	movz x9, #0, lsl #0
@@ -32,20 +36,86 @@ vg_mldsa_sample_in_ball:
 	movz x1, #136, lsl #0
 	movz x2, #0, lsl #0
 	add x5, x25, #200
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_absorb_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_escape 0x10, 25, 3, 137, 224, 15
+	.cfi_escape 0x10, 26, 3, 137, 232, 15
+	.cfi_escape 0x10, 27, 3, 137, 240, 15
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 137, 248, 15
 	add x2, x0, #0
 	add x0, x25, #0
 	movz x1, #136, lsl #0
 	movz x3, #31, lsl #0
 	add x4, x25, #200
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_pad_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_escape 0x10, 25, 3, 137, 224, 15
+	.cfi_escape 0x10, 26, 3, 137, 232, 15
+	.cfi_escape 0x10, 27, 3, 137, 240, 15
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 137, 248, 15
 	add x0, x25, #0
 	movz x1, #136, lsl #0
 	movz x2, #0, lsl #0
 	add x3, x25, #840
 	movz x4, #136, lsl #0
 	add x5, x25, #200
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_squeeze_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_escape 0x10, 25, 3, 137, 224, 15
+	.cfi_escape 0x10, 26, 3, 137, 232, 15
+	.cfi_escape 0x10, 27, 3, 137, 240, 15
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 137, 248, 15
 	movi v0.2d, #0
 	str q0, [x26, #0]
 	str q0, [x26, #16]
@@ -160,7 +230,29 @@ vg_mldsa_sample_in_ball:
 	add x3, x25, #840
 	movz x4, #136, lsl #0
 	add x5, x25, #200
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_squeeze_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_escape 0x10, 25, 3, 137, 224, 15
+	.cfi_escape 0x10, 26, 3, 137, 232, 15
+	.cfi_escape 0x10, 27, 3, 137, 240, 15
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 137, 248, 15
 	ldr x9, [x25, #1800]
 	ldr x10, [x25, #1808]
 	ldr x11, [x25, #1816]
@@ -201,8 +293,13 @@ vg_mldsa_sample_in_ball:
 25:
 	lsr x0, x10, #8
 	ldr x30, [x25, #2040]
+	.cfi_restore x30
 	ldr x26, [x25, #2024]
+	.cfi_restore x26
 	ldr x27, [x25, #2032]
+	.cfi_restore x27
 	ldr x25, [x25, #2016]
+	.cfi_restore x25
 	ret
+	.cfi_endproc
 	.p2align 6

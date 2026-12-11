@@ -5,6 +5,8 @@
 // gives.
 
 vg_brainpoolp512r1_mul:
+	.cfi_startproc
+	.cfi_same_value x0
 	str x30, [x0, #3456]
 	str x19, [x0, #3464]
 	str x21, [x0, #3472]
@@ -13,6 +15,7 @@ vg_brainpoolp512r1_mul:
 	str x24, [x0, #3496]
 	str x25, [x0, #3504]
 	movz x19, #64, lsl #0
+	.cfi_escape 0x10, 19, 3, 112, 136, 27
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -125,6 +128,9 @@ vg_brainpoolp512r1_mul:
 	ldr x1, [x0, #312]
 	str x1, [x0, #1144]
 	movz x19, #512, lsl #0
+	.cfi_escape 0x10, 21, 3, 112, 144, 27
+	.cfi_escape 0x10, 22, 3, 112, 152, 27
+	.cfi_escape 0x10, 30, 3, 112, 128, 27
 21:
 	sub x19, x19, #1
 	ldr q31, [x0, #960]
@@ -151,7 +157,13 @@ vg_brainpoolp512r1_mul:
 	str q31, [x0, #1504]
 	ldr q31, [x0, #1136]
 	str q31, [x0, #1520]
+	.cfi_escape 0x10, 23, 3, 112, 160, 27
+	.cfi_escape 0x10, 24, 3, 112, 168, 27
+	.cfi_escape 0x10, 25, 3, 112, 176, 27
 	bl {vg_brainpoolp512r1_verify_add}
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
 	movz x7, #0, lsl #0
 	add x16, x0, x19
 	ldrb w1, [x16, #2944]
@@ -252,14 +264,25 @@ vg_brainpoolp512r1_mul:
 	ldr x1, [x0, #440]
 	and x1, x1, x3
 	str x1, [x0, #1528]
+	.cfi_escape 0x10, 23, 3, 112, 160, 27
+	.cfi_escape 0x10, 24, 3, 112, 168, 27
+	.cfi_escape 0x10, 25, 3, 112, 176, 27
 	bl {vg_brainpoolp512r1_verify_add}
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
 	cbnz x19, 21b
 	ldr x30, [x0, #3456]
+	.cfi_restore x30
 	ldr x19, [x0, #3464]
+	.cfi_restore x19
 	ldr x21, [x0, #3472]
+	.cfi_restore x21
 	ldr x22, [x0, #3480]
+	.cfi_restore x22
 	ldr x23, [x0, #3488]
 	ldr x24, [x0, #3496]
 	ldr x25, [x0, #3504]
 	ret
+	.cfi_endproc
 	.p2align 6

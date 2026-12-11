@@ -5,6 +5,8 @@
 // gives.
 
 vg_p521_sqr_mod_p:
+	.cfi_startproc
+	.cfi_same_value x0
 	add w1, w1, #0
 	add w2, w2, #0
 	add w3, w3, #0
@@ -18,7 +20,9 @@ vg_p521_sqr_mod_p:
 	mov v19.d[1], x28
 	mov v20.d[0], x30
 	add x30, x0, x1
+	.cfi_undefined x30
 	add x28, x0, x2
+	.cfi_undefined x28
 	add x3, x0, x3
 	ldr x1, [x28, #8]
 	ldr x3, [x28, #16]
@@ -33,8 +37,10 @@ vg_p521_sqr_mod_p:
 	extr x17, x3, x1, #63
 	ldr x1, [x28, #56]
 	extr x24, x1, x3, #63
+	.cfi_undefined x24
 	ldr x3, [x28, #64]
 	extr x25, x3, x1, #63
+	.cfi_undefined x25
 	movz x7, #0, lsl #0
 	ldr x1, [x28, #0]
 	ldr x3, [x28, #8]
@@ -48,6 +54,7 @@ vg_p521_sqr_mod_p:
 	mul x14, x1, x17
 	mul x15, x1, x24
 	mul x21, x1, x25
+	.cfi_undefined x21
 	umulh x2, x1, x1
 	adds x9, x9, x2
 	umulh x2, x1, x3
@@ -66,6 +73,7 @@ vg_p521_sqr_mod_p:
 	adcs x21, x21, x2
 	umulh x2, x1, x25
 	adc x22, x2, x7
+	.cfi_undefined x22
 	ldr x1, [x28, #8]
 	ldr x3, [x28, #16]
 	lsl x3, x3, #1
@@ -279,13 +287,20 @@ vg_p521_sqr_mod_p:
 	str x15, [x30, #56]
 	str x21, [x30, #64]
 	umov x21, v16.d[0]
+	.cfi_restore x21
 	umov x22, v16.d[1]
+	.cfi_restore x22
 	umov x23, v17.d[0]
 	umov x24, v17.d[1]
+	.cfi_restore x24
 	umov x25, v18.d[0]
+	.cfi_restore x25
 	umov x26, v18.d[1]
 	umov x27, v19.d[0]
 	umov x28, v19.d[1]
+	.cfi_restore x28
 	umov x30, v20.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -11,7 +11,15 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mont_mul_words() {
     core::arch::naked_asm!(
-        r".inst 0x91000110,0x9100098e
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x12
+.cfi_same_value x15
+.inst 0x91000110,0x9100098e
 20:
 .inst 0xf9000207,0x91002210,0xd10005ce
 cbnz x14, 20b
@@ -41,6 +49,7 @@ cbnz x14, 24b
 .inst 0xf9400203,0xf94000c4,0x9a832083,0xf90000a3,0x91002210,0x910020c6,0x910020a5,0xd10005ce
 cbnz x14, 25b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

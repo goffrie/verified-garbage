@@ -5,9 +5,23 @@
 // gives.
 
 vg_camellia_prepare_encrypt_keys:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
 	add x5, x2, #0
 	add x9, x21, #0
 	movz x21, #33392, lsl #0
+	.cfi_register x21, x9
 	movk x21, #60460, lsl #16
 	movk x21, #10163, lsl #32
 	movk x21, #58816, lsl #48
@@ -180,5 +194,7 @@ vg_camellia_prepare_encrypt_keys:
 	sub x17, x17, #1
 	cbnz x17, 20b
 	add x21, x9, #0
+	.cfi_restore x21
 	ret
+	.cfi_endproc
 	.p2align 6

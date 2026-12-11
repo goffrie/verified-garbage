@@ -11,7 +11,20 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_chacha20_finish() {
     core::arch::naked_asm!(
-        r".inst 0x91000341,0x91000262,0x91000283,0xb9403004,0x51001c84,0xb9003004,0x3dc0001f,0x4ebf8400
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x91000341,0x91000262,0x91000283,0xb9403004,0x51001c84,0xb9003004,0x3dc0001f,0x4ebf8400
 .inst 0x4ebf8484,0x4ebf8610,0x4ebf8694,0x4ebf8718,0x4ebf879c,0x3dc0041f,0x4ebf8421,0x4ebf84a5
 .inst 0x4ebf8631,0x4ebf86b5,0x4ebf8739,0x4ebf87bd,0x3dc0081f,0x4ebf8442,0x4ebf84c6,0x4ebf8652
 .inst 0x4ebf86d6,0x4ebf875a,0x4ebf8508,0x3dc00c1f,0xb9403004,0x11000084,0x4e041c9f,0x4ebf8463
@@ -32,6 +45,7 @@ pub(crate) unsafe extern "C" fn vg_chacha20_finish() {
 .inst 0x3d806c3f,0x3dc0107e,0x3dc0737f,0x6e3e1fff,0x3d80703f,0x3dc0147e,0x3dc0777f,0x6e3e1fff
 .inst 0x3d80743f,0x3dc0187e,0x3dc07b7f,0x6e3e1fff,0x3d80783f,0x3dc01c7e,0x3dc07f7f,0x6e3e1fff
 .inst 0x3d807c3f,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

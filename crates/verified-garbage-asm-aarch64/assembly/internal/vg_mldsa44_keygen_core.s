@@ -5,6 +5,7 @@
 // gives.
 
 vg_mldsa44_keygen_core:
+	.cfi_startproc
 	str x24, [x3, #840]
 	str x25, [x3, #848]
 	str x26, [x3, #856]
@@ -12,10 +13,15 @@ vg_mldsa44_keygen_core:
 	str x28, [x3, #872]
 	str x30, [x3, #880]
 	add x25, x0, #0
+	.cfi_escape 0x10, 25, 3, 115, 208, 6
 	add x26, x1, #0
+	.cfi_escape 0x10, 26, 3, 115, 216, 6
 	add x27, x2, #0
+	.cfi_escape 0x10, 27, 3, 115, 224, 6
 	add x28, x3, #0
+	.cfi_escape 0x10, 28, 3, 140, 232, 6
 	movz x24, #1, lsl #0
+	.cfi_escape 0x10, 24, 3, 140, 200, 6
 	movz x9, #4, lsl #0
 	strb w9, [x28, #896]
 	movz x9, #4, lsl #0
@@ -40,8 +46,12 @@ vg_mldsa44_keygen_core:
 	movz x1, #136, lsl #0
 	add x5, x28, #200
 	add x3, x25, #0
+	.cfi_escape 0x10, 25, 3, 140, 208, 6
+	.cfi_escape 0x10, 26, 3, 140, 216, 6
+	.cfi_escape 0x10, 27, 3, 140, 224, 6
 	movz x4, #32, lsl #0
 	ldr x16, [sp, #16]
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	blr x16
 	add x2, x0, #0
 	add x0, x28, #0
@@ -130,6 +140,17 @@ vg_mldsa44_keygen_core:
 	movz x2, #29696, lsl #0
 	add x2, x28, x2
 	ldr x16, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	blr x16
 	and w24, w24, w0
 	cbnz w0, 20f
@@ -613,4 +634,5 @@ vg_mldsa44_keygen_core:
 	ldr x27, [x28, #864]
 	ldr x28, [x28, #872]
 	ret
+	.cfi_endproc
 	.p2align 6

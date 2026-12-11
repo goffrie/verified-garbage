@@ -11,7 +11,21 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha256_compress_sha2() {
     core::arch::naked_asm!(
-        r"cbz x2, 20f
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x3
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+cbz x2, 20f
 .inst 0x3dc00000,0x3dc00401,0x4ea01c1e,0x4ea11c3f",
         concat!("adrp x4, ", vg_sym_page!("{VG_SHA256_K}")),
         concat!("add x4, x4, ", vg_sym_pageoff!("{VG_SHA256_K}")),
@@ -51,6 +65,7 @@ cbnz x2, 22b
 .inst 0x3d800000,0x3d800401
 20:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_SHA256_K = sym crate::consts::VG_SHA256_K,
     )

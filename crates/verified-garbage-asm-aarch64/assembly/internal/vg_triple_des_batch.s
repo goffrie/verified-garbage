@@ -5,6 +5,18 @@
 // gives.
 
 vg_triple_des_batch:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x6
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 20:
 	movz x9, #8, lsl #0
 21:
@@ -956,4 +968,5 @@ vg_triple_des_batch:
 24:
 	cbnz x9, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

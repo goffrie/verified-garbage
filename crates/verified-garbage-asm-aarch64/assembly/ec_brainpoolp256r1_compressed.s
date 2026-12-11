@@ -5,6 +5,7 @@
 // gives.
 
 vg_ec_brainpoolp256r1_compress_public_key:
+	.cfi_startproc
 	add x4, x2, #0
 	add x6, x1, #0
 	add x3, x1, #1
@@ -15,6 +16,7 @@ vg_ec_brainpoolp256r1_compress_public_key:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	ldr x5, [x3, #24]
 	rev x5, x5
@@ -312,8 +314,21 @@ vg_ec_brainpoolp256r1_compress_public_key:
 	and x1, x1, x2
 	str x1, [x0, #1472]
 	mov v28.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_check_point}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #1472]
 	ldr x1, [x0, #1216]
 	movz x2, #1, lsl #0
@@ -342,6 +357,7 @@ vg_ec_brainpoolp256r1_compress_public_key:
 	add x17, x20, #1
 	str x1, [x17, #0]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
@@ -371,9 +387,11 @@ vg_ec_brainpoolp256r1_compress_public_key:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ec_brainpoolp256r1_decompress_public_key:
+	.cfi_startproc
 	add x4, x2, #0
 	add x6, x1, #0
 	add x3, x1, #1
@@ -384,9 +402,12 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_setup}
 	ldr x30, [x0, #56]
+	.cfi_restore x30
 	movz x1, #23404, lsl #0
 	movk x1, #42566, lsl #16
 	movk x1, #57211, lsl #32
@@ -468,8 +489,17 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1312, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1152]
 	ldr x1, [x0, #1000]
@@ -489,8 +519,16 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1152, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1376]
 	ldr x1, [x0, #1000]
@@ -510,8 +548,16 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1152, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1408]
 	ldr x1, [x0, #1000]
@@ -531,8 +577,16 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1152, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1376]
 	ldr x1, [x0, #1000]
@@ -622,8 +676,16 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #992, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #768]
 	ldr x1, [x0, #1000]
@@ -643,8 +705,16 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #768, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #544]
 	ldr x1, [x0, #1000]
@@ -656,8 +726,16 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #768, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #576]
 	ldr x1, [x0, #1000]
@@ -669,8 +747,16 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #768, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #608]
 	ldr x1, [x0, #1000]
@@ -682,8 +768,16 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #768, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #640]
 	ldr x1, [x0, #1000]
@@ -695,8 +789,16 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #768, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #672]
 	ldr x1, [x0, #1000]
@@ -708,8 +810,16 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #768, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #704]
 	ldr x1, [x0, #1000]
@@ -721,8 +831,16 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #768, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #736]
 	ldr x1, [x0, #1000]
@@ -741,60 +859,98 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	str x1, [x0, #1016]
 	mov v29.d[0], x30
 	movz x19, #58758, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movk x19, #17829, lsl #16
 	movk x19, #42470, lsl #32
 	movk x19, #869, lsl #48
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp256r1_sqr_muls_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x19, #26089, lsl #0
 	movk x19, #34373, lsl #16
 	movk x19, #9125, lsl #32
 	movk x19, #34281, lsl #48
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
 	bl {vg_brainpoolp256r1_sqr_muls_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x19, #645, lsl #0
 	movk x19, #34377, lsl #16
 	movk x19, #50569, lsl #32
 	movk x19, #26882, lsl #48
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
 	bl {vg_brainpoolp256r1_sqr_muls_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x19, #26056, lsl #0
 	movk x19, #42375, lsl #16
 	movk x19, #26370, lsl #32
 	movk x19, #50662, lsl #48
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
 	bl {vg_brainpoolp256r1_sqr_muls_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x19, #1282, lsl #0
 	movk x19, #17896, lsl #16
 	movk x19, #9606, lsl #32
 	movk x19, #19205, lsl #48
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
 	bl {vg_brainpoolp256r1_sqr_muls_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x19, #36103, lsl #0
 	movk x19, #1092, lsl #16
 	movk x19, #874, lsl #32
 	movk x19, #42472, lsl #48
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
 	bl {vg_brainpoolp256r1_sqr_muls_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x19, #18021, lsl #0
 	movk x19, #25799, lsl #16
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
 	bl {vg_brainpoolp256r1_sqr_muls_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #992, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #192, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
 	ldr x1, [x0, #992]
 	str x1, [x0, #1216]
@@ -876,7 +1032,11 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1312, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
 	ldr x1, [x0, #992]
 	str x1, [x0, #1184]
@@ -897,7 +1057,11 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1184, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
 	bl {vg_brainpoolp256r1_sqr_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
 	ldr x1, [x0, #992]
 	str x1, [x0, #1376]
@@ -1002,9 +1166,12 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	rev x1, x1
 	str x1, [x6, #32]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x30
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	movz x1, #0, lsl #0
@@ -1030,4 +1197,5 @@ vg_ec_brainpoolp256r1_decompress_public_key:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -11,17 +11,68 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_hmac_sha1_init_scratch() {
     core::arch::naked_asm!(
-        r".inst 0xf9005093,0xf9005494,0xf9005895,0xf9005c96,0xf9006098,0xf900649e,0xf9006897,0x91000013
-.inst 0x91000094,0x91000035,0x91000056,0x91000097,0x91000078,0x91000260
+        r".cfi_startproc
+.inst 0xf9005093,0xf9005494,0xf9005895,0xf9005c96,0xf9006098,0xf900649e,0xf9006897,0x91000013
+.cfi_escape 0x10, 19, 3, 116, 160, 1
+.inst 0x91000094
+.cfi_escape 0x10, 20, 3, 132, 168, 1
+.inst 0x91000035
+.cfi_escape 0x10, 21, 3, 132, 176, 1
+.inst 0x91000056
+.cfi_escape 0x10, 22, 3, 132, 184, 1
+.inst 0x91000097
+.cfi_escape 0x10, 23, 3, 132, 208, 1
+.inst 0x91000078
+.cfi_escape 0x10, 24, 3, 132, 192, 1
+.inst 0x91000260
+.cfi_escape 0x10, 30, 3, 132, 200, 1
 bl {vg_sha1_init}
 .inst 0x910002a0
 bl {vg_sha1_init}
 bl {vg_hmac_keys_20_64}
 .inst 0x91000260,0xd2800022,0x91000283
+.cfi_escape 0x10, 19, 3, 115, 160, 1
+.cfi_escape 0x10, 20, 3, 115, 168, 1
+.cfi_escape 0x10, 21, 3, 115, 176, 1
+.cfi_escape 0x10, 22, 3, 115, 184, 1
+.cfi_escape 0x10, 23, 3, 115, 208, 1
+.cfi_escape 0x10, 24, 3, 115, 192, 1
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_escape 0x10, 30, 3, 115, 200, 1
 bl {vg_sha1_compress}
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0x910002b3,0x910052a1,0x91000260,0xd2800022,0x91000283
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
 bl {vg_sha1_compress}
-.inst 0xf94052f3,0xf94056f4,0xf9405af5,0xf9405ef6,0xf94062f8,0xf94066fe,0xf9406af7,0xd65f03c0
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf94052f3
+.cfi_restore x19
+.inst 0xf94056f4
+.cfi_restore x20
+.inst 0xf9405af5
+.cfi_restore x21
+.inst 0xf9405ef6
+.cfi_restore x22
+.inst 0xf94062f8
+.cfi_restore x24
+.inst 0xf94066fe
+.cfi_restore x30
+.inst 0xf9406af7
+.cfi_restore x23
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha1_init = sym crate::sha1::vg_sha1_init,
         vg_hmac_keys_20_64 = sym crate::ecdsa_brainpoolp224r1::vg_hmac_keys_20_64::vg_hmac_keys_20_64,

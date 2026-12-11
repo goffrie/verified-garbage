@@ -11,7 +11,16 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_ctr32_to() {
     core::arch::naked_asm!(
-        r"cbz x4, 20f
+        r".cfi_startproc
+.cfi_same_value x2
+.cfi_same_value x5
+.cfi_same_value x7
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+cbz x4, 20f
 .inst 0x910000c8,0x91000009,0x9100002a
 21:
 .inst 0x3dc00040,0xb9400c46,0x5ac008c6,0x110004c6,0x5ac008c6,0xb9000c46",
@@ -35,6 +44,7 @@ cbnz x1, 22b
 cbnz x4, 21b
 20:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_AES_VPERM = sym crate::consts::VG_AES_VPERM,
     )

@@ -11,12 +11,35 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_gcm_stream_init_core() {
     core::arch::naked_asm!(
-        r".inst 0xd12803ff,0x910003e4,0xa908d494,0xa909dc96,0xa90ae498,0xa90bec9a,0xa90cf89c,0xf9004093
-.inst 0x91000093,0x91000074,0x91000015,0x91000037,0x91000058,0x9100005a,0xd280001b,0xd1003309
+        r".cfi_startproc
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x15
+.inst 0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x910003e4,0xa908d494,0xa909dc96,0xa90ae498,0xa90bec9a,0xa90cf89c,0xf9004093,0x91000093
+.cfi_offset x19, -2432
+.inst 0x91000074
+.cfi_offset x20, -2424
+.inst 0x91000015
+.cfi_offset x21, -2416
+.inst 0x91000037
+.cfi_offset x23, -2400
+.inst 0x91000058
+.cfi_offset x24, -2392
+.inst 0x9100005a
+.cfi_offset x26, -2376
+.inst 0xd280001b
+.cfi_offset x27, -2368
+.inst 0xd1003309
 cbz x9, 20f
 .inst 0xd2800009,0xf9000289,0xf9000689,0xd344ff03,0x910002e2,0x9103c2a0,0x91000281,0x91080264
-.inst 0xd37cec69,0x8b0902f7,0xd28001ea,0x8a0a0319,0x4e083d10,0xd63f0200,0x910002ec,0xd2800009
-.inst 0xf9003269,0xf9003669,0x9101826b,0x9100032d
+.inst 0xd37cec69,0x8b0902f7,0xd28001ea,0x8a0a0319
+.cfi_offset x25, -2384
+.inst 0x4e083d10
+.cfi_offset x30, -2352
+.inst 0xd63f0200,0x910002ec,0xd2800009,0xf9003269,0xf9003669,0x9101826b,0x9100032d
 cbz x13, 22f
 .inst 0xd342fdae
 cbz x14, 23f
@@ -52,12 +75,33 @@ b 212f
 .inst 0xf9003269,0xd37df349,0xdac00d29,0xf9003669,0xd2800023,0x9103c2a0,0x91000281,0x91080264
 .inst 0x91018262,0x4e083d10,0xd63f0200
 b 21f
+.cfi_restore x25
+.cfi_restore x30
 20:
 .inst 0xb94002e9,0xb94006ea,0xb9400aeb,0x52a0200c,0xb9000289,0xb900068a,0xb9000a8b,0xb9000e8c
+.cfi_offset x25, -2384
+.cfi_offset x30, -2352
 21:
 .inst 0xb9400289,0xb940068a,0xb9400a8b,0xb9400e8c,0x5ac0098c,0x1100058c,0x5ac0098c,0xb9003289
-.inst 0xb900368a,0xb9003a8b,0xb9003e8c,0xd2800009,0xf9000a89,0xf9000e89,0xa948d674,0xa949de76
-.inst 0xa94ae678,0xa94bee7a,0xa94cfa7c,0xf9404273,0x912803ff,0xd65f03c0
+.inst 0xb900368a,0xb9003a8b,0xb9003e8c,0xd2800009,0xf9000a89,0xf9000e89,0xa948d674
+.cfi_restore x20
+.cfi_restore x21
+.inst 0xa949de76
+.cfi_restore x23
+.inst 0xa94ae678
+.cfi_restore x24
+.cfi_restore x25
+.inst 0xa94bee7a
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xa94cfa7c
+.cfi_restore x30
+.inst 0xf9404273
+.cfi_restore x19
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

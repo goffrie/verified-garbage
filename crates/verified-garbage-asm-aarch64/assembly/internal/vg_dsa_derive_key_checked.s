@@ -5,6 +5,7 @@
 // gives.
 
 vg_dsa_derive_key_checked:
+	.cfi_startproc
 	add x11, x7, #0
 	movz x12, #0, lsl #0
 	str x12, [x11, #296]
@@ -32,12 +33,16 @@ vg_dsa_derive_key_checked:
 	add x3, x11, x3
 	str x3, [x11, #280]
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_domain_shape}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	cbz x3, 20f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_workspaces}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	ldr x3, [x0, #288]
 	str x3, [x0, #128]
 	ldr x3, [x0, #336]
@@ -76,8 +81,10 @@ vg_dsa_derive_key_checked:
 25:
 	cbnz x2, 23b
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_range_mask}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	ldr x0, [x0, #128]
 	ldr x4, [x0, #360]
 	and x3, x3, x4
@@ -98,11 +105,25 @@ vg_dsa_derive_key_checked:
 	movz x4, #3456, lsl #0
 	add x0, x0, x4
 	mov v28.d[0], x30
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_dsa_power}
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_finish}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x3, #15328, lsl #0
 	add x1, x0, x3
 	movz x3, #15712, lsl #0
@@ -156,8 +177,10 @@ vg_dsa_derive_key_checked:
 210:
 	cbnz x2, 28b
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_range_mask_one}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	ldr x0, [x0, #128]
 	ldr x4, [x0, #360]
 	and x3, x3, x4
@@ -200,8 +223,10 @@ vg_dsa_derive_key_checked:
 214:
 	cbnz x2, 212b
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_range_mask_one}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	ldr x0, [x0, #128]
 	ldr x4, [x0, #360]
 	and x3, x3, x4
@@ -233,8 +258,10 @@ vg_dsa_derive_key_checked:
 	sub x14, x14, #1
 	cbnz x14, 215b
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_finish}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x3, #14944, lsl #0
 	add x3, x0, x3
 	str x3, [x0, #128]
@@ -248,11 +275,15 @@ vg_dsa_derive_key_checked:
 	movz x4, #13312, lsl #0
 	add x0, x0, x4
 	mov v28.d[0], x30
+	.cfi_undefined x30
 	bl {vg_dsa_reduce}
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_finish}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x3, #14816, lsl #0
 	add x3, x0, x3
 	add x1, x3, #0
@@ -298,8 +329,10 @@ vg_dsa_derive_key_checked:
 	sub x14, x14, #1
 	cbnz x14, 217b
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_finish}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	ldr x8, [x0, #360]
 	ldr x10, [x0, #320]
 	ldr x11, [x0, #280]
@@ -349,6 +382,16 @@ vg_dsa_derive_key_checked:
 	movz x0, #1, lsl #0
 	and x0, x3, x0
 	b 21f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 20:
 	ldr x1, [x0, #320]
 	ldr x2, [x0, #328]
@@ -364,6 +407,17 @@ vg_dsa_derive_key_checked:
 	sub x2, x2, #1
 	cbnz x2, 221b
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

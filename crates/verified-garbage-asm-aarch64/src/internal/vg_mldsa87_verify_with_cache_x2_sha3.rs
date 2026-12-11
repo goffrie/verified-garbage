@@ -11,9 +11,31 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa87_verify_with_cache_x2_sha3() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ff5,0xf81f0ff6,0x91000095,0x910000b6,0xf901a478,0xf901a879,0xf901ac7a,0xf901b07b
-.inst 0xf901b47c,0xf901b87e,0x91000019,0x9100003a,0x9100005b,0x9100007c,0xd2800038,0xd2823800
-.inst 0x8b000360,0xd2800a61,0xd2800962,0xd29e8003,0x8b030383,0xd2810004
+        r".cfi_startproc
+.inst 0xf81f0ff5
+.cfi_def_cfa_offset 16
+.inst 0xf81f0ff6
+.cfi_def_cfa_offset 32
+.inst 0x91000095
+.cfi_offset x21, -16
+.inst 0x910000b6
+.cfi_offset x22, -32
+.inst 0xf901a478,0xf901a879,0xf901ac7a,0xf901b07b,0xf901b47c,0xf901b87e,0x91000019
+.cfi_escape 0x10, 25, 3, 115, 208, 6
+.inst 0x9100003a
+.cfi_escape 0x10, 26, 3, 115, 216, 6
+.inst 0x9100005b
+.cfi_escape 0x10, 27, 3, 115, 224, 6
+.inst 0x9100007c
+.cfi_escape 0x10, 28, 3, 140, 232, 6
+.inst 0xd2800038
+.cfi_escape 0x10, 24, 3, 140, 200, 6
+.inst 0xd2823800,0x8b000360,0xd2800a61,0xd2800962,0xd29e8003
+.cfi_escape 0x10, 25, 3, 140, 208, 6
+.cfi_escape 0x10, 26, 3, 140, 216, 6
+.cfi_escape 0x10, 27, 3, 140, 224, 6
+.inst 0x8b030383,0xd2810004
+.cfi_escape 0x10, 30, 3, 140, 240, 6
 bl {vg_mldsa_hint_bit_unpack}
 .inst 0x0a000318
 cbnz x24, 20f
@@ -65,6 +87,15 @@ b 23f
 .inst 0xf9000949,0xf9424f89,0xf9000d49,0xd2800009,0xf2a00029,0xf2c00049,0xf2e00009
 bl {vg_mldsa_seed_indices}
 .inst 0x91160380,0xd2820001,0x8b010381,0x52868002,0x72a00022,0x8b020382
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_mldsa_rej_ntt_poly3_sha3}
 .inst 0x0a000318
 cbnz w0, 24f
@@ -426,7 +457,13 @@ cbnz x2, 246b
 23:
 21:
 .inst 0x91000300,0xf941bb9e,0xf941a798,0xf941ab99,0xf941af9a,0xf941b39b,0xf941b79c,0xf84107f6
-.inst 0xf84107f5,0xd65f03c0
+.cfi_def_cfa_offset 16
+.cfi_restore x22
+.inst 0xf84107f5
+.cfi_def_cfa_offset 0
+.cfi_restore x21
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa_hint_bit_unpack = sym crate::mldsa44::vg_mldsa_hint_bit_unpack::vg_mldsa_hint_bit_unpack,
         vg_mldsa_bit_unpack = sym crate::mldsa44::vg_mldsa_bit_unpack::vg_mldsa_bit_unpack,

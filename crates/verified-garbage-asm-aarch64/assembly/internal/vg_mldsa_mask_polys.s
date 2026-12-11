@@ -5,6 +5,20 @@
 // gives.
 
 vg_mldsa_mask_polys:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x8, #0, lsl #0
 	sub w8, w8, w0
 	dup v0.4s, w8
@@ -25,4 +39,5 @@ vg_mldsa_mask_polys:
 	sub x2, x2, #1
 	cbnz x2, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

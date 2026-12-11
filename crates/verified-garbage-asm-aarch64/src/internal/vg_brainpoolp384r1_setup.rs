@@ -11,7 +11,22 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_brainpoolp384r1_setup() {
     core::arch::naked_asm!(
-        r".inst 0xf9401465,0xdac00ca5,0xf9030805,0xf9401065,0xdac00ca5,0xf9030c05,0xf9400c65,0xdac00ca5
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf9401465,0xdac00ca5,0xf9030805,0xf9401065,0xdac00ca5,0xf9030c05,0xf9400c65,0xdac00ca5
 .inst 0xf9031005,0xf9400865,0xdac00ca5,0xf9031405,0xf9400465,0xdac00ca5,0xf9031805,0xf9400065
 .inst 0xdac00ca5,0xf9031c05,0xf9401425,0xdac00ca5,0xf9032005,0xf9401025,0xdac00ca5,0xf9032405
 .inst 0xf9400c25,0xdac00ca5,0xf9032805,0xf9400825,0xdac00ca5,0xf9032c05,0xf9400425,0xdac00ca5
@@ -54,6 +69,7 @@ pub(crate) unsafe extern "C" fn vg_brainpoolp384r1_setup() {
 .inst 0xd2935361,0xf2a2df61,0xf2d9bfa1,0xf2f88ee1,0xf9012801,0xd2879de1,0xf2b29001,0xf2c92a01
 .inst 0xf2e618a1,0xf9012c01,0xd29b4b01,0xf2aa7f61,0xf2d23261,0xf2fc1d21,0xf9013001,0xd2952981
 .inst 0xf2a25561,0xf2d1dec1,0xf2fd5a01,0xf9013401,0x92e00001,0xf9044001,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

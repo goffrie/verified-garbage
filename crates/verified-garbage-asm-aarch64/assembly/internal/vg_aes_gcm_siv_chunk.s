@@ -5,6 +5,11 @@
 // gives.
 
 vg_aes_gcm_siv_chunk:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
 	lsr x10, x28, #10
 	cbz x10, 20f
 	movz x10, #64, lsl #0
@@ -28,11 +33,14 @@ vg_aes_gcm_siv_chunk:
 	cbnz x15, 22b
 	lsl x9, x10, #4
 	add x27, x27, x9
+	.cfi_undefined x27
 	sub x28, x28, x9
+	.cfi_undefined x28
 	add x0, x19, #64
 	add x1, x19, #80
 	add x4, x19, #1504
 	add x2, x19, #480
 	add x3, x10, #0
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -271,12 +271,25 @@ emitter's driver makes those of each target (`Emit.driver`). -/
 structure TargetArtifacts where
   target : EmitTarget
   arts : List (String × List (Artifact target.toTarget))
+  /-- **Prototype.** The unwind information of each function of the target,
+  given its code and its printed lines (`Printer.function`): the lines with
+  its directives (`TCB/Unwind.lean`), or an error. None: the target's
+  functions have none. -/
+  unwind : Option (Prog target.isa → List Line → Except String (List Line)) := none
 
 /-- The artifacts `arts` of the target `T`, emitted with the emitter `e`: both
 named where it is applied (`Emit.driver`), and `arts` checked against `T`. -/
 def TargetArtifacts.of (T : Target) (e : Emitter T.isa) (arts : List (String × List (Artifact T))) :
     TargetArtifacts :=
-  ⟨.of T e, arts⟩
+  ⟨.of T e, arts, none⟩
+
+/-- The artifacts `arts` of the target `T`, emitted with the emitter `e`, each
+function with the unwind information `unwind` gives it
+(`TargetArtifacts.unwind`). -/
+def TargetArtifacts.ofUnwind (T : Target) (e : Emitter T.isa)
+    (unwind : Prog T.isa → List Line → Except String (List Line))
+    (arts : List (String × List (Artifact T))) : TargetArtifacts :=
+  ⟨.of T e, arts, some unwind⟩
 
 end VG
 
@@ -903,9 +916,10 @@ def Prepared.of {T : EmitTarget} (a : Artifact T.toTarget) : Prepared T :=
 
 /-- The functions of a module, the artifacts of `ps` in order: each with the
 text of its function after its name (`codeOf`). -/
-def moduleItems {T : EmitTarget} (moduleOf : String → String) (ps : List (Prepared T)) :
+def moduleItems {T : EmitTarget} (moduleOf : String → String) (ps : List (Prepared T))
+    (cfi : String → List Line → List Line := fun _ ls => ls) :
     List (Prepared T × String) :=
-  ps.map fun p => (p, codeOf p.art p.lines moduleOf)
+  ps.map fun p => (p, codeOf p.art (cfi p.own.name p.lines) moduleOf)
 
 /-- The text of the functions of a module (`moduleItems`), each as `function`
 writes it, with the visibility `vis` gives its name. -/
@@ -916,9 +930,10 @@ def moduleText {T : EmitTarget} (items : List (Prepared T × String)) (vis : Str
 /-- The assembly file of the functions of a module (`moduleItems`), which the
 crate does not compile: each function's name, then its lines (`assembly`),
 each indented but its labels. -/
-def moduleAssembly {T : EmitTarget} (items : List (Prepared T × String)) : String :=
+def moduleAssembly {T : EmitTarget} (items : List (Prepared T × String))
+    (cfi : String → List Line → List Line := fun _ ls => ls) : String :=
   String.join (items.map fun (p, _) =>
-    functionAssembly T p.own.name (bodyOf p.art p.lines))
+    functionAssembly T p.own.name (bodyOf p.art (cfi p.own.name p.lines)))
 where
   /-- The function `name` of the target `T`, whose lines are `body`, in an
   assembly file: its name, then its lines (`assembly`), each indented but its
@@ -1605,7 +1620,8 @@ naked function of no parameters, `pub(crate)`, with the `cfg` attribute of
 the CPU features its code needs (`Printer.featureCfg`); `moduleOf` gives the
 module of each function it calls, from the crate's root (`internalModule`
 for an internal function). -/
-def internalFile {T : EmitTarget} (h : Internal T) (moduleOf : String → String) : String :=
+def internalFile {T : EmitTarget} (h : Internal T) (moduleOf : String → String)
+    (cfi : String → List Line → List Line := fun _ ls => ls) : String :=
   let gate := cfgGate (h.features.filterMap T.printer.featureCfg)
   header ++ s!"//! The internal function `{h.name}` for `{T.name}`, whose text is in\n" ++
   s!"//! `{assemblyFile s!"internal/{h.name}"}`.\n" ++
@@ -1614,7 +1630,7 @@ def internalFile {T : EmitTarget} (h : Internal T) (moduleOf : String → String
   gate ++
   "#[unsafe(naked)]\n" ++
   s!"pub(crate) unsafe extern \"{T.rustAbi}\" fn {h.name}() " ++ "{\n" ++
-  asmOf T (bodyLines T h.lines) moduleOf "crate" ++ "}\n"
+  asmOf T (bodyLines T (cfi h.name h.lines)) moduleOf "crate" ++ "}\n"
 
 /-! ## Dispatchers
 
@@ -2396,7 +2412,8 @@ def visibilities {T : EmitTarget} (items : List (Prepared T × String)) : String
 /-- The generated files of the target `T`, given the module of each
 function and the dispatchers of each module; each artifact's code as `l` printed it
 (`Prepared.lines`). -/
-def render {T : EmitTarget} (l : Linked T) (moduleOf : String → String) (disp : String → String) :
+def render {T : EmitTarget} (l : Linked T) (moduleOf : String → String) (disp : String → String)
+    (cfi : String → List Line → List Line := fun _ ls => ls) :
     List (String × String) :=
   let t := T.name
   let as := l.ps.map (·.art)
@@ -2426,24 +2443,42 @@ def render {T : EmitTarget} (l : Linked T) (moduleOf : String → String) (disp 
       dmods.map fun m => (s!"{src}/dispatch/{m}.rs", dispatchFile t m (disp m))) ++
   (hs.map fun h => Task.spawn fun _ =>
     let m := s!"internal/{h.name}"
-    [(s!"{src}/{m}.rs", internalFile h moduleOf),
+    [(s!"{src}/{m}.rs", internalFile h moduleOf cfi),
      (s!"{crateDir t}/{assemblyFile m}", assemblyHeader t m ++
-       moduleAssembly.functionAssembly T h.name (bodyLines T h.lines))]).flatMap
+       moduleAssembly.functionAssembly T h.name (bodyLines T (cfi h.name h.lines)))]).flatMap
     Task.get ++
   -- Each module's files on a task of their own: a part (`Emit.run`) has one target.
   ((modules.map fun m => Task.spawn fun _ =>
-    let items := moduleItems moduleOf (l.ps.filter (·.own.module == m))
+    let items := moduleItems moduleOf (l.ps.filter (·.own.module == m)) cfi
     let vis := visibilities items
     [(s!"{src}/{m}.rs",
       header ++ s!"//! Verified `{m}` functions for `{t}`, whose text is in\n" ++
       s!"//! `{assemblyFile m}`.\n" ++
       "#![allow(dead_code)]\n" ++
       moduleText items vis ++ internalDecls (hs.filter (·.owner == m))),
-     (s!"{crateDir t}/{assemblyFile m}", assemblyHeader t m ++ moduleAssembly items)]).map
+     (s!"{crateDir t}/{assemblyFile m}", assemblyHeader t m ++ moduleAssembly items cfi)]).map
     Task.get).flatten
 
+/-- **Prototype.** The lines of each function of `l` with its unwind
+information (`TargetArtifacts.unwind`), by name, on `tasks` tasks: none if
+`unwind` is none, and an error if it gives one. -/
+def unwindAll {T : EmitTarget} (l : Linked T)
+    (unwind : Option (Prog T.isa → List Line → Except String (List Line))) :
+    Except String (ByName (List Line)) :=
+  match unwind with
+  | none => pure {}
+  | some u => do
+    let fns := l.ps.map (fun p => (p.own.name, p.own.code, p.lines)) ++
+      l.hs.map fun h => (h.name, h.code, h.lines)
+    let parts := (List.range tasks).map fun j => Task.spawn fun _ =>
+      ((fns.zipIdx.filter (·.2 % tasks == j)).map fun ((n, c, ls), _) =>
+        (n, (u c ls).mapError fun e => s!"the unwind information of {n}: {e}"))
+    let all := (parts.map Task.get).flatten
+    all.foldlM (init := {}) fun m (n, r) => do return m.insert n (← r)
+
 /-- The generated files of the target `T`, whose artifacts are `as`, as `files` says. -/
-def targetFiles (T : EmitTarget) (as : List (Artifact T.toTarget)) :
+def targetFiles (T : EmitTarget) (as : List (Artifact T.toTarget))
+    (unwind : Option (Prog T.isa → List Line → Except String (List Line)) := none) :
     Except String (List (String × String)) := do
   let t := T.name
   let ps := prepareAll as
@@ -2477,7 +2512,8 @@ def targetFiles (T : EmitTarget) (as : List (Artifact T.toTarget)) :
   let tabs ← tableDispatchers t names (fnTables as) (fnTableFeatures l)
     (·.filterMap T.printer.featureCfg)
   let disp := fns ++ (if tabs.isEmpty then [] else [("fn_tables", tabs)])
-  return render l (fun n =>
+  let cfi ← unwindAll l unwind
+  return render (cfi := fun n ls => (cfi.find? n).getD ls) l (fun n =>
     match l.art? n with
     | some p => p.own.module
     | none => ((l.internal? n).map internalModule).getD "")
@@ -2521,7 +2557,8 @@ def files (gs : List TargetArtifacts) : Except String (List (String × String)) 
   -- that tasks have read takes several times longer.
   let gs := ShareCommon.shareCommon' gs
   -- Each target's files on a task of their own.
-  let parts := gs.map fun g => Task.spawn fun _ => targetFiles g.target (g.arts.flatMap (·.2))
+  let parts := gs.map fun g => Task.spawn fun _ =>
+    targetFiles g.target (g.arts.flatMap (·.2)) g.unwind
   return (← parts.mapM Task.get).flatten
 
 end VG.Rust

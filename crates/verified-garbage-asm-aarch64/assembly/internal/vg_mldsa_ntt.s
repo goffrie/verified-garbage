@@ -5,6 +5,16 @@
 // gives.
 
 vg_mldsa_ntt:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz w9, #65024, lsl #0
 	movk w9, #63, lsl #16
 	str w9, [x1, #0]
@@ -1065,4 +1075,5 @@ vg_mldsa_ntt:
 	sub x5, x5, #1
 	cbnz x5, 213b
 	ret
+	.cfi_endproc
 	.p2align 6

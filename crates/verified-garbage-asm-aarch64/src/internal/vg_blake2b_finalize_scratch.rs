@@ -11,8 +11,20 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_blake2b_finalize_scratch() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xf9001c73,0xf9002074,0xf9002475,0xf9002876,0xf9002c77,0xf9003078,0x91000013
-.inst 0x91000074,0x91000055,0x91000038,0xd1000717,0xd2800fe9,0x8a0902f7,0x910006f7
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xf9001c73,0xf9002074,0xf9002475,0xf9002876,0xf9002c77,0xf9003078,0x91000013
+.cfi_escape 0x10, 19, 2, 115, 56
+.inst 0x91000074
+.cfi_escape 0x10, 20, 3, 132, 192, 0
+.inst 0x91000055
+.cfi_escape 0x10, 21, 3, 132, 200, 0
+.inst 0x91000038
+.cfi_escape 0x10, 24, 3, 132, 224, 0
+.inst 0xd1000717
+.cfi_escape 0x10, 23, 3, 132, 216, 0
+.inst 0xd2800fe9,0x8a0902f7,0x910006f7
 cbz x24, 20f
 b 21f
 20:
@@ -24,11 +36,28 @@ cbz x11, 22f
 .inst 0x8b17026c,0x39010189,0x910006f7,0xd100056b
 cbnz x11, 23b
 22:
-.inst 0x91000260,0x91010261,0xd2800022,0x91000303,0xd2800024,0x91000285
+.inst 0x91000260,0x91010261,0xd2800022,0x91000303
+.cfi_escape 0x10, 19, 2, 132, 56
+.inst 0xd2800024,0x91000285
+.cfi_offset x30, -16
 bl {vg_blake2b_compress}
 .inst 0xf9400269,0xf90002a9,0xf9400669,0xf90006a9,0xf9400a69,0xf9000aa9,0xf9400e69,0xf9000ea9
 .inst 0xf9401269,0xf90012a9,0xf9401669,0xf90016a9,0xf9401a69,0xf9001aa9,0xf9401e69,0xf9001ea9
-.inst 0xf9401e93,0xf9402695,0xf9402a96,0xf9402e97,0xf9403298,0xf9402294,0xf84107fe,0xd65f03c0
+.inst 0xf9401e93
+.cfi_restore x19
+.inst 0xf9402695
+.cfi_restore x21
+.inst 0xf9402a96,0xf9402e97
+.cfi_restore x23
+.inst 0xf9403298
+.cfi_restore x24
+.inst 0xf9402294
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_blake2b_compress = sym crate::blake2b::vg_blake2b_compress::vg_blake2b_compress,
     )

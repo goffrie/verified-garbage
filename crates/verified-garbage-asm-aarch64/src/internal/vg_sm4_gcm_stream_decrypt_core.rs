@@ -11,8 +11,23 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_decrypt_core() {
     core::arch::naked_asm!(
-        r".inst 0xd10c03ff,0x910003e6,0xa908d4d4,0xa909dcd6,0xa90ae4d8,0xa90becda,0xa90cf8dc,0xf90040d3
-.inst 0x910000d3,0x91000034,0x91000015,0x910000ba,0x9100007b,0x9100009c,0xd28001e9,0x8a090059
+        r".cfi_startproc
+.inst 0xd10c03ff
+.cfi_def_cfa_offset 768
+.inst 0x910003e6,0xa908d4d4,0xa909dcd6,0xa90ae4d8,0xa90becda,0xa90cf8dc,0xf90040d3,0x910000d3
+.cfi_offset x19, -640
+.inst 0x91000034
+.cfi_offset x20, -632
+.inst 0x91000015
+.cfi_offset x21, -624
+.inst 0x910000ba
+.cfi_offset x26, -584
+.inst 0x9100007b
+.cfi_offset x27, -576
+.inst 0x9100009c
+.cfi_offset x28, -568
+.inst 0xd28001e9,0x8a090059
+.cfi_offset x25, -592
 cbz x26, 20f
 cbz x27, 22f
 .inst 0xd2800019
@@ -53,8 +68,12 @@ b 213f
 212:
 .inst 0xd2800003
 213:
-.inst 0x9103c2a0,0x91004281,0x91080264,0x91018262,0xf94183f0,0xd63f0200,0xd28001e9,0x8a090379
-.inst 0x91000397,0x91000358
+.inst 0x9103c2a0,0x91004281,0x91080264,0x91018262,0xf94183f0
+.cfi_offset x30, -560
+.inst 0xd63f0200,0xd28001e9,0x8a090379,0x91000397
+.cfi_offset x23, -608
+.inst 0x91000358
+.cfi_offset x24, -600
 cbz x26, 214f
 .inst 0xd2800209,0xcb190129,0xd344ff0a
 cbnz x10, 215f
@@ -170,7 +189,26 @@ b 244f
 cbnz x13, 250b
 244:
 242:
-.inst 0xa948d674,0xa949de76,0xa94ae678,0xa94bee7a,0xa94cfa7c,0xf9404273,0x910c03ff,0xd65f03c0
+.inst 0xa948d674
+.cfi_restore x20
+.cfi_restore x21
+.inst 0xa949de76
+.cfi_restore x23
+.inst 0xa94ae678
+.cfi_restore x24
+.cfi_restore x25
+.inst 0xa94bee7a
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xa94cfa7c
+.cfi_restore x28
+.cfi_restore x30
+.inst 0xf9404273
+.cfi_restore x19
+.inst 0x910c03ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

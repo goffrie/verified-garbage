@@ -11,29 +11,123 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_hmac_sha256_init_any_scratch() {
     core::arch::naked_asm!(
-        r".inst 0xf901a093,0xf901a494,0xf901a895,0xf901ac96,0xf901b098,0xf901b49e,0xf901b897,0x91000097
-.inst 0x91000053,0x91000074,0x91000015,0x91000036,0xd346fe89
+        r".cfi_startproc
+.inst 0xf901a093,0xf901a494,0xf901a895,0xf901ac96,0xf901b098,0xf901b49e,0xf901b897,0x91000097
+.cfi_escape 0x10, 23, 3, 135, 240, 6
+.inst 0x91000053
+.cfi_escape 0x10, 19, 3, 135, 192, 6
+.inst 0x91000074
+.cfi_escape 0x10, 20, 3, 135, 200, 6
+.inst 0x91000015
+.cfi_escape 0x10, 21, 3, 135, 208, 6
+.inst 0x91000036
+.cfi_escape 0x10, 22, 3, 135, 216, 6
+.inst 0xd346fe89
 cbz x9, 20f
 .inst 0xd1010289
 cbz x9, 22f
 .inst 0x9112c2e0
+.cfi_escape 0x10, 30, 3, 135, 232, 6
 bl {vg_sha256_init}
 .inst 0x9112c2e0,0xd2800001,0x91000262,0x91000283,0x910002e4
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_sha256_update_scratch}
+.cfi_escape 0x10, 19, 3, 135, 192, 6
+.cfi_escape 0x10, 20, 3, 135, 200, 6
+.cfi_escape 0x10, 21, 3, 135, 208, 6
+.cfi_escape 0x10, 22, 3, 135, 216, 6
+.cfi_escape 0x10, 23, 3, 135, 240, 6
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_escape 0x10, 30, 3, 135, 232, 6
 .inst 0x9112c2e0,0x91000281,0x911542e2,0x910002e3
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_sha256_finalize_scratch}
+.cfi_escape 0x10, 19, 3, 135, 192, 6
+.cfi_escape 0x10, 20, 3, 135, 200, 6
+.cfi_escape 0x10, 21, 3, 135, 208, 6
+.cfi_escape 0x10, 22, 3, 135, 216, 6
+.cfi_escape 0x10, 23, 3, 135, 240, 6
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_escape 0x10, 30, 3, 135, 232, 6
 .inst 0x911542e2,0xd2800403
 b 23f
+.cfi_restore x30
 22:
 .inst 0x91000262,0x91000283
+.cfi_escape 0x10, 30, 3, 135, 232, 6
 23:
 b 21f
+.cfi_restore x30
 20:
 .inst 0x91000262,0x91000283
+.cfi_escape 0x10, 30, 3, 135, 232, 6
 21:
 .inst 0x910002a0,0x910002c1,0x910002e4
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_hmac_sha256_init_scratch}
-.inst 0xf941a2f3,0xf941a6f4,0xf941aaf5,0xf941aef6,0xf941b2f8,0xf941b6fe,0xf941baf7,0xd65f03c0
+.cfi_escape 0x10, 19, 3, 135, 192, 6
+.cfi_escape 0x10, 20, 3, 135, 200, 6
+.cfi_escape 0x10, 21, 3, 135, 208, 6
+.cfi_escape 0x10, 22, 3, 135, 216, 6
+.cfi_escape 0x10, 23, 3, 135, 240, 6
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_escape 0x10, 30, 3, 135, 232, 6
+.inst 0xf941a2f3
+.cfi_restore x19
+.inst 0xf941a6f4
+.cfi_restore x20
+.inst 0xf941aaf5
+.cfi_restore x21
+.inst 0xf941aef6
+.cfi_restore x22
+.inst 0xf941b2f8,0xf941b6fe
+.cfi_restore x30
+.inst 0xf941baf7
+.cfi_restore x23
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_init = sym crate::sha256::vg_sha256_init,
         vg_sha256_update_scratch = sym crate::sha256::vg_sha256_update_scratch::vg_sha256_update_scratch,

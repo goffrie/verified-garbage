@@ -11,7 +11,12 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_ctr32_to_neon() {
     core::arch::naked_asm!(
-        r"cbz x4, 20f
+        r".cfi_startproc
+.cfi_same_value x2
+.cfi_same_value x5
+.cfi_same_value x13
+.cfi_same_value x15
+cbz x4, 20f
 .inst 0xd1000487,0xd342fce7
 cbz x7, 21f
 .inst 0x910000ce,0xb9400c4a,0x5ac0094a,0xd280a006,0xf2a1e146,0xf2c12086,0xf2e061c6,0xd281a107
@@ -38,8 +43,11 @@ cbnz x8, 23b
 .inst 0x1100114c,0x5ac0098c,0x3dc00044,0x4e1c1d84,0x1100154c,0x5ac0098c,0x3dc00045,0x4e1c1d85
 .inst 0x1100194c,0x5ac0098c,0x3dc00046,0x4e1c1d86,0x11001d4c,0x5ac0098c,0x3dc00047,0x4e1c1d87
 .inst 0x910003cb
+.cfi_register x30, x11
 bl {vg_aes_neon_encrypt8}
-.inst 0x9100017e,0x3dc0007f,0x6e3f1e10,0x3d8001d0,0xd1000486
+.inst 0x9100017e
+.cfi_restore x30
+.inst 0x3dc0007f,0x6e3f1e10,0x3d8001d0,0xd1000486
 cbnz x6, 25f
 b 26f
 25:
@@ -110,6 +118,7 @@ cbnz x4, 221b
 22:
 20:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_aes_neon_encrypt8 = sym crate::aes::vg_aes_neon_encrypt8::vg_aes_neon_encrypt8,
         VG_AES_VPERM = sym crate::consts::VG_AES_VPERM,

@@ -5,6 +5,17 @@
 // gives.
 
 vg_sub4_mod:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x7, #0, lsl #0
 	ldr x8, [x22, #0]
 	ldr x9, [x22, #8]
@@ -36,4 +47,5 @@ vg_sub4_mod:
 	str x10, [x21, #16]
 	str x11, [x21, #24]
 	ret
+	.cfi_endproc
 	.p2align 6

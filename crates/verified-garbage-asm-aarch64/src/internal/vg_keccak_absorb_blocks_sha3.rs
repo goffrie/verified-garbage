@@ -11,7 +11,19 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_keccak_absorb_blocks_sha3() {
     core::arch::naked_asm!(
-        r".inst 0x3d806088,0x3d806489,0x3d80688a,0x3d806c8b,0x3d80708c,0x3d80748d,0x3d80788e,0x3d807c8f",
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x3d806088,0x3d806489,0x3d80688a,0x3d806c8b,0x3d80708c,0x3d80748d,0x3d80788e,0x3d807c8f",
         concat!("adrp x16, ", vg_sym_page!("{VG_KECCAK_RC_PAIRS}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{VG_KECCAK_RC_PAIRS}")),
         r".inst 0x3dc0021f,0x3d80009f,0x3dc0061f,0x3d80049f,0x3dc00a1f,0x3d80089f,0x3dc00e1f,0x3d800c9f
@@ -69,6 +81,7 @@ cbz x9, 20b
 .inst 0x4ed13a19,0x3d802019,0x4ed33a59,0x3d802419,0x4ed53a99,0x3d802819,0x4ed73ad9,0x3d802c19
 .inst 0x4e083f10,0xf9006010,0x3dc06088,0x3dc06489,0x3dc0688a,0x3dc06c8b,0x3dc0708c,0x3dc0748d
 .inst 0x3dc0788e,0x3dc07c8f,0x91000060,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_KECCAK_RC_PAIRS = sym crate::consts::VG_KECCAK_RC_PAIRS,
     )

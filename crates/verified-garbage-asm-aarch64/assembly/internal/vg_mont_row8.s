@@ -5,9 +5,25 @@
 // gives.
 
 vg_mont_row8:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x12
 	mov v29.d[1], x30
 	add x16, x13, #0
 	add x17, x1, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 20:
 	ldr x19, [x16, #0]
 	ldr x20, [x16, #8]
@@ -368,5 +384,7 @@ vg_mont_row8:
 	sub x15, x15, #1
 	cbnz x15, 20b
 	umov x30, v29.d[1]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

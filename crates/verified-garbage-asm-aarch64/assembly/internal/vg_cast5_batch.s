@@ -5,6 +5,14 @@
 // gives.
 
 vg_cast5_batch:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
 	add x16, x14, #0
 	adrp x9, {VG_CAST5_PLANES}
 	add x9, x9, {VG_CAST5_PLANES}
@@ -618,4 +626,5 @@ vg_cast5_batch:
 	str q20, [x4, #96]
 	str q21, [x4, #112]
 	ret
+	.cfi_endproc
 	.p2align 6

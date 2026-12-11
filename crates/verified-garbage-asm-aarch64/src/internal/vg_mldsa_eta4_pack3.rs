@@ -11,6 +11,19 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_eta4_pack3() {
     core::arch::naked_asm!(
+        r".cfi_startproc
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15",
         concat!("adrp x2, ", vg_sym_page!("{VG_MLDSA_ETA4_PACK}")),
         concat!("add x2, x2, ", vg_sym_pageoff!("{VG_MLDSA_ETA4_PACK}")),
         r".inst 0x3dc00050,0x3dc00451,0xd2800303
@@ -19,6 +32,7 @@ pub(crate) unsafe extern "C" fn vg_mldsa_eta4_pack3() {
 .inst 0x91008000,0x91004021,0xd1000463
 cbnz x3, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_MLDSA_ETA4_PACK = sym crate::consts::VG_MLDSA_ETA4_PACK,
     )

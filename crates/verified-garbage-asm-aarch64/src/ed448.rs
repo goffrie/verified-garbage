@@ -23,7 +23,10 @@ pub const VG_ED448_PUBLIC_KEY_SHA3_FEATURES: verified_garbage_cpu::Features = ve
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ed448_public_key_sha3(out: *mut [u8; 57], seed: *const [u8; 57], scratch: *mut [u64; 1024]) {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch_sha3}")),
         r".inst 0xf90003f0",
@@ -33,14 +36,47 @@ pub(crate) unsafe extern "C" fn vg_ed448_public_key_sha3(out: *mut [u8; 57], see
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_squeeze_scratch_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_squeeze_scratch_sha3}")),
         r".inst 0xf9000bf0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_ed448_public_key_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0xd2800000,0xd10643ff,0x6f00e41f,0x910003e9,0xd28000ca
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd10643ff
+.cfi_def_cfa_offset 400
+.inst 0x6f00e41f,0x910003e9,0xd28000ca
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x910643ff,0xd65f03c0
+.inst 0x3d80013f,0x910643ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_ed448_public_key_core = sym super::ed448::vg_ed448_public_key_core::vg_ed448_public_key_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -66,7 +102,10 @@ cbnz x10, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ed448_public_key(out: *mut [u8; 57], seed: *const [u8; 57], scratch: *mut [u64; 1024]) {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch}")),
         r".inst 0xf90003f0",
@@ -76,14 +115,47 @@ pub(crate) unsafe extern "C" fn vg_ed448_public_key(out: *mut [u8; 57], seed: *c
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_squeeze_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_squeeze_scratch}")),
         r".inst 0xf9000bf0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_ed448_public_key_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0xd2800000,0xd10643ff,0x6f00e41f,0x910003e9,0xd28000ca
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd10643ff
+.cfi_def_cfa_offset 400
+.inst 0x6f00e41f,0x910003e9,0xd28000ca
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x910643ff,0xd65f03c0
+.inst 0x3d80013f,0x910643ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_ed448_public_key_core = sym super::ed448::vg_ed448_public_key_core::vg_ed448_public_key_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -118,7 +190,10 @@ pub const VG_ED448_SIGN_CACHED_SHA3_FEATURES: verified_garbage_cpu::Features = v
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ed448_sign_cached_sha3(out: *mut [u8; 114], seed: *const [u8; 57], pk: *const [u8; 57], context: *const u8, ctxlen: usize, message: *const u8, len: usize, scratch: *mut [u64; 1024]) {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch_sha3}")),
         r".inst 0xf90003f0",
@@ -128,14 +203,47 @@ pub(crate) unsafe extern "C" fn vg_ed448_sign_cached_sha3(out: *mut [u8; 114], s
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_squeeze_scratch_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_squeeze_scratch_sha3}")),
         r".inst 0xf9000bf0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_ed448_sign_cached_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0xd2800000,0xd10643ff,0x6f00e41f,0x910003e9,0xd28000ca
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd10643ff
+.cfi_def_cfa_offset 400
+.inst 0x6f00e41f,0x910003e9,0xd28000ca
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x910643ff,0xd65f03c0
+.inst 0x3d80013f,0x910643ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_ed448_sign_cached_core = sym super::ed448::vg_ed448_sign_cached_core::vg_ed448_sign_cached_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -166,7 +274,10 @@ cbnz x10, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ed448_sign_cached(out: *mut [u8; 114], seed: *const [u8; 57], pk: *const [u8; 57], context: *const u8, ctxlen: usize, message: *const u8, len: usize, scratch: *mut [u64; 1024]) {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch}")),
         r".inst 0xf90003f0",
@@ -176,14 +287,47 @@ pub(crate) unsafe extern "C" fn vg_ed448_sign_cached(out: *mut [u8; 114], seed: 
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_squeeze_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_squeeze_scratch}")),
         r".inst 0xf9000bf0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_ed448_sign_cached_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0xd2800000,0xd10643ff,0x6f00e41f,0x910003e9,0xd28000ca
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd10643ff
+.cfi_def_cfa_offset 400
+.inst 0x6f00e41f,0x910003e9,0xd28000ca
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x910643ff,0xd65f03c0
+.inst 0x3d80013f,0x910643ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_ed448_sign_cached_core = sym super::ed448::vg_ed448_sign_cached_core::vg_ed448_sign_cached_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -214,7 +358,10 @@ pub const VG_ED448_VERIFY_SHA3_FEATURES: verified_garbage_cpu::Features = verifi
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ed448_verify_sha3(pk: *const [u8; 57], context: *const u8, ctxlen: usize, message: *const u8, len: usize, signature: *const [u8; 114], scratch: *mut [u64; 1024]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch_sha3}")),
         r".inst 0xf90003f0",
@@ -224,14 +371,47 @@ pub(crate) unsafe extern "C" fn vg_ed448_verify_sha3(pk: *const [u8; 57], contex
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_squeeze_scratch_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_squeeze_scratch_sha3}")),
         r".inst 0xf9000bf0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_ed448_verify_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10643ff,0x6f00e41f,0x910003e9,0xd28000ca
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10643ff
+.cfi_def_cfa_offset 400
+.inst 0x6f00e41f,0x910003e9,0xd28000ca
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x910643ff,0xd65f03c0
+.inst 0x3d80013f,0x910643ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_ed448_verify_core = sym super::ed448::vg_ed448_verify_core::vg_ed448_verify_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,
@@ -258,7 +438,10 @@ cbnz x10, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ed448_verify(pk: *const [u8; 57], context: *const u8, ctxlen: usize, message: *const u8, len: usize, signature: *const [u8; 114], scratch: *mut [u64; 1024]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd100c3ff,0xf90013fe",
+        r".cfi_startproc
+.inst 0xd100c3ff
+.cfi_def_cfa_offset 48
+.inst 0xf90013fe",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_absorb_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_absorb_scratch}")),
         r".inst 0xf90003f0",
@@ -268,14 +451,47 @@ pub(crate) unsafe extern "C" fn vg_ed448_verify(pk: *const [u8; 57], context: *c
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_squeeze_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_squeeze_scratch}")),
         r".inst 0xf9000bf0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_ed448_verify_core}
-.inst 0xf94013fe,0x9100c3ff,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf94013fe
+.cfi_restore x30
+.inst 0x9100c3ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs_hi}
-.inst 0x9100013e,0x11000000,0xd10643ff,0x6f00e41f,0x910003e9,0xd28000ca
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10643ff
+.cfi_def_cfa_offset 400
+.inst 0x6f00e41f,0x910003e9,0xd28000ca
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x910643ff,0xd65f03c0
+.inst 0x3d80013f,0x910643ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_ed448_verify_core = sym super::ed448::vg_ed448_verify_core::vg_ed448_verify_core,
         vg_clear_regs_hi = sym super::dsa::vg_clear_regs_hi::vg_clear_regs_hi,

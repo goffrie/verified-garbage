@@ -5,7 +5,9 @@
 // gives.
 
 vg_blake2b_update_scratch:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	str x19, [x4, #56]
 	str x20, [x4, #64]
 	str x21, [x4, #72]
@@ -13,11 +15,17 @@ vg_blake2b_update_scratch:
 	str x23, [x4, #88]
 	str x24, [x4, #96]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 2, 116, 56
 	add x20, x4, #0
+	.cfi_escape 0x10, 20, 3, 132, 192, 0
 	add x21, x2, #0
+	.cfi_escape 0x10, 21, 3, 132, 200, 0
 	add x22, x3, #0
+	.cfi_escape 0x10, 22, 3, 132, 208, 0
 	add x24, x1, #0
+	.cfi_escape 0x10, 24, 3, 132, 224, 0
 	sub x23, x24, #1
+	.cfi_escape 0x10, 23, 3, 132, 216, 0
 	movz x9, #127, lsl #0
 	and x23, x23, x9
 	add x23, x23, #1
@@ -60,7 +68,9 @@ vg_blake2b_update_scratch:
 	movz x2, #1, lsl #0
 	add x3, x24, #0
 	movz x4, #0, lsl #0
+	.cfi_escape 0x10, 19, 2, 132, 56
 	add x5, x20, #0
+	.cfi_offset x30, -16
 	bl {vg_blake2b_compress}
 	movz x23, #0, lsl #0
 210:
@@ -99,11 +109,20 @@ vg_blake2b_update_scratch:
 211:
 22:
 	ldr x19, [x20, #56]
+	.cfi_restore x19
 	ldr x21, [x20, #72]
+	.cfi_restore x21
 	ldr x22, [x20, #80]
+	.cfi_restore x22
 	ldr x23, [x20, #88]
+	.cfi_restore x23
 	ldr x24, [x20, #96]
+	.cfi_restore x24
 	ldr x20, [x20, #64]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

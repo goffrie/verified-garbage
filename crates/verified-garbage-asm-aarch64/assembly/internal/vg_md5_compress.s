@@ -5,6 +5,13 @@
 // gives.
 
 vg_md5_compress:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x3
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
 	cbz x2, 20f
 21:
 	ldr w4, [x0, #0]
@@ -734,4 +741,5 @@ vg_md5_compress:
 	cbnz x2, 21b
 20:
 	ret
+	.cfi_endproc
 	.p2align 6

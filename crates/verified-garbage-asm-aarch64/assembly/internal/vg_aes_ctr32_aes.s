@@ -5,6 +5,15 @@
 // gives.
 
 vg_aes_ctr32_aes:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x5
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr q16, [x0, #0]
 	ldr q17, [x0, #16]
 	ldr q18, [x0, #32]
@@ -369,4 +378,5 @@ vg_aes_ctr32_aes:
 	rev w12, w10
 	str w12, [x2, #12]
 	ret
+	.cfi_endproc
 	.p2align 6

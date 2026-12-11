@@ -5,6 +5,15 @@
 // gives.
 
 vg_aes_cfb128_decrypt_aes_core:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x5
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x12
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add x11, x2, #0
 	add x2, x3, #0
 	add x3, x4, #0
@@ -484,4 +493,5 @@ vg_aes_cfb128_decrypt_aes_core:
 27:
 	str q31, [x11, #0]
 	ret
+	.cfi_endproc
 	.p2align 6

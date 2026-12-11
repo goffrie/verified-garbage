@@ -5,6 +5,7 @@
 // gives.
 
 vg_p521_verify_table58:
+	.cfi_startproc
 	dup v25.2d, x30
 	ldr x1, [x0, #2800]
 	str x1, [x0, #5248]
@@ -50,11 +51,25 @@ vg_p521_verify_table58:
 	mov v30.d[1], x20
 	movz x16, #8, lsl #0
 	mov v26.d[0], x16
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_escape 0x10, 26, 3, 112, 248, 30
+	.cfi_escape 0x10, 27, 3, 112, 128, 31
+	.cfi_escape 0x10, 28, 3, 112, 136, 31
+	.cfi_undefined x30
 	bl {vg_p521_tfwd58}
 	umov x20, v30.d[1]
 	ldr x26, [x0, #3960]
+	.cfi_restore x26
 	ldr x27, [x0, #3968]
+	.cfi_restore x27
 	ldr x28, [x0, #3976]
+	.cfi_restore x28
 	sub x0, x0, #2048
 	sub x0, x0, #2048
 	ldr x8, [x0, #5248]
@@ -297,5 +312,7 @@ vg_p521_verify_table58:
 	sub x19, x19, #1
 	cbnz x19, 23b
 	umov x30, v25.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

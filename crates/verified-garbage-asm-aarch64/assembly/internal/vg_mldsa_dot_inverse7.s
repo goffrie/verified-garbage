@@ -5,6 +5,9 @@
 // gives.
 
 vg_mldsa_dot_inverse7:
+	.cfi_startproc
+	.cfi_same_value x8
+	.cfi_same_value x15
 	add x13, x1, #0
 	add x14, x2, #0
 	adrp x1, {VG_MLDSA_INV_FOLDED}
@@ -638,4 +641,5 @@ vg_mldsa_dot_inverse7:
 	sub x12, x12, #1
 	cbnz x12, 21b
 	ret
+	.cfi_endproc
 	.p2align 6

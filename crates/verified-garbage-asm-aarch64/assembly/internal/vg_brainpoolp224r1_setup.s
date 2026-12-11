@@ -5,6 +5,21 @@
 // gives.
 
 vg_brainpoolp224r1_setup:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add x17, x3, #20
 	ldr x5, [x17, #0]
 	rev x5, x5
@@ -232,4 +247,5 @@ vg_brainpoolp224r1_setup:
 	movn x1, #0, lsl #48
 	str x1, [x0, #1472]
 	ret
+	.cfi_endproc
 	.p2align 6

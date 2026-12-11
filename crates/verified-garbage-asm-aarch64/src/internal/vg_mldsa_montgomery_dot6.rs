@@ -11,7 +11,18 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_montgomery_dot6() {
     core::arch::naked_asm!(
-        r".inst 0x529c0029,0x72a00fe9,0x529bffea,0x72bf8fea,0x4e040d30,0x4e040d51,0xd280080c
+        r".cfi_startproc
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x529c0029,0x72a00fe9,0x529bffea,0x72bf8fea,0x4e040d30,0x4e040d51,0xd280080c
 20:
 .inst 0x3dc00020,0x3dc00041,0x2ea1c002,0x6ea1c003,0x3dc10020,0x3dc10041,0x2ea18002,0x6ea18003
 .inst 0x3dc20020,0x3dc20041,0x2ea18002,0x6ea18003,0x3dc30020,0x3dc30041,0x2ea18002,0x6ea18003
@@ -20,6 +31,7 @@ pub(crate) unsafe extern "C" fn vg_mldsa_montgomery_dot6() {
 .inst 0x91004000,0x91004021,0x91004042,0xd100058c
 cbnz x12, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

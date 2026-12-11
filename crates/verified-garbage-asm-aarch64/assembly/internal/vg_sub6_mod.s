@@ -5,6 +5,15 @@
 // gives.
 
 vg_sub6_mod:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x7, #0, lsl #0
 	ldr x8, [x22, #0]
 	ldr x9, [x22, #8]
@@ -50,4 +59,5 @@ vg_sub6_mod:
 	str x12, [x21, #32]
 	str x13, [x21, #40]
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,22 @@
 // gives.
 
 vg_cast5_key_sboxes:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	adrp x9, {VG_CAST5_PLANES}
 	add x9, x9, {VG_CAST5_PLANES}
 	eor v24.16b, v16.16b, v2.16b
@@ -388,4 +404,5 @@ vg_cast5_key_sboxes:
 	mov v7.s[3], v23.s[1]
 	mov v6.s[3], v0.s[0]
 	ret
+	.cfi_endproc
 	.p2align 6

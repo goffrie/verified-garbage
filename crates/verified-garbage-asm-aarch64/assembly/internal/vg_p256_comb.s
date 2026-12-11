@@ -5,9 +5,12 @@
 // gives.
 
 vg_p256_comb:
+	.cfi_startproc
+	.cfi_same_value x0
 	movz x7, #0, lsl #0
 	str x7, [x0, #1760]
 	movz x19, #0, lsl #0
+	.cfi_undefined x19
 	movz x16, #7, lsl #0
 	mul x16, x19, x16
 	add x16, x0, x16
@@ -1631,6 +1634,7 @@ vg_p256_comb:
 	and x2, x2, x3
 	eor x1, x1, x2
 	str x1, [x0, #760]
+	.cfi_undefined x21
 20:
 	add x19, x19, #1
 	movz x16, #7, lsl #0
@@ -6320,4 +6324,5 @@ vg_p256_comb:
 	str x8, [x0, #592]
 	str x9, [x0, #600]
 	ret
+	.cfi_endproc
 	.p2align 6

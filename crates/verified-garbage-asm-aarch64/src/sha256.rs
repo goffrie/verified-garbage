@@ -16,9 +16,26 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha224_init(state: *mut [u8; 96]) {
     core::arch::naked_asm!(
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15",
         concat!("adrp x9, ", vg_sym_page!("{VG_SHA224_H0}")),
         concat!("add x9, x9, ", vg_sym_pageoff!("{VG_SHA224_H0}")),
         r".inst 0x3dc00120,0x3dc00521,0x3d800000,0x3d800401,0xd2800009,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_SHA224_H0 = sym super::consts::VG_SHA224_H0,
     )
@@ -37,9 +54,26 @@ pub(crate) unsafe extern "C" fn vg_sha224_init(state: *mut [u8; 96]) {
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha256_init(state: *mut [u8; 96]) {
     core::arch::naked_asm!(
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15",
         concat!("adrp x9, ", vg_sym_page!("{VG_SHA256_H0}")),
         concat!("add x9, x9, ", vg_sym_pageoff!("{VG_SHA256_H0}")),
         r".inst 0x3dc00120,0x3dc00521,0x3d800000,0x3d800401,0xd2800009,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_SHA256_H0 = sym super::consts::VG_SHA256_H0,
     )
@@ -65,9 +99,32 @@ pub const VG_SHA224_FINALIZE_SHA2_FEATURES: verified_garbage_cpu::Features = ver
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha224_finalize_sha2(state: *mut [u8; 96], count: u64, out: *mut [u8; 28]) {
     core::arch::naked_asm!(
-        r".inst 0xd10283ff,0x910003e3,0xf81f0ffe,0xf9003873,0xf9003c74,0xf9004075,0xf9004476,0xf9004877
-.inst 0xf9004c78,0x91000013,0x91000074,0x91000055,0x91000036,0xd28007e9,0x8a0902d7,0xd2801009
-.inst 0x8b17026c,0x39008189,0x910006f7,0x91001ef8,0xd346ff18
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd10283ff
+.cfi_def_cfa_offset 160
+.inst 0x910003e3,0xf81f0ffe
+.cfi_def_cfa_offset 176
+.inst 0xf9003873,0xf9003c74,0xf9004075,0xf9004476,0xf9004877,0xf9004c78,0x91000013
+.cfi_offset x19, -48
+.inst 0x91000074
+.cfi_offset x20, -40
+.inst 0x91000055
+.cfi_offset x21, -32
+.inst 0x91000036
+.cfi_offset x22, -24
+.inst 0xd28007e9,0x8a0902d7
+.cfi_offset x23, -16
+.inst 0xd2801009,0x8b17026c,0x39008189,0x910006f7,0x91001ef8
+.cfi_offset x24, -8
+.inst 0xd346ff18
+.cfi_offset x30, -176
 20:
 .inst 0xd280080b
 cbz x24, 21f
@@ -97,15 +154,34 @@ bl {vg_sha256_compress_sha2}
 cbz x24, 20b
 .inst 0xb9400269,0x5ac00929,0xb90002a9,0xb9400669,0x5ac00929,0xb90006a9,0xb9400a69,0x5ac00929
 .inst 0xb9000aa9,0xb9400e69,0x5ac00929,0xb9000ea9,0xb9401269,0x5ac00929,0xb90012a9,0xb9401669
-.inst 0x5ac00929,0xb90016a9,0xb9401a69,0x5ac00929,0xb9001aa9,0xf9403a93,0xf9404295,0xf9404696
-.inst 0xf9404a97,0xf9404e98,0xf9403e94,0xf84107fe,0x910283ff,0xd2800001,0xd2800002,0xd2800003
-.inst 0xd2800004,0xd2800009,0xd280000b,0xd280000c,0xd280000d,0xd2800010,0xd2800011,0x6f00e400
-.inst 0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410
-.inst 0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418
-.inst 0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f
-.inst 0xd2800000,0xd102c3ff,0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f
-.inst 0x3d80113f,0x3d80153f,0x3d80193f,0x3d801d3f,0x3d80213f,0x3d80253f,0x3d80293f,0x9102c3ff
+.inst 0x5ac00929,0xb90016a9,0xb9401a69,0x5ac00929,0xb9001aa9,0xf9403a93
+.cfi_restore x19
+.inst 0xf9404295
+.cfi_restore x21
+.inst 0xf9404696
+.cfi_restore x22
+.inst 0xf9404a97
+.cfi_restore x23
+.inst 0xf9404e98
+.cfi_restore x24
+.inst 0xf9403e94
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 160
+.cfi_restore x30
+.inst 0x910283ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800009,0xd280000b,0xd280000c,0xd280000d
+.inst 0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405
+.inst 0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415
+.inst 0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d
+.inst 0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd102c3ff
+.cfi_def_cfa_offset 176
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f
+.inst 0x3d80193f,0x3d801d3f,0x3d80213f,0x3d80253f,0x3d80293f,0x9102c3ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_compress_sha2 = sym super::sha256::vg_sha256_compress_sha2::vg_sha256_compress_sha2,
     )
@@ -130,13 +206,27 @@ pub const VG_SHA224_DIGEST_SHA2_FEATURES: verified_garbage_cpu::Features = verif
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha224_digest_sha2(data: *const u8, len: usize, out: *mut [u8; 28]) {
     core::arch::naked_asm!(
-        r".inst 0xd10443ff,0x910343ea,0xa9005553,0xa9016556,0xa9026d5a,0xa903795c,0x91000039,0x9100005a
-.inst 0x9100001b,0x910003e0",
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x8
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd10443ff
+.cfi_def_cfa_offset 272
+.inst 0x910343ea,0xa9005553,0xa9016556,0xa9026d5a,0xa903795c,0x91000039
+.cfi_offset x25, -40
+.inst 0x9100005a
+.cfi_offset x26, -32
+.inst 0x9100001b
+.cfi_offset x27, -24
+.inst 0x910003e0",
         concat!("adrp x9, ", vg_sym_page!("{VG_SHA224_H0}")),
         concat!("add x9, x9, ", vg_sym_pageoff!("{VG_SHA224_H0}")),
         r".inst 0x3dc00120,0x3dc00521,0x3d800000,0x3d800401,0xd346ff3c
+.cfi_offset x28, -16
 cbz x28, 20f
 .inst 0x910003e0,0x91000361,0x91000382,0x910183e3
+.cfi_offset x30, -8
 bl {vg_sha256_compress_sha2}
 .inst 0xd37ae789,0x8b09037b
 20:
@@ -171,22 +261,45 @@ cbz x9, 28f
 bl {vg_sha256_compress_sha2}
 .inst 0xd2800009,0x910083ec,0xa9002589,0xa9012589,0xa9022589,0xa9032589
 28:
-.inst 0x910003f3,0x91000336,0x8b1602c9,0x8b090129,0x8b090129,0xdac00d29,0xf9002e69,0x910143ec
-.inst 0xf9400189,0xf940058a,0xa9002989,0x910003e0,0x910083e1,0xd2800022,0x910183e3
+.inst 0x910003f3
+.cfi_offset x19, -64
+.inst 0x91000336
+.cfi_offset x22, -48
+.inst 0x8b1602c9,0x8b090129,0x8b090129,0xdac00d29,0xf9002e69,0x910143ec,0xf9400189,0xf940058a
+.inst 0xa9002989,0x910003e0,0x910083e1,0xd2800022,0x910183e3
 bl {vg_sha256_compress_sha2}
-.inst 0x910003f3,0x91000355,0xb9400269,0x5ac00929,0xb90002a9,0xb9400669,0x5ac00929,0xb90006a9
-.inst 0xb9400a69,0x5ac00929,0xb9000aa9,0xb9400e69,0x5ac00929,0xb9000ea9,0xb9401269,0x5ac00929
-.inst 0xb90012a9,0xb9401669,0x5ac00929,0xb90016a9,0xb9401a69,0x5ac00929,0xb9001aa9,0x910343f0
-.inst 0xa9405613,0xa9416616,0xa9426e1a,0xa9437a1c,0x910443ff,0xd2800001,0xd2800002,0xd2800003
-.inst 0xd2800004,0xd2800006,0xd2800007,0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d
-.inst 0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405
-.inst 0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415
-.inst 0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d
-.inst 0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd10443ff,0x6f00e41f,0x910003e9,0xd280008a
+.inst 0x910003f3,0x91000355
+.cfi_offset x21, -56
+.inst 0xb9400269,0x5ac00929,0xb90002a9,0xb9400669,0x5ac00929,0xb90006a9,0xb9400a69,0x5ac00929
+.inst 0xb9000aa9,0xb9400e69,0x5ac00929,0xb9000ea9,0xb9401269,0x5ac00929,0xb90012a9,0xb9401669
+.inst 0x5ac00929,0xb90016a9,0xb9401a69,0x5ac00929,0xb9001aa9,0x910343f0,0xa9405613
+.cfi_restore x19
+.cfi_restore x21
+.inst 0xa9416616
+.cfi_restore x22
+.cfi_restore x25
+.inst 0xa9426e1a
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xa9437a1c
+.cfi_restore x28
+.cfi_restore x30
+.inst 0x910443ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800006,0xd2800007,0xd2800009,0xd280000a
+.inst 0xd280000b,0xd280000c,0xd280000d,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402
+.inst 0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412
+.inst 0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a
+.inst 0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd10443ff
+.cfi_def_cfa_offset 272
+.inst 0x6f00e41f,0x910003e9,0xd280008a
 29:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 29b
-.inst 0x3d80013f,0x910443ff,0xd65f03c0
+.inst 0x3d80013f,0x910443ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_compress_sha2 = sym super::sha256::vg_sha256_compress_sha2::vg_sha256_compress_sha2,
         VG_SHA224_H0 = sym super::consts::VG_SHA224_H0,
@@ -209,9 +322,25 @@ cbnz x10, 29b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha224_finalize(state: *mut [u8; 96], count: u64, out: *mut [u8; 28]) {
     core::arch::naked_asm!(
-        r".inst 0xd10283ff,0x910003e3,0xf81f0ffe,0xf9003873,0xf9003c74,0xf9004075,0xf9004476,0xf9004877
-.inst 0xf9004c78,0x91000013,0x91000074,0x91000055,0x91000036,0xd28007e9,0x8a0902d7,0xd2801009
-.inst 0x8b17026c,0x39008189,0x910006f7,0x91001ef8,0xd346ff18
+        r".cfi_startproc
+.inst 0xd10283ff
+.cfi_def_cfa_offset 160
+.inst 0x910003e3,0xf81f0ffe
+.cfi_def_cfa_offset 176
+.inst 0xf9003873,0xf9003c74,0xf9004075,0xf9004476,0xf9004877,0xf9004c78,0x91000013
+.cfi_offset x19, -48
+.inst 0x91000074
+.cfi_offset x20, -40
+.inst 0x91000055
+.cfi_offset x21, -32
+.inst 0x91000036
+.cfi_offset x22, -24
+.inst 0xd28007e9,0x8a0902d7
+.cfi_offset x23, -16
+.inst 0xd2801009,0x8b17026c,0x39008189,0x910006f7,0x91001ef8
+.cfi_offset x24, -8
+.inst 0xd346ff18
+.cfi_offset x30, -176
 20:
 .inst 0xd280080b
 cbz x24, 21f
@@ -236,18 +365,46 @@ b 28f
 .inst 0x8b1602c9,0x8b090129,0x8b090129,0xdac00d29,0xf9002e69
 28:
 .inst 0x91008261,0x91000260,0xd2800022,0x91000283
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
 bl {vg_sha256_compress}
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0xd2800017,0xd1000718
 cbz x24, 20b
 .inst 0xb9400269,0x5ac00929,0xb90002a9,0xb9400669,0x5ac00929,0xb90006a9,0xb9400a69,0x5ac00929
 .inst 0xb9000aa9,0xb9400e69,0x5ac00929,0xb9000ea9,0xb9401269,0x5ac00929,0xb90012a9,0xb9401669
-.inst 0x5ac00929,0xb90016a9,0xb9401a69,0x5ac00929,0xb9001aa9,0xf9403a93,0xf9404295,0xf9404696
-.inst 0xf9404a97,0xf9404e98,0xf9403e94,0xf84107fe,0x910283ff,0xd2800001,0xd2800002,0xd2800003
-.inst 0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a,0xd280000b
-.inst 0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011,0x6f00e410,0x6f00e411
-.inst 0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0xea01003f,0xd2800000,0xd102c3ff
+.inst 0x5ac00929,0xb90016a9,0xb9401a69,0x5ac00929,0xb9001aa9,0xf9403a93
+.cfi_restore x19
+.inst 0xf9404295
+.cfi_restore x21
+.inst 0xf9404696
+.cfi_restore x22
+.inst 0xf9404a97
+.cfi_restore x23
+.inst 0xf9404e98
+.cfi_restore x24
+.inst 0xf9403e94
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 160
+.cfi_restore x30
+.inst 0x910283ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0xea01003f,0xd2800000,0xd102c3ff
+.cfi_def_cfa_offset 176
 .inst 0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f
-.inst 0x3d80193f,0x3d801d3f,0x3d80213f,0x3d80253f,0x3d80293f,0x9102c3ff,0xd65f03c0
+.inst 0x3d80193f,0x3d801d3f,0x3d80213f,0x3d80253f,0x3d80293f,0x9102c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_compress = sym super::sha256::vg_sha256_compress::vg_sha256_compress,
     )
@@ -268,14 +425,36 @@ cbz x24, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha224_digest(data: *const u8, len: usize, out: *mut [u8; 28]) {
     core::arch::naked_asm!(
-        r".inst 0xd10443ff,0x910343ea,0xa9005553,0xa9016556,0xa9026d5a,0xa903795c,0x91000039,0x9100005a
-.inst 0x9100001b,0x910003e0",
+        r".cfi_startproc
+.inst 0xd10443ff
+.cfi_def_cfa_offset 272
+.inst 0x910343ea,0xa9005553,0xa9016556,0xa9026d5a,0xa903795c,0x91000039
+.cfi_offset x25, -40
+.inst 0x9100005a
+.cfi_offset x26, -32
+.inst 0x9100001b
+.cfi_offset x27, -24
+.inst 0x910003e0",
         concat!("adrp x9, ", vg_sym_page!("{VG_SHA224_H0}")),
         concat!("add x9, x9, ", vg_sym_pageoff!("{VG_SHA224_H0}")),
         r".inst 0x3dc00120,0x3dc00521,0x3d800000,0x3d800401,0xd346ff3c
+.cfi_offset x28, -16
 cbz x28, 20f
 .inst 0x910003e0,0x91000361,0x91000382,0x910183e3
+.cfi_offset x19, -64
+.cfi_undefined x20
+.cfi_offset x21, -56
+.cfi_offset x22, -48
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_offset x30, -8
 bl {vg_sha256_compress}
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
 .inst 0xd37ae789,0x8b09037b
 20:
 .inst 0xd2800009,0x910083ec,0xa9002589,0xa9012589,0xa9022589,0xa9032589,0xd28007e9,0x8a09033c
@@ -306,24 +485,67 @@ b 24f
 .inst 0x91002389,0xd346fd29
 cbz x9, 28f
 .inst 0x910003e0,0x910083e1,0xd2800022,0x910183e3
+.cfi_offset x19, -64
+.cfi_undefined x20
+.cfi_offset x21, -56
+.cfi_offset x22, -48
+.cfi_undefined x23
+.cfi_undefined x24
 bl {vg_sha256_compress}
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
 .inst 0xd2800009,0x910083ec,0xa9002589,0xa9012589,0xa9022589,0xa9032589
 28:
-.inst 0x910003f3,0x91000336,0x8b1602c9,0x8b090129,0x8b090129,0xdac00d29,0xf9002e69,0x910143ec
-.inst 0xf9400189,0xf940058a,0xa9002989,0x910003e0,0x910083e1,0xd2800022,0x910183e3
+.inst 0x910003f3
+.cfi_offset x19, -64
+.inst 0x91000336
+.cfi_offset x22, -48
+.inst 0x8b1602c9,0x8b090129,0x8b090129,0xdac00d29,0xf9002e69,0x910143ec,0xf9400189,0xf940058a
+.inst 0xa9002989,0x910003e0,0x910083e1,0xd2800022,0x910183e3
+.cfi_undefined x20
+.cfi_offset x21, -56
+.cfi_undefined x23
+.cfi_undefined x24
 bl {vg_sha256_compress}
-.inst 0x910003f3,0x91000355,0xb9400269,0x5ac00929,0xb90002a9,0xb9400669,0x5ac00929,0xb90006a9
-.inst 0xb9400a69,0x5ac00929,0xb9000aa9,0xb9400e69,0x5ac00929,0xb9000ea9,0xb9401269,0x5ac00929
-.inst 0xb90012a9,0xb9401669,0x5ac00929,0xb90016a9,0xb9401a69,0x5ac00929,0xb9001aa9,0x910343f0
-.inst 0xa9405613,0xa9416616,0xa9426e1a,0xa9437a1c,0x910443ff,0xd2800001,0xd2800002,0xd2800003
-.inst 0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a,0xd280000b
-.inst 0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401
-.inst 0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414
-.inst 0x6f00e415,0x6f00e416,0xea01003f,0xd2800000,0xd10443ff,0x6f00e41f,0x910003e9,0xd280008a
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x23
+.cfi_restore x24
+.inst 0x910003f3,0x91000355
+.cfi_offset x21, -56
+.inst 0xb9400269,0x5ac00929,0xb90002a9,0xb9400669,0x5ac00929,0xb90006a9,0xb9400a69,0x5ac00929
+.inst 0xb9000aa9,0xb9400e69,0x5ac00929,0xb9000ea9,0xb9401269,0x5ac00929,0xb90012a9,0xb9401669
+.inst 0x5ac00929,0xb90016a9,0xb9401a69,0x5ac00929,0xb9001aa9,0x910343f0,0xa9405613
+.cfi_restore x19
+.cfi_restore x21
+.inst 0xa9416616
+.cfi_restore x22
+.cfi_restore x25
+.inst 0xa9426e1a
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xa9437a1c
+.cfi_restore x28
+.cfi_restore x30
+.inst 0x910443ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e410,0x6f00e411
+.inst 0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0xea01003f,0xd2800000,0xd10443ff
+.cfi_def_cfa_offset 272
+.inst 0x6f00e41f,0x910003e9,0xd280008a
 29:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 29b
-.inst 0x3d80013f,0x910443ff,0xd65f03c0
+.inst 0x3d80013f,0x910443ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_compress = sym super::sha256::vg_sha256_compress::vg_sha256_compress,
         VG_SHA224_H0 = sym super::consts::VG_SHA224_H0,
@@ -349,9 +571,29 @@ pub const VG_SHA256_UPDATE_SHA2_FEATURES: verified_garbage_cpu::Features = verif
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha256_update_sha2(state: *mut [u8; 96], count: u64, data: *const u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10283ff,0x910003e4,0xf81f0ffe,0xf9003893,0xf9003c94,0xf9004095,0xf9004496,0xf9004897
-.inst 0xf9004c98,0x91000013,0x91000094,0x91000055,0x91000076,0xd28007e9,0x8a090037
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd10283ff
+.cfi_def_cfa_offset 160
+.inst 0x910003e4,0xf81f0ffe
+.cfi_def_cfa_offset 176
+.inst 0xf9003893,0xf9003c94,0xf9004095,0xf9004496,0xf9004897,0xf9004c98,0x91000013
+.cfi_offset x19, -48
+.inst 0x91000094
+.cfi_offset x20, -40
+.inst 0x91000055
+.cfi_offset x21, -32
+.inst 0x91000076
+.cfi_offset x22, -24
+.inst 0xd28007e9,0x8a090037
+.cfi_offset x23, -16
 cbz x22, 20f
+.cfi_offset x30, -176
 21:
 .inst 0xd280000a
 cbz x23, 22f
@@ -426,14 +668,32 @@ bl {vg_sha256_compress_sha2}
 226:
 cbnz x22, 21b
 20:
-.inst 0xf9403a93,0xf9404295,0xf9404696,0xf9404a97,0xf9404e98,0xf9403e94,0xf84107fe,0x910283ff
+.inst 0xf9403a93
+.cfi_restore x19
+.inst 0xf9404295
+.cfi_restore x21
+.inst 0xf9404696
+.cfi_restore x22
+.inst 0xf9404a97
+.cfi_restore x23
+.inst 0xf9404e98,0xf9403e94
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 160
+.cfi_restore x30
+.inst 0x910283ff
+.cfi_def_cfa_offset 0
 .inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800009,0xd280000a,0xd280000b,0xd280000c
 .inst 0xd280000d,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404
 .inst 0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414
 .inst 0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c
-.inst 0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd102c3ff,0x6f00e41f,0x910003e9
-.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f,0x3d80193f,0x3d801d3f
-.inst 0x3d80213f,0x3d80253f,0x3d80293f,0x9102c3ff,0xd65f03c0
+.inst 0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd102c3ff
+.cfi_def_cfa_offset 176
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f
+.inst 0x3d80193f,0x3d801d3f,0x3d80213f,0x3d80253f,0x3d80293f,0x9102c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_compress_sha2 = sym super::sha256::vg_sha256_compress_sha2::vg_sha256_compress_sha2,
     )
@@ -459,9 +719,32 @@ pub const VG_SHA256_FINALIZE_SHA2_FEATURES: verified_garbage_cpu::Features = ver
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha256_finalize_sha2(state: *mut [u8; 96], count: u64, out: *mut [u8; 32]) {
     core::arch::naked_asm!(
-        r".inst 0xd10283ff,0x910003e3,0xf81f0ffe,0xf9003873,0xf9003c74,0xf9004075,0xf9004476,0xf9004877
-.inst 0xf9004c78,0x91000013,0x91000074,0x91000055,0x91000036,0xd28007e9,0x8a0902d7,0xd2801009
-.inst 0x8b17026c,0x39008189,0x910006f7,0x91001ef8,0xd346ff18
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd10283ff
+.cfi_def_cfa_offset 160
+.inst 0x910003e3,0xf81f0ffe
+.cfi_def_cfa_offset 176
+.inst 0xf9003873,0xf9003c74,0xf9004075,0xf9004476,0xf9004877,0xf9004c78,0x91000013
+.cfi_offset x19, -48
+.inst 0x91000074
+.cfi_offset x20, -40
+.inst 0x91000055
+.cfi_offset x21, -32
+.inst 0x91000036
+.cfi_offset x22, -24
+.inst 0xd28007e9,0x8a0902d7
+.cfi_offset x23, -16
+.inst 0xd2801009,0x8b17026c,0x39008189,0x910006f7,0x91001ef8
+.cfi_offset x24, -8
+.inst 0xd346ff18
+.cfi_offset x30, -176
 20:
 .inst 0xd280080b
 cbz x24, 21f
@@ -489,15 +772,34 @@ b 28f
 bl {vg_sha256_compress_sha2}
 .inst 0xd2800017,0xd1000718
 cbz x24, 20b
-.inst 0x3dc00260,0x3dc00661,0x6e200800,0x6e200821,0x3d8002a0,0x3d8006a1,0xf9403a93,0xf9404295
-.inst 0xf9404696,0xf9404a97,0xf9404e98,0xf9403e94,0xf84107fe,0x910283ff,0xd2800001,0xd2800002
-.inst 0xd2800003,0xd2800004,0xd2800009,0xd280000b,0xd280000c,0xd280000d,0xd2800010,0xd2800011
-.inst 0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407
-.inst 0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417
-.inst 0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f
-.inst 0xea01003f,0xd2800000,0xd102c3ff,0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f
-.inst 0x3d800d3f,0x3d80113f,0x3d80153f,0x3d80193f,0x3d801d3f,0x3d80213f,0x3d80253f,0x3d80293f
-.inst 0x9102c3ff,0xd65f03c0
+.inst 0x3dc00260,0x3dc00661,0x6e200800,0x6e200821,0x3d8002a0,0x3d8006a1,0xf9403a93
+.cfi_restore x19
+.inst 0xf9404295
+.cfi_restore x21
+.inst 0xf9404696
+.cfi_restore x22
+.inst 0xf9404a97
+.cfi_restore x23
+.inst 0xf9404e98
+.cfi_restore x24
+.inst 0xf9403e94
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 160
+.cfi_restore x30
+.inst 0x910283ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800009,0xd280000b,0xd280000c,0xd280000d
+.inst 0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405
+.inst 0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415
+.inst 0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d
+.inst 0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd102c3ff
+.cfi_def_cfa_offset 176
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f
+.inst 0x3d80193f,0x3d801d3f,0x3d80213f,0x3d80253f,0x3d80293f,0x9102c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_compress_sha2 = sym super::sha256::vg_sha256_compress_sha2::vg_sha256_compress_sha2,
     )
@@ -522,13 +824,27 @@ pub const VG_SHA256_DIGEST_SHA2_FEATURES: verified_garbage_cpu::Features = verif
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha256_digest_sha2(data: *const u8, len: usize, out: *mut [u8; 32]) {
     core::arch::naked_asm!(
-        r".inst 0xd10443ff,0x910343ea,0xa9005553,0xa9016556,0xa9026d5a,0xa903795c,0x91000039,0x9100005a
-.inst 0x9100001b,0x910003e0",
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x8
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd10443ff
+.cfi_def_cfa_offset 272
+.inst 0x910343ea,0xa9005553,0xa9016556,0xa9026d5a,0xa903795c,0x91000039
+.cfi_offset x25, -40
+.inst 0x9100005a
+.cfi_offset x26, -32
+.inst 0x9100001b
+.cfi_offset x27, -24
+.inst 0x910003e0",
         concat!("adrp x9, ", vg_sym_page!("{VG_SHA256_H0}")),
         concat!("add x9, x9, ", vg_sym_pageoff!("{VG_SHA256_H0}")),
         r".inst 0x3dc00120,0x3dc00521,0x3d800000,0x3d800401,0xd346ff3c
+.cfi_offset x28, -16
 cbz x28, 20f
 .inst 0x910003e0,0x91000361,0x91000382,0x910183e3
+.cfi_offset x30, -8
 bl {vg_sha256_compress_sha2}
 .inst 0xd37ae789,0x8b09037b
 20:
@@ -563,21 +879,43 @@ cbz x9, 28f
 bl {vg_sha256_compress_sha2}
 .inst 0xd2800009,0x910083ec,0xa9002589,0xa9012589,0xa9022589,0xa9032589
 28:
-.inst 0x910003f3,0x91000336,0x8b1602c9,0x8b090129,0x8b090129,0xdac00d29,0xf9002e69,0x910143ec
-.inst 0xf9400189,0xf940058a,0xa9002989,0x910003e0,0x910083e1,0xd2800022,0x910183e3
+.inst 0x910003f3
+.cfi_offset x19, -64
+.inst 0x91000336
+.cfi_offset x22, -48
+.inst 0x8b1602c9,0x8b090129,0x8b090129,0xdac00d29,0xf9002e69,0x910143ec,0xf9400189,0xf940058a
+.inst 0xa9002989,0x910003e0,0x910083e1,0xd2800022,0x910183e3
 bl {vg_sha256_compress_sha2}
-.inst 0x910003f3,0x91000355,0x3dc00260,0x3dc00661,0x6e200800,0x6e200821,0x3d8002a0,0x3d8006a1
-.inst 0x910343f0,0xa9405613,0xa9416616,0xa9426e1a,0xa9437a1c,0x910443ff,0xd2800001,0xd2800002
-.inst 0xd2800003,0xd2800004,0xd2800006,0xd2800007,0xd2800009,0xd280000a,0xd280000b,0xd280000c
-.inst 0xd280000d,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404
-.inst 0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414
-.inst 0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c
-.inst 0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd10443ff,0x6f00e41f,0x910003e9
-.inst 0xd280008a
+.inst 0x910003f3,0x91000355
+.cfi_offset x21, -56
+.inst 0x3dc00260,0x3dc00661,0x6e200800,0x6e200821,0x3d8002a0,0x3d8006a1,0x910343f0,0xa9405613
+.cfi_restore x19
+.cfi_restore x21
+.inst 0xa9416616
+.cfi_restore x22
+.cfi_restore x25
+.inst 0xa9426e1a
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xa9437a1c
+.cfi_restore x28
+.cfi_restore x30
+.inst 0x910443ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800006,0xd2800007,0xd2800009,0xd280000a
+.inst 0xd280000b,0xd280000c,0xd280000d,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402
+.inst 0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412
+.inst 0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a
+.inst 0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd10443ff
+.cfi_def_cfa_offset 272
+.inst 0x6f00e41f,0x910003e9,0xd280008a
 29:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 29b
-.inst 0x3d80013f,0x910443ff,0xd65f03c0
+.inst 0x3d80013f,0x910443ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_compress_sha2 = sym super::sha256::vg_sha256_compress_sha2::vg_sha256_compress_sha2,
         VG_SHA256_H0 = sym super::consts::VG_SHA256_H0,
@@ -599,9 +937,23 @@ cbnz x10, 29b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha256_update(state: *mut [u8; 96], count: u64, data: *const u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10283ff,0x910003e4,0xf81f0ffe,0xf9003893,0xf9003c94,0xf9004095,0xf9004496,0xf9004897
-.inst 0xf9004c98,0x91000013,0x91000094,0x91000055,0x91000076,0xd28007e9,0x8a090037
+        r".cfi_startproc
+.inst 0xd10283ff
+.cfi_def_cfa_offset 160
+.inst 0x910003e4,0xf81f0ffe
+.cfi_def_cfa_offset 176
+.inst 0xf9003893,0xf9003c94,0xf9004095,0xf9004496,0xf9004897,0xf9004c98,0x91000013
+.cfi_offset x19, -48
+.inst 0x91000094
+.cfi_offset x20, -40
+.inst 0x91000055
+.cfi_offset x21, -32
+.inst 0x91000076
+.cfi_offset x22, -24
+.inst 0xd28007e9,0x8a090037
+.cfi_offset x23, -16
 cbz x22, 20f
+.cfi_offset x30, -176
 21:
 .inst 0xd280000a
 cbz x23, 22f
@@ -672,17 +1024,45 @@ b 225f
 23:
 cbz x10, 226f
 .inst 0x91000260,0x91000142,0x91000283
+.cfi_offset x24, -8
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
 bl {vg_sha256_compress}
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 226:
 cbnz x22, 21b
 20:
-.inst 0xf9403a93,0xf9404295,0xf9404696,0xf9404a97,0xf9404e98,0xf9403e94,0xf84107fe,0x910283ff
+.inst 0xf9403a93
+.cfi_restore x19
+.inst 0xf9404295
+.cfi_restore x21
+.inst 0xf9404696
+.cfi_restore x22
+.inst 0xf9404a97
+.cfi_restore x23
+.inst 0xf9404e98,0xf9403e94
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 160
+.cfi_restore x30
+.inst 0x910283ff
+.cfi_def_cfa_offset 0
 .inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
 .inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
 .inst 0xd2800011,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
-.inst 0xea01003f,0xd2800000,0xd102c3ff,0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f
-.inst 0x3d800d3f,0x3d80113f,0x3d80153f,0x3d80193f,0x3d801d3f,0x3d80213f,0x3d80253f,0x3d80293f
-.inst 0x9102c3ff,0xd65f03c0
+.inst 0xea01003f,0xd2800000,0xd102c3ff
+.cfi_def_cfa_offset 176
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f
+.inst 0x3d80193f,0x3d801d3f,0x3d80213f,0x3d80253f,0x3d80293f,0x9102c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_compress = sym super::sha256::vg_sha256_compress::vg_sha256_compress,
     )
@@ -704,9 +1084,25 @@ cbnz x22, 21b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha256_finalize(state: *mut [u8; 96], count: u64, out: *mut [u8; 32]) {
     core::arch::naked_asm!(
-        r".inst 0xd10283ff,0x910003e3,0xf81f0ffe,0xf9003873,0xf9003c74,0xf9004075,0xf9004476,0xf9004877
-.inst 0xf9004c78,0x91000013,0x91000074,0x91000055,0x91000036,0xd28007e9,0x8a0902d7,0xd2801009
-.inst 0x8b17026c,0x39008189,0x910006f7,0x91001ef8,0xd346ff18
+        r".cfi_startproc
+.inst 0xd10283ff
+.cfi_def_cfa_offset 160
+.inst 0x910003e3,0xf81f0ffe
+.cfi_def_cfa_offset 176
+.inst 0xf9003873,0xf9003c74,0xf9004075,0xf9004476,0xf9004877,0xf9004c78,0x91000013
+.cfi_offset x19, -48
+.inst 0x91000074
+.cfi_offset x20, -40
+.inst 0x91000055
+.cfi_offset x21, -32
+.inst 0x91000036
+.cfi_offset x22, -24
+.inst 0xd28007e9,0x8a0902d7
+.cfi_offset x23, -16
+.inst 0xd2801009,0x8b17026c,0x39008189,0x910006f7,0x91001ef8
+.cfi_offset x24, -8
+.inst 0xd346ff18
+.cfi_offset x30, -176
 20:
 .inst 0xd280080b
 cbz x24, 21f
@@ -731,17 +1127,44 @@ b 28f
 .inst 0x8b1602c9,0x8b090129,0x8b090129,0xdac00d29,0xf9002e69
 28:
 .inst 0x91008261,0x91000260,0xd2800022,0x91000283
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
 bl {vg_sha256_compress}
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0xd2800017,0xd1000718
 cbz x24, 20b
-.inst 0x3dc00260,0x3dc00661,0x6e200800,0x6e200821,0x3d8002a0,0x3d8006a1,0xf9403a93,0xf9404295
-.inst 0xf9404696,0xf9404a97,0xf9404e98,0xf9403e94,0xf84107fe,0x910283ff,0xd2800001,0xd2800002
-.inst 0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a
-.inst 0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011,0x6f00e400
-.inst 0x6f00e401,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
-.inst 0xea01003f,0xd2800000,0xd102c3ff,0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f
-.inst 0x3d800d3f,0x3d80113f,0x3d80153f,0x3d80193f,0x3d801d3f,0x3d80213f,0x3d80253f,0x3d80293f
-.inst 0x9102c3ff,0xd65f03c0
+.inst 0x3dc00260,0x3dc00661,0x6e200800,0x6e200821,0x3d8002a0,0x3d8006a1,0xf9403a93
+.cfi_restore x19
+.inst 0xf9404295
+.cfi_restore x21
+.inst 0xf9404696
+.cfi_restore x22
+.inst 0xf9404a97
+.cfi_restore x23
+.inst 0xf9404e98
+.cfi_restore x24
+.inst 0xf9403e94
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 160
+.cfi_restore x30
+.inst 0x910283ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414
+.inst 0x6f00e415,0x6f00e416,0xea01003f,0xd2800000,0xd102c3ff
+.cfi_def_cfa_offset 176
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f
+.inst 0x3d80193f,0x3d801d3f,0x3d80213f,0x3d80253f,0x3d80293f,0x9102c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_compress = sym super::sha256::vg_sha256_compress::vg_sha256_compress,
     )
@@ -762,14 +1185,36 @@ cbz x24, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha256_digest(data: *const u8, len: usize, out: *mut [u8; 32]) {
     core::arch::naked_asm!(
-        r".inst 0xd10443ff,0x910343ea,0xa9005553,0xa9016556,0xa9026d5a,0xa903795c,0x91000039,0x9100005a
-.inst 0x9100001b,0x910003e0",
+        r".cfi_startproc
+.inst 0xd10443ff
+.cfi_def_cfa_offset 272
+.inst 0x910343ea,0xa9005553,0xa9016556,0xa9026d5a,0xa903795c,0x91000039
+.cfi_offset x25, -40
+.inst 0x9100005a
+.cfi_offset x26, -32
+.inst 0x9100001b
+.cfi_offset x27, -24
+.inst 0x910003e0",
         concat!("adrp x9, ", vg_sym_page!("{VG_SHA256_H0}")),
         concat!("add x9, x9, ", vg_sym_pageoff!("{VG_SHA256_H0}")),
         r".inst 0x3dc00120,0x3dc00521,0x3d800000,0x3d800401,0xd346ff3c
+.cfi_offset x28, -16
 cbz x28, 20f
 .inst 0x910003e0,0x91000361,0x91000382,0x910183e3
+.cfi_offset x19, -64
+.cfi_undefined x20
+.cfi_offset x21, -56
+.cfi_offset x22, -48
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_offset x30, -8
 bl {vg_sha256_compress}
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
 .inst 0xd37ae789,0x8b09037b
 20:
 .inst 0xd2800009,0x910083ec,0xa9002589,0xa9012589,0xa9022589,0xa9032589,0xd28007e9,0x8a09033c
@@ -800,23 +1245,65 @@ b 24f
 .inst 0x91002389,0xd346fd29
 cbz x9, 28f
 .inst 0x910003e0,0x910083e1,0xd2800022,0x910183e3
+.cfi_offset x19, -64
+.cfi_undefined x20
+.cfi_offset x21, -56
+.cfi_offset x22, -48
+.cfi_undefined x23
+.cfi_undefined x24
 bl {vg_sha256_compress}
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
 .inst 0xd2800009,0x910083ec,0xa9002589,0xa9012589,0xa9022589,0xa9032589
 28:
-.inst 0x910003f3,0x91000336,0x8b1602c9,0x8b090129,0x8b090129,0xdac00d29,0xf9002e69,0x910143ec
-.inst 0xf9400189,0xf940058a,0xa9002989,0x910003e0,0x910083e1,0xd2800022,0x910183e3
+.inst 0x910003f3
+.cfi_offset x19, -64
+.inst 0x91000336
+.cfi_offset x22, -48
+.inst 0x8b1602c9,0x8b090129,0x8b090129,0xdac00d29,0xf9002e69,0x910143ec,0xf9400189,0xf940058a
+.inst 0xa9002989,0x910003e0,0x910083e1,0xd2800022,0x910183e3
+.cfi_undefined x20
+.cfi_offset x21, -56
+.cfi_undefined x23
+.cfi_undefined x24
 bl {vg_sha256_compress}
-.inst 0x910003f3,0x91000355,0x3dc00260,0x3dc00661,0x6e200800,0x6e200821,0x3d8002a0,0x3d8006a1
-.inst 0x910343f0,0xa9405613,0xa9416616,0xa9426e1a,0xa9437a1c,0x910443ff,0xd2800001,0xd2800002
-.inst 0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a
-.inst 0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011,0x6f00e400
-.inst 0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413
-.inst 0x6f00e414,0x6f00e415,0x6f00e416,0xea01003f,0xd2800000,0xd10443ff,0x6f00e41f,0x910003e9
-.inst 0xd280008a
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x23
+.cfi_restore x24
+.inst 0x910003f3,0x91000355
+.cfi_offset x21, -56
+.inst 0x3dc00260,0x3dc00661,0x6e200800,0x6e200821,0x3d8002a0,0x3d8006a1,0x910343f0,0xa9405613
+.cfi_restore x19
+.cfi_restore x21
+.inst 0xa9416616
+.cfi_restore x22
+.cfi_restore x25
+.inst 0xa9426e1a
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xa9437a1c
+.cfi_restore x28
+.cfi_restore x30
+.inst 0x910443ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e410,0x6f00e411
+.inst 0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0xea01003f,0xd2800000,0xd10443ff
+.cfi_def_cfa_offset 272
+.inst 0x6f00e41f,0x910003e9,0xd280008a
 29:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 29b
-.inst 0x3d80013f,0x910443ff,0xd65f03c0
+.inst 0x3d80013f,0x910443ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_compress = sym super::sha256::vg_sha256_compress::vg_sha256_compress,
         VG_SHA256_H0 = sym super::consts::VG_SHA256_H0,

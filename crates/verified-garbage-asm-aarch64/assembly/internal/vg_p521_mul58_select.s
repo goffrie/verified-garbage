@@ -5,11 +5,31 @@
 // gives.
 
 vg_p521_mul58_select:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	mov v29.d[0], x30
 	umov x30, v29.d[1]
+	.cfi_undefined x30
 	mul x25, x1, x10
+	.cfi_undefined x25
 	cmeq v18.2d, v19.2d, v24.2d
 	umulh x26, x1, x10
+	.cfi_undefined x26
 	stp x25, x26, [x0, #0]
 	add v19.2d, v19.2d, v20.2d
 	mul x16, x2, x11
@@ -124,11 +144,14 @@ vg_p521_mul58_select:
 	sbc x26, x26, x17
 	stp x25, x26, [x0, #272]
 	ldp x22, x23, [x0, #0]
+	.cfi_undefined x22
+	.cfi_undefined x23
 	bit v6.16b, v17.16b, v18.16b
 	add x16, x2, x9
 	add x17, x11, x21
 	ldr q17, [x30, #256]
 	mul x24, x16, x17
+	.cfi_undefined x24
 	umulh x17, x16, x17
 	bit v7.16b, v17.16b, v18.16b
 	adds x22, x22, x24
@@ -608,5 +631,7 @@ vg_p521_mul58_select:
 	add x30, x30, #1296
 	mov v29.d[1], x30
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

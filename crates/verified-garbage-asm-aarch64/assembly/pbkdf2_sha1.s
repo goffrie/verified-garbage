@@ -5,7 +5,9 @@
 // gives.
 
 vg_pbkdf2_hmac_sha1_sha2:
+	.cfi_startproc
 	sub sp, sp, #64
+	.cfi_def_cfa_offset 64
 	str x30, [sp, #48]
 	adrp x16, {vg_sha1_update_scratch_sha2}
 	add x16, x16, {vg_sha1_update_scratch_sha2}
@@ -22,14 +24,20 @@ vg_pbkdf2_hmac_sha1_sha2:
 	adrp x16, {vg_sha1_compress_sha2}
 	add x16, x16, {vg_sha1_compress_sha2}
 	str x16, [sp, #32]
+	.cfi_offset x30, -16
 	bl {vg_pbkdf2_hmac_sha1_core}
 	ldr x30, [sp, #48]
+	.cfi_restore x30
 	add sp, sp, #64
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1200
+	.cfi_def_cfa_offset 1200
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #18, lsl #0
@@ -45,11 +53,15 @@ vg_pbkdf2_hmac_sha1_sha2:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #1200
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_pbkdf2_hmac_sha1:
+	.cfi_startproc
 	sub sp, sp, #64
+	.cfi_def_cfa_offset 64
 	str x30, [sp, #48]
 	adrp x16, {vg_sha1_update_scratch}
 	add x16, x16, {vg_sha1_update_scratch}
@@ -66,14 +78,28 @@ vg_pbkdf2_hmac_sha1:
 	adrp x16, {vg_sha1_compress}
 	add x16, x16, {vg_sha1_compress}
 	str x16, [sp, #32]
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 	bl {vg_pbkdf2_hmac_sha1_core}
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x30, [sp, #48]
+	.cfi_restore x30
 	add sp, sp, #64
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1200
+	.cfi_def_cfa_offset 1200
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #18, lsl #0
@@ -89,5 +115,7 @@ vg_pbkdf2_hmac_sha1:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #1200
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

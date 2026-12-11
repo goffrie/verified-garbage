@@ -42,11 +42,27 @@ pub const VG_RSA_PKCS1_DECRYPT_PRECOMPUTED_SHA256_SHA2_FEATURES: verified_garbag
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_pkcs1_decrypt_precomputed_sha256_sha2(out: *mut u8, out_len: usize, msg_len: *mut [u64; 1], n: *const u8, n_len: usize, e: *const u8, e_len: usize, d: *const u8, d_len: usize, input: *const u8, input_len: usize, p: *const u8, p_len: usize, q: *const u8, q_len: usize, dp: *const u8, dp_len: usize, dq: *const u8, dq_len: usize, qinv: *const u8, qinv_len: usize, scratch: *mut u64, scratch_len: usize, pre: *const u64, pre_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xd10443ff,0x910003e9,0xf9004d20,0xf9005524,0xf9006d22,0xf94093ea,0xf900012a
-.inst 0xf94097ea,0xf900052a,0xf9409bea,0xf900092a,0xf9409fea,0xf9000d2a,0xf940a3ea,0xf900112a
-.inst 0xf940a7ea,0xf900152a,0xf940abea,0xf900192a,0xf940afea,0xf9001d2a,0xf940b3ea,0xf900212a
-.inst 0xf940b7ea,0xf900252a,0xf940bbea,0xf900292a,0xf940bfea,0xf9002d2a,0xf940c3ea,0xf900312a
-.inst 0xf940c7ea,0xf900352a,0xf940cbea,0xf900392a,0xf940cfea,0xf9003d2a,0xf940d3ea,0xf900412a
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xd10443ff
+.cfi_def_cfa_offset 288
+.inst 0x910003e9,0xf9004d20,0xf9005524,0xf9006d22,0xf94093ea,0xf900012a,0xf94097ea,0xf900052a
+.inst 0xf9409bea,0xf900092a,0xf9409fea,0xf9000d2a,0xf940a3ea,0xf900112a,0xf940a7ea,0xf900152a
+.inst 0xf940abea,0xf900192a,0xf940afea,0xf9001d2a,0xf940b3ea,0xf900212a,0xf940b7ea,0xf900252a
+.inst 0xf940bbea,0xf900292a,0xf940bfea,0xf9002d2a,0xf940c3ea,0xf900312a,0xf940c7ea,0xf900352a
+.inst 0xf940cbea,0xf900392a,0xf940cfea,0xf9003d2a,0xf940d3ea,0xf900412a
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_rsa_pkcs1_decrypt_precomputed_body_sha256_sha2}
 .inst 0x910003e9,0xf9007120,0xf940c7ea,0xf900312a,0xf94033eb,0x9110016b,0xf94057ec,0x91001d8c
 .inst 0xd343fd8c,0x8b0c018c,0xd280000d
@@ -71,13 +87,26 @@ cbnz x8, 22b
 24:
 .inst 0x3940016a,0x3900018a,0x9100056b,0x9100058c,0xd10005ad
 cbnz x13, 24b
-.inst 0xf94073e0,0x910443ff,0xf84107fe,0x910003c9
+.inst 0xf94073e0,0x910443ff
+.cfi_def_cfa_offset 16
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0x11000000,0xd13b03ff,0x6f00e41f,0x910003e9,0xd280076a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd13b03ff
+.cfi_def_cfa_offset 3776
+.inst 0x6f00e41f,0x910003e9,0xd280076a
 25:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 25b
-.inst 0x913b03ff,0xd65f03c0
+.inst 0x913b03ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_rsa_pkcs1_decrypt_precomputed_body_sha256_sha2 = sym super::rsa::vg_rsa_pkcs1_decrypt_precomputed_body_sha256_sha2::vg_rsa_pkcs1_decrypt_precomputed_body_sha256_sha2,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -119,11 +148,27 @@ cbnz x10, 25b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_pkcs1_decrypt_precomputed(out: *mut u8, out_len: usize, msg_len: *mut [u64; 1], n: *const u8, n_len: usize, e: *const u8, e_len: usize, d: *const u8, d_len: usize, input: *const u8, input_len: usize, p: *const u8, p_len: usize, q: *const u8, q_len: usize, dp: *const u8, dp_len: usize, dq: *const u8, dq_len: usize, qinv: *const u8, qinv_len: usize, scratch: *mut u64, scratch_len: usize, pre: *const u64, pre_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xd10443ff,0x910003e9,0xf9004d20,0xf9005524,0xf9006d22,0xf94093ea,0xf900012a
-.inst 0xf94097ea,0xf900052a,0xf9409bea,0xf900092a,0xf9409fea,0xf9000d2a,0xf940a3ea,0xf900112a
-.inst 0xf940a7ea,0xf900152a,0xf940abea,0xf900192a,0xf940afea,0xf9001d2a,0xf940b3ea,0xf900212a
-.inst 0xf940b7ea,0xf900252a,0xf940bbea,0xf900292a,0xf940bfea,0xf9002d2a,0xf940c3ea,0xf900312a
-.inst 0xf940c7ea,0xf900352a,0xf940cbea,0xf900392a,0xf940cfea,0xf9003d2a,0xf940d3ea,0xf900412a
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xd10443ff
+.cfi_def_cfa_offset 288
+.inst 0x910003e9,0xf9004d20,0xf9005524,0xf9006d22,0xf94093ea,0xf900012a,0xf94097ea,0xf900052a
+.inst 0xf9409bea,0xf900092a,0xf9409fea,0xf9000d2a,0xf940a3ea,0xf900112a,0xf940a7ea,0xf900152a
+.inst 0xf940abea,0xf900192a,0xf940afea,0xf9001d2a,0xf940b3ea,0xf900212a,0xf940b7ea,0xf900252a
+.inst 0xf940bbea,0xf900292a,0xf940bfea,0xf9002d2a,0xf940c3ea,0xf900312a,0xf940c7ea,0xf900352a
+.inst 0xf940cbea,0xf900392a,0xf940cfea,0xf9003d2a,0xf940d3ea,0xf900412a
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_rsa_pkcs1_decrypt_precomputed_body}
 .inst 0x910003e9,0xf9007120,0xf940c7ea,0xf900312a,0xf94033eb,0x9110016b,0xf94057ec,0x91001d8c
 .inst 0xd343fd8c,0x8b0c018c,0xd280000d
@@ -148,13 +193,26 @@ cbnz x8, 22b
 24:
 .inst 0x3940016a,0x3900018a,0x9100056b,0x9100058c,0xd10005ad
 cbnz x13, 24b
-.inst 0xf94073e0,0x910443ff,0xf84107fe,0x910003c9
+.inst 0xf94073e0,0x910443ff
+.cfi_def_cfa_offset 16
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0x11000000,0xd13b03ff,0x6f00e41f,0x910003e9,0xd280076a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd13b03ff
+.cfi_def_cfa_offset 3776
+.inst 0x6f00e41f,0x910003e9,0xd280076a
 25:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 25b
-.inst 0x913b03ff,0xd65f03c0
+.inst 0x913b03ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_rsa_pkcs1_decrypt_precomputed_body = sym super::rsa::vg_rsa_pkcs1_decrypt_precomputed_body::vg_rsa_pkcs1_decrypt_precomputed_body,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -192,8 +250,12 @@ cbnz x10, 25b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_pkcs1_encrypt_random(out: *mut u8, out_len: usize, tape: *mut [u64; 2], n: *const u8, n_len: usize, e: *const u8, e_len: usize, msg: *const u8, msg_len: usize, rand: *const u8, rand_len: usize, scratch: *mut u64, scratch_len: usize, pre: *const u64, pre_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xd11103ff,0xf9422be9,0xf9422feb,0xf94233ec,0xcb09008f,0xd1000def,0xf9001bef
-.inst 0x910103ee,0xaa0f01f0
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xd11103ff
+.cfi_def_cfa_offset 1104
+.inst 0xf9422be9,0xf9422feb,0xf94233ec,0xcb09008f,0xd1000def,0xf9001bef,0x910103ee,0xaa0f01f0
 cbnz x12, 20f
 b 21f
 20:
@@ -221,19 +283,43 @@ b 25f
 .inst 0xf94233e9,0xcb0c0129,0xf94237ea,0xf9423beb,0xf9423fed,0xf94243ee,0xf9422be8,0x910103f0
 .inst 0xd2800011,0xf9000049,0xf9000451,0xf90003f0,0xf90007ef,0xf9000bea,0xf9000feb,0xf90013ed
 .inst 0xf90017ee,0xaa030062,0xaa040083,0xaa0500a4,0xaa0600c5,0xaa0700e6,0xaa080107
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_rsa_pkcs1_encrypt_precomputed}
 .inst 0xd2800049,0x4b000120,0xd280800c,0x910103ed,0xd280000e
 28:
 .inst 0x390001ae,0x910005ad,0xd100058c
 cbnz x12, 28b
 25:
-.inst 0x911103ff,0xf84107fe,0x910003c9
+.inst 0x911103ff
+.cfi_def_cfa_offset 16
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0x11000000,0xd12283ff,0x6f00e41f,0x910003e9,0xd280044a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd12283ff
+.cfi_def_cfa_offset 2208
+.inst 0x6f00e41f,0x910003e9,0xd280044a
 29:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 29b
-.inst 0x3d80013f,0x3d80053f,0x912283ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x912283ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_rsa_pkcs1_encrypt_precomputed = sym super::rsa::vg_rsa_pkcs1_encrypt_precomputed::vg_rsa_pkcs1_encrypt_precomputed,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,

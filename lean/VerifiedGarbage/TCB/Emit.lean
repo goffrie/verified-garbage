@@ -93,11 +93,17 @@ def targetDir (mod : String) : Except String String :=
   | some t => pure t
   | none => throw s!"{mod} names no target directory"
 
+/-- **Prototype.** The targets whose functions have unwind information
+(`TargetArtifacts.unwind`), from `TCB/<target>/Unwind.lean`'s `Unwind.lines`. -/
+def unwinds (t : String) : Bool := t == "AArch64"
+
 /-- The modules the driver of `mods` imports besides them: the audits, the
 emitter, and the printer (`VG.<T>.emitter`) of each target directory of `mods`. -/
 def driverImports (mods : List String) : Except String (List String) :=
   return ["VerifiedGarbage.TCB.Audit", "VerifiedGarbage.TCB.Axioms", "VerifiedGarbage.TCB.Emit"] ++
-    (Rust.dedup (← mods.mapM targetDir)).map (s!"VerifiedGarbage.TCB.{·}.Print")
+    (Rust.dedup (← mods.mapM targetDir)).flatMap fun t =>
+      s!"VerifiedGarbage.TCB.{t}.Print" ::
+        (if unwinds t then [s!"VerifiedGarbage.TCB.{t}.Unwind"] else [])
 
 /-- The commands of the driver of `mods` (`driver`), after its imports. It names
 what it binds the artifacts to from the root (`_root_.VG.X86_64.target`), so that
@@ -106,7 +112,11 @@ module it imports declares it (`driverImports`), so no other can. -/
 def driverBody (mods : List String) : Except String String := do
   let entries ← (Rust.dedup (← mods.mapM targetDir)).mapM fun t => do
     let ms ← mods.filterM fun m => return (← targetDir m) == t
-    return s!"\n  _root_.VG.TargetArtifacts.of _root_.VG.{t}.target _root_.VG.{t}.emitter [" ++
+    let head := if unwinds t then
+        s!"_root_.VG.TargetArtifacts.ofUnwind _root_.VG.{t}.target _root_.VG.{t}.emitter " ++
+          s!"_root_.VG.{t}.Unwind.lines"
+      else s!"_root_.VG.TargetArtifacts.of _root_.VG.{t}.target _root_.VG.{t}.emitter"
+    return s!"\n  {head} [" ++
       ",".intercalate (ms.map fun m => s!"\n    (\"{m}\", _root_.{listOf m})") ++ "]"
   return "public section\n\nnamespace VG.Emit\n\n" ++
     "def all : List _root_.VG.TargetArtifacts := [" ++ ",".intercalate entries ++ "]\n\n" ++

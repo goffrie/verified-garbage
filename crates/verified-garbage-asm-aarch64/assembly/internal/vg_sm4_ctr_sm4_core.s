@@ -5,7 +5,15 @@
 // gives.
 
 vg_sm4_ctr_sm4_core:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x11
+	.cfi_same_value x12
 	sub sp, sp, #224
+	.cfi_def_cfa_offset 224
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #128]
@@ -32,7 +40,9 @@ vg_sm4_ctr_sm4_core:
 	str x7, [x1, #8]
 	str x6, [x1, #0]
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	cbz x24, 20f
 21:
 	ldr x6, [x5, #208]
@@ -234,11 +244,15 @@ vg_sm4_ctr_sm4_core:
 	ldr x21, [x5, #144]
 	ldr x22, [x5, #152]
 	ldr x23, [x5, #160]
+	.cfi_restore x23
 	ldr x24, [x5, #168]
+	.cfi_restore x24
 	ldr x25, [x5, #176]
 	ldr x26, [x5, #184]
 	ldr x27, [x5, #192]
 	ldr x28, [x5, #200]
 	add sp, sp, #224
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

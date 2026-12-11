@@ -5,6 +5,15 @@
 // gives.
 
 vg_rc2_expand_key:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x4
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	str x23, [x4, #0]
 	str x24, [x4, #8]
 	str x19, [x4, #16]
@@ -12,10 +21,15 @@ vg_rc2_expand_key:
 	str x21, [x4, #32]
 	str x22, [x4, #40]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 2, 116, 16
 	add x20, x1, #0
+	.cfi_escape 0x10, 20, 2, 116, 24
 	add x21, x3, #0
+	.cfi_escape 0x10, 21, 2, 116, 32
 	add x22, x2, #0
+	.cfi_escape 0x10, 22, 2, 116, 40
 	movz x23, #0, lsl #0
+	.cfi_escape 0x10, 23, 2, 116, 0
 	movz x6, #30937, lsl #0
 	movk x6, #50425, lsl #16
 	movk x6, #56601, lsl #32
@@ -221,6 +235,7 @@ vg_rc2_expand_key:
 	cbnz x10, 23b
 22:
 	add x24, x22, #7
+	.cfi_escape 0x10, 24, 2, 116, 8
 	lsr x24, x24, #3
 	movz x23, #128, lsl #0
 	sub x23, x23, x24
@@ -330,10 +345,17 @@ vg_rc2_expand_key:
 	cbnz x10, 220b
 219:
 	ldr x23, [x4, #0]
+	.cfi_restore x23
 	ldr x24, [x4, #8]
+	.cfi_restore x24
 	ldr x19, [x4, #16]
+	.cfi_restore x19
 	ldr x20, [x4, #24]
+	.cfi_restore x20
 	ldr x21, [x4, #32]
+	.cfi_restore x21
 	ldr x22, [x4, #40]
+	.cfi_restore x22
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -11,7 +11,17 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_signed_sub_low_norm() {
     core::arch::naked_asm!(
-        r".inst 0x11000063,0x529fe005,0x72a00065,0xcb050065
+        r".cfi_startproc
+.cfi_same_value x4
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x11000063,0x529fe005,0x72a00065,0xcb050065
 cbz x5, 20f
 .inst 0x529c0029,0x72a00fe9,0x4e040d30,0x52800fe9,0x72a00009,0x4e040d31,0x52858169,0x72a00009
 .inst 0x4e040d32,0x52800009,0x72a01009,0x4e040d33,0x52800589,0x72a00009,0x4e040d34,0x529d0009
@@ -63,6 +73,7 @@ cbnz x10, 23b
 .inst 0x0e043fe0,0x0e0c3fe9,0x2a090000,0x0e143fe9,0x2a090000,0x0e1c3fe9,0x2a090000,0x11000400
 21:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

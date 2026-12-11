@@ -11,10 +11,22 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_seed_blocks() {
     core::arch::naked_asm!(
-        r".inst 0x4e080fc0,0x91000065,0xf901c0b3,0xf901c4b4,0xf901c8b5,0xf901ccb6,0xf901d0b7,0xf901d4b8
+        r".cfi_startproc
+.inst 0x4e080fc0,0x91000065,0xf901c0b3,0xf901c4b4,0xf901c8b5,0xf901ccb6,0xf901d0b7,0xf901d4b8
 .inst 0xf901d8b9,0xf901dcba,0xf901e0bb,0xf901e4bc,0x8b040000,0xd346fc8e,0xd37cedce,0xd2800103
 .inst 0xcb0e0063
 cbz x2, 20f
+.cfi_escape 0x10, 19, 3, 117, 128, 7
+.cfi_escape 0x10, 20, 3, 117, 136, 7
+.cfi_escape 0x10, 21, 3, 117, 144, 7
+.cfi_escape 0x10, 22, 3, 117, 152, 7
+.cfi_escape 0x10, 23, 3, 117, 160, 7
+.cfi_escape 0x10, 24, 3, 117, 168, 7
+.cfi_escape 0x10, 25, 3, 117, 176, 7
+.cfi_escape 0x10, 26, 3, 117, 184, 7
+.cfi_escape 0x10, 27, 3, 117, 192, 7
+.cfi_escape 0x10, 28, 3, 117, 200, 7
+.cfi_undefined x30
 21:
 .inst 0xd344fc4f
 cbnz x15, 22f
@@ -118,8 +130,30 @@ b 210f
 .inst 0x91000201,0xcb0f0042
 cbnz x2, 21b
 20:
-.inst 0xf941c0b3,0xf941c4b4,0xf941c8b5,0xf941ccb6,0xf941d0b7,0xf941d4b8,0xf941d8b9,0xf941dcba
-.inst 0xf941e0bb,0xf941e4bc,0x4e083c1e,0xd65f03c0
+.inst 0xf941c0b3
+.cfi_restore x19
+.inst 0xf941c4b4
+.cfi_restore x20
+.inst 0xf941c8b5
+.cfi_restore x21
+.inst 0xf941ccb6
+.cfi_restore x22
+.inst 0xf941d0b7
+.cfi_restore x23
+.inst 0xf941d4b8
+.cfi_restore x24
+.inst 0xf941d8b9
+.cfi_restore x25
+.inst 0xf941dcba
+.cfi_restore x26
+.inst 0xf941e0bb
+.cfi_restore x27
+.inst 0xf941e4bc
+.cfi_restore x28
+.inst 0x4e083c1e
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_seed_g16 = sym crate::seed::vg_seed_g16::vg_seed_g16,
     )

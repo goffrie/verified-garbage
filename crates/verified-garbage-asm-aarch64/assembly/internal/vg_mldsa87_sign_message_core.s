@@ -5,6 +5,7 @@
 // gives.
 
 vg_mldsa87_sign_message_core:
+	.cfi_startproc
 	lsr x9, x4, #8
 	cbnz x9, 20f
 	movz x9, #13312, lsl #0
@@ -13,6 +14,7 @@ vg_mldsa87_sign_message_core:
 	str x28, [x9, #904]
 	str x30, [x9, #912]
 	add x28, x9, #0
+	.cfi_undefined x28
 	str x0, [x28, #920]
 	str x1, [x28, #928]
 	str x2, [x28, #936]
@@ -47,6 +49,7 @@ vg_mldsa87_sign_message_core:
 	movz x4, #64, lsl #0
 	add x5, x28, #200
 	ldr x16, [sp, #0]
+	.cfi_undefined x30
 	blr x16
 	movz x2, #64, lsl #0
 	add x0, x28, #0
@@ -93,12 +96,38 @@ vg_mldsa87_sign_message_core:
 	ldr x3, [x28, #968]
 	ldr x4, [x28, #976]
 	ldr x16, [sp, #24]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
 	blr x16
 	ldr x30, [x28, #912]
 	ldr x28, [x28, #904]
 	b 21f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 20:
 	movz x0, #2, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

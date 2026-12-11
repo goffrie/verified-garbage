@@ -5,9 +5,12 @@
 // gives.
 
 vg_p192_mul:
+	.cfi_startproc
+	.cfi_same_value x0
 	str x30, [x0, #1760]
 	str x19, [x0, #1768]
 	movz x19, #32, lsl #0
+	.cfi_escape 0x10, 19, 3, 112, 232, 13
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -80,6 +83,7 @@ vg_p192_mul:
 	ldr x1, [x0, #184]
 	str x1, [x0, #600]
 	movz x19, #256, lsl #0
+	.cfi_escape 0x10, 30, 3, 112, 224, 13
 21:
 	sub x19, x19, #1
 	ldr q31, [x0, #512]
@@ -150,6 +154,9 @@ vg_p192_mul:
 	bl {vg_p192_verify_add}
 	cbnz x19, 21b
 	ldr x30, [x0, #1760]
+	.cfi_restore x30
 	ldr x19, [x0, #1768]
+	.cfi_restore x19
 	ret
+	.cfi_endproc
 	.p2align 6

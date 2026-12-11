@@ -5,6 +5,19 @@
 // gives.
 
 vg_mlkem1024_decode_decompress:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub x9, x1, #160
 	cbz x9, 20f
 	movz x9, #3329, lsl #0
@@ -260,4 +273,5 @@ vg_mlkem1024_decode_decompress:
 	cbnz x11, 23b
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

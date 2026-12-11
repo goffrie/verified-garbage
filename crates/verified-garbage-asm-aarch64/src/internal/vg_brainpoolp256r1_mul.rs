@@ -11,7 +11,11 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_brainpoolp256r1_mul() {
     core::arch::naked_asm!(
-        r".inst 0xf903701e,0xf9037413,0xd2800413,0xd2800025
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0xf903701e,0xf9037413,0xd2800413
+.cfi_escape 0x10, 19, 3, 112, 232, 13
+.inst 0xd2800025
 20:
 .inst 0xd1000673,0x8b130010,0x39508201,0xd37df271,0x8b110011,0x8a050022,0x39178222,0xd341fc22
 .inst 0x8a050042,0x39178622,0xd342fc22,0x8a050042,0x39178a22,0xd343fc22,0x8a050042,0x39178e22
@@ -24,10 +28,21 @@ cbnz x19, 20b
 .inst 0xf9407001,0xf9011001,0xf9407401,0xf9011401,0xf9407801,0xf9011801,0xf9407c01,0xf9011c01
 .inst 0xf9405001,0xf9012001,0xf9405401,0xf9012401,0xf9405801,0xf9012801,0xf9405c01,0xf9012c01
 .inst 0xd2802013
+.cfi_escape 0x10, 30, 3, 112, 224, 13
 21:
 .inst 0xd1000673,0x3dc0801f,0x3d80b01f,0x3dc0841f,0x3d80b41f,0x3dc0881f,0x3d80b81f,0x3dc08c1f
 .inst 0x3d80bc1f,0x3dc0901f,0x3d80c01f,0x3dc0941f,0x3d80c41f
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
 bl {vg_brainpoolp256r1_verify_add}
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
 .inst 0xd2800007,0x8b130010,0x39578201,0xcb0100e3,0xf941f001,0x8a030021,0xf9016001,0xf941f401
 .inst 0x8a030021,0xf9016401,0xf941f801,0x8a030021,0xf9016801,0xf941fc01,0x8a030021,0xf9016c01
 .inst 0xf9407001,0xf9420002,0xca010042,0x8a030042,0xca020021,0xf9017001,0xf9407401,0xf9420402
@@ -35,9 +50,24 @@ bl {vg_brainpoolp256r1_verify_add}
 .inst 0xca020021,0xf9017801,0xf9407c01,0xf9420c02,0xca010042,0x8a030042,0xca020021,0xf9017c01
 .inst 0xf9407001,0x8a030021,0xf9018001,0xf9407401,0x8a030021,0xf9018401,0xf9407801,0x8a030021
 .inst 0xf9018801,0xf9407c01,0x8a030021,0xf9018c01
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
 bl {vg_brainpoolp256r1_verify_add}
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
 cbnz x19, 21b
-.inst 0xf943701e,0xf9437413,0xd65f03c0
+.inst 0xf943701e
+.cfi_restore x30
+.inst 0xf9437413
+.cfi_restore x19
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_brainpoolp256r1_verify_add = sym crate::ec_brainpoolp256r1::vg_brainpoolp256r1_verify_add::vg_brainpoolp256r1_verify_add,
     )

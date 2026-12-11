@@ -5,6 +5,12 @@
 // gives.
 
 vg_rsa_divide_top:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x9
+	.cfi_same_value x11
 	sub x14, x13, x12
 	add x14, x14, #1
 	str x14, [x0, #208]
@@ -193,4 +199,5 @@ vg_rsa_divide_top:
 	str x13, [x0, #208]
 	cbnz x13, 23b
 	ret
+	.cfi_endproc
 	.p2align 6

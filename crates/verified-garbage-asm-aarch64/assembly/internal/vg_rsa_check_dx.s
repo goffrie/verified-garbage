@@ -5,6 +5,8 @@
 // gives.
 
 vg_rsa_check_dx:
+	.cfi_startproc
+	.cfi_same_value x0
 	ldr x13, [x0, #144]
 	ldr x14, [x0, #192]
 	ldr x15, [x0, #208]
@@ -407,4 +409,5 @@ vg_rsa_check_dx:
 	and x15, x15, x3
 	str x15, [x0, #176]
 	ret
+	.cfi_endproc
 	.p2align 6

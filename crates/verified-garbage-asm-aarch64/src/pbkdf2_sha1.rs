@@ -24,7 +24,10 @@ pub const VG_PBKDF2_HMAC_SHA1_SHA2_FEATURES: verified_garbage_cpu::Features = ve
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_pbkdf2_hmac_sha1_sha2(password: *const u8, password_len: usize, salt: *const u8, salt_len: usize, c: u32, out: *mut u8, out_len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10103ff,0xf9001bfe",
+        r".cfi_startproc
+.inst 0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0xf9001bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_sha1_update_scratch_sha2}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sha1_update_scratch_sha2}")),
         r".inst 0xf90003f0",
@@ -40,14 +43,27 @@ pub(crate) unsafe extern "C" fn vg_pbkdf2_hmac_sha1_sha2(password: *const u8, pa
         concat!("adrp x16, ", vg_sym_page!("{vg_sha1_compress_sha2}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sha1_compress_sha2}")),
         r".inst 0xf90013f0
+.cfi_offset x30, -16
 bl {vg_pbkdf2_hmac_sha1_core}
-.inst 0xf9401bfe,0x910103ff,0x910003c9
+.inst 0xf9401bfe
+.cfi_restore x30
+.inst 0x910103ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd112c3ff,0x6f00e41f,0x910003e9,0xd280024a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd112c3ff
+.cfi_def_cfa_offset 1200
+.inst 0x6f00e41f,0x910003e9,0xd280024a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x9112c3ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x9112c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_pbkdf2_hmac_sha1_core = sym super::pbkdf2_sha1::vg_pbkdf2_hmac_sha1_core::vg_pbkdf2_hmac_sha1_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -76,7 +92,10 @@ cbnz x10, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_pbkdf2_hmac_sha1(password: *const u8, password_len: usize, salt: *const u8, salt_len: usize, c: u32, out: *mut u8, out_len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10103ff,0xf9001bfe",
+        r".cfi_startproc
+.inst 0xd10103ff
+.cfi_def_cfa_offset 64
+.inst 0xf9001bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_sha1_update_scratch}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sha1_update_scratch}")),
         r".inst 0xf90003f0",
@@ -92,14 +111,35 @@ pub(crate) unsafe extern "C" fn vg_pbkdf2_hmac_sha1(password: *const u8, passwor
         concat!("adrp x16, ", vg_sym_page!("{vg_sha1_compress}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sha1_compress}")),
         r".inst 0xf90013f0
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_pbkdf2_hmac_sha1_core}
-.inst 0xf9401bfe,0x910103ff,0x910003c9
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9401bfe
+.cfi_restore x30
+.inst 0x910103ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd112c3ff,0x6f00e41f,0x910003e9,0xd280024a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd112c3ff
+.cfi_def_cfa_offset 1200
+.inst 0x6f00e41f,0x910003e9,0xd280024a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x9112c3ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x9112c3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_pbkdf2_hmac_sha1_core = sym super::pbkdf2_sha1::vg_pbkdf2_hmac_sha1_core::vg_pbkdf2_hmac_sha1_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,

@@ -5,7 +5,9 @@
 // gives.
 
 vg_camellia_ctr:
+	.cfi_startproc
 	sub sp, sp, #3344
+	.cfi_def_cfa_offset 3344
 	add x5, sp, #0
 	add x5, x5, #0
 	str x19, [x5, #3248]
@@ -32,7 +34,9 @@ vg_camellia_ctr:
 	str x7, [x2, #8]
 	str x6, [x2, #0]
 	add x23, x3, #0
+	.cfi_offset x23, -64
 	add x24, x4, #0
+	.cfi_offset x24, -56
 	dup v28.2d, x30
 	dup v27.2d, x5
 	dup v29.2d, x23
@@ -41,9 +45,12 @@ vg_camellia_ctr:
 	movz x2, #0, lsl #0
 	add x3, x5, #0
 	movz x4, #406, lsl #0
+	.cfi_undefined x30
 	bl {vg_camellia_prepare_keys}
+	.cfi_register x30, x3
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	umov x4, v26.d[0]
@@ -111,9 +118,11 @@ vg_camellia_ctr:
 	add x0, x4, #0
 	add x1, x5, #0
 	movz x2, #406, lsl #0
+	.cfi_register x30, x3
 	bl {vg_camellia_crypt_prepared}
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	umov x4, v26.d[0]
@@ -150,12 +159,15 @@ vg_camellia_ctr:
 	ldr x21, [x5, #3264]
 	ldr x22, [x5, #3272]
 	ldr x23, [x5, #3280]
+	.cfi_restore x23
 	ldr x24, [x5, #3288]
+	.cfi_restore x24
 	ldr x25, [x5, #3296]
 	ldr x26, [x5, #3304]
 	ldr x27, [x5, #3312]
 	ldr x28, [x5, #3320]
 	add sp, sp, #3344
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -181,6 +193,7 @@ vg_camellia_ctr:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #3344
+	.cfi_def_cfa_offset 3344
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #52, lsl #0
@@ -194,11 +207,15 @@ vg_camellia_ctr:
 	cbnz x10, 25b
 	str q31, [x9, #0]
 	add sp, sp, #3344
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_camellia_ctr_final:
+	.cfi_startproc
 	sub sp, sp, #80
+	.cfi_def_cfa_offset 80
 	add x5, sp, #0
 	str x19, [x5, #0]
 	str x20, [x5, #8]
@@ -209,14 +226,21 @@ vg_camellia_ctr_final:
 	str x30, [x5, #48]
 	str x25, [x5, #56]
 	add x19, x0, #0
+	.cfi_offset x19, -80
 	add x20, x1, #0
+	.cfi_offset x20, -72
 	add x21, x2, #0
+	.cfi_offset x21, -64
 	add x25, x5, #0
+	.cfi_offset x25, -24
 	lsr x9, x4, #4
 	lsl x10, x9, #4
 	add x22, x3, x10
+	.cfi_offset x22, -56
 	sub x23, x4, x10
+	.cfi_offset x23, -48
 	add x4, x9, #0
+	.cfi_offset x30, -32
 	bl {vg_camellia_ctr_core}
 	cbz x23, 20f
 	movz x9, #0, lsl #0
@@ -240,13 +264,20 @@ vg_camellia_ctr_final:
 	cbnz x23, 21b
 20:
 	ldr x19, [x25, #0]
+	.cfi_restore x19
 	ldr x20, [x25, #8]
+	.cfi_restore x20
 	ldr x21, [x25, #16]
+	.cfi_restore x21
 	ldr x22, [x25, #24]
+	.cfi_restore x22
 	ldr x23, [x25, #32]
+	.cfi_restore x23
 	ldr x24, [x25, #40]
 	ldr x30, [x25, #48]
+	.cfi_restore x30
 	ldr x25, [x25, #56]
+	.cfi_restore x25
 	movz x17, #0, lsl #0
 	add x16, sp, #0
 	stp x17, x17, [x16, #0]
@@ -255,6 +286,7 @@ vg_camellia_ctr_final:
 	stp x17, x17, [x16, #48]
 	stp x17, x17, [x16, #64]
 	add sp, sp, #80
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -280,6 +312,7 @@ vg_camellia_ctr_final:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #3424
+	.cfi_def_cfa_offset 3424
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #53, lsl #0
@@ -294,5 +327,7 @@ vg_camellia_ctr_final:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #3424
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

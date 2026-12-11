@@ -5,6 +5,8 @@
 // gives.
 
 vg_ed448_scalar_mul_add:
+	.cfi_startproc
+	.cfi_same_value x0
 	str x19, [x4, #0]
 	str x20, [x4, #8]
 	str x21, [x4, #16]
@@ -63,6 +65,7 @@ vg_ed448_scalar_mul_add:
 	str x5, [x4, #248]
 	add x2, x4, #0
 	movz x26, #0, lsl #0
+	.cfi_escape 0x10, 26, 2, 114, 56
 	add x1, x2, #0
 	movz x3, #8, lsl #0
 20:
@@ -145,22 +148,27 @@ vg_ed448_scalar_mul_add:
 	sub x3, x3, #1
 	cbnz x3, 20b
 	movz x21, #47885, lsl #0
+	.cfi_escape 0x10, 21, 2, 114, 16
 	movk x21, #21671, lsl #16
 	movk x21, #15725, lsl #32
 	movk x21, #56455, lsl #48
 	movz x22, #28842, lsl #0
+	.cfi_escape 0x10, 22, 2, 114, 24
 	movk x22, #29242, lsl #16
 	movk x22, #15757, lsl #32
 	movk x22, #56979, lsl #48
 	movz x23, #51567, lsl #0
+	.cfi_escape 0x10, 23, 2, 114, 32
 	movk x23, #20777, lsl #16
 	movk x23, #9398, lsl #32
 	movk x23, #15281, lsl #48
 	movz x24, #56342, lsl #0
+	.cfi_escape 0x10, 24, 2, 114, 40
 	movk x24, #33589, lsl #16
 	movk x24, #0, lsl #32
 	movk x24, #0, lsl #48
 	movz x25, #49152, lsl #48
+	.cfi_escape 0x10, 25, 2, 114, 48
 	movz x26, #0, lsl #0
 	add x1, x2, #320
 	movz x5, #0, lsl #0
@@ -171,6 +179,8 @@ vg_ed448_scalar_mul_add:
 	movz x10, #0, lsl #0
 	movz x11, #0, lsl #0
 	movz x3, #128, lsl #0
+	.cfi_escape 0x10, 19, 3, 113, 192, 125
+	.cfi_escape 0x10, 20, 3, 113, 200, 125
 21:
 	sub x3, x3, #8
 	add x4, x1, x3
@@ -228,13 +238,21 @@ vg_ed448_scalar_mul_add:
 	eor x5, x12, x4
 	cbnz x3, 21b
 	ldr x19, [x2, #0]
+	.cfi_restore x19
 	ldr x20, [x2, #8]
+	.cfi_restore x20
 	ldr x21, [x2, #16]
+	.cfi_restore x21
 	ldr x22, [x2, #24]
+	.cfi_restore x22
 	ldr x23, [x2, #32]
+	.cfi_restore x23
 	ldr x24, [x2, #40]
+	.cfi_restore x24
 	ldr x25, [x2, #48]
+	.cfi_restore x25
 	ldr x26, [x2, #56]
+	.cfi_restore x26
 	str x5, [x0, #0]
 	str x6, [x0, #8]
 	str x7, [x0, #16]
@@ -245,4 +263,5 @@ vg_ed448_scalar_mul_add:
 	movz x12, #0, lsl #0
 	strb w12, [x0, #56]
 	ret
+	.cfi_endproc
 	.p2align 6

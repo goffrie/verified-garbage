@@ -21,11 +21,21 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_cast5_expand_key(key: *const u8, key_len: usize, schedule: *mut [u8; 128], scratch: *mut [u64; 32]) {
     core::arch::naked_asm!(
-        r".inst 0xd2800009,0xf9000869,0xf9000c69,0x91004064
+        r".cfi_startproc
+.cfi_same_value x3
+.cfi_same_value x5
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.inst 0xd2800009,0xf9000869,0xf9000c69,0x91004064
 20:
 .inst 0x39400009,0x39000089,0x91000400,0x91000484,0xd1000421
 cbnz x1, 20b
 .inst 0xd2800041,0x910003cf,0xd2800806,0x4e010cc2,0xd2801006,0x4e010cc3
+.cfi_register x30, x15
 21:
 .inst 0x3940746a,0x4e091d50,0x39407c6a,0x4e091d51,0x3940706a,0x4e091d52,0x3940786a,0x4e091d53
 .inst 0x3940646a,0x4e0b1d50,0x39406c6a,0x4e0b1d51,0x3940606a,0x4e0b1d52,0x3940686a,0x4e0b1d53
@@ -106,11 +116,14 @@ bl {vg_cast5_key_sboxes}
 bl {vg_cast5_key_sboxes}
 .inst 0x6e261c84,0x3d800c44,0x91010042,0xd1000421
 cbnz x1, 21b
-.inst 0x910001fe,0xd2800001,0xd2800002,0xd2800004,0xd2800006,0xd2800009,0xd280000a,0xd280000f
-.inst 0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405
-.inst 0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415
-.inst 0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41c,0x6f00e41d,0x6f00e41e
-.inst 0x6f00e41f,0xea01003f,0xd2800000,0xd65f03c0
+.inst 0x910001fe
+.cfi_restore x30
+.inst 0xd2800001,0xd2800002,0xd2800004,0xd2800006,0xd2800009,0xd280000a,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f
+.inst 0xea01003f,0xd2800000,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_cast5_key_sboxes = sym super::cast5::vg_cast5_key_sboxes::vg_cast5_key_sboxes,
     )
@@ -134,14 +147,19 @@ cbnz x1, 21b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_cast5_ecb_encrypt(schedule: *const [u8; 128], rounds: usize, data: *mut [u8; 8], n: usize, scratch: *mut [u64; 32]) {
     core::arch::naked_asm!(
-        r".inst 0x91000030,0x91000041,0x91000062,0x91000083,0x3d802068,0x3d802469,0x3d80286a,0x3d802c6b
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0x91000030,0x91000041,0x91000062,0x91000083,0x3d802068,0x3d802469,0x3d80286a,0x3d802c6b
 .inst 0x3d80306c,0x3d80346d,0x3d80386e,0x3d803c6f,0xd2800806,0x4e010cc2,0xd2801006,0x4e010cc3
 .inst 0xd344fc48
 cbz x8, 20f
 21:
 .inst 0x91000024,0x910003ca,0x9100020e,0xd2800007
+.cfi_register x30, x10
 bl {vg_cast5_batch}
-.inst 0x9100015e,0x91020021,0xd1004042,0xd344fc48
+.inst 0x9100015e
+.cfi_restore x30
+.inst 0x91020021,0xd1004042,0xd344fc48
 cbnz x8, 21b
 20:
 cbz x2, 22f
@@ -150,8 +168,11 @@ cbz x2, 22f
 .inst 0xf940016a,0xf900018a,0x9100216b,0x9100218c,0xd10005ad
 cbnz x13, 23b
 .inst 0x91000064,0x910003ca,0x9100020e,0xd2800007
+.cfi_register x30, x10
 bl {vg_cast5_batch}
-.inst 0x9100015e,0x9100006b,0x9100002c,0x9100004d
+.inst 0x9100015e
+.cfi_restore x30
+.inst 0x9100006b,0x9100002c,0x9100004d
 24:
 .inst 0xf940016a,0xf900018a,0x9100216b,0x9100218c,0xd10005ad
 cbnz x13, 24b
@@ -162,6 +183,7 @@ cbnz x13, 24b
 .inst 0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0xea0600df
 .inst 0x4e181cc8,0x4e181cc9,0x4e181cca,0x4e181ccb,0x4e181ccc,0x4e181ccd,0x4e181cce,0x4e181ccf
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_cast5_batch = sym super::cast5::vg_cast5_batch::vg_cast5_batch,
     )
@@ -185,14 +207,19 @@ cbnz x13, 24b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_cast5_ecb_decrypt(schedule: *const [u8; 128], rounds: usize, data: *mut [u8; 8], n: usize, scratch: *mut [u64; 32]) {
     core::arch::naked_asm!(
-        r".inst 0x91000030,0x91000041,0x91000062,0x91000083,0x3d802068,0x3d802469,0x3d80286a,0x3d802c6b
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0x91000030,0x91000041,0x91000062,0x91000083,0x3d802068,0x3d802469,0x3d80286a,0x3d802c6b
 .inst 0x3d80306c,0x3d80346d,0x3d80386e,0x3d803c6f,0xd2800806,0x4e010cc2,0xd2801006,0x4e010cc3
 .inst 0xd344fc48
 cbz x8, 20f
 21:
 .inst 0x91000024,0x910003ca,0x9100020e,0xd2800027
+.cfi_register x30, x10
 bl {vg_cast5_batch}
-.inst 0x9100015e,0x91020021,0xd1004042,0xd344fc48
+.inst 0x9100015e
+.cfi_restore x30
+.inst 0x91020021,0xd1004042,0xd344fc48
 cbnz x8, 21b
 20:
 cbz x2, 22f
@@ -201,8 +228,11 @@ cbz x2, 22f
 .inst 0xf940016a,0xf900018a,0x9100216b,0x9100218c,0xd10005ad
 cbnz x13, 23b
 .inst 0x91000064,0x910003ca,0x9100020e,0xd2800027
+.cfi_register x30, x10
 bl {vg_cast5_batch}
-.inst 0x9100015e,0x9100006b,0x9100002c,0x9100004d
+.inst 0x9100015e
+.cfi_restore x30
+.inst 0x9100006b,0x9100002c,0x9100004d
 24:
 .inst 0xf940016a,0xf900018a,0x9100216b,0x9100218c,0xd10005ad
 cbnz x13, 24b
@@ -213,6 +243,7 @@ cbnz x13, 24b
 .inst 0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0xea0600df
 .inst 0x4e181cc8,0x4e181cc9,0x4e181cca,0x4e181ccb,0x4e181ccc,0x4e181ccd,0x4e181cce,0x4e181ccf
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_cast5_batch = sym super::cast5::vg_cast5_batch::vg_cast5_batch,
     )

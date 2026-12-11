@@ -11,15 +11,44 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa87_sign_with_cache_sha3() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ff5,0xf81f0ff6,0x910000b5,0x910000d6,0xf901a497,0xf901a898,0xf901ac99,0xf901b09a
-.inst 0xf901b49b,0xf901b89e,0xf901bc9c,0x9100009c,0x91000019,0x9100003a,0x9100005b,0x91000077
-.inst 0xd2800038,0xf9400329,0xf901cf89,0xf9400729,0xf901d389,0xf9400b29,0xf901d789,0xf9400f29
-.inst 0xf901db89,0x9116038a,0xf941cf89,0xf9000149,0xf941d389,0xf9000549,0xf941d789,0xf9000949
-.inst 0xf941db89,0xf9000d49,0x91168b8a,0xf941cf89,0xf9000149,0xf941d389,0xf9000549,0xf941d789
-.inst 0xf9000949,0xf941db89,0xf9000d49,0x9117138a,0xf941cf89,0xf9000149,0xf941d389,0xf9000549
-.inst 0xf941d789,0xf9000949,0xf941db89,0xf9000d49,0xd2800009,0xf2a00029,0xf2c00049,0xf2e00009
+        r".cfi_startproc
+.inst 0xf81f0ff5
+.cfi_def_cfa_offset 16
+.inst 0xf81f0ff6
+.cfi_def_cfa_offset 32
+.inst 0x910000b5
+.cfi_offset x21, -16
+.inst 0x910000d6
+.cfi_offset x22, -32
+.inst 0xf901a497,0xf901a898,0xf901ac99,0xf901b09a,0xf901b49b,0xf901b89e,0xf901bc9c,0x9100009c
+.cfi_escape 0x10, 28, 3, 140, 248, 6
+.inst 0x91000019
+.cfi_escape 0x10, 25, 3, 140, 216, 6
+.inst 0x9100003a
+.cfi_escape 0x10, 26, 3, 140, 224, 6
+.inst 0x9100005b
+.cfi_escape 0x10, 27, 3, 140, 232, 6
+.inst 0x91000077
+.cfi_escape 0x10, 23, 3, 140, 200, 6
+.inst 0xd2800038
+.cfi_escape 0x10, 24, 3, 140, 208, 6
+.inst 0xf9400329,0xf901cf89,0xf9400729,0xf901d389,0xf9400b29,0xf901d789,0xf9400f29,0xf901db89
+.inst 0x9116038a,0xf941cf89,0xf9000149,0xf941d389,0xf9000549,0xf941d789,0xf9000949,0xf941db89
+.inst 0xf9000d49,0x91168b8a,0xf941cf89,0xf9000149,0xf941d389,0xf9000549,0xf941d789,0xf9000949
+.inst 0xf941db89,0xf9000d49,0x9117138a,0xf941cf89,0xf9000149,0xf941d389,0xf9000549,0xf941d789
+.inst 0xf9000949,0xf941db89,0xf9000d49,0xd2800009,0xf2a00029,0xf2c00049,0xf2e00009
+.cfi_escape 0x10, 30, 3, 140, 240, 6
 bl {vg_mldsa_seed_indices}
 .inst 0x91160380,0xd29f8001,0x8b010381,0x529b8002,0x72a00022,0x8b020382
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_mldsa_rej_ntt_poly3_sha3}
 .inst 0x0a000318,0xd2800069,0xf2a00089,0xf2c000a9,0xf2e00009
 bl {vg_mldsa_seed_indices}
@@ -522,7 +551,14 @@ bl {vg_mldsa_hint_bit_pack}
 253:
 21:
 .inst 0x91000300,0xf941a797,0xf941ab98,0xf941af99,0xf941b39a,0xf941b79b,0xf941bb9e,0xf941bf9c
-.inst 0xf84107f6,0xf84107f5,0xd65f03c0
+.inst 0xf84107f6
+.cfi_def_cfa_offset 16
+.cfi_restore x22
+.inst 0xf84107f5
+.cfi_def_cfa_offset 0
+.cfi_restore x21
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mldsa_seed_indices = sym crate::mldsa44::vg_mldsa_seed_indices::vg_mldsa_seed_indices,
         vg_mldsa_rej_ntt_poly3_sha3 = sym crate::mldsa44::vg_mldsa_rej_ntt_poly3_sha3::vg_mldsa_rej_ntt_poly3_sha3,

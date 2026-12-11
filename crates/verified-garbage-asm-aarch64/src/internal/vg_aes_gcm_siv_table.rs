@@ -11,7 +11,21 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_gcm_siv_table() {
     core::arch::naked_asm!(
-        r".inst 0x3dc01266,0x4e2008c6,0xd2f84005,0x4e080ca1,0xd2800066,0xd2e8c007,0x4e081cd1,0x4e181cf1
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x3dc01266,0x4e2008c6,0xd2f84005,0x4e080ca1,0xd2800066,0xd2e8c007,0x4e081cd1,0x4e181cf1
 .inst 0x4e081cf9,0x4e181cd9,0x6f00e403,0x6f00e404,0x6f00e405,0x0ef9e0c7,0x6e271ca5,0x4ef9e0c7
 .inst 0x6e271c63,0x0ef1e0c7,0x6e271c84,0x4ef1e0c7,0x6e271c84,0x0ee1e067,0x6e034063,0x6e231c84
 .inst 0x6e271c84,0x0ee1e087,0x6e0540a5,0x6e241ca5,0x6e0740e7,0x6e271cb8,0x6e184310,0x6f00e403
@@ -37,6 +51,7 @@ pub(crate) unsafe extern "C" fn vg_aes_gcm_siv_table() {
 .inst 0x3d80927e,0x3d80967f,0x6e361fc2,0x6e351fa3,0x6e034044,0x3d809a64,0x6e341f82,0x6e331f63
 .inst 0x6e034044,0x3d809e64,0x6e321f42,0x6e311f23,0x6e034044,0x3d80a264,0x6e301f02,0x6e371fe3
 .inst 0x6e034044,0x3d80a664,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

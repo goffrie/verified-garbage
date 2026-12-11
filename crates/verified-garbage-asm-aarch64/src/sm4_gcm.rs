@@ -27,21 +27,37 @@ pub const VG_SM4_GCM_SEAL_CTR32_SM4_GHASH_AES_FEATURES: verified_garbage_cpu::Fe
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_seal_ctr32_sm4_ghash_aes(ctx: *const [u64; 32], nonce: *const u8, nonce_len: usize, aad: *const u8, aad_len: usize, data: *mut u8, len: usize, tag: *mut [u8; 16]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32_sm4}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32_sm4}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_seal_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd11043ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd11043ff
+.cfi_def_cfa_offset 1040
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x911043ff,0xd65f03c0
+.inst 0x3d80013f,0x911043ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_seal_core = sym super::sm4_gcm::vg_sm4_gcm_seal_core::vg_sm4_gcm_seal_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -74,22 +90,34 @@ pub const VG_SM4_GCM_OPEN_CTR32_SM4_GHASH_AES_FEATURES: verified_garbage_cpu::Fe
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_open_ctr32_sm4_ghash_aes(ctx: *const [u64; 32], nonce: *const u8, nonce_len: usize, aad: *const u8, aad_len: usize, data: *mut u8, len: usize, tag: *const u8, tag_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0x910003f0,0xf94013f1,0xf9000211,0xf9000bfe,0x4e083d10,0xf9000ff0",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0x910003f0,0xf94013f1,0xf9000211,0xf9000bfe,0x4e083d10,0xf9000ff0",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0x4e081e08
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_open_core_ctr32_sm4}
-.inst 0xf9400ff0,0x4e081e08,0xf9400bfe,0x910083ff,0xd2800001,0xd2800002,0xd2800003,0xd2800004
-.inst 0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a,0xd280000b,0xd280000c
-.inst 0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402
-.inst 0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412
-.inst 0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a
-.inst 0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0x4e181c28,0x11000000
-.inst 0xd11043ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0xf9400ff0,0x4e081e08,0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
+.inst 0x6f00e41f,0xea01003f,0x4e181c28,0x11000000,0xd11043ff
+.cfi_def_cfa_offset 1040
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x911043ff,0xd65f03c0
+.inst 0x3d80013f,0x911043ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_open_core_ctr32_sm4 = sym super::sm4_gcm::vg_sm4_gcm_open_core_ctr32_sm4::vg_sm4_gcm_open_core_ctr32_sm4,
         vg_ghash_aes = sym super::aes_gcm_siv::vg_ghash_aes::vg_ghash_aes,
@@ -118,21 +146,37 @@ pub const VG_SM4_GCM_STREAM_ENCRYPT_CTR32_SM4_GHASH_AES_FEATURES: verified_garba
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_encrypt_ctr32_sm4_ghash_aes(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, data: *mut u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32_sm4}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32_sm4}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_encrypt_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd11003ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x911003ff,0xd65f03c0
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_encrypt_core = sym super::sm4_gcm::vg_sm4_gcm_stream_encrypt_core::vg_sm4_gcm_stream_encrypt_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -163,21 +207,37 @@ pub const VG_SM4_GCM_STREAM_DECRYPT_CTR32_SM4_GHASH_AES_FEATURES: verified_garba
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_decrypt_ctr32_sm4_ghash_aes(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, data: *mut u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32_sm4}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32_sm4}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_decrypt_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd11003ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x911003ff,0xd65f03c0
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_decrypt_core = sym super::sm4_gcm::vg_sm4_gcm_stream_decrypt_core::vg_sm4_gcm_stream_decrypt_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -207,21 +267,37 @@ pub const VG_SM4_GCM_STREAM_FINISH_CTR32_SM4_GHASH_AES_FEATURES: verified_garbag
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_finish_ctr32_sm4_ghash_aes(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, tag: *mut [u8; 16]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32_sm4}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32_sm4}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_finish_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd11003ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x911003ff,0xd65f03c0
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_finish_core = sym super::sm4_gcm::vg_sm4_gcm_stream_finish_core::vg_sm4_gcm_stream_finish_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -251,21 +327,37 @@ pub const VG_SM4_GCM_STREAM_VERIFY_CTR32_SM4_GHASH_AES_FEATURES: verified_garbag
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_verify_ctr32_sm4_ghash_aes(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, tag: *const u8, tag_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32_sm4}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32_sm4}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_verify_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0x11000000,0xd11003ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x911003ff,0xd65f03c0
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_verify_core = sym super::sm4_gcm::vg_sm4_gcm_stream_verify_core::vg_sm4_gcm_stream_verify_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -293,23 +385,41 @@ pub const VG_SM4_GCM_INIT_CTR32_SM4_FEATURES: verified_garbage_cpu::Features = v
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_init_ctr32_sm4(key: *const [u8; 16], ctx: *mut [u64; 32]) {
     core::arch::naked_asm!(
-        r".inst 0xd10c03ff,0x910003e2,0xa908d454,0xa909dc56,0xa90ae458,0xa90bec5a,0xa90cf85c,0xf9004053
-.inst 0x91000053,0x91000035
+        r".cfi_startproc
+.inst 0xd10c03ff
+.cfi_def_cfa_offset 768
+.inst 0x910003e2,0xa908d454,0xa909dc56,0xa90ae458,0xa90bec5a,0xa90cf85c,0xf9004053,0x91000053
+.cfi_offset x19, -640
+.inst 0x91000035
+.cfi_offset x21, -624
+.cfi_offset x30, -560
 bl {vg_sm4_expand_key_sm4}
 .inst 0xd2800009,0xf9007aa9,0xf9007ea9,0xf9003269,0xf9003669,0x910002a0,0x91018261,0x9103c2a2
 .inst 0xd2800023
 bl {vg_sm4_ctr32_sm4}
-.inst 0xa948d674,0xa949de76,0xa94ae678,0xa94bee7a,0xa94cfa7c,0xf9404273,0x910c03ff,0xd2800001
-.inst 0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009
-.inst 0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011
-.inst 0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407
-.inst 0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417
-.inst 0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f
-.inst 0xea01003f,0xd2800000,0xd10f83ff,0x6f00e41f,0x910003e9,0xd28001ea
+.inst 0xa948d674
+.cfi_restore x21
+.inst 0xa949de76,0xa94ae678,0xa94bee7a,0xa94cfa7c
+.cfi_restore x30
+.inst 0xf9404273
+.cfi_restore x19
+.inst 0x910c03ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
+.inst 0x6f00e41f,0xea01003f,0xd2800000,0xd10f83ff
+.cfi_def_cfa_offset 992
+.inst 0x6f00e41f,0x910003e9,0xd28001ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x910f83ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x910f83ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_expand_key_sm4 = sym super::sm4::vg_sm4_expand_key_sm4,
         vg_sm4_ctr32_sm4 = sym super::sm4::vg_sm4_ctr32_sm4::vg_sm4_ctr32_sm4,
@@ -340,21 +450,37 @@ pub const VG_SM4_GCM_SEAL_CTR32_SM4_FEATURES: verified_garbage_cpu::Features = v
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_seal_ctr32_sm4(ctx: *const [u64; 32], nonce: *const u8, nonce_len: usize, aad: *const u8, aad_len: usize, data: *mut u8, len: usize, tag: *mut [u8; 16]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32_sm4}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32_sm4}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_seal_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd11043ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd11043ff
+.cfi_def_cfa_offset 1040
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x911043ff,0xd65f03c0
+.inst 0x3d80013f,0x911043ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_seal_core = sym super::sm4_gcm::vg_sm4_gcm_seal_core::vg_sm4_gcm_seal_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -387,22 +513,34 @@ pub const VG_SM4_GCM_OPEN_CTR32_SM4_FEATURES: verified_garbage_cpu::Features = v
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_open_ctr32_sm4(ctx: *const [u64; 32], nonce: *const u8, nonce_len: usize, aad: *const u8, aad_len: usize, data: *mut u8, len: usize, tag: *const u8, tag_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0x910003f0,0xf94013f1,0xf9000211,0xf9000bfe,0x4e083d10,0xf9000ff0",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0x910003f0,0xf94013f1,0xf9000211,0xf9000bfe,0x4e083d10,0xf9000ff0",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0x4e081e08
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_open_core_ctr32_sm4}
-.inst 0xf9400ff0,0x4e081e08,0xf9400bfe,0x910083ff,0xd2800001,0xd2800002,0xd2800003,0xd2800004
-.inst 0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a,0xd280000b,0xd280000c
-.inst 0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402
-.inst 0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412
-.inst 0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a
-.inst 0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0x4e181c28,0x11000000
-.inst 0xd11043ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0xf9400ff0,0x4e081e08,0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
+.inst 0x6f00e41f,0xea01003f,0x4e181c28,0x11000000,0xd11043ff
+.cfi_def_cfa_offset 1040
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x911043ff,0xd65f03c0
+.inst 0x3d80013f,0x911043ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_open_core_ctr32_sm4 = sym super::sm4_gcm::vg_sm4_gcm_open_core_ctr32_sm4::vg_sm4_gcm_open_core_ctr32_sm4,
         vg_ghash_neon = sym super::aes_gcm_siv::vg_ghash_neon::vg_ghash_neon,
@@ -431,21 +569,37 @@ pub const VG_SM4_GCM_STREAM_ENCRYPT_CTR32_SM4_FEATURES: verified_garbage_cpu::Fe
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_encrypt_ctr32_sm4(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, data: *mut u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32_sm4}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32_sm4}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_encrypt_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd11003ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x911003ff,0xd65f03c0
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_encrypt_core = sym super::sm4_gcm::vg_sm4_gcm_stream_encrypt_core::vg_sm4_gcm_stream_encrypt_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -476,21 +630,37 @@ pub const VG_SM4_GCM_STREAM_DECRYPT_CTR32_SM4_FEATURES: verified_garbage_cpu::Fe
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_decrypt_ctr32_sm4(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, data: *mut u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32_sm4}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32_sm4}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_decrypt_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd11003ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x911003ff,0xd65f03c0
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_decrypt_core = sym super::sm4_gcm::vg_sm4_gcm_stream_decrypt_core::vg_sm4_gcm_stream_decrypt_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -520,21 +690,37 @@ pub const VG_SM4_GCM_STREAM_FINISH_CTR32_SM4_FEATURES: verified_garbage_cpu::Fea
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_finish_ctr32_sm4(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, tag: *mut [u8; 16]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32_sm4}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32_sm4}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_finish_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd11003ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x911003ff,0xd65f03c0
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_finish_core = sym super::sm4_gcm::vg_sm4_gcm_stream_finish_core::vg_sm4_gcm_stream_finish_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -564,21 +750,37 @@ pub const VG_SM4_GCM_STREAM_VERIFY_CTR32_SM4_FEATURES: verified_garbage_cpu::Fea
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_verify_ctr32_sm4(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, tag: *const u8, tag_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32_sm4}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32_sm4}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_verify_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0x11000000,0xd11003ff,0x6f00e41f,0x910003e9,0xd280020a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd11003ff
+.cfi_def_cfa_offset 1024
+.inst 0x6f00e41f,0x910003e9,0xd280020a
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x911003ff,0xd65f03c0
+.inst 0x911003ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_verify_core = sym super::sm4_gcm::vg_sm4_gcm_stream_verify_core::vg_sm4_gcm_stream_verify_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -611,21 +813,37 @@ pub const VG_SM4_GCM_SEAL_GHASH_AES_FEATURES: verified_garbage_cpu::Features = v
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_seal_ghash_aes(ctx: *const [u64; 32], nonce: *const u8, nonce_len: usize, aad: *const u8, aad_len: usize, data: *mut u8, len: usize, tag: *mut [u8; 16]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_seal_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13fc3ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13fc3ff
+.cfi_def_cfa_offset 4080
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x913fc3ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x913fc3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_seal_core = sym super::sm4_gcm::vg_sm4_gcm_seal_core::vg_sm4_gcm_seal_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -658,22 +876,34 @@ pub const VG_SM4_GCM_OPEN_GHASH_AES_FEATURES: verified_garbage_cpu::Features = v
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_open_ghash_aes(ctx: *const [u64; 32], nonce: *const u8, nonce_len: usize, aad: *const u8, aad_len: usize, data: *mut u8, len: usize, tag: *const u8, tag_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0x910003f0,0xf94013f1,0xf9000211,0xf9000bfe,0x4e083d10,0xf9000ff0",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0x910003f0,0xf94013f1,0xf9000211,0xf9000bfe,0x4e083d10,0xf9000ff0",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0x4e081e08
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_open_core}
-.inst 0xf9400ff0,0x4e081e08,0xf9400bfe,0x910083ff,0xd2800001,0xd2800002,0xd2800003,0xd2800004
-.inst 0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a,0xd280000b,0xd280000c
-.inst 0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402
-.inst 0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412
-.inst 0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a
-.inst 0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0x4e181c28,0x11000000
-.inst 0xd13fc3ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0xf9400ff0,0x4e081e08,0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
+.inst 0x6f00e41f,0xea01003f,0x4e181c28,0x11000000,0xd13fc3ff
+.cfi_def_cfa_offset 4080
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x913fc3ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x913fc3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_open_core = sym super::sm4_gcm::vg_sm4_gcm_open_core::vg_sm4_gcm_open_core,
         vg_ghash_aes = sym super::aes_gcm_siv::vg_ghash_aes::vg_ghash_aes,
@@ -702,21 +932,37 @@ pub const VG_SM4_GCM_STREAM_ENCRYPT_GHASH_AES_FEATURES: verified_garbage_cpu::Fe
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_encrypt_ghash_aes(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, data: *mut u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_encrypt_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13f83ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13f83ff
+.cfi_def_cfa_offset 4064
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x913f83ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x913f83ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_encrypt_core = sym super::sm4_gcm::vg_sm4_gcm_stream_encrypt_core::vg_sm4_gcm_stream_encrypt_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -747,21 +993,37 @@ pub const VG_SM4_GCM_STREAM_DECRYPT_GHASH_AES_FEATURES: verified_garbage_cpu::Fe
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_decrypt_ghash_aes(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, data: *mut u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_decrypt_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13f83ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13f83ff
+.cfi_def_cfa_offset 4064
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x913f83ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x913f83ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_decrypt_core = sym super::sm4_gcm::vg_sm4_gcm_stream_decrypt_core::vg_sm4_gcm_stream_decrypt_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -791,21 +1053,37 @@ pub const VG_SM4_GCM_STREAM_FINISH_GHASH_AES_FEATURES: verified_garbage_cpu::Fea
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_finish_ghash_aes(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, tag: *mut [u8; 16]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_finish_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13f83ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13f83ff
+.cfi_def_cfa_offset 4064
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x913f83ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x913f83ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_finish_core = sym super::sm4_gcm::vg_sm4_gcm_stream_finish_core::vg_sm4_gcm_stream_finish_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -835,21 +1113,37 @@ pub const VG_SM4_GCM_STREAM_VERIFY_GHASH_AES_FEATURES: verified_garbage_cpu::Fea
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_verify_ghash_aes(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, tag: *const u8, tag_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_aes}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_aes}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_verify_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0x11000000,0xd13f83ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd13f83ff
+.cfi_def_cfa_offset 4064
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x913f83ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x913f83ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_verify_core = sym super::sm4_gcm::vg_sm4_gcm_stream_verify_core::vg_sm4_gcm_stream_verify_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -880,11 +1174,29 @@ pub const VG_SM4_GCM_STREAM_INIT_AES_FEATURES: verified_garbage_cpu::Features = 
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_init_aes(ctx: *const [u64; 32], nonce: *const u8, nonce_len: usize, state: *mut [u64; 10]) {
     core::arch::naked_asm!(
-        r".inst 0xd12803ff,0x910003e4,0xa908d494,0xa909dc96,0xa90ae498,0xa90bec9a,0xa90cf89c,0xf9004093
-.inst 0x91000093,0x91000074,0x91000015,0x91000037,0x91000058,0x9100005a,0xd280001b,0xd1003309
+        r".cfi_startproc
+.inst 0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x910003e4,0xa908d494,0xa909dc96,0xa90ae498,0xa90bec9a,0xa90cf89c,0xf9004093,0x91000093
+.cfi_offset x19, -2432
+.inst 0x91000074
+.cfi_offset x20, -2424
+.inst 0x91000015
+.cfi_offset x21, -2416
+.inst 0x91000037
+.cfi_offset x23, -2400
+.inst 0x91000058
+.cfi_offset x24, -2392
+.inst 0x9100005a
+.cfi_offset x26, -2376
+.inst 0xd280001b
+.cfi_offset x27, -2368
+.inst 0xd1003309
 cbz x9, 20f
 .inst 0xd2800009,0xf9000289,0xf9000689,0xd344ff03,0x910002e2,0x9103c2a0,0x91000281,0x91080264
 .inst 0xd37cec69,0x8b0902f7,0xd28001ea,0x8a0a0319
+.cfi_offset x25, -2384
+.cfi_offset x30, -2352
 bl {vg_ghash_aes}
 .inst 0x910002ec,0xd2800009,0xf9003269,0xf9003669,0x9101826b,0x9100032d
 cbz x13, 22f
@@ -924,22 +1236,46 @@ bl {vg_ghash_aes}
 .inst 0x91000281,0x91080264,0x91018262
 bl {vg_ghash_aes}
 b 21f
+.cfi_restore x25
+.cfi_restore x30
 20:
 .inst 0xb94002e9,0xb94006ea,0xb9400aeb,0x52a0200c,0xb9000289,0xb900068a,0xb9000a8b,0xb9000e8c
+.cfi_offset x25, -2384
+.cfi_offset x30, -2352
 21:
 .inst 0xb9400289,0xb940068a,0xb9400a8b,0xb9400e8c,0x5ac0098c,0x1100058c,0x5ac0098c,0xb9003289
-.inst 0xb900368a,0xb9003a8b,0xb9003e8c,0xd2800009,0xf9000a89,0xf9000e89,0xa948d674,0xa949de76
-.inst 0xa94ae678,0xa94bee7a,0xa94cfa7c,0xf9404273,0x912803ff,0xd2800001,0xd2800002,0xd2800003
-.inst 0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a,0xd280000b
-.inst 0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401
-.inst 0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411
-.inst 0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419
-.inst 0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000
-.inst 0xd12803ff,0x6f00e41f,0x910003e9,0xd280050a
+.inst 0xb900368a,0xb9003a8b,0xb9003e8c,0xd2800009,0xf9000a89,0xf9000e89,0xa948d674
+.cfi_restore x20
+.cfi_restore x21
+.inst 0xa949de76
+.cfi_restore x23
+.inst 0xa94ae678
+.cfi_restore x24
+.cfi_restore x25
+.inst 0xa94bee7a
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xa94cfa7c
+.cfi_restore x30
+.inst 0xf9404273
+.cfi_restore x19
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
+.inst 0x6f00e41f,0xea01003f,0xd2800000,0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x6f00e41f,0x910003e9,0xd280050a
 213:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 213b
-.inst 0x912803ff,0xd65f03c0
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_ghash_aes = sym super::aes_gcm_siv::vg_ghash_aes::vg_ghash_aes,
     )
@@ -965,9 +1301,22 @@ pub const VG_SM4_GCM_STREAM_AAD_AES_FEATURES: verified_garbage_cpu::Features = v
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_aad_aes(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, data: *const u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd12803ff,0x910003e5,0xa908d4b4,0xa909dcb6,0xa90ae4b8,0xa90becba,0xa90cf8bc,0xf90040b3
-.inst 0x910000b3,0x91000034,0x91000015,0x91000077,0x91000098,0xd28001e9,0x8a090059,0xd2800209
-.inst 0xcb190129,0xd344ff0a
+        r".cfi_startproc
+.inst 0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x910003e5,0xa908d4b4,0xa909dcb6,0xa90ae4b8,0xa90becba,0xa90cf8bc,0xf90040b3,0x910000b3
+.cfi_offset x19, -2432
+.inst 0x91000034
+.cfi_offset x20, -2424
+.inst 0x91000015
+.cfi_offset x21, -2416
+.inst 0x91000077
+.cfi_offset x23, -2400
+.inst 0x91000098
+.cfi_offset x24, -2392
+.inst 0xd28001e9,0x8a090059
+.cfi_offset x25, -2384
+.inst 0xd2800209,0xcb190129,0xd344ff0a
 cbnz x10, 20f
 .inst 0xcb18012b,0xd37ffd6b
 cbz x11, 22f
@@ -994,6 +1343,7 @@ b 27f
 .inst 0xd2800023
 27:
 .inst 0x9103c2a0,0x91004281,0x91080264,0x91008282
+.cfi_offset x30, -2352
 bl {vg_ghash_aes}
 .inst 0xd344ff03,0x910002e2,0x9103c2a0,0x91004281,0x91080264,0xd37cec69,0x8b0902f7,0xcb090318
 bl {vg_ghash_aes}
@@ -1023,17 +1373,35 @@ b 210f
 cbnz x13, 216b
 210:
 28:
-.inst 0xa948d674,0xa949de76,0xa94ae678,0xa94bee7a,0xa94cfa7c,0xf9404273,0x912803ff,0xd2800001
-.inst 0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009
-.inst 0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011
-.inst 0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407
-.inst 0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417
-.inst 0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f
-.inst 0xea01003f,0xd2800000,0xd12803ff,0x6f00e41f,0x910003e9,0xd280050a
+.inst 0xa948d674
+.cfi_restore x20
+.cfi_restore x21
+.inst 0xa949de76
+.cfi_restore x23
+.inst 0xa94ae678
+.cfi_restore x24
+.cfi_restore x25
+.inst 0xa94bee7a,0xa94cfa7c
+.cfi_restore x30
+.inst 0xf9404273
+.cfi_restore x19
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
+.inst 0x6f00e41f,0xea01003f,0xd2800000,0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x6f00e41f,0x910003e9,0xd280050a
 217:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 217b
-.inst 0x912803ff,0xd65f03c0
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_ghash_aes = sym super::aes_gcm_siv::vg_ghash_aes::vg_ghash_aes,
     )
@@ -1054,23 +1422,41 @@ cbnz x10, 217b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_init(key: *const [u8; 16], ctx: *mut [u64; 32]) {
     core::arch::naked_asm!(
-        r".inst 0xd10c03ff,0x910003e2,0xa908d454,0xa909dc56,0xa90ae458,0xa90bec5a,0xa90cf85c,0xf9004053
-.inst 0x91000053,0x91000035
+        r".cfi_startproc
+.inst 0xd10c03ff
+.cfi_def_cfa_offset 768
+.inst 0x910003e2,0xa908d454,0xa909dc56,0xa90ae458,0xa90bec5a,0xa90cf85c,0xf9004053,0x91000053
+.cfi_offset x19, -640
+.inst 0x91000035
+.cfi_offset x21, -624
+.cfi_offset x30, -560
 bl {vg_sm4_expand_key_core}
 .inst 0xd2800009,0xf9007aa9,0xf9007ea9,0xf9003269,0xf9003669,0x910002a0,0x91018261,0x9103c2a2
 .inst 0xd2800023
 bl {vg_sm4_ctr32}
-.inst 0xa948d674,0xa949de76,0xa94ae678,0xa94bee7a,0xa94cfa7c,0xf9404273,0x910c03ff,0xd2800001
-.inst 0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009
-.inst 0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011
-.inst 0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407
-.inst 0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417
-.inst 0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f
-.inst 0xea01003f,0xd2800000,0xd13f03ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0xa948d674
+.cfi_restore x21
+.inst 0xa949de76,0xa94ae678,0xa94bee7a,0xa94cfa7c
+.cfi_restore x30
+.inst 0xf9404273
+.cfi_restore x19
+.inst 0x910c03ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
+.inst 0x6f00e41f,0xea01003f,0xd2800000,0xd13f03ff
+.cfi_def_cfa_offset 4032
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x913f03ff,0xd65f03c0
+.inst 0x913f03ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_expand_key_core = sym super::sm4::vg_sm4_expand_key_core::vg_sm4_expand_key_core,
         vg_sm4_ctr32 = sym super::sm4::vg_sm4_ctr32::vg_sm4_ctr32,
@@ -1097,21 +1483,37 @@ cbnz x10, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_seal(ctx: *const [u64; 32], nonce: *const u8, nonce_len: usize, aad: *const u8, aad_len: usize, data: *mut u8, len: usize, tag: *mut [u8; 16]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_seal_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13fc3ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13fc3ff
+.cfi_def_cfa_offset 4080
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x913fc3ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x913fc3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_seal_core = sym super::sm4_gcm::vg_sm4_gcm_seal_core::vg_sm4_gcm_seal_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -1140,22 +1542,34 @@ cbnz x10, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_open(ctx: *const [u64; 32], nonce: *const u8, nonce_len: usize, aad: *const u8, aad_len: usize, data: *mut u8, len: usize, tag: *const u8, tag_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0x910003f0,0xf94013f1,0xf9000211,0xf9000bfe,0x4e083d10,0xf9000ff0",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0x910003f0,0xf94013f1,0xf9000211,0xf9000bfe,0x4e083d10,0xf9000ff0",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0x4e081e08
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_open_core}
-.inst 0xf9400ff0,0x4e081e08,0xf9400bfe,0x910083ff,0xd2800001,0xd2800002,0xd2800003,0xd2800004
-.inst 0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a,0xd280000b,0xd280000c
-.inst 0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402
-.inst 0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412
-.inst 0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a
-.inst 0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0x4e181c28,0x11000000
-.inst 0xd13fc3ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0xf9400ff0,0x4e081e08,0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
+.inst 0x6f00e41f,0xea01003f,0x4e181c28,0x11000000,0xd13fc3ff
+.cfi_def_cfa_offset 4080
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x913fc3ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x3d80093f,0x913fc3ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_open_core = sym super::sm4_gcm::vg_sm4_gcm_open_core::vg_sm4_gcm_open_core,
         vg_ghash_neon = sym super::aes_gcm_siv::vg_ghash_neon::vg_ghash_neon,
@@ -1180,21 +1594,37 @@ cbnz x10, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_encrypt(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, data: *mut u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_encrypt_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13f83ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13f83ff
+.cfi_def_cfa_offset 4064
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x913f83ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x913f83ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_encrypt_core = sym super::sm4_gcm::vg_sm4_gcm_stream_encrypt_core::vg_sm4_gcm_stream_encrypt_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -1221,21 +1651,37 @@ cbnz x10, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_decrypt(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, data: *mut u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_decrypt_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13f83ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13f83ff
+.cfi_def_cfa_offset 4064
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x913f83ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x913f83ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_decrypt_core = sym super::sm4_gcm::vg_sm4_gcm_stream_decrypt_core::vg_sm4_gcm_stream_decrypt_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -1261,21 +1707,37 @@ cbnz x10, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_finish(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, tag: *mut [u8; 16]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_finish_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13f83ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13f83ff
+.cfi_def_cfa_offset 4064
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x913f83ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x913f83ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_finish_core = sym super::sm4_gcm::vg_sm4_gcm_stream_finish_core::vg_sm4_gcm_stream_finish_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -1301,21 +1763,37 @@ cbnz x10, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_verify(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, text_len: u64, tag: *const u8, tag_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe",
         concat!("adrp x16, ", vg_sym_page!("{vg_ghash_neon}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_ghash_neon}")),
         r".inst 0xf90003f0",
         concat!("adrp x16, ", vg_sym_page!("{vg_sm4_ctr32}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_sm4_ctr32}")),
         r".inst 0xf90007f0
+.cfi_offset x30, -16
 bl {vg_sm4_gcm_stream_verify_core}
-.inst 0xf9400bfe,0x910083ff,0x910003c9
+.inst 0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0x11000000,0xd13f83ff,0x6f00e41f,0x910003e9,0xd28007ea
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd13f83ff
+.cfi_def_cfa_offset 4064
+.inst 0x6f00e41f,0x910003e9,0xd28007ea
 20:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 20b
-.inst 0x3d80013f,0x3d80053f,0x913f83ff,0xd65f03c0
+.inst 0x3d80013f,0x3d80053f,0x913f83ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_gcm_stream_verify_core = sym super::sm4_gcm::vg_sm4_gcm_stream_verify_core::vg_sm4_gcm_stream_verify_core,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,
@@ -1342,11 +1820,29 @@ cbnz x10, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_init(ctx: *const [u64; 32], nonce: *const u8, nonce_len: usize, state: *mut [u64; 10]) {
     core::arch::naked_asm!(
-        r".inst 0xd12803ff,0x910003e4,0xa908d494,0xa909dc96,0xa90ae498,0xa90bec9a,0xa90cf89c,0xf9004093
-.inst 0x91000093,0x91000074,0x91000015,0x91000037,0x91000058,0x9100005a,0xd280001b,0xd1003309
+        r".cfi_startproc
+.inst 0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x910003e4,0xa908d494,0xa909dc96,0xa90ae498,0xa90bec9a,0xa90cf89c,0xf9004093,0x91000093
+.cfi_offset x19, -2432
+.inst 0x91000074
+.cfi_offset x20, -2424
+.inst 0x91000015
+.cfi_offset x21, -2416
+.inst 0x91000037
+.cfi_offset x23, -2400
+.inst 0x91000058
+.cfi_offset x24, -2392
+.inst 0x9100005a
+.cfi_offset x26, -2376
+.inst 0xd280001b
+.cfi_offset x27, -2368
+.inst 0xd1003309
 cbz x9, 20f
 .inst 0xd2800009,0xf9000289,0xf9000689,0xd344ff03,0x910002e2,0x9103c2a0,0x91000281,0x91080264
 .inst 0xd37cec69,0x8b0902f7,0xd28001ea,0x8a0a0319
+.cfi_offset x25, -2384
+.cfi_offset x30, -2352
 bl {vg_ghash_neon}
 .inst 0x910002ec,0xd2800009,0xf9003269,0xf9003669,0x9101826b,0x9100032d
 cbz x13, 22f
@@ -1386,22 +1882,46 @@ bl {vg_ghash_neon}
 .inst 0x91000281,0x91080264,0x91018262
 bl {vg_ghash_neon}
 b 21f
+.cfi_restore x25
+.cfi_restore x30
 20:
 .inst 0xb94002e9,0xb94006ea,0xb9400aeb,0x52a0200c,0xb9000289,0xb900068a,0xb9000a8b,0xb9000e8c
+.cfi_offset x25, -2384
+.cfi_offset x30, -2352
 21:
 .inst 0xb9400289,0xb940068a,0xb9400a8b,0xb9400e8c,0x5ac0098c,0x1100058c,0x5ac0098c,0xb9003289
-.inst 0xb900368a,0xb9003a8b,0xb9003e8c,0xd2800009,0xf9000a89,0xf9000e89,0xa948d674,0xa949de76
-.inst 0xa94ae678,0xa94bee7a,0xa94cfa7c,0xf9404273,0x912803ff,0xd2800001,0xd2800002,0xd2800003
-.inst 0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a,0xd280000b
-.inst 0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401
-.inst 0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411
-.inst 0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419
-.inst 0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000
-.inst 0xd12803ff,0x6f00e41f,0x910003e9,0xd280050a
+.inst 0xb900368a,0xb9003a8b,0xb9003e8c,0xd2800009,0xf9000a89,0xf9000e89,0xa948d674
+.cfi_restore x20
+.cfi_restore x21
+.inst 0xa949de76
+.cfi_restore x23
+.inst 0xa94ae678
+.cfi_restore x24
+.cfi_restore x25
+.inst 0xa94bee7a
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xa94cfa7c
+.cfi_restore x30
+.inst 0xf9404273
+.cfi_restore x19
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
+.inst 0x6f00e41f,0xea01003f,0xd2800000,0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x6f00e41f,0x910003e9,0xd280050a
 213:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 213b
-.inst 0x912803ff,0xd65f03c0
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_ghash_neon = sym super::aes_gcm_siv::vg_ghash_neon::vg_ghash_neon,
     )
@@ -1423,9 +1943,22 @@ cbnz x10, 213b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_gcm_stream_aad(ctx: *const [u64; 32], state: *mut [u64; 10], aad_len: u64, data: *const u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd12803ff,0x910003e5,0xa908d4b4,0xa909dcb6,0xa90ae4b8,0xa90becba,0xa90cf8bc,0xf90040b3
-.inst 0x910000b3,0x91000034,0x91000015,0x91000077,0x91000098,0xd28001e9,0x8a090059,0xd2800209
-.inst 0xcb190129,0xd344ff0a
+        r".cfi_startproc
+.inst 0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x910003e5,0xa908d4b4,0xa909dcb6,0xa90ae4b8,0xa90becba,0xa90cf8bc,0xf90040b3,0x910000b3
+.cfi_offset x19, -2432
+.inst 0x91000034
+.cfi_offset x20, -2424
+.inst 0x91000015
+.cfi_offset x21, -2416
+.inst 0x91000077
+.cfi_offset x23, -2400
+.inst 0x91000098
+.cfi_offset x24, -2392
+.inst 0xd28001e9,0x8a090059
+.cfi_offset x25, -2384
+.inst 0xd2800209,0xcb190129,0xd344ff0a
 cbnz x10, 20f
 .inst 0xcb18012b,0xd37ffd6b
 cbz x11, 22f
@@ -1452,6 +1985,7 @@ b 27f
 .inst 0xd2800023
 27:
 .inst 0x9103c2a0,0x91004281,0x91080264,0x91008282
+.cfi_offset x30, -2352
 bl {vg_ghash_neon}
 .inst 0xd344ff03,0x910002e2,0x9103c2a0,0x91004281,0x91080264,0xd37cec69,0x8b0902f7,0xcb090318
 bl {vg_ghash_neon}
@@ -1481,17 +2015,35 @@ b 210f
 cbnz x13, 216b
 210:
 28:
-.inst 0xa948d674,0xa949de76,0xa94ae678,0xa94bee7a,0xa94cfa7c,0xf9404273,0x912803ff,0xd2800001
-.inst 0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009
-.inst 0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011
-.inst 0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407
-.inst 0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417
-.inst 0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f
-.inst 0xea01003f,0xd2800000,0xd12803ff,0x6f00e41f,0x910003e9,0xd280050a
+.inst 0xa948d674
+.cfi_restore x20
+.cfi_restore x21
+.inst 0xa949de76
+.cfi_restore x23
+.inst 0xa94ae678
+.cfi_restore x24
+.cfi_restore x25
+.inst 0xa94bee7a,0xa94cfa7c
+.cfi_restore x30
+.inst 0xf9404273
+.cfi_restore x19
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
+.inst 0x6f00e41f,0xea01003f,0xd2800000,0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x6f00e41f,0x910003e9,0xd280050a
 217:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 217b
-.inst 0x912803ff,0xd65f03c0
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_ghash_neon = sym super::aes_gcm_siv::vg_ghash_neon::vg_ghash_neon,
     )

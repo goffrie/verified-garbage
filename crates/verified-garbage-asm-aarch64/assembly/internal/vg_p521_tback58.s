@@ -5,10 +5,14 @@
 // gives.
 
 vg_p521_tback58:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v24.d[0], x30
 	movn x28, #0, lsl #0
+	.cfi_undefined x28
 	lsr x28, x28, #6
 	add x27, x0, #1152
+	.cfi_undefined x27
 	ldp x1, x2, [x27, #0]
 	ldp x3, x4, [x27, #16]
 	ldp x5, x6, [x27, #32]
@@ -43,6 +47,15 @@ vg_p521_tback58:
 	umov x16, v26.d[0]
 	sub x16, x16, #1
 	mov v30.d[0], x16
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x30
 20:
 	umov x16, v30.d[0]
 	movz x17, #216, lsl #0
@@ -209,5 +222,7 @@ vg_p521_tback58:
 	mov v30.d[0], x16
 	cbnz x16, 20b
 	umov x30, v24.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

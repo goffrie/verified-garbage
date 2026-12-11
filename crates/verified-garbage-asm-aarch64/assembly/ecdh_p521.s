@@ -5,6 +5,7 @@
 // gives.
 
 vg_ecdh_p521_neon:
+	.cfi_startproc
 	add x4, x3, #0
 	add x6, x2, #0
 	add x3, x1, #0
@@ -14,6 +15,7 @@ vg_ecdh_p521_neon:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	add x17, x3, #58
 	ldr x5, [x17, #0]
@@ -435,6 +437,7 @@ vg_ecdh_p521_neon:
 	movn x1, #0, lsl #48
 	str x1, [x0, #3232]
 	movz x19, #72, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -568,9 +571,43 @@ vg_ecdh_p521_neon:
 	and x1, x1, x2
 	str x1, [x0, #3232]
 	mov v28.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p521_check_point}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v28.d[0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x30
 	bl {vg_p521_ecdh_table58}
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_escape 0x10, 30, 2, 112, 56
 	ldr x1, [x0, #2296]
 	str x1, [x0, #5392]
 	ldr x1, [x0, #2304]
@@ -608,13 +645,32 @@ vg_ecdh_p521_neon:
 	ldr x1, [x0, #200]
 	str x1, [x0, #5528]
 	add x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 112
+	.cfi_escape 0x10, 20, 3, 112, 136, 112
+	.cfi_escape 0x10, 21, 3, 112, 144, 112
+	.cfi_escape 0x10, 22, 3, 112, 152, 112
+	.cfi_escape 0x10, 23, 3, 112, 160, 112
+	.cfi_escape 0x10, 24, 3, 112, 168, 112
+	.cfi_escape 0x10, 25, 3, 112, 176, 112
+	.cfi_escape 0x10, 30, 3, 112, 184, 112
 	add x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 96
+	.cfi_escape 0x10, 20, 3, 112, 136, 96
+	.cfi_escape 0x10, 21, 3, 112, 144, 96
+	.cfi_escape 0x10, 22, 3, 112, 152, 96
+	.cfi_escape 0x10, 23, 3, 112, 160, 96
+	.cfi_escape 0x10, 24, 3, 112, 168, 96
+	.cfi_escape 0x10, 25, 3, 112, 176, 96
+	.cfi_escape 0x10, 30, 3, 112, 184, 96
 	str x26, [x0, #5328]
 	str x27, [x0, #5336]
 	str x28, [x0, #5344]
 	mov v30.d[1], x20
 	movz x16, #16, lsl #0
 	mov v26.d[0], x16
+	.cfi_escape 0x10, 26, 3, 112, 208, 41
+	.cfi_escape 0x10, 27, 3, 112, 216, 41
+	.cfi_escape 0x10, 28, 3, 112, 224, 41
 	bl {vg_p521_tback58}
 	add x27, x0, #1296
 	ldp x1, x2, [x27, #0]
@@ -818,10 +874,29 @@ vg_ecdh_p521_neon:
 	str x16, [x27, #136]
 	umov x20, v30.d[1]
 	ldr x26, [x0, #5328]
+	.cfi_restore x26
 	ldr x27, [x0, #5336]
+	.cfi_restore x27
 	ldr x28, [x0, #5344]
+	.cfi_restore x28
 	sub x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 112
+	.cfi_escape 0x10, 20, 3, 112, 136, 112
+	.cfi_escape 0x10, 21, 3, 112, 144, 112
+	.cfi_escape 0x10, 22, 3, 112, 152, 112
+	.cfi_escape 0x10, 23, 3, 112, 160, 112
+	.cfi_escape 0x10, 24, 3, 112, 168, 112
+	.cfi_escape 0x10, 25, 3, 112, 176, 112
+	.cfi_escape 0x10, 30, 3, 112, 184, 112
 	sub x0, x0, #2048
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_escape 0x10, 30, 2, 112, 56
 	ldr x8, [x0, #5248]
 	ldr x9, [x0, #5256]
 	ldr x10, [x0, #5264]
@@ -999,13 +1074,25 @@ vg_ecdh_p521_neon:
 	movz x1, #2512, lsl #0
 	movz x2, #1072, lsl #0
 	movz x3, #2152, lsl #0
+	.cfi_escape 0x10, 26, 4, 112, 208, 201, 0
+	.cfi_escape 0x10, 27, 4, 112, 216, 201, 0
+	.cfi_escape 0x10, 28, 4, 112, 224, 201, 0
 	bl {vg_p521_mul_mod_p}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x1, #2584, lsl #0
 	movz x2, #2512, lsl #0
 	movz x3, #352, lsl #0
+	.cfi_escape 0x10, 26, 4, 112, 208, 201, 0
+	.cfi_escape 0x10, 27, 4, 112, 216, 201, 0
+	.cfi_escape 0x10, 28, 4, 112, 224, 201, 0
 	bl {vg_p521_mul_mod_p}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #2368]
@@ -1131,9 +1218,17 @@ vg_ecdh_p521_neon:
 	strb w2, [x20, #0]
 	strb w1, [x20, #1]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
+	.cfi_restore x21
+	.cfi_restore x22
 	ldp x23, x24, [x0, #32]
+	.cfi_restore x23
+	.cfi_restore x24
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x25
+	.cfi_restore x30
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	movz x1, #0, lsl #0
@@ -1188,9 +1283,11 @@ vg_ecdh_p521_neon:
 	mov v15.d[1], x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ecdh_p521:
+	.cfi_startproc
 	add x4, x3, #0
 	add x6, x2, #0
 	add x3, x1, #0
@@ -1200,6 +1297,7 @@ vg_ecdh_p521:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	add x17, x3, #58
 	ldr x5, [x17, #0]
@@ -1621,6 +1719,7 @@ vg_ecdh_p521:
 	movn x1, #0, lsl #48
 	str x1, [x0, #3232]
 	movz x19, #72, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -1754,9 +1853,43 @@ vg_ecdh_p521:
 	and x1, x1, x2
 	str x1, [x0, #3232]
 	mov v28.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p521_check_point}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v28.d[0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x30
 	bl {vg_p521_ecdh_table58}
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_escape 0x10, 30, 2, 112, 56
 	ldr x1, [x0, #2296]
 	str x1, [x0, #5392]
 	ldr x1, [x0, #2304]
@@ -1794,13 +1927,32 @@ vg_ecdh_p521:
 	ldr x1, [x0, #200]
 	str x1, [x0, #5528]
 	add x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 112
+	.cfi_escape 0x10, 20, 3, 112, 136, 112
+	.cfi_escape 0x10, 21, 3, 112, 144, 112
+	.cfi_escape 0x10, 22, 3, 112, 152, 112
+	.cfi_escape 0x10, 23, 3, 112, 160, 112
+	.cfi_escape 0x10, 24, 3, 112, 168, 112
+	.cfi_escape 0x10, 25, 3, 112, 176, 112
+	.cfi_escape 0x10, 30, 3, 112, 184, 112
 	add x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 96
+	.cfi_escape 0x10, 20, 3, 112, 136, 96
+	.cfi_escape 0x10, 21, 3, 112, 144, 96
+	.cfi_escape 0x10, 22, 3, 112, 152, 96
+	.cfi_escape 0x10, 23, 3, 112, 160, 96
+	.cfi_escape 0x10, 24, 3, 112, 168, 96
+	.cfi_escape 0x10, 25, 3, 112, 176, 96
+	.cfi_escape 0x10, 30, 3, 112, 184, 96
 	str x26, [x0, #5328]
 	str x27, [x0, #5336]
 	str x28, [x0, #5344]
 	mov v30.d[1], x20
 	movz x16, #16, lsl #0
 	mov v26.d[0], x16
+	.cfi_escape 0x10, 26, 3, 112, 208, 41
+	.cfi_escape 0x10, 27, 3, 112, 216, 41
+	.cfi_escape 0x10, 28, 3, 112, 224, 41
 	bl {vg_p521_tback58}
 	add x27, x0, #1296
 	ldp x1, x2, [x27, #0]
@@ -2398,10 +2550,29 @@ vg_ecdh_p521:
 	str x16, [x27, #136]
 	umov x20, v30.d[1]
 	ldr x26, [x0, #5328]
+	.cfi_restore x26
 	ldr x27, [x0, #5336]
+	.cfi_restore x27
 	ldr x28, [x0, #5344]
+	.cfi_restore x28
 	sub x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 112
+	.cfi_escape 0x10, 20, 3, 112, 136, 112
+	.cfi_escape 0x10, 21, 3, 112, 144, 112
+	.cfi_escape 0x10, 22, 3, 112, 152, 112
+	.cfi_escape 0x10, 23, 3, 112, 160, 112
+	.cfi_escape 0x10, 24, 3, 112, 168, 112
+	.cfi_escape 0x10, 25, 3, 112, 176, 112
+	.cfi_escape 0x10, 30, 3, 112, 184, 112
 	sub x0, x0, #2048
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_escape 0x10, 30, 2, 112, 56
 	ldr x8, [x0, #5248]
 	ldr x9, [x0, #5256]
 	ldr x10, [x0, #5264]
@@ -2579,13 +2750,25 @@ vg_ecdh_p521:
 	movz x1, #2512, lsl #0
 	movz x2, #1072, lsl #0
 	movz x3, #2152, lsl #0
+	.cfi_escape 0x10, 26, 4, 112, 208, 201, 0
+	.cfi_escape 0x10, 27, 4, 112, 216, 201, 0
+	.cfi_escape 0x10, 28, 4, 112, 224, 201, 0
 	bl {vg_p521_mul_mod_p}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x1, #2584, lsl #0
 	movz x2, #2512, lsl #0
 	movz x3, #352, lsl #0
+	.cfi_escape 0x10, 26, 4, 112, 208, 201, 0
+	.cfi_escape 0x10, 27, 4, 112, 216, 201, 0
+	.cfi_escape 0x10, 28, 4, 112, 224, 201, 0
 	bl {vg_p521_mul_mod_p}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #2368]
@@ -2711,9 +2894,17 @@ vg_ecdh_p521:
 	strb w2, [x20, #0]
 	strb w1, [x20, #1]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
+	.cfi_restore x21
+	.cfi_restore x22
 	ldp x23, x24, [x0, #32]
+	.cfi_restore x23
+	.cfi_restore x24
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x25
+	.cfi_restore x30
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	movz x1, #0, lsl #0
@@ -2756,4 +2947,5 @@ vg_ecdh_p521:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6

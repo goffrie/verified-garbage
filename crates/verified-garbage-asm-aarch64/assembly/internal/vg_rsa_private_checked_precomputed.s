@@ -5,8 +5,11 @@
 // gives.
 
 vg_rsa_private_checked_precomputed:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #3232
+	.cfi_def_cfa_offset 3248
 	add x15, sp, #0
 	str x0, [x15, #80]
 	str x2, [x15, #88]
@@ -40,6 +43,17 @@ vg_rsa_private_checked_precomputed:
 	add x5, x3, #0
 	ldr x6, [sp, #3248]
 	ldr x7, [sp, #3256]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 	bl {vg_rsa_private_crt_precomputed}
 	add x15, sp, #0
 	str x0, [x15, #128]
@@ -125,6 +139,10 @@ vg_rsa_private_checked_precomputed:
 	cbnz x15, 22b
 	add x0, x13, #0
 	add sp, sp, #3232
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

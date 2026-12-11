@@ -5,6 +5,13 @@
 // gives.
 
 vg_aes_expand_key_scratch_aes:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movi v0.2d, #0
 	sub x9, x1, #24
 	sub x10, x1, #32
@@ -472,4 +479,5 @@ vg_aes_expand_key_scratch_aes:
 	str w7, [x2, #204]
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

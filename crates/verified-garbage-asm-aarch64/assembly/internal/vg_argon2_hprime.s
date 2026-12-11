@@ -5,6 +5,7 @@
 // gives.
 
 vg_argon2_hprime:
+	.cfi_startproc
 	str x19, [x4, #840]
 	str x20, [x4, #848]
 	str x21, [x4, #856]
@@ -13,10 +14,15 @@ vg_argon2_hprime:
 	str x30, [x4, #888]
 	str x24, [x4, #880]
 	add x24, x4, #0
+	.cfi_escape 0x10, 24, 3, 136, 240, 6
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 3, 136, 208, 6
 	add x21, x1, #0
+	.cfi_escape 0x10, 21, 3, 136, 216, 6
 	add x22, x2, #0
+	.cfi_escape 0x10, 22, 3, 136, 224, 6
 	add x23, x3, #0
+	.cfi_escape 0x10, 23, 3, 136, 232, 6
 	str w3, [x24, #832]
 	add x1, x23, #0
 	sub x9, x1, #65
@@ -28,6 +34,7 @@ vg_argon2_hprime:
 	add x2, x24, #0
 	add x2, x2, #832
 	movz x3, #0, lsl #0
+	.cfi_escape 0x10, 30, 3, 136, 248, 6
 	bl {vg_blake2b_init}
 	movz x1, #0, lsl #0
 	add x2, x24, #0
@@ -140,10 +147,17 @@ vg_argon2_hprime:
 	cbnz x8, 26b
 	ldr x19, [x24, #840]
 	ldr x20, [x24, #848]
+	.cfi_restore x20
 	ldr x21, [x24, #856]
+	.cfi_restore x21
 	ldr x22, [x24, #864]
+	.cfi_restore x22
 	ldr x23, [x24, #872]
+	.cfi_restore x23
 	ldr x30, [x24, #888]
+	.cfi_restore x30
 	ldr x24, [x24, #880]
+	.cfi_restore x24
 	ret
+	.cfi_endproc
 	.p2align 6

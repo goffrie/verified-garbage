@@ -5,6 +5,8 @@
 // gives.
 
 vg_ed25519_scalar_mul_add:
+	.cfi_startproc
+	.cfi_same_value x11
 	str x19, [x4, #0]
 	str x20, [x4, #8]
 	str x21, [x4, #16]
@@ -12,8 +14,10 @@ vg_ed25519_scalar_mul_add:
 	str x23, [x4, #32]
 	str x24, [x4, #40]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 2, 116, 0
 	add x0, x4, #0
 	ldr x4, [x2, #0]
+	.cfi_escape 0x10, 19, 2, 112, 0
 	ldr x5, [x2, #8]
 	ldr x6, [x2, #16]
 	ldr x7, [x2, #24]
@@ -32,6 +36,7 @@ vg_ed25519_scalar_mul_add:
 	movz w10, #0, lsl #0
 	ldr x3, [x0, #64]
 	movz w20, #0, lsl #0
+	.cfi_escape 0x10, 20, 2, 112, 8
 	ldr x9, [x0, #96]
 	mul x8, x3, x9
 	umulh x2, x3, x9
@@ -65,6 +70,7 @@ vg_ed25519_scalar_mul_add:
 	adcs x2, x2, x10
 	add x20, x2, #0
 	add x21, x20, #0
+	.cfi_escape 0x10, 21, 2, 112, 16
 	ldr x3, [x0, #72]
 	movz w20, #0, lsl #0
 	ldr x9, [x0, #96]
@@ -100,6 +106,7 @@ vg_ed25519_scalar_mul_add:
 	adcs x2, x2, x10
 	add x20, x2, #0
 	add x22, x20, #0
+	.cfi_escape 0x10, 22, 2, 112, 24
 	ldr x3, [x0, #80]
 	movz w20, #0, lsl #0
 	ldr x9, [x0, #96]
@@ -135,6 +142,7 @@ vg_ed25519_scalar_mul_add:
 	adcs x2, x2, x10
 	add x20, x2, #0
 	add x23, x20, #0
+	.cfi_escape 0x10, 23, 2, 112, 32
 	ldr x3, [x0, #88]
 	movz w20, #0, lsl #0
 	ldr x9, [x0, #96]
@@ -170,6 +178,7 @@ vg_ed25519_scalar_mul_add:
 	adcs x2, x2, x10
 	add x20, x2, #0
 	add x24, x20, #0
+	.cfi_escape 0x10, 24, 2, 112, 40
 	stp x4, x5, [x0, #128]
 	stp x6, x7, [x0, #144]
 	stp x21, x22, [x0, #160]
@@ -177,6 +186,12 @@ vg_ed25519_scalar_mul_add:
 	add x1, x0, #128
 	add x2, x0, #0
 	add x0, x19, #0
+	.cfi_escape 0x10, 19, 3, 113, 128, 127
+	.cfi_escape 0x10, 20, 3, 113, 136, 127
+	.cfi_escape 0x10, 21, 3, 113, 144, 127
+	.cfi_escape 0x10, 22, 3, 113, 152, 127
+	.cfi_escape 0x10, 23, 3, 113, 160, 127
+	.cfi_escape 0x10, 24, 3, 113, 168, 127
 	movz w4, #0, lsl #0
 	movz w5, #0, lsl #0
 	movz w6, #0, lsl #0
@@ -258,14 +273,21 @@ vg_ed25519_scalar_mul_add:
 	eor x7, x7, x24
 	cbnz x19, 20b
 	ldr x19, [x2, #0]
+	.cfi_restore x19
 	ldr x20, [x2, #8]
+	.cfi_restore x20
 	ldr x21, [x2, #16]
+	.cfi_restore x21
 	ldr x22, [x2, #24]
+	.cfi_restore x22
 	ldr x23, [x2, #32]
+	.cfi_restore x23
 	ldr x24, [x2, #40]
+	.cfi_restore x24
 	str x4, [x0, #0]
 	str x5, [x0, #8]
 	str x6, [x0, #16]
 	str x7, [x0, #24]
 	ret
+	.cfi_endproc
 	.p2align 6

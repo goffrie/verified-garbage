@@ -5,6 +5,10 @@
 // gives.
 
 vg_divsteps59:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x13, #0, lsl #0
 	sub x1, x13, x1
 	sub x1, x1, #1
@@ -927,4 +931,5 @@ vg_divsteps59:
 	sub x1, x13, x1
 	sub x1, x1, #1
 	ret
+	.cfi_endproc
 	.p2align 6

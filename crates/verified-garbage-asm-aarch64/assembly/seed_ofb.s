@@ -5,7 +5,9 @@
 // gives.
 
 vg_seed_ofb:
+	.cfi_startproc
 	sub sp, sp, #1456
+	.cfi_def_cfa_offset 1456
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #1360]
@@ -19,8 +21,11 @@ vg_seed_ofb:
 	str x27, [x5, #1424]
 	str x28, [x5, #1432]
 	add x25, x1, #0
+	.cfi_offset x25, -48
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x0, #0]
 	str x6, [x5, #1232]
 	ldr x6, [x0, #8]
@@ -58,12 +63,17 @@ vg_seed_ofb:
 	ldr x6, [x25, #8]
 	str x6, [x5, #984]
 	cbz x24, 20f
+	.cfi_offset x19, -96
+	.cfi_offset x20, -88
+	.cfi_offset x21, -80
 21:
 	add x21, x5, #1232
 	movz x20, #8, lsl #0
 	add x19, x30, #0
+	.cfi_register x30, x19
 	bl {vg_seed_serial_crypt}
 	add x30, x19, #0
+	.cfi_restore x30
 	ldr x6, [x23, #0]
 	ldr x7, [x5, #976]
 	eor x6, x6, x7
@@ -81,21 +91,31 @@ vg_seed_ofb:
 	ldr x6, [x5, #984]
 	str x6, [x25, #8]
 	ldr x19, [x5, #1360]
+	.cfi_restore x19
 	ldr x20, [x5, #1368]
+	.cfi_restore x20
 	ldr x21, [x5, #1376]
+	.cfi_restore x21
 	ldr x22, [x5, #1384]
 	ldr x23, [x5, #1392]
+	.cfi_restore x23
 	ldr x24, [x5, #1400]
+	.cfi_restore x24
 	ldr x25, [x5, #1408]
+	.cfi_restore x25
 	ldr x26, [x5, #1416]
 	ldr x27, [x5, #1424]
 	ldr x28, [x5, #1432]
 	add sp, sp, #1456
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1456
+	.cfi_def_cfa_offset 1456
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #22, lsl #0
@@ -111,11 +131,15 @@ vg_seed_ofb:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #1456
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_seed_ofb_final:
+	.cfi_startproc
 	sub sp, sp, #1456
+	.cfi_def_cfa_offset 1456
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #1360]
@@ -129,8 +153,11 @@ vg_seed_ofb_final:
 	str x27, [x5, #1424]
 	str x28, [x5, #1432]
 	add x25, x1, #0
+	.cfi_offset x25, -48
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x0, #0]
 	str x6, [x5, #1232]
 	ldr x6, [x0, #8]
@@ -168,12 +195,17 @@ vg_seed_ofb_final:
 	ldr x6, [x25, #8]
 	str x6, [x5, #984]
 	cbz x24, 20f
+	.cfi_offset x19, -96
+	.cfi_offset x20, -88
+	.cfi_offset x21, -80
 21:
 	add x21, x5, #1232
 	movz x20, #8, lsl #0
 	add x19, x30, #0
+	.cfi_register x30, x19
 	bl {vg_seed_serial_crypt}
 	add x30, x19, #0
+	.cfi_restore x30
 	lsr x8, x24, #4
 	cbz x8, 22f
 	ldr x6, [x23, #0]
@@ -206,21 +238,31 @@ vg_seed_ofb_final:
 	ldr x6, [x5, #984]
 	str x6, [x25, #8]
 	ldr x19, [x5, #1360]
+	.cfi_restore x19
 	ldr x20, [x5, #1368]
+	.cfi_restore x20
 	ldr x21, [x5, #1376]
+	.cfi_restore x21
 	ldr x22, [x5, #1384]
 	ldr x23, [x5, #1392]
+	.cfi_restore x23
 	ldr x24, [x5, #1400]
+	.cfi_restore x24
 	ldr x25, [x5, #1408]
+	.cfi_restore x25
 	ldr x26, [x5, #1416]
 	ldr x27, [x5, #1424]
 	ldr x28, [x5, #1432]
 	add sp, sp, #1456
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1456
+	.cfi_def_cfa_offset 1456
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #22, lsl #0
@@ -236,5 +278,7 @@ vg_seed_ofb_final:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #1456
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

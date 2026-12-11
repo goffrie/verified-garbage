@@ -5,10 +5,15 @@
 // gives.
 
 vg_mldsa87_sign_with_cache:
+	.cfi_startproc
 	str x21, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	str x22, [sp, #-16]!
+	.cfi_def_cfa_offset 32
 	add x21, x5, #0
+	.cfi_offset x21, -16
 	add x22, x6, #0
+	.cfi_offset x22, -32
 	str x23, [x4, #840]
 	str x24, [x4, #848]
 	str x25, [x4, #856]
@@ -17,11 +22,17 @@ vg_mldsa87_sign_with_cache:
 	str x30, [x4, #880]
 	str x28, [x4, #888]
 	add x28, x4, #0
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
 	add x25, x0, #0
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
 	add x26, x1, #0
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
 	add x27, x2, #0
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
 	add x23, x3, #0
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
 	movz x24, #1, lsl #0
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
 	ldr x9, [x25, #0]
 	str x9, [x28, #920]
 	ldr x9, [x25, #8]
@@ -61,6 +72,7 @@ vg_mldsa87_sign_with_cache:
 	movk x9, #1, lsl #16
 	movk x9, #2, lsl #32
 	movk x9, #0, lsl #48
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	bl {vg_mldsa_seed_indices}
 	add x0, x28, #1408
 	movz x1, #64512, lsl #0
@@ -68,7 +80,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #3, lsl #0
 	movk x9, #4, lsl #16
@@ -82,7 +112,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #6, lsl #0
 	movk x9, #256, lsl #16
@@ -96,7 +144,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #258, lsl #0
 	movk x9, #259, lsl #16
@@ -110,7 +176,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #261, lsl #0
 	movk x9, #262, lsl #16
@@ -124,7 +208,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #513, lsl #0
 	movk x9, #514, lsl #16
@@ -138,7 +240,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #516, lsl #0
 	movk x9, #517, lsl #16
@@ -152,7 +272,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #768, lsl #0
 	movk x9, #769, lsl #16
@@ -166,7 +304,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #771, lsl #0
 	movk x9, #772, lsl #16
@@ -180,7 +336,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #774, lsl #0
 	movk x9, #1024, lsl #16
@@ -194,7 +368,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #1026, lsl #0
 	movk x9, #1027, lsl #16
@@ -208,7 +400,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #1029, lsl #0
 	movk x9, #1030, lsl #16
@@ -222,7 +432,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #1281, lsl #0
 	movk x9, #1282, lsl #16
@@ -236,7 +464,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #1284, lsl #0
 	movk x9, #1285, lsl #16
@@ -250,7 +496,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #1536, lsl #0
 	movk x9, #1537, lsl #16
@@ -264,7 +528,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #1539, lsl #0
 	movk x9, #1540, lsl #16
@@ -278,7 +560,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #1542, lsl #0
 	movk x9, #1792, lsl #16
@@ -292,7 +592,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #1794, lsl #0
 	movk x9, #1795, lsl #16
@@ -306,7 +624,25 @@ vg_mldsa87_sign_with_cache:
 	movz w2, #56320, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #5, lsl #0
 	strb w9, [x28, #952]
@@ -317,7 +653,25 @@ vg_mldsa87_sign_with_cache:
 	movk w1, #1, lsl #16
 	add x1, x28, x1
 	add x2, x28, #3072
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	movz x9, #6, lsl #0
 	strb w9, [x28, #952]
@@ -328,7 +682,25 @@ vg_mldsa87_sign_with_cache:
 	movk w1, #1, lsl #16
 	add x1, x28, x1
 	add x2, x28, #3072
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	and w24, w24, w0
 	cbnz w24, 20f
 	b 21f
@@ -595,34 +967,124 @@ vg_mldsa87_sign_with_cache:
 	add x5, x28, #200
 	add x3, x25, #32
 	movz x4, #32, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_absorb_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	add x2, x0, #0
 	add x0, x28, #0
 	movz x1, #136, lsl #0
 	add x5, x28, #200
 	add x3, x27, #0
 	movz x4, #32, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_absorb_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	add x2, x0, #0
 	add x0, x28, #0
 	movz x1, #136, lsl #0
 	add x5, x28, #200
 	add x3, x26, #0
 	movz x4, #64, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_absorb_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	add x2, x0, #0
 	add x0, x28, #0
 	movz x1, #136, lsl #0
 	add x4, x28, #200
 	movz x3, #31, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_pad_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	movz x2, #0, lsl #0
 	add x0, x28, #0
 	movz x1, #136, lsl #0
 	add x5, x28, #200
 	add x3, x28, #960
 	movz x4, #64, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_squeeze_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	movz x9, #0, lsl #0
 	str x9, [x28, #904]
 	movz x9, #814, lsl #0
@@ -639,7 +1101,25 @@ vg_mldsa87_sign_with_cache:
 	movz x2, #18432, lsl #0
 	add x2, x28, x2
 	add x3, x28, #3072
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_expand_mask_poly}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	movz x0, #25600, lsl #0
 	add x0, x28, x0
 	movz x1, #18432, lsl #0
@@ -656,7 +1136,25 @@ vg_mldsa87_sign_with_cache:
 	movz x2, #19456, lsl #0
 	add x2, x28, x2
 	add x3, x28, #3072
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_expand_mask_poly}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	movz x0, #26624, lsl #0
 	add x0, x28, x0
 	movz x1, #19456, lsl #0
@@ -673,7 +1171,25 @@ vg_mldsa87_sign_with_cache:
 	movz x2, #20480, lsl #0
 	add x2, x28, x2
 	add x3, x28, #3072
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_expand_mask_poly}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	movz x0, #27648, lsl #0
 	add x0, x28, x0
 	movz x1, #20480, lsl #0
@@ -690,7 +1206,25 @@ vg_mldsa87_sign_with_cache:
 	movz x2, #21504, lsl #0
 	add x2, x28, x2
 	add x3, x28, #3072
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_expand_mask_poly}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	movz x0, #28672, lsl #0
 	add x0, x28, x0
 	movz x1, #21504, lsl #0
@@ -707,7 +1241,25 @@ vg_mldsa87_sign_with_cache:
 	movz x2, #22528, lsl #0
 	add x2, x28, x2
 	add x3, x28, #3072
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_expand_mask_poly}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	movz x0, #29696, lsl #0
 	add x0, x28, x0
 	movz x1, #22528, lsl #0
@@ -724,7 +1276,25 @@ vg_mldsa87_sign_with_cache:
 	movz x2, #23552, lsl #0
 	add x2, x28, x2
 	add x3, x28, #3072
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_expand_mask_poly}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	movz x0, #30720, lsl #0
 	add x0, x28, x0
 	movz x1, #23552, lsl #0
@@ -741,7 +1311,25 @@ vg_mldsa87_sign_with_cache:
 	movz x2, #24576, lsl #0
 	add x2, x28, x2
 	add x3, x28, #3072
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_expand_mask_poly}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	movz x0, #31744, lsl #0
 	add x0, x28, x0
 	movz x1, #24576, lsl #0
@@ -871,34 +1459,124 @@ vg_mldsa87_sign_with_cache:
 	add x5, x28, #200
 	add x3, x26, #0
 	movz x4, #64, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_absorb_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	add x2, x0, #0
 	add x0, x28, #0
 	movz x1, #136, lsl #0
 	add x5, x28, #200
 	add x3, x28, #2048
 	movz x4, #1024, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_absorb_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	add x2, x0, #0
 	add x0, x28, #0
 	movz x1, #136, lsl #0
 	add x4, x28, #200
 	movz x3, #31, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_pad_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	movz x2, #0, lsl #0
 	add x0, x28, #0
 	movz x1, #136, lsl #0
 	add x5, x28, #200
 	add x3, x28, #1040
 	movz x4, #64, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_squeeze_scratch}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	add x0, x28, #1040
 	movz x1, #64, lsl #0
 	movz x2, #60, lsl #0
 	movz x3, #5120, lsl #0
 	add x3, x28, x3
 	add x4, x28, #3072
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_sample_in_ball}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	cbnz w0, 213f
 	movz x24, #0, lsl #0
 	movz x9, #1, lsl #0
@@ -1479,13 +2157,25 @@ vg_mldsa87_sign_with_cache:
 21:
 	add x0, x24, #0
 	ldr x23, [x28, #840]
+	.cfi_restore x23
 	ldr x24, [x28, #848]
+	.cfi_restore x24
 	ldr x25, [x28, #856]
+	.cfi_restore x25
 	ldr x26, [x28, #864]
+	.cfi_restore x26
 	ldr x27, [x28, #872]
+	.cfi_restore x27
 	ldr x30, [x28, #880]
+	.cfi_restore x30
 	ldr x28, [x28, #888]
+	.cfi_restore x28
 	ldr x22, [sp], #16
+	.cfi_def_cfa_offset 16
+	.cfi_restore x22
 	ldr x21, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x21
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,13 @@
 // gives.
 
 vg_rsa_keygen_inverse_bits:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
 	lsl x6, x12, #7
 20:
 	movz x7, #0, lsl #0
@@ -206,4 +213,5 @@ vg_rsa_keygen_inverse_bits:
 	sub x6, x6, #1
 	cbnz x6, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

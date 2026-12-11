@@ -5,6 +5,9 @@
 // gives.
 
 vg_cast5_encrypt_block:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
 	ldr w5, [x2, #0]
 	rev w5, w5
 	ldr w6, [x2, #4]
@@ -343,4 +346,5 @@ vg_cast5_encrypt_block:
 	add x2, x2, #8
 	sub x3, x3, #1
 	ret
+	.cfi_endproc
 	.p2align 6

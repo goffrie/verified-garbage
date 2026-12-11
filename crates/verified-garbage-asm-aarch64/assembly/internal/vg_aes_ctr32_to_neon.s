@@ -5,6 +5,11 @@
 // gives.
 
 vg_aes_ctr32_to_neon:
+	.cfi_startproc
+	.cfi_same_value x2
+	.cfi_same_value x5
+	.cfi_same_value x13
+	.cfi_same_value x15
 	cbz x4, 20f
 	sub x7, x4, #1
 	lsr x7, x7, #2
@@ -171,8 +176,10 @@ vg_aes_ctr32_to_neon:
 	ldr q7, [x2, #0]
 	mov v7.s[3], w12
 	add x11, x30, #0
+	.cfi_register x30, x11
 	bl {vg_aes_neon_encrypt8}
 	add x30, x11, #0
+	.cfi_restore x30
 	ldr q31, [x3, #0]
 	eor v16.16b, v16.16b, v31.16b
 	str q16, [x14, #0]
@@ -357,4 +364,5 @@ vg_aes_ctr32_to_neon:
 22:
 20:
 	ret
+	.cfi_endproc
 	.p2align 6

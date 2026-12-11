@@ -5,6 +5,8 @@
 // gives.
 
 vg_p224_window:
+	.cfi_startproc
+	.cfi_same_value x0
 	ldr x1, [x0, #1280]
 	str x1, [x0, #2848]
 	ldr x1, [x0, #1288]
@@ -54,6 +56,7 @@ vg_p224_window:
 	ldr x1, [x0, #248]
 	str x1, [x0, #792]
 	movz x19, #7, lsl #0
+	.cfi_undefined x19
 20:
 	sub x19, x19, #1
 	ldr x1, [x0, #1280]
@@ -81,8 +84,10 @@ vg_p224_window:
 	ldr x1, [x0, #248]
 	str x1, [x0, #600]
 	mov v29.d[0], x30
+	.cfi_undefined x30
 	bl {vg_p224_proj_add}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #608]
 	str x1, [x0, #704]
 	ldr x1, [x0, #616]
@@ -161,6 +166,7 @@ vg_p224_window:
 	mov v31.d[0], x30
 	add x14, x0, #512
 	add x15, x0, #576
+	.cfi_undefined x30
 	bl {vg_p224_mul4_mod_p}
 	str x12, [x0, #704]
 	str x13, [x0, #712]
@@ -212,12 +218,14 @@ vg_p224_window:
 	str x10, [x0, #784]
 	str x11, [x0, #792]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	movz x2, #2, lsl #32
 	add x19, x19, x2
 22:
 	mov v31.d[0], x30
 	add x14, x0, #768
 	add x15, x0, #768
+	.cfi_undefined x30
 	bl {vg_p224_mul4_mod_p}
 	str x12, [x0, #800]
 	str x13, [x0, #808]
@@ -640,9 +648,11 @@ vg_p224_window:
 	str x10, [x0, #656]
 	str x11, [x0, #664]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
 	add x14, x0, #672
 	add x15, x0, #672
+	.cfi_undefined x30
 	bl {vg_p224_mul4_mod_p}
 	str x12, [x0, #800]
 	str x13, [x0, #808]
@@ -1065,6 +1075,7 @@ vg_p224_window:
 	str x10, [x0, #752]
 	str x11, [x0, #760]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	movz x2, #1, lsl #32
 	sub x19, x19, x2
 	lsr x2, x19, #32
@@ -1072,6 +1083,7 @@ vg_p224_window:
 	mov v31.d[0], x30
 	add x14, x0, #704
 	add x15, x0, #768
+	.cfi_undefined x30
 	bl {vg_p224_mul4_mod_p}
 	str x12, [x0, #512]
 	str x13, [x0, #520]
@@ -1123,6 +1135,7 @@ vg_p224_window:
 	str x10, [x0, #560]
 	str x11, [x0, #568]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #768]
 	ldr x2, [x0, #776]
@@ -1588,8 +1601,10 @@ vg_p224_window:
 	eor x1, x1, x2
 	str x1, [x0, #760]
 	mov v29.d[0], x30
+	.cfi_undefined x30
 	bl {vg_p224_proj_add}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #608]
 	str x1, [x0, #512]
 	ldr x1, [x0, #616]
@@ -1616,4 +1631,5 @@ vg_p224_window:
 	str x1, [x0, #600]
 	cbnz x19, 21b
 	ret
+	.cfi_endproc
 	.p2align 6

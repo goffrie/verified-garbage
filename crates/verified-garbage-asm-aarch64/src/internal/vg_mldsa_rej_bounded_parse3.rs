@@ -11,6 +11,9 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_rej_bounded_parse3() {
     core::arch::naked_asm!(
+        r".cfi_startproc
+.cfi_same_value x3
+.cfi_same_value x4",
         concat!("adrp x5, ", vg_sym_page!("{VG_MLDSA_SECRET_TABLES}")),
         concat!("add x5, x5, ", vg_sym_pageoff!("{VG_MLDSA_SECRET_TABLES}")),
         r".inst 0x6f00e416,0x3dc000b0,0x3dc004b2,0x3dc008b7,0x3dc00cb9,0x3dc010ba,0x3dc014bb,0x3dc018bc
@@ -43,6 +46,7 @@ cbnz x7, 24b
 .inst 0x910aa000,0x91040042,0x91040108,0xd100054a
 cbnz x10, 22b
 .inst 0x91000180,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_MLDSA_SECRET_TABLES = sym crate::consts::VG_MLDSA_SECRET_TABLES,
     )

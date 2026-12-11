@@ -5,6 +5,16 @@
 // gives.
 
 vg_ct_eq:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x4, #0, lsl #0
 	sub x9, x1, x3
 	cbz x9, 20f
@@ -31,4 +41,5 @@ vg_ct_eq:
 	movz x6, #0, lsl #0
 	movz x7, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6

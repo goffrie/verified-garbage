@@ -11,16 +11,51 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_keccak_squeeze_scratch() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xf90100b3,0xf90104b4,0xf90108b5,0xf9010cb6,0xf90110b7,0xf90114b8,0x91000013
-.inst 0x910000b4,0x91000035,0x91000056,0x91000077,0x91000098
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xf90100b3,0xf90104b4,0xf90108b5,0xf9010cb6,0xf90110b7,0xf90114b8,0x91000013
+.cfi_escape 0x10, 19, 3, 117, 128, 4
+.inst 0x910000b4
+.cfi_escape 0x10, 20, 3, 132, 136, 4
+.inst 0x91000035
+.cfi_escape 0x10, 21, 3, 132, 144, 4
+.inst 0x91000056
+.cfi_escape 0x10, 22, 3, 132, 152, 4
+.inst 0x91000077
+.cfi_escape 0x10, 23, 3, 132, 160, 4
+.inst 0x91000098
+.cfi_escape 0x10, 24, 3, 132, 168, 4
 cbz x24, 20f
+.cfi_escape 0x10, 19, 3, 132, 128, 4
+.cfi_offset x30, -16
 21:
 .inst 0xcb1502c9
 cbz x9, 22f
 b 23f
 22:
 .inst 0xd2800016,0x91000260,0x91000281
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
 bl {vg_keccak_f1600}
+.cfi_escape 0x10, 19, 3, 132, 128, 4
+.cfi_escape 0x10, 20, 3, 132, 136, 4
+.cfi_escape 0x10, 21, 3, 132, 144, 4
+.cfi_escape 0x10, 22, 3, 132, 152, 4
+.cfi_escape 0x10, 23, 3, 132, 160, 4
+.cfi_escape 0x10, 24, 3, 132, 168, 4
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 23:
 .inst 0xd28000ea,0x8a0a02ca,0xd100230b,0xd37ffd6b,0xaa0b014a
 cbz x10, 24f
@@ -31,8 +66,23 @@ b 25f
 25:
 cbnz x24, 21b
 20:
-.inst 0x910002c0,0xf9410293,0xf9410a95,0xf9410e96,0xf9411297,0xf9411698,0xf9410694,0xf84107fe
+.inst 0x910002c0,0xf9410293
+.cfi_restore x19
+.inst 0xf9410a95
+.cfi_restore x21
+.inst 0xf9410e96
+.cfi_restore x22
+.inst 0xf9411297
+.cfi_restore x23
+.inst 0xf9411698
+.cfi_restore x24
+.inst 0xf9410694
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_keccak_f1600 = sym crate::ed448::vg_keccak_f1600::vg_keccak_f1600,
     )

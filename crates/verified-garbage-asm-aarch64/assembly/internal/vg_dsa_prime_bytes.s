@@ -5,6 +5,7 @@
 // gives.
 
 vg_dsa_prime_bytes:
+	.cfi_startproc
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	add x8, x0, #256
@@ -39,20 +40,35 @@ vg_dsa_prime_bytes:
 23:
 	cbnz x2, 21b
 	mov v28.d[0], x30
+	.cfi_undefined x30
 	bl {vg_dsa_trial}
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	cbz x1, 24f
 	movz x3, #3, lsl #0
 	str x3, [x0, #248]
 	b 25f
 24:
 	mov v28.d[0], x30
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_dsa_prime_setup}
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	movz x3, #1, lsl #0
 	str x3, [x0, #160]
 	movz x3, #0, lsl #0
 	str x3, [x0, #168]
+	.cfi_undefined x30
 26:
 	ldr x3, [x0, #200]
 	ldr x4, [x0, #216]
@@ -276,4 +292,5 @@ vg_dsa_prime_bytes:
 	cbz x3, 26b
 25:
 	ret
+	.cfi_endproc
 	.p2align 6

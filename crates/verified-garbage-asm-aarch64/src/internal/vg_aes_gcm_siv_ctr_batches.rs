@@ -11,7 +11,18 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_gcm_siv_ctr_batches() {
     core::arch::naked_asm!(
-        r".inst 0xd1002acd,0xd10032ce
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x15
+.inst 0xd1002acd,0xd10032ce
 cbz x13, 20f
 cbz x14, 22f
 24:
@@ -124,6 +135,7 @@ b 21f
 cbnz x11, 26b
 21:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

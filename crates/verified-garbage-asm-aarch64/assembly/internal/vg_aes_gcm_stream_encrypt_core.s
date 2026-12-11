@@ -5,7 +5,9 @@
 // gives.
 
 vg_aes_gcm_stream_encrypt_core:
+	.cfi_startproc
 	sub sp, sp, #2560
+	.cfi_def_cfa_offset 2560
 	add x7, sp, #0
 	stp x20, x21, [x7, #136]
 	stp x22, x23, [x7, #152]
@@ -14,14 +16,22 @@ vg_aes_gcm_stream_encrypt_core:
 	stp x28, x30, [x7, #200]
 	str x19, [x7, #128]
 	add x19, x7, #0
+	.cfi_offset x19, -2432
 	add x20, x2, #0
+	.cfi_offset x20, -2424
 	add x21, x0, #0
+	.cfi_offset x21, -2416
 	add x22, x1, #0
+	.cfi_offset x22, -2408
 	add x26, x6, #0
+	.cfi_offset x26, -2376
 	add x27, x4, #0
+	.cfi_offset x27, -2368
 	add x28, x5, #0
+	.cfi_offset x28, -2360
 	movz x9, #15, lsl #0
 	and x25, x3, x9
+	.cfi_offset x25, -2384
 	cbz x26, 20f
 	cbz x27, 22f
 	movz x25, #0, lsl #0
@@ -89,11 +99,14 @@ vg_aes_gcm_stream_encrypt_core:
 	add x4, x19, #512
 	add x2, x19, #96
 	umov x16, v8.d[0]
+	.cfi_offset x30, -2352
 	blr x16
 	movz x9, #15, lsl #0
 	and x25, x27, x9
 	add x23, x28, #0
+	.cfi_offset x23, -2400
 	add x24, x26, #0
+	.cfi_offset x24, -2392
 	cbz x25, 214f
 	movz x9, #16, lsl #0
 	sub x9, x9, x25
@@ -317,11 +330,24 @@ vg_aes_gcm_stream_encrypt_core:
 242:
 233:
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x22
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #2560
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

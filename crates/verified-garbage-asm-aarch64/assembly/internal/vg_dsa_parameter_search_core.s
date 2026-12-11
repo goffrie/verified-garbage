@@ -5,7 +5,9 @@
 // gives.
 
 vg_dsa_parameter_search_core:
+	.cfi_startproc
 	sub sp, sp, #480
+	.cfi_def_cfa_offset 480
 	str x19, [sp, #304]
 	str x20, [sp, #312]
 	str x21, [sp, #320]
@@ -72,6 +74,17 @@ vg_dsa_parameter_search_core:
 	movz x3, #32, lsl #0
 	str x3, [sp, #144]
 	str x3, [sp, #208]
+	.cfi_offset x19, -176
+	.cfi_offset x20, -168
+	.cfi_offset x21, -160
+	.cfi_offset x22, -152
+	.cfi_offset x23, -144
+	.cfi_offset x24, -136
+	.cfi_offset x25, -128
+	.cfi_offset x26, -120
+	.cfi_offset x27, -112
+	.cfi_offset x28, -104
+	.cfi_offset x30, -184
 24:
 	ldr x0, [sp, #128]
 	ldr x3, [sp, #464]
@@ -1067,10 +1080,32 @@ vg_dsa_parameter_search_core:
 277:
 	ldr x0, [sp, #472]
 	b 23f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 22:
 	movz x3, #32, lsl #0
 	str x3, [sp, #144]
 	str x3, [sp, #208]
+	.cfi_offset x19, -176
+	.cfi_offset x20, -168
+	.cfi_offset x21, -160
+	.cfi_offset x22, -152
+	.cfi_offset x23, -144
+	.cfi_offset x24, -136
+	.cfi_offset x25, -128
+	.cfi_offset x26, -120
+	.cfi_offset x27, -112
+	.cfi_offset x28, -104
+	.cfi_offset x30, -184
 282:
 	ldr x0, [sp, #128]
 	ldr x3, [sp, #464]
@@ -1887,10 +1922,32 @@ vg_dsa_parameter_search_core:
 	ldr x0, [sp, #472]
 23:
 	b 21f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 20:
 	movz x3, #20, lsl #0
 	str x3, [sp, #144]
 	str x3, [sp, #208]
+	.cfi_offset x19, -176
+	.cfi_offset x20, -168
+	.cfi_offset x21, -160
+	.cfi_offset x22, -152
+	.cfi_offset x23, -144
+	.cfi_offset x24, -136
+	.cfi_offset x25, -128
+	.cfi_offset x26, -120
+	.cfi_offset x27, -112
+	.cfi_offset x28, -104
+	.cfi_offset x30, -184
 2148:
 	ldr x0, [sp, #128]
 	ldr x3, [sp, #464]
@@ -2678,16 +2735,29 @@ vg_dsa_parameter_search_core:
 	ldr x9, [sp, #440]
 	mov v15.d[0], x9
 	ldr x19, [sp, #304]
+	.cfi_restore x19
 	ldr x20, [sp, #312]
+	.cfi_restore x20
 	ldr x21, [sp, #320]
+	.cfi_restore x21
 	ldr x22, [sp, #328]
+	.cfi_restore x22
 	ldr x23, [sp, #336]
+	.cfi_restore x23
 	ldr x24, [sp, #344]
+	.cfi_restore x24
 	ldr x25, [sp, #352]
+	.cfi_restore x25
 	ldr x26, [sp, #360]
+	.cfi_restore x26
 	ldr x27, [sp, #368]
+	.cfi_restore x27
 	ldr x28, [sp, #376]
+	.cfi_restore x28
 	ldr x30, [sp, #296]
+	.cfi_restore x30
 	add sp, sp, #480
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

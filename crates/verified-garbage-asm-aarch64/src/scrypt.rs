@@ -28,8 +28,14 @@ pub const VG_SCRYPT_SHA2_FEATURES: verified_garbage_cpu::Features = verified_gar
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_scrypt_sha2(password: *const u8, password_len: usize, salt: *const u8, salt_len: usize, r: usize, b: *mut [u8; 128], blen: usize, v: *mut [u8; 128], vlen: usize, scratch: *mut [u8; 128], slen: usize, out: *mut u8, out_len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xd10103ff,0x910003ef,0xf90005e0,0xf90009e1,0xf9000de4,0xf90011e5,0xf90015e6
-.inst 0xf90019e7,0xd2800024,0xd379e0c6,0xf9402fe7
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xd10103ff
+.cfi_def_cfa_offset 80
+.inst 0x910003ef,0xf90005e0,0xf90009e1,0xf9000de4,0xf90011e5,0xf90015e6,0xf90019e7,0xd2800024
+.inst 0xd379e0c6,0xf9402fe7
+.cfi_offset x30, -16
 bl {vg_pbkdf2_hmac_sha256_scratch_sha2}
 .inst 0xf94013e9,0x910003ef,0xf90001e9
 20:
@@ -41,10 +47,22 @@ cbnz x11, 20b
 .inst 0xf94007e0,0xf9400be1,0xf94013e2,0xf94017e3,0xd379e063,0xd2800024,0xf94037e5,0xf9403be6
 .inst 0xf9402fe7
 bl {vg_pbkdf2_hmac_sha256_scratch_sha2}
-.inst 0x910103ff,0xf84107fe,0x910003c9
+.inst 0x910103ff
+.cfi_def_cfa_offset 16
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd10183ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x910183ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd10183ff
+.cfi_def_cfa_offset 96
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x910183ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_pbkdf2_hmac_sha256_scratch_sha2 = sym super::scrypt::vg_pbkdf2_hmac_sha256_scratch_sha2::vg_pbkdf2_hmac_sha256_scratch_sha2,
         vg_scrypt_romix = sym super::scrypt::vg_scrypt_romix::vg_scrypt_romix,
@@ -73,9 +91,35 @@ bl {vg_clear_regs}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_scrypt(password: *const u8, password_len: usize, salt: *const u8, salt_len: usize, r: usize, b: *mut [u8; 128], blen: usize, v: *mut [u8; 128], vlen: usize, scratch: *mut [u8; 128], slen: usize, out: *mut u8, out_len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xd10103ff,0x910003ef,0xf90005e0,0xf90009e1,0xf9000de4,0xf90011e5,0xf90015e6
-.inst 0xf90019e7,0xd2800024,0xd379e0c6,0xf9402fe7
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xd10103ff
+.cfi_def_cfa_offset 80
+.inst 0x910003ef,0xf90005e0,0xf90009e1,0xf9000de4,0xf90011e5,0xf90015e6,0xf90019e7,0xd2800024
+.inst 0xd379e0c6,0xf9402fe7
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_pbkdf2_hmac_sha256_scratch}
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0xf94013e9,0x910003ef,0xf90001e9
 20:
 .inst 0xf94003e0,0xf9400fe1,0xf9401be2,0xf9402be3,0xf9402fe4,0x91000825
@@ -85,11 +129,43 @@ bl {vg_scrypt_romix}
 cbnz x11, 20b
 .inst 0xf94007e0,0xf9400be1,0xf94013e2,0xf94017e3,0xd379e063,0xd2800024,0xf94037e5,0xf9403be6
 .inst 0xf9402fe7
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
 bl {vg_pbkdf2_hmac_sha256_scratch}
-.inst 0x910103ff,0xf84107fe,0x910003c9
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0x910103ff
+.cfi_def_cfa_offset 16
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd10183ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f
-.inst 0x910183ff,0xd65f03c0
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd10183ff
+.cfi_def_cfa_offset 96
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0xad027d3f,0x910183ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_pbkdf2_hmac_sha256_scratch = sym super::scrypt::vg_pbkdf2_hmac_sha256_scratch::vg_pbkdf2_hmac_sha256_scratch,
         vg_scrypt_romix = sym super::scrypt::vg_scrypt_romix::vg_scrypt_romix,

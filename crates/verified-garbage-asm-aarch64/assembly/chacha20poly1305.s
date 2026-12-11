@@ -5,7 +5,9 @@
 // gives.
 
 vg_chacha20_poly1305_seal_sve2:
+	.cfi_startproc
 	sub sp, sp, #1280
+	.cfi_def_cfa_offset 1280
 	add x7, sp, #0
 	sub x9, x5, #1
 	sub x10, x5, #1
@@ -37,10 +39,15 @@ vg_chacha20_poly1305_seal_sve2:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #64]
@@ -79,6 +86,7 @@ vg_chacha20_poly1305_seal_sve2:
 	str w9, [x21, #124]
 	add x0, x21, #64
 	add x1, x21, #128
+	.cfi_offset x30, -664
 	bl {vg_chacha20_block}
 	add x0, x21, #448
 	add x1, x21, #128
@@ -113,6 +121,12 @@ vg_chacha20_poly1305_seal_sve2:
 	movz w9, #1, lsl #0
 	str w9, [x21, #112]
 	b 25f
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x30
 24:
 	str x22, [x7, #584]
 	str x23, [x7, #592]
@@ -122,10 +136,15 @@ vg_chacha20_poly1305_seal_sve2:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #0]
@@ -180,10 +199,17 @@ vg_chacha20_poly1305_seal_sve2:
 	add x1, x21, #64
 	add x3, x21, #384
 	add x20, x3, #0
+	.cfi_offset x19, -648
+	.cfi_offset x20, -640
+	.cfi_offset x26, -632
+	.cfi_offset x30, -664
 	bl {vg_chachapoly_short5_sve2}
 	ldr x19, [x21, #632]
+	.cfi_restore x19
 	ldr x20, [x21, #640]
+	.cfi_restore x20
 	ldr x26, [x21, #648]
+	.cfi_restore x26
 	add x0, x21, #448
 	add x1, x21, #64
 	bl {vg_poly1305_init}
@@ -319,10 +345,14 @@ vg_chacha20_poly1305_seal_sve2:
 	str x26, [x3, #272]
 	str x27, [x3, #280]
 	add x20, x3, #0
+	.cfi_offset x20, -896
 	str q8, [x3, #128]
 	str q9, [x3, #144]
 	add x27, x1, #0
+	.cfi_offset x27, -1248
 	add x1, x4, #0
+	.cfi_offset x19, -888
+	.cfi_offset x26, -880
 	bl {vg_chacha20_keystream8_sve2}
 	bl {vg_chacha20_finish}
 	ldr w4, [x0, #48]
@@ -335,6 +365,7 @@ vg_chacha20_poly1305_seal_sve2:
 	lsr x5, x5, #63
 	add x27, x27, #512
 	cbnz x5, 215f
+	.cfi_offset x28, -1240
 216:
 	add x19, x2, #0
 	add x26, x1, #0
@@ -525,9 +556,13 @@ vg_chacha20_poly1305_seal_sve2:
 	ldr q8, [x3, #128]
 	ldr q9, [x3, #144]
 	ldr x20, [x3, #256]
+	.cfi_restore x20
 	ldr x19, [x3, #264]
+	.cfi_restore x19
 	ldr x26, [x3, #272]
+	.cfi_restore x26
 	ldr x27, [x3, #280]
+	.cfi_restore x27
 	add x4, x21, #0
 	add x5, x22, #0
 	add x6, x23, #0
@@ -556,11 +591,13 @@ vg_chacha20_poly1305_seal_sve2:
 	str x6, [x21, #464]
 	ldr x27, [x21, #32]
 	ldr x28, [x21, #40]
+	.cfi_restore x28
 	sub x22, x1, #512
 	add x23, x2, #512
 	cbz x2, 217f
 	add x8, x20, #0
 	add x20, x22, #0
+	.cfi_offset x20, -896
 	add x7, x1, #0
 	str x27, [x21, #32]
 	str x28, [x21, #40]
@@ -631,7 +668,9 @@ vg_chacha20_poly1305_seal_sve2:
 	mov v30.d[1], x4
 	ldr x25, [x20, #0]
 	ldr x27, [x20, #8]
+	.cfi_offset x27, -1248
 	movz x28, #1, lsl #0
+	.cfi_offset x28, -1240
 	adds x21, x21, x25
 	adcs x22, x22, x27
 	adc x23, x23, x28
@@ -1058,11 +1097,14 @@ vg_chacha20_poly1305_seal_sve2:
 	str x5, [x21, #456]
 	str x6, [x21, #464]
 	ldr x27, [x21, #32]
+	.cfi_restore x27
 	ldr x28, [x21, #40]
+	.cfi_restore x28
 	add x22, x1, #0
 	add x23, x2, #0
 	add x22, x7, #0
 	add x20, x8, #0
+	.cfi_restore x20
 	ldr w4, [x0, #48]
 	add w4, w4, #4
 	str w4, [x0, #48]
@@ -1143,6 +1185,12 @@ vg_chacha20_poly1305_seal_sve2:
 	bl {vg_poly1305_blocks}
 23:
 	b 21f
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x30
 20:
 	add x9, x5, #191
 	lsr x9, x9, #9
@@ -1155,10 +1203,15 @@ vg_chacha20_poly1305_seal_sve2:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #64]
@@ -1197,6 +1250,7 @@ vg_chacha20_poly1305_seal_sve2:
 	str w9, [x21, #124]
 	add x0, x21, #64
 	add x1, x21, #128
+	.cfi_offset x30, -664
 	bl {vg_chacha20_block}
 	add x0, x21, #448
 	add x1, x21, #128
@@ -1346,6 +1400,12 @@ vg_chacha20_poly1305_seal_sve2:
 	movz x2, #1, lsl #0
 	bl {vg_poly1305_blocks}
 	b 244f
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x30
 243:
 	str x22, [x7, #584]
 	str x23, [x7, #592]
@@ -1355,10 +1415,15 @@ vg_chacha20_poly1305_seal_sve2:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #0]
@@ -1413,10 +1478,17 @@ vg_chacha20_poly1305_seal_sve2:
 	add x1, x21, #64
 	add x3, x21, #384
 	add x20, x3, #0
+	.cfi_offset x19, -648
+	.cfi_offset x20, -640
+	.cfi_offset x26, -632
+	.cfi_offset x30, -664
 	bl {vg_chachapoly_short5_sve2}
 	ldr x19, [x21, #632]
+	.cfi_restore x19
 	ldr x20, [x21, #640]
+	.cfi_restore x20
 	ldr x26, [x21, #648]
+	.cfi_restore x26
 	add x0, x21, #448
 	add x1, x21, #64
 	bl {vg_poly1305_init}
@@ -1862,13 +1934,20 @@ vg_chacha20_poly1305_seal_sve2:
 	add x3, x21, #632
 	bl {vg_poly1305_finalize_scratch}
 	ldr x22, [x21, #584]
+	.cfi_restore x22
 	ldr x23, [x21, #592]
+	.cfi_restore x23
 	ldr x24, [x21, #600]
+	.cfi_restore x24
 	ldr x25, [x21, #608]
+	.cfi_restore x25
 	ldr x30, [x21, #616]
+	.cfi_restore x30
 	ldr x6, [x21, #624]
 	ldr x21, [x21, #576]
+	.cfi_restore x21
 	add sp, sp, #1280
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1916,6 +1995,7 @@ vg_chacha20_poly1305_seal_sve2:
 	mov v14.d[1], x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #1280
+	.cfi_def_cfa_offset 1280
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -1928,7 +2008,9 @@ vg_chacha20_poly1305_seal_sve2:
 	sub x10, x10, #1
 	cbnz x10, 275b
 	add sp, sp, #1280
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_def_cfa_offset 1280
 22:
 	str x22, [x7, #584]
 	str x23, [x7, #592]
@@ -1938,10 +2020,15 @@ vg_chacha20_poly1305_seal_sve2:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #64]
@@ -2042,6 +2129,7 @@ vg_chacha20_poly1305_seal_sve2:
 	movz x2, #512, lsl #0
 	add x3, x21, #128
 	add x4, x1, #0
+	.cfi_offset x30, -664
 	bl {vg_chacha20_xor_sve2}
 	add x0, x21, #448
 	add x1, x21, #768
@@ -2114,6 +2202,7 @@ vg_chacha20_poly1305_seal_sve2:
 	movz x23, #448, lsl #0
 	add x8, x20, #0
 	add x20, x22, #0
+	.cfi_register x20, x8
 	add x7, x22, #0
 	lsr x6, x23, #4
 	str x27, [x21, #32]
@@ -2184,6 +2273,8 @@ vg_chacha20_poly1305_seal_sve2:
 	movk x4, #3597, lsl #48
 	mov v30.d[1], x4
 	movz x4, #10, lsl #0
+	.cfi_offset x27, -1248
+	.cfi_offset x28, -1240
 233:
 	add v0.4s, v0.4s, v4.4s
 	add v1.4s, v1.4s, v5.4s
@@ -2545,13 +2636,16 @@ vg_chacha20_poly1305_seal_sve2:
 	str x5, [x21, #456]
 	str x6, [x21, #464]
 	ldr x27, [x21, #32]
+	.cfi_restore x27
 	ldr x28, [x21, #40]
+	.cfi_restore x28
 	add x22, x1, #0
 	add x23, x2, #0
 	add x22, x20, #0
 	add x23, x7, x2
 	sub x23, x23, x20
 	add x20, x8, #0
+	.cfi_restore x20
 	add x24, x7, #0
 	add x25, x2, #0
 	add x9, x22, #0
@@ -2639,16 +2733,25 @@ vg_chacha20_poly1305_seal_sve2:
 	str q0, [x21, #1248]
 	str q0, [x21, #1264]
 	b 23b
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_poly1305_open_sve2:
+	.cfi_startproc
 	sub sp, sp, #1312
+	.cfi_def_cfa_offset 1312
 	add x7, sp, #0
 	add x8, x4, #0
 	mov v15.d[1], x30
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x26
+	.cfi_undefined x30
 	bl {vg_chacha20_poly1305_open_core_sve2}
 	umov x30, v15.d[1]
+	.cfi_restore x30
 	add sp, sp, #1312
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -2697,6 +2800,7 @@ vg_chacha20_poly1305_open_sve2:
 	mov v15.d[1], x1
 	add w0, w0, #0
 	sub sp, sp, #1312
+	.cfi_def_cfa_offset 1312
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -2711,11 +2815,15 @@ vg_chacha20_poly1305_open_sve2:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #1312
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_poly1305_open_to_sve2:
+	.cfi_startproc
 	sub sp, sp, #1328
+	.cfi_def_cfa_offset 1328
 	add x16, sp, #0
 	ldr x17, [sp, #1328]
 	str x17, [x16, #0]
@@ -2725,9 +2833,15 @@ vg_chacha20_poly1305_open_to_sve2:
 	ldr x6, [sp, #0]
 	ldr x7, [sp, #8]
 	mov v15.d[1], x30
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x26
+	.cfi_undefined x30
 	bl {vg_chacha20_poly1305_open_core_sve2}
 	umov x30, v15.d[1]
+	.cfi_restore x30
 	add sp, sp, #1328
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -2776,6 +2890,7 @@ vg_chacha20_poly1305_open_to_sve2:
 	mov v15.d[1], x1
 	add w0, w0, #0
 	sub sp, sp, #1328
+	.cfi_def_cfa_offset 1328
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -2791,11 +2906,15 @@ vg_chacha20_poly1305_open_to_sve2:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #1328
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_poly1305_seal_gather_sve2:
+	.cfi_startproc
 	sub sp, sp, #16
+	.cfi_def_cfa_offset 16
 	add x16, sp, #0
 	str x30, [x16, #8]
 	ldr x10, [sp, #16]
@@ -2857,9 +2976,12 @@ vg_chacha20_poly1305_seal_gather_sve2:
 	add x4, x8, #0
 	add x5, x9, #0
 	add x6, x10, #0
+	.cfi_offset x30, -8
 	bl {vg_chacha20_poly1305_seal_sve2}
 	ldr x30, [sp, #8]
+	.cfi_restore x30
 	add sp, sp, #16
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -2907,6 +3029,7 @@ vg_chacha20_poly1305_seal_gather_sve2:
 	mov v14.d[1], x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #1296
+	.cfi_def_cfa_offset 1296
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -2920,11 +3043,15 @@ vg_chacha20_poly1305_seal_gather_sve2:
 	cbnz x10, 210b
 	str q31, [x9, #0]
 	add sp, sp, #1296
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_poly1305_seal_neon:
+	.cfi_startproc
 	sub sp, sp, #1280
+	.cfi_def_cfa_offset 1280
 	add x7, sp, #0
 	sub x9, x5, #1
 	sub x10, x5, #64
@@ -2956,10 +3083,15 @@ vg_chacha20_poly1305_seal_neon:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #64]
@@ -2998,6 +3130,7 @@ vg_chacha20_poly1305_seal_neon:
 	str w9, [x21, #124]
 	add x0, x21, #64
 	add x1, x21, #128
+	.cfi_offset x30, -664
 	bl {vg_chacha20_block}
 	add x0, x21, #448
 	add x1, x21, #128
@@ -3032,6 +3165,12 @@ vg_chacha20_poly1305_seal_neon:
 	movz w9, #1, lsl #0
 	str w9, [x21, #112]
 	b 25f
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x30
 24:
 	str x22, [x7, #584]
 	str x23, [x7, #592]
@@ -3041,10 +3180,15 @@ vg_chacha20_poly1305_seal_neon:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #0]
@@ -3099,10 +3243,17 @@ vg_chacha20_poly1305_seal_neon:
 	add x1, x21, #64
 	add x3, x21, #384
 	add x20, x3, #0
+	.cfi_offset x19, -648
+	.cfi_offset x20, -640
+	.cfi_offset x26, -632
+	.cfi_offset x30, -664
 	bl {vg_chachapoly_short5}
 	ldr x19, [x21, #632]
+	.cfi_restore x19
 	ldr x20, [x21, #640]
+	.cfi_restore x20
 	ldr x26, [x21, #648]
+	.cfi_restore x26
 	add x0, x21, #448
 	add x1, x21, #64
 	bl {vg_poly1305_init}
@@ -3238,10 +3389,14 @@ vg_chacha20_poly1305_seal_neon:
 	str x26, [x3, #272]
 	str x27, [x3, #280]
 	add x20, x3, #0
+	.cfi_offset x20, -896
 	str q8, [x3, #128]
 	str q9, [x3, #144]
 	add x27, x1, #0
+	.cfi_offset x27, -1248
 	add x1, x4, #0
+	.cfi_offset x19, -888
+	.cfi_offset x26, -880
 	bl {vg_chacha20_keystream8}
 	bl {vg_chacha20_finish}
 	ldr w4, [x0, #48]
@@ -3254,6 +3409,7 @@ vg_chacha20_poly1305_seal_neon:
 	lsr x5, x5, #63
 	add x27, x27, #512
 	cbnz x5, 215f
+	.cfi_offset x28, -1240
 216:
 	add x19, x2, #0
 	add x26, x1, #0
@@ -3444,9 +3600,13 @@ vg_chacha20_poly1305_seal_neon:
 	ldr q8, [x3, #128]
 	ldr q9, [x3, #144]
 	ldr x20, [x3, #256]
+	.cfi_restore x20
 	ldr x19, [x3, #264]
+	.cfi_restore x19
 	ldr x26, [x3, #272]
+	.cfi_restore x26
 	ldr x27, [x3, #280]
+	.cfi_restore x27
 	add x4, x21, #0
 	add x5, x22, #0
 	add x6, x23, #0
@@ -3475,11 +3635,13 @@ vg_chacha20_poly1305_seal_neon:
 	str x6, [x21, #464]
 	ldr x27, [x21, #32]
 	ldr x28, [x21, #40]
+	.cfi_restore x28
 	sub x22, x1, #512
 	add x23, x2, #512
 	cbz x2, 217f
 	add x8, x20, #0
 	add x20, x22, #0
+	.cfi_offset x20, -896
 	add x7, x1, #0
 	str x27, [x21, #32]
 	str x28, [x21, #40]
@@ -3550,7 +3712,9 @@ vg_chacha20_poly1305_seal_neon:
 	mov v30.d[1], x4
 	ldr x25, [x20, #0]
 	ldr x27, [x20, #8]
+	.cfi_offset x27, -1248
 	movz x28, #1, lsl #0
+	.cfi_offset x28, -1240
 	adds x21, x21, x25
 	adcs x22, x22, x27
 	adc x23, x23, x28
@@ -4025,11 +4189,14 @@ vg_chacha20_poly1305_seal_neon:
 	str x5, [x21, #456]
 	str x6, [x21, #464]
 	ldr x27, [x21, #32]
+	.cfi_restore x27
 	ldr x28, [x21, #40]
+	.cfi_restore x28
 	add x22, x1, #0
 	add x23, x2, #0
 	add x22, x7, #0
 	add x20, x8, #0
+	.cfi_restore x20
 	ldr w4, [x0, #48]
 	add w4, w4, #4
 	str w4, [x0, #48]
@@ -4110,6 +4277,12 @@ vg_chacha20_poly1305_seal_neon:
 	bl {vg_poly1305_blocks}
 23:
 	b 21f
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x30
 20:
 	add x9, x5, #63
 	lsr x9, x9, #9
@@ -4122,10 +4295,15 @@ vg_chacha20_poly1305_seal_neon:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #64]
@@ -4164,6 +4342,7 @@ vg_chacha20_poly1305_seal_neon:
 	str w9, [x21, #124]
 	add x0, x21, #64
 	add x1, x21, #128
+	.cfi_offset x30, -664
 	bl {vg_chacha20_block}
 	add x0, x21, #448
 	add x1, x21, #128
@@ -4313,6 +4492,12 @@ vg_chacha20_poly1305_seal_neon:
 	movz x2, #1, lsl #0
 	bl {vg_poly1305_blocks}
 	b 244f
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x30
 243:
 	str x22, [x7, #584]
 	str x23, [x7, #592]
@@ -4322,10 +4507,15 @@ vg_chacha20_poly1305_seal_neon:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #0]
@@ -4380,10 +4570,17 @@ vg_chacha20_poly1305_seal_neon:
 	add x1, x21, #64
 	add x3, x21, #384
 	add x20, x3, #0
+	.cfi_offset x19, -648
+	.cfi_offset x20, -640
+	.cfi_offset x26, -632
+	.cfi_offset x30, -664
 	bl {vg_chachapoly_short5}
 	ldr x19, [x21, #632]
+	.cfi_restore x19
 	ldr x20, [x21, #640]
+	.cfi_restore x20
 	ldr x26, [x21, #648]
+	.cfi_restore x26
 	add x0, x21, #448
 	add x1, x21, #64
 	bl {vg_poly1305_init}
@@ -4829,13 +5026,20 @@ vg_chacha20_poly1305_seal_neon:
 	add x3, x21, #632
 	bl {vg_poly1305_finalize_scratch}
 	ldr x22, [x21, #584]
+	.cfi_restore x22
 	ldr x23, [x21, #592]
+	.cfi_restore x23
 	ldr x24, [x21, #600]
+	.cfi_restore x24
 	ldr x25, [x21, #608]
+	.cfi_restore x25
 	ldr x30, [x21, #616]
+	.cfi_restore x30
 	ldr x6, [x21, #624]
 	ldr x21, [x21, #576]
+	.cfi_restore x21
 	add sp, sp, #1280
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -4883,6 +5087,7 @@ vg_chacha20_poly1305_seal_neon:
 	mov v14.d[1], x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #1280
+	.cfi_def_cfa_offset 1280
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -4895,7 +5100,9 @@ vg_chacha20_poly1305_seal_neon:
 	sub x10, x10, #1
 	cbnz x10, 275b
 	add sp, sp, #1280
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_def_cfa_offset 1280
 22:
 	str x22, [x7, #584]
 	str x23, [x7, #592]
@@ -4905,10 +5112,15 @@ vg_chacha20_poly1305_seal_neon:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #64]
@@ -5009,6 +5221,7 @@ vg_chacha20_poly1305_seal_neon:
 	movz x2, #512, lsl #0
 	add x3, x21, #128
 	add x4, x1, #0
+	.cfi_offset x30, -664
 	bl {vg_chacha20_xor_neon}
 	add x0, x21, #448
 	add x1, x21, #768
@@ -5081,6 +5294,7 @@ vg_chacha20_poly1305_seal_neon:
 	movz x23, #448, lsl #0
 	add x8, x20, #0
 	add x20, x22, #0
+	.cfi_register x20, x8
 	add x7, x22, #0
 	lsr x6, x23, #4
 	str x27, [x21, #32]
@@ -5151,6 +5365,8 @@ vg_chacha20_poly1305_seal_neon:
 	movk x4, #3597, lsl #48
 	mov v30.d[1], x4
 	movz x4, #10, lsl #0
+	.cfi_offset x27, -1248
+	.cfi_offset x28, -1240
 233:
 	add v0.4s, v0.4s, v4.4s
 	add v1.4s, v1.4s, v5.4s
@@ -5560,13 +5776,16 @@ vg_chacha20_poly1305_seal_neon:
 	str x5, [x21, #456]
 	str x6, [x21, #464]
 	ldr x27, [x21, #32]
+	.cfi_restore x27
 	ldr x28, [x21, #40]
+	.cfi_restore x28
 	add x22, x1, #0
 	add x23, x2, #0
 	add x22, x20, #0
 	add x23, x7, x2
 	sub x23, x23, x20
 	add x20, x8, #0
+	.cfi_restore x20
 	add x24, x7, #0
 	add x25, x2, #0
 	add x9, x22, #0
@@ -5654,16 +5873,25 @@ vg_chacha20_poly1305_seal_neon:
 	str q0, [x21, #1248]
 	str q0, [x21, #1264]
 	b 23b
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_poly1305_open_neon:
+	.cfi_startproc
 	sub sp, sp, #1312
+	.cfi_def_cfa_offset 1312
 	add x7, sp, #0
 	add x8, x4, #0
 	mov v15.d[1], x30
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x26
+	.cfi_undefined x30
 	bl {vg_chacha20_poly1305_open_core_neon}
 	umov x30, v15.d[1]
+	.cfi_restore x30
 	add sp, sp, #1312
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -5712,6 +5940,7 @@ vg_chacha20_poly1305_open_neon:
 	mov v15.d[1], x1
 	add w0, w0, #0
 	sub sp, sp, #1312
+	.cfi_def_cfa_offset 1312
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -5726,11 +5955,15 @@ vg_chacha20_poly1305_open_neon:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #1312
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_poly1305_open_to_neon:
+	.cfi_startproc
 	sub sp, sp, #1328
+	.cfi_def_cfa_offset 1328
 	add x16, sp, #0
 	ldr x17, [sp, #1328]
 	str x17, [x16, #0]
@@ -5740,9 +5973,15 @@ vg_chacha20_poly1305_open_to_neon:
 	ldr x6, [sp, #0]
 	ldr x7, [sp, #8]
 	mov v15.d[1], x30
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x26
+	.cfi_undefined x30
 	bl {vg_chacha20_poly1305_open_core_neon}
 	umov x30, v15.d[1]
+	.cfi_restore x30
 	add sp, sp, #1328
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -5791,6 +6030,7 @@ vg_chacha20_poly1305_open_to_neon:
 	mov v15.d[1], x1
 	add w0, w0, #0
 	sub sp, sp, #1328
+	.cfi_def_cfa_offset 1328
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -5806,11 +6046,15 @@ vg_chacha20_poly1305_open_to_neon:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #1328
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_poly1305_seal_gather_neon:
+	.cfi_startproc
 	sub sp, sp, #16
+	.cfi_def_cfa_offset 16
 	add x16, sp, #0
 	str x30, [x16, #8]
 	ldr x10, [sp, #16]
@@ -5872,9 +6116,12 @@ vg_chacha20_poly1305_seal_gather_neon:
 	add x4, x8, #0
 	add x5, x9, #0
 	add x6, x10, #0
+	.cfi_offset x30, -8
 	bl {vg_chacha20_poly1305_seal_neon}
 	ldr x30, [sp, #8]
+	.cfi_restore x30
 	add sp, sp, #16
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -5922,6 +6169,7 @@ vg_chacha20_poly1305_seal_gather_neon:
 	mov v14.d[1], x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #1296
+	.cfi_def_cfa_offset 1296
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -5935,11 +6183,15 @@ vg_chacha20_poly1305_seal_gather_neon:
 	cbnz x10, 210b
 	str q31, [x9, #0]
 	add sp, sp, #1296
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_poly1305_seal:
+	.cfi_startproc
 	sub sp, sp, #1280
+	.cfi_def_cfa_offset 1280
 	add x7, sp, #0
 	sub x9, x5, #1
 	sub x10, x5, #64
@@ -5955,10 +6207,15 @@ vg_chacha20_poly1305_seal:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #64]
@@ -5997,6 +6254,7 @@ vg_chacha20_poly1305_seal:
 	str w9, [x21, #124]
 	add x0, x21, #64
 	add x1, x21, #128
+	.cfi_offset x30, -664
 	bl {vg_chacha20_block}
 	add x0, x21, #448
 	add x1, x21, #128
@@ -6066,6 +6324,12 @@ vg_chacha20_poly1305_seal:
 	movz x2, #1, lsl #0
 	bl {vg_poly1305_blocks}
 	b 21f
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x30
 20:
 	add x9, x5, #63
 	lsr x9, x9, #9
@@ -6078,10 +6342,15 @@ vg_chacha20_poly1305_seal:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #64]
@@ -6120,6 +6389,7 @@ vg_chacha20_poly1305_seal:
 	str w9, [x21, #124]
 	add x0, x21, #64
 	add x1, x21, #128
+	.cfi_offset x30, -664
 	bl {vg_chacha20_block}
 	add x0, x21, #448
 	add x1, x21, #128
@@ -6269,6 +6539,12 @@ vg_chacha20_poly1305_seal:
 	movz x2, #1, lsl #0
 	bl {vg_poly1305_blocks}
 	b 27f
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x30
 26:
 	str x22, [x7, #584]
 	str x23, [x7, #592]
@@ -6278,10 +6554,15 @@ vg_chacha20_poly1305_seal:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_offset x21, -704
 	add x24, x2, #0
+	.cfi_offset x24, -680
 	add x25, x3, #0
+	.cfi_offset x25, -672
 	add x22, x4, #0
+	.cfi_offset x22, -696
 	add x23, x5, #0
+	.cfi_offset x23, -688
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #0]
@@ -6336,10 +6617,17 @@ vg_chacha20_poly1305_seal:
 	add x1, x21, #64
 	add x3, x21, #384
 	add x20, x3, #0
+	.cfi_offset x19, -648
+	.cfi_offset x20, -640
+	.cfi_offset x26, -632
+	.cfi_offset x30, -664
 	bl {vg_chachapoly_short5}
 	ldr x19, [x21, #632]
+	.cfi_restore x19
 	ldr x20, [x21, #640]
+	.cfi_restore x20
 	ldr x26, [x21, #648]
+	.cfi_restore x26
 	add x0, x21, #448
 	add x1, x21, #64
 	bl {vg_poly1305_init}
@@ -6785,13 +7073,20 @@ vg_chacha20_poly1305_seal:
 	add x3, x21, #632
 	bl {vg_poly1305_finalize_scratch}
 	ldr x22, [x21, #584]
+	.cfi_restore x22
 	ldr x23, [x21, #592]
+	.cfi_restore x23
 	ldr x24, [x21, #600]
+	.cfi_restore x24
 	ldr x25, [x21, #608]
+	.cfi_restore x25
 	ldr x30, [x21, #616]
+	.cfi_restore x30
 	ldr x6, [x21, #624]
 	ldr x21, [x21, #576]
+	.cfi_restore x21
 	add sp, sp, #1280
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -6834,6 +7129,7 @@ vg_chacha20_poly1305_seal:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #1280
+	.cfi_def_cfa_offset 1280
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -6846,17 +7142,27 @@ vg_chacha20_poly1305_seal:
 	sub x10, x10, #1
 	cbnz x10, 238b
 	add sp, sp, #1280
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_poly1305_open:
+	.cfi_startproc
 	sub sp, sp, #1312
+	.cfi_def_cfa_offset 1312
 	add x7, sp, #0
 	add x8, x4, #0
 	mov v15.d[1], x30
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x26
+	.cfi_undefined x30
 	bl {vg_chacha20_poly1305_open_core}
 	umov x30, v15.d[1]
+	.cfi_restore x30
 	add sp, sp, #1312
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -6905,6 +7211,7 @@ vg_chacha20_poly1305_open:
 	mov v15.d[1], x1
 	add w0, w0, #0
 	sub sp, sp, #1312
+	.cfi_def_cfa_offset 1312
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -6919,11 +7226,15 @@ vg_chacha20_poly1305_open:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #1312
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_poly1305_open_to:
+	.cfi_startproc
 	sub sp, sp, #1328
+	.cfi_def_cfa_offset 1328
 	add x16, sp, #0
 	ldr x17, [sp, #1328]
 	str x17, [x16, #0]
@@ -6933,9 +7244,15 @@ vg_chacha20_poly1305_open_to:
 	ldr x6, [sp, #0]
 	ldr x7, [sp, #8]
 	mov v15.d[1], x30
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x26
+	.cfi_undefined x30
 	bl {vg_chacha20_poly1305_open_core}
 	umov x30, v15.d[1]
+	.cfi_restore x30
 	add sp, sp, #1328
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -6984,6 +7301,7 @@ vg_chacha20_poly1305_open_to:
 	mov v15.d[1], x1
 	add w0, w0, #0
 	sub sp, sp, #1328
+	.cfi_def_cfa_offset 1328
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -6999,11 +7317,15 @@ vg_chacha20_poly1305_open_to:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #1328
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_poly1305_seal_gather:
+	.cfi_startproc
 	sub sp, sp, #16
+	.cfi_def_cfa_offset 16
 	add x16, sp, #0
 	str x30, [x16, #8]
 	ldr x10, [sp, #16]
@@ -7065,9 +7387,12 @@ vg_chacha20_poly1305_seal_gather:
 	add x4, x8, #0
 	add x5, x9, #0
 	add x6, x10, #0
+	.cfi_offset x30, -8
 	bl {vg_chacha20_poly1305_seal}
 	ldr x30, [sp, #8]
+	.cfi_restore x30
 	add sp, sp, #16
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -7110,6 +7435,7 @@ vg_chacha20_poly1305_seal_gather:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #1296
+	.cfi_def_cfa_offset 1296
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #20, lsl #0
@@ -7123,5 +7449,7 @@ vg_chacha20_poly1305_seal_gather:
 	cbnz x10, 210b
 	str q31, [x9, #0]
 	add sp, sp, #1296
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

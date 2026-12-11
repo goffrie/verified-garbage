@@ -5,8 +5,11 @@
 // gives.
 
 vg_rsa_pkcs1_decrypt_precomputed_sha256_sha2:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #272
+	.cfi_def_cfa_offset 288
 	add x9, sp, #0
 	str x0, [x9, #152]
 	str x4, [x9, #168]
@@ -45,6 +48,17 @@ vg_rsa_pkcs1_decrypt_precomputed_sha256_sha2:
 	str x10, [x9, #120]
 	ldr x10, [sp, #416]
 	str x10, [x9, #128]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 	bl {vg_rsa_pkcs1_decrypt_precomputed_body_sha256_sha2}
 	add x9, sp, #0
 	str x0, [x9, #224]
@@ -120,12 +134,18 @@ vg_rsa_pkcs1_decrypt_precomputed_sha256_sha2:
 	cbnz x13, 24b
 	ldr x0, [sp, #224]
 	add sp, sp, #272
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #3776
+	.cfi_def_cfa_offset 3776
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #59, lsl #0
@@ -138,12 +158,17 @@ vg_rsa_pkcs1_decrypt_precomputed_sha256_sha2:
 	sub x10, x10, #1
 	cbnz x10, 25b
 	add sp, sp, #3776
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_rsa_pkcs1_decrypt_precomputed:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #272
+	.cfi_def_cfa_offset 288
 	add x9, sp, #0
 	str x0, [x9, #152]
 	str x4, [x9, #168]
@@ -182,6 +207,17 @@ vg_rsa_pkcs1_decrypt_precomputed:
 	str x10, [x9, #120]
 	ldr x10, [sp, #416]
 	str x10, [x9, #128]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 	bl {vg_rsa_pkcs1_decrypt_precomputed_body}
 	add x9, sp, #0
 	str x0, [x9, #224]
@@ -257,12 +293,18 @@ vg_rsa_pkcs1_decrypt_precomputed:
 	cbnz x13, 24b
 	ldr x0, [sp, #224]
 	add sp, sp, #272
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #3776
+	.cfi_def_cfa_offset 3776
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #59, lsl #0
@@ -275,12 +317,17 @@ vg_rsa_pkcs1_decrypt_precomputed:
 	sub x10, x10, #1
 	cbnz x10, 25b
 	add sp, sp, #3776
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_rsa_pkcs1_encrypt_random:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #1088
+	.cfi_def_cfa_offset 1104
 	ldr x9, [sp, #1104]
 	ldr x11, [sp, #1112]
 	ldr x12, [sp, #1120]
@@ -360,6 +407,17 @@ vg_rsa_pkcs1_encrypt_random:
 	orr x5, x6, x6
 	orr x6, x7, x7
 	orr x7, x8, x8
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 	bl {vg_rsa_pkcs1_encrypt_precomputed}
 	movz x9, #2, lsl #0
 	sub w0, w9, w0
@@ -373,12 +431,18 @@ vg_rsa_pkcs1_encrypt_random:
 	cbnz x12, 28b
 25:
 	add sp, sp, #1088
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #2208
+	.cfi_def_cfa_offset 2208
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #34, lsl #0
@@ -393,5 +457,7 @@ vg_rsa_pkcs1_encrypt_random:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #2208
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

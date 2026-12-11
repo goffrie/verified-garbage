@@ -11,7 +11,20 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_gf448_r56_reduce_x2() {
     core::arch::naked_asm!(
-        r".inst 0xd29fffe7,0xf2bfffe7,0xf2dfffe7,0xf2e01fe7,0xd2800006,0xf9406064,0x8b060084,0xd378fc86
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd29fffe7,0xf2bfffe7,0xf2dfffe7,0xf2e01fe7,0xd2800006,0xf9406064,0x8b060084,0xd378fc86
 .inst 0x8a070084,0xf9006064,0xf9406464,0x8b060084,0xd378fc86,0x8a070084,0xf9006464,0xf9406864
 .inst 0x8b060084,0xd378fc86,0x8a070084,0xf9006864,0xf9406c64,0x8b060084,0xd378fc86,0x8a070084
 .inst 0xf9006c64,0xf9407064,0x8b060084,0xd378fc86,0x8a070084,0xf9007064,0xf9407464,0x8b060084
@@ -32,6 +45,7 @@ pub(crate) unsafe extern "C" fn vg_gf448_r56_reduce_x2() {
 .inst 0xf9406c64,0x8a0c0085,0xd35cfc84,0xf9007865,0xf9007c64,0xf9406864,0x8a0c0085,0xd35cfc84
 .inst 0xf9007065,0xf9007464,0xf9406464,0x8a0c0085,0xd35cfc84,0xf9006865,0xf9006c64,0xf9406064
 .inst 0x8a0c0085,0xd35cfc84,0xf9006065,0xf9006464,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

@@ -5,6 +5,7 @@
 // gives.
 
 vg_mlkem768_decaps_matrix_core:
+	.cfi_startproc
 	ldr x9, [x0, #7008]
 	cbz x9, 20f
 	str x24, [x3, #21720]
@@ -14,15 +15,24 @@ vg_mlkem768_decaps_matrix_core:
 	str x27, [x3, #21752]
 	str x28, [x3, #21760]
 	add x25, x0, #0
+	.cfi_escape 0x10, 25, 4, 115, 232, 169, 1
 	add x26, x1, #0
+	.cfi_escape 0x10, 26, 4, 115, 240, 169, 1
 	add x27, x2, #0
+	.cfi_escape 0x10, 27, 4, 115, 248, 169, 1
 	add x28, x3, #0
+	.cfi_escape 0x10, 28, 4, 140, 128, 170, 1
 	movz x24, #1, lsl #0
+	.cfi_escape 0x10, 24, 4, 140, 216, 169, 1
 	add x0, x26, #0
 	movz x1, #320, lsl #0
 	movz x2, #10, lsl #0
 	movz x3, #18584, lsl #0
+	.cfi_escape 0x10, 25, 4, 140, 232, 169, 1
+	.cfi_escape 0x10, 26, 4, 140, 240, 169, 1
+	.cfi_escape 0x10, 27, 4, 140, 248, 169, 1
 	add x3, x28, x3
+	.cfi_escape 0x10, 30, 4, 140, 224, 169, 1
 	bl {vg_mlkem_decode_decompress}
 	movz x0, #18584, lsl #0
 	add x0, x28, x0
@@ -759,6 +769,17 @@ vg_mlkem768_decaps_matrix_core:
 	add x3, x28, x3
 	movz x4, #17560, lsl #0
 	add x4, x28, x4
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mlkem_jprf2}
 	add x0, x28, #1176
 	add x1, x28, #944
@@ -1011,6 +1032,17 @@ vg_mlkem768_decaps_matrix_core:
 	ldr x28, [x28, #21760]
 21:
 	ret
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 20:
 	str x24, [x3, #21720]
 	str x30, [x3, #21728]
@@ -1019,15 +1051,24 @@ vg_mlkem768_decaps_matrix_core:
 	str x27, [x3, #21752]
 	str x28, [x3, #21760]
 	add x25, x0, #0
+	.cfi_escape 0x10, 25, 4, 115, 232, 169, 1
 	add x26, x1, #0
+	.cfi_escape 0x10, 26, 4, 115, 240, 169, 1
 	add x27, x2, #0
+	.cfi_escape 0x10, 27, 4, 115, 248, 169, 1
 	add x28, x3, #0
+	.cfi_escape 0x10, 28, 4, 140, 128, 170, 1
 	movz x24, #1, lsl #0
+	.cfi_escape 0x10, 24, 4, 140, 216, 169, 1
 	add x0, x26, #0
 	movz x1, #320, lsl #0
 	movz x2, #10, lsl #0
 	movz x3, #18584, lsl #0
+	.cfi_escape 0x10, 25, 4, 140, 232, 169, 1
+	.cfi_escape 0x10, 26, 4, 140, 240, 169, 1
+	.cfi_escape 0x10, 27, 4, 140, 248, 169, 1
 	add x3, x28, x3
+	.cfi_escape 0x10, 30, 4, 140, 224, 169, 1
 	bl {vg_mlkem_decode_decompress}
 	movz x0, #18584, lsl #0
 	add x0, x28, x0
@@ -1765,10 +1806,14 @@ vg_mlkem768_decaps_matrix_core:
 	str x23, [x2, #1832]
 	str x30, [x2, #1840]
 	add x19, x2, #0
+	.cfi_escape 0x10, 19, 3, 131, 136, 14
 	add x8, x28, #840
 	movz x9, #0, lsl #0
 	movz x10, #1, lsl #0
 	str x30, [x19, #1664]
+	.cfi_escape 0x10, 20, 3, 131, 144, 14
+	.cfi_escape 0x10, 21, 3, 131, 152, 14
+	.cfi_escape 0x10, 22, 3, 131, 160, 14
 	bl {vg_mlkem_pair_init}
 	ldr x30, [x19, #1664]
 	movz x1, #20600, lsl #0
@@ -1781,6 +1826,17 @@ vg_mlkem768_decaps_matrix_core:
 	add x0, x19, #0
 	add x1, x28, #0
 	ldr x16, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	blr x16
 	ldr x30, [x19, #1664]
 	str x30, [x19, #1664]
@@ -2189,4 +2245,5 @@ vg_mlkem768_decaps_matrix_core:
 	ldr x27, [x28, #21752]
 	ldr x28, [x28, #21760]
 	b 21b
+	.cfi_endproc
 	.p2align 6

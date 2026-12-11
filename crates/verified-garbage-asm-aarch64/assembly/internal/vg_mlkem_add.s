@@ -5,6 +5,19 @@
 // gives.
 
 vg_mlkem_add:
+	.cfi_startproc
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x9, #3329, lsl #0
 	dup v16.4s, w9
 	movz x10, #64, lsl #0
@@ -20,4 +33,5 @@ vg_mlkem_add:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

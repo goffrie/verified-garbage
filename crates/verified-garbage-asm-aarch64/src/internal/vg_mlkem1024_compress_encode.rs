@@ -11,7 +11,20 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem1024_compress_encode() {
     core::arch::naked_asm!(
-        r".inst 0xd1028069
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd1028069
 cbz x9, 20f
 .inst 0xd29d7dc9,0xf2a00089,0x4e040d30,0xd29fe009,0xf2a00069,0x4e040d31,0xd280ffe9,0x4e040d32
 .inst 0xd2802009,0xf2a06049,0xf2c0a089,0xf2e0e0c9,0x4e080d34,0xd2812109,0xf2a20149,0xf2c24229
@@ -52,6 +65,7 @@ b 21f
 cbnz x11, 23b
 21:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

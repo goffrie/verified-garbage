@@ -5,6 +5,8 @@
 // gives.
 
 vg_p384_check_point:
+	.cfi_startproc
+	.cfi_same_value x0
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1648]
 	ldr x2, [x0, #64]
@@ -55,38 +57,146 @@ vg_p384_check_point:
 	movz x1, #1696, lsl #0
 	movz x2, #1648, lsl #0
 	movz x3, #1936, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p384_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #1744, lsl #0
 	movz x2, #1792, lsl #0
 	movz x3, #1936, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p384_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #1840, lsl #0
 	movz x2, #1744, lsl #0
 	movz x3, #1744, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p384_sqr_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2032, lsl #0
 	movz x2, #1696, lsl #0
 	movz x3, #1696, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p384_sqr_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2080, lsl #0
 	movz x2, #2032, lsl #0
 	movz x3, #1696, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p384_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2032, lsl #0
 	movz x2, #352, lsl #0
 	movz x3, #1696, lsl #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p384_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	movz x7, #0, lsl #0
 	ldr x8, [x0, #2080]
 	ldr x9, [x0, #2088]
@@ -313,4 +423,5 @@ vg_p384_check_point:
 	eor x1, x1, x2
 	str x1, [x0, #2168]
 	ret
+	.cfi_endproc
 	.p2align 6

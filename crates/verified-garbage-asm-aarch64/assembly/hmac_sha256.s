@@ -5,12 +5,14 @@
 // gives.
 
 vg_hmac_sha256_init_sha2:
+	.cfi_startproc
 	movz x10, #64, lsl #0
 	movz x12, #0, lsl #0
 	subs x11, x10, x3
 	csel x9, x12, x3, hs
 	cbnz x9, 20f
 	sub sp, sp, #224
+	.cfi_def_cfa_offset 224
 	add x4, sp, #0
 	str x19, [x4, #160]
 	str x20, [x4, #168]
@@ -20,12 +22,19 @@ vg_hmac_sha256_init_sha2:
 	str x30, [x4, #200]
 	str x23, [x4, #208]
 	add x19, x0, #0
+	.cfi_offset x19, -64
 	add x20, x4, #0
+	.cfi_offset x20, -56
 	add x21, x1, #0
+	.cfi_offset x21, -48
 	add x22, x2, #0
+	.cfi_offset x22, -40
 	add x23, x4, #0
+	.cfi_offset x23, -16
 	add x24, x3, #0
+	.cfi_offset x24, -32
 	add x0, x19, #0
+	.cfi_offset x30, -24
 	bl {vg_sha256_init}
 	add x0, x21, #0
 	bl {vg_sha256_init}
@@ -41,18 +50,29 @@ vg_hmac_sha256_init_sha2:
 	add x3, x20, #0
 	bl {vg_sha256_compress_sha2}
 	ldr x19, [x23, #160]
+	.cfi_restore x19
 	ldr x20, [x23, #168]
+	.cfi_restore x20
 	ldr x21, [x23, #176]
+	.cfi_restore x21
 	ldr x22, [x23, #184]
+	.cfi_restore x22
 	ldr x24, [x23, #192]
+	.cfi_restore x24
 	ldr x30, [x23, #200]
+	.cfi_restore x30
 	ldr x23, [x23, #208]
+	.cfi_restore x23
 	add sp, sp, #224
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #240
+	.cfi_def_cfa_offset 240
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -71,10 +91,12 @@ vg_hmac_sha256_init_sha2:
 	str q31, [x9, #208]
 	str q31, [x9, #224]
 	add sp, sp, #240
+	.cfi_def_cfa_offset 0
 21:
 	ret
 20:
 	sub sp, sp, #1600
+	.cfi_def_cfa_offset 1600
 	add x4, sp, #0
 	str x19, [x4, #832]
 	str x20, [x4, #840]
@@ -84,15 +106,21 @@ vg_hmac_sha256_init_sha2:
 	str x30, [x4, #872]
 	str x23, [x4, #880]
 	add x23, x4, #0
+	.cfi_offset x23, -720
 	add x19, x2, #0
+	.cfi_offset x19, -768
 	add x20, x3, #0
+	.cfi_offset x20, -760
 	add x21, x0, #0
+	.cfi_offset x21, -752
 	add x22, x1, #0
+	.cfi_offset x22, -744
 	lsr x9, x20, #6
 	cbz x9, 22f
 	sub x9, x20, #64
 	cbz x9, 24f
 	add x0, x23, #1200
+	.cfi_offset x30, -728
 	bl {vg_sha256_init}
 	add x0, x23, #1200
 	movz x1, #0, lsl #0
@@ -108,32 +136,46 @@ vg_hmac_sha256_init_sha2:
 	add x2, x23, #1360
 	movz x3, #32, lsl #0
 	b 25f
+	.cfi_restore x30
 24:
 	add x2, x19, #0
 	add x3, x20, #0
+	.cfi_offset x30, -728
 25:
 	b 23f
+	.cfi_restore x30
 22:
 	add x2, x19, #0
 	add x3, x20, #0
+	.cfi_offset x30, -728
 23:
 	add x0, x21, #0
 	add x1, x22, #0
 	add x4, x23, #0
 	bl {vg_hmac_sha256_init_scratch_sha2}
 	ldr x19, [x23, #832]
+	.cfi_restore x19
 	ldr x20, [x23, #840]
+	.cfi_restore x20
 	ldr x21, [x23, #848]
+	.cfi_restore x21
 	ldr x22, [x23, #856]
+	.cfi_restore x22
 	ldr x24, [x23, #864]
 	ldr x30, [x23, #872]
+	.cfi_restore x30
 	ldr x23, [x23, #880]
+	.cfi_restore x23
 	add sp, sp, #1600
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1616
+	.cfi_def_cfa_offset 1616
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #25, lsl #0
@@ -147,11 +189,15 @@ vg_hmac_sha256_init_sha2:
 	cbnz x10, 26b
 	str q31, [x9, #0]
 	add sp, sp, #1616
+	.cfi_def_cfa_offset 0
 	b 21b
+	.cfi_endproc
 	.p2align 6
 
 vg_hmac_sha256_finalize_sha2:
+	.cfi_startproc
 	sub sp, sp, #256
+	.cfi_def_cfa_offset 256
 	add x4, sp, #0
 	str x19, [x4, #160]
 	str x20, [x4, #168]
@@ -161,12 +207,17 @@ vg_hmac_sha256_finalize_sha2:
 	str x30, [x4, #200]
 	str x23, [x4, #208]
 	add x19, x0, #0
+	.cfi_offset x19, -96
 	add x20, x1, #0
+	.cfi_offset x20, -88
 	add x21, x3, #0
+	.cfi_offset x21, -80
 	add x23, x4, #0
+	.cfi_offset x23, -48
 	add x1, x2, #0
 	add x2, x23, #216
 	add x3, x23, #0
+	.cfi_offset x30, -56
 	bl {vg_sha256_finalize_scratch_sha2}
 	ldr w9, [x20, #0]
 	str w9, [x19, #0]
@@ -201,6 +252,7 @@ vg_hmac_sha256_finalize_sha2:
 	ldr w9, [x23, #244]
 	str w9, [x19, #60]
 	add x24, x21, #0
+	.cfi_offset x24, -64
 	add x21, x19, #32
 	add x20, x23, #0
 	movz x9, #128, lsl #0
@@ -212,6 +264,7 @@ vg_hmac_sha256_finalize_sha2:
 	str w9, [x21, #48]
 	str w9, [x21, #52]
 	movz x22, #96, lsl #0
+	.cfi_offset x22, -72
 	add x9, x22, x22
 	add x9, x9, x9
 	add x9, x9, x9
@@ -230,18 +283,29 @@ vg_hmac_sha256_finalize_sha2:
 	str q0, [x21, #0]
 	str q1, [x21, #16]
 	ldr x19, [x23, #160]
+	.cfi_restore x19
 	ldr x20, [x23, #168]
+	.cfi_restore x20
 	ldr x21, [x23, #176]
+	.cfi_restore x21
 	ldr x22, [x23, #184]
+	.cfi_restore x22
 	ldr x24, [x23, #192]
+	.cfi_restore x24
 	ldr x30, [x23, #200]
+	.cfi_restore x30
 	ldr x23, [x23, #208]
+	.cfi_restore x23
 	add sp, sp, #256
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #272
+	.cfi_def_cfa_offset 272
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #4, lsl #0
@@ -255,16 +319,20 @@ vg_hmac_sha256_finalize_sha2:
 	cbnz x10, 20b
 	str q31, [x9, #0]
 	add sp, sp, #272
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_hmac_sha256_init:
+	.cfi_startproc
 	movz x10, #64, lsl #0
 	movz x12, #0, lsl #0
 	subs x11, x10, x3
 	csel x9, x12, x3, hs
 	cbnz x9, 20f
 	sub sp, sp, #224
+	.cfi_def_cfa_offset 224
 	add x4, sp, #0
 	str x19, [x4, #160]
 	str x20, [x4, #168]
@@ -274,12 +342,19 @@ vg_hmac_sha256_init:
 	str x30, [x4, #200]
 	str x23, [x4, #208]
 	add x19, x0, #0
+	.cfi_offset x19, -64
 	add x20, x4, #0
+	.cfi_offset x20, -56
 	add x21, x1, #0
+	.cfi_offset x21, -48
 	add x22, x2, #0
+	.cfi_offset x22, -40
 	add x23, x4, #0
+	.cfi_offset x23, -16
 	add x24, x3, #0
+	.cfi_offset x24, -32
 	add x0, x19, #0
+	.cfi_offset x30, -24
 	bl {vg_sha256_init}
 	add x0, x21, #0
 	bl {vg_sha256_init}
@@ -287,26 +362,53 @@ vg_hmac_sha256_init:
 	add x0, x19, #0
 	movz x2, #1, lsl #0
 	add x3, x20, #0
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha256_compress}
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add x19, x21, #0
 	add x1, x21, #32
 	add x0, x19, #0
 	movz x2, #1, lsl #0
 	add x3, x20, #0
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha256_compress}
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x19, [x23, #160]
+	.cfi_restore x19
 	ldr x20, [x23, #168]
+	.cfi_restore x20
 	ldr x21, [x23, #176]
+	.cfi_restore x21
 	ldr x22, [x23, #184]
+	.cfi_restore x22
 	ldr x24, [x23, #192]
+	.cfi_restore x24
 	ldr x30, [x23, #200]
+	.cfi_restore x30
 	ldr x23, [x23, #208]
+	.cfi_restore x23
 	add sp, sp, #224
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #240
+	.cfi_def_cfa_offset 240
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -325,10 +427,12 @@ vg_hmac_sha256_init:
 	str q31, [x9, #208]
 	str q31, [x9, #224]
 	add sp, sp, #240
+	.cfi_def_cfa_offset 0
 21:
 	ret
 20:
 	sub sp, sp, #1600
+	.cfi_def_cfa_offset 1600
 	add x4, sp, #0
 	str x19, [x4, #832]
 	str x20, [x4, #840]
@@ -338,56 +442,106 @@ vg_hmac_sha256_init:
 	str x30, [x4, #872]
 	str x23, [x4, #880]
 	add x23, x4, #0
+	.cfi_offset x23, -720
 	add x19, x2, #0
+	.cfi_offset x19, -768
 	add x20, x3, #0
+	.cfi_offset x20, -760
 	add x21, x0, #0
+	.cfi_offset x21, -752
 	add x22, x1, #0
+	.cfi_offset x22, -744
 	lsr x9, x20, #6
 	cbz x9, 22f
 	sub x9, x20, #64
 	cbz x9, 24f
 	add x0, x23, #1200
+	.cfi_offset x30, -728
 	bl {vg_sha256_init}
 	add x0, x23, #1200
 	movz x1, #0, lsl #0
 	add x2, x19, #0
 	add x3, x20, #0
 	add x4, x23, #0
+	.cfi_offset x24, -736
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha256_update_scratch}
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add x0, x23, #1200
 	add x1, x20, #0
 	add x2, x23, #1360
 	add x3, x23, #0
+	.cfi_offset x24, -736
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha256_finalize_scratch}
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add x2, x23, #1360
 	movz x3, #32, lsl #0
 	b 25f
+	.cfi_restore x30
 24:
 	add x2, x19, #0
 	add x3, x20, #0
+	.cfi_offset x30, -728
 25:
 	b 23f
+	.cfi_restore x30
 22:
 	add x2, x19, #0
 	add x3, x20, #0
+	.cfi_offset x30, -728
 23:
 	add x0, x21, #0
 	add x1, x22, #0
 	add x4, x23, #0
+	.cfi_offset x24, -736
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_hmac_sha256_init_scratch}
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x19, [x23, #832]
+	.cfi_restore x19
 	ldr x20, [x23, #840]
+	.cfi_restore x20
 	ldr x21, [x23, #848]
+	.cfi_restore x21
 	ldr x22, [x23, #856]
+	.cfi_restore x22
 	ldr x24, [x23, #864]
 	ldr x30, [x23, #872]
+	.cfi_restore x30
 	ldr x23, [x23, #880]
+	.cfi_restore x23
 	add sp, sp, #1600
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1616
+	.cfi_def_cfa_offset 1616
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #25, lsl #0
@@ -401,11 +555,15 @@ vg_hmac_sha256_init:
 	cbnz x10, 26b
 	str q31, [x9, #0]
 	add sp, sp, #1616
+	.cfi_def_cfa_offset 0
 	b 21b
+	.cfi_endproc
 	.p2align 6
 
 vg_hmac_sha256_finalize:
+	.cfi_startproc
 	sub sp, sp, #256
+	.cfi_def_cfa_offset 256
 	add x4, sp, #0
 	str x19, [x4, #160]
 	str x20, [x4, #168]
@@ -415,13 +573,30 @@ vg_hmac_sha256_finalize:
 	str x30, [x4, #200]
 	str x23, [x4, #208]
 	add x19, x0, #0
+	.cfi_offset x19, -96
 	add x20, x1, #0
+	.cfi_offset x20, -88
 	add x21, x3, #0
+	.cfi_offset x21, -80
 	add x23, x4, #0
+	.cfi_offset x23, -48
 	add x1, x2, #0
 	add x2, x23, #216
 	add x3, x23, #0
+	.cfi_offset x22, -72
+	.cfi_offset x24, -64
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -56
 	bl {vg_sha256_finalize_scratch}
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr w9, [x20, #0]
 	str w9, [x19, #0]
 	ldr w9, [x20, #4]
@@ -455,6 +630,7 @@ vg_hmac_sha256_finalize:
 	ldr w9, [x23, #244]
 	str w9, [x19, #60]
 	add x24, x21, #0
+	.cfi_offset x24, -64
 	add x21, x19, #32
 	add x20, x23, #0
 	movz x9, #128, lsl #0
@@ -466,6 +642,7 @@ vg_hmac_sha256_finalize:
 	str w9, [x21, #48]
 	str w9, [x21, #52]
 	movz x22, #96, lsl #0
+	.cfi_offset x22, -72
 	add x9, x22, x22
 	add x9, x9, x9
 	add x9, x9, x9
@@ -475,7 +652,15 @@ vg_hmac_sha256_finalize:
 	add x0, x19, #0
 	movz x2, #1, lsl #0
 	add x3, x20, #0
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha256_compress}
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add x21, x24, #0
 	ldr q0, [x19, #0]
 	ldr q1, [x19, #16]
@@ -484,18 +669,29 @@ vg_hmac_sha256_finalize:
 	str q0, [x21, #0]
 	str q1, [x21, #16]
 	ldr x19, [x23, #160]
+	.cfi_restore x19
 	ldr x20, [x23, #168]
+	.cfi_restore x20
 	ldr x21, [x23, #176]
+	.cfi_restore x21
 	ldr x22, [x23, #184]
+	.cfi_restore x22
 	ldr x24, [x23, #192]
+	.cfi_restore x24
 	ldr x30, [x23, #200]
+	.cfi_restore x30
 	ldr x23, [x23, #208]
+	.cfi_restore x23
 	add sp, sp, #256
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #272
+	.cfi_def_cfa_offset 272
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #4, lsl #0
@@ -509,5 +705,7 @@ vg_hmac_sha256_finalize:
 	cbnz x10, 20b
 	str q31, [x9, #0]
 	add sp, sp, #272
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

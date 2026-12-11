@@ -11,7 +11,17 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_ntt() {
     core::arch::naked_asm!(
-        r".inst 0x529fc009,0x72a007e9,0xb9000029,0x528c9ee9,0x72a00009,0xb9000429,0x52822069,0x72a00b09
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x529fc009,0x72a007e9,0xb9000029,0x528c9ee9,0x72a00009,0xb9000429,0x52822069,0x72a00b09
 .inst 0xb9000829,0x529ea089,0x72a00ee9,0xb9000c29,0x5293c889,0x72a00069,0xb9001029,0x52802329
 .inst 0x72a00e89,0xb9001429,0x52902529,0x72a00e49,0xb9001829,0x5283c489,0x72a000e9,0xb9001c29
 .inst 0x529bc569,0x72a00369,0xb9002029,0x529d2569,0x72a00469,0xb9002429,0x528c95c9,0x72a00f49
@@ -183,6 +193,7 @@ cbnz x5, 212b
 .inst 0x4e857807,0x3d800046,0x3d800447,0x91008042,0xd10004a5
 cbnz x5, 213b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

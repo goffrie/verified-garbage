@@ -5,14 +5,18 @@
 // gives.
 
 vg_dsa_trial:
+	.cfi_startproc
+	.cfi_same_value x0
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x9, #11, lsl #0
 	madd x9, x9, x11, x0
 	add x9, x9, #256
 	add x4, x30, #0
+	.cfi_register x30, x4
 	bl {vg_prime_table_write}
 	add x30, x4, #0
+	.cfi_restore x30
 	movz x3, #128, lsl #0
 	movz x4, #256, lsl #0
 	movz x5, #17, lsl #0
@@ -257,4 +261,5 @@ vg_dsa_trial:
 	and x10, x10, x3
 	cbnz x10, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

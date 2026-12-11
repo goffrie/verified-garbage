@@ -11,8 +11,18 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_gf25519_r64_pow250() {
     core::arch::naked_asm!(
-        r".inst 0x4e081e70,0x4e181e90,0x4e081eb1,0x4e181ed1,0x4e081ef2,0x4e181f12,0x4e081fc0,0xa948340c
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.inst 0x4e081e70,0x4e181e90,0x4e081eb1,0x4e181ed1,0x4e081ef2,0x4e181f12,0x4e081fc0,0xa948340c
 .inst 0xa9493c0e,0x52800033
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x30
 bl {vg_gf25519_r64_sqrn}
 .inst 0xf9010004,0xf9010405,0xf9010806,0xf9010c07,0xf941000c,0xf941040d,0xf941080e,0xf9410c0f
 .inst 0x52800053
@@ -62,8 +72,22 @@ bl {vg_gf25519_r64_mul}
 bl {vg_gf25519_r64_sqrn}
 .inst 0xf9411003,0xf941140b,0xf9411814,0xf9411c18
 bl {vg_gf25519_r64_mul}
-.inst 0xf9011004,0xf9011405,0xf9011806,0xf9011c07,0x4e083e13,0x4e183e14,0x4e083e35,0x4e183e36
-.inst 0x4e083e57,0x4e183e58,0x4e083c1e,0xd65f03c0
+.inst 0xf9011004,0xf9011405,0xf9011806,0xf9011c07,0x4e083e13
+.cfi_restore x19
+.inst 0x4e183e14
+.cfi_restore x20
+.inst 0x4e083e35
+.cfi_restore x21
+.inst 0x4e183e36
+.cfi_restore x22
+.inst 0x4e083e57
+.cfi_restore x23
+.inst 0x4e183e58
+.cfi_restore x24
+.inst 0x4e083c1e
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_gf25519_r64_sqrn = sym crate::ed25519::vg_gf25519_r64_sqrn::vg_gf25519_r64_sqrn,
         vg_gf25519_r64_mul = sym crate::ed25519::vg_gf25519_r64_mul::vg_gf25519_r64_mul,

@@ -11,7 +11,13 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_cmac_aes_finalize() {
     core::arch::naked_asm!(
-        r".inst 0xd1004089
+        r".cfi_startproc
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd1004089
 cbz x9, 20f
 .inst 0xd2800009,0xf90000a9,0xf90004a9,0x910000a6,0x91000067,0x91000088
 cbz x4, 22f
@@ -26,10 +32,17 @@ b 21f
 .inst 0xf9400069,0xf940780a,0xca0a0129,0xf90000a9,0xf9400469,0xf9407c0a,0xca0a0129,0xf90004a9
 21:
 .inst 0xf94000a9,0xf940004a,0xca0a0129,0xf90000a9,0xf94004a9,0xf940044a,0xca0a0129,0xf90004a9
-.inst 0xd2800009,0xf9000049,0xf9000449,0xf90008b3,0xf9000cbe,0x910000b3,0x91000043,0x910000a2
-.inst 0xd2800024,0x910200a5
+.inst 0xd2800009,0xf9000049,0xf9000449,0xf90008b3,0xf9000cbe,0x910000b3
+.cfi_escape 0x10, 19, 2, 131, 16
+.inst 0x91000043,0x910000a2,0xd2800024,0x910200a5
+.cfi_escape 0x10, 30, 2, 131, 24
 bl {vg_aes_ctr32}
-.inst 0xf9400e7e,0xf9400a73,0xd65f03c0
+.inst 0xf9400e7e
+.cfi_restore x30
+.inst 0xf9400a73
+.cfi_restore x19
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_aes_ctr32 = sym crate::aes::vg_aes_ctr32::vg_aes_ctr32,
     )

@@ -5,7 +5,9 @@
 // gives.
 
 vg_rsa_pss_sign_precomputed:
+	.cfi_startproc
 	sub sp, sp, #336
+	.cfi_def_cfa_offset 336
 	ldr x10, [sp, #448]
 	add x16, sp, #0
 	str x19, [x16, #96]
@@ -26,6 +28,7 @@ vg_rsa_pss_sign_precomputed:
 	str x6, [x16, #288]
 	str x7, [x16, #296]
 	add x23, x3, #0
+	.cfi_offset x23, -208
 	ldr x9, [sp, #400]
 	str x9, [x16, #208]
 	ldr x9, [sp, #416]
@@ -33,20 +36,27 @@ vg_rsa_pss_sign_precomputed:
 	ldr x9, [sp, #424]
 	str x9, [x16, #232]
 	ldr x20, [sp, #432]
+	.cfi_offset x20, -232
 	ldr x9, [sp, #440]
 	str x9, [x16, #240]
 	ldr x27, [x10, #40]
+	.cfi_offset x27, -176
 	add x19, x20, #2048
+	.cfi_offset x19, -240
 	add x21, x20, #2304
+	.cfi_offset x21, -224
 	ldrb w10, [x2, #0]
 	cbz x10, 20f
 	clz x9, x10
 	lsl x24, x23, #3
+	.cfi_offset x24, -200
 	add x24, x24, #55
 	sub x24, x24, x9
 	add x25, x24, #7
+	.cfi_offset x25, -192
 	lsr x25, x25, #3
 	sub x26, x23, x25
+	.cfi_offset x26, -184
 	add x0, x20, #2560
 	movz x9, #0, lsl #0
 	strb w9, [x0, #0]
@@ -78,33 +88,48 @@ vg_rsa_pss_sign_precomputed:
 	cbz x9, 212f
 	sub x9, x27, #6
 	cbz x9, 214f
+	.cfi_offset x30, -160
 	bl {vg_rsa_pss_sha512_encode}
 	b 215f
+	.cfi_restore x30
 214:
+	.cfi_offset x30, -160
 	bl {vg_rsa_pss_sha512_encode}
 215:
 	b 213f
+	.cfi_restore x30
 212:
+	.cfi_offset x30, -160
 	bl {vg_rsa_pss_sha512_encode}
 213:
 	b 211f
+	.cfi_restore x30
 210:
+	.cfi_offset x30, -160
 	bl {vg_rsa_pss_sha512_encode}
 211:
 	b 29f
+	.cfi_restore x30
 28:
+	.cfi_offset x30, -160
 	bl {vg_rsa_pss_sha256_encode}
 29:
 	b 27f
+	.cfi_restore x30
 26:
+	.cfi_offset x30, -160
 	bl {vg_rsa_pss_sha256_encode}
 27:
 	b 25f
+	.cfi_restore x30
 24:
+	.cfi_offset x30, -160
 	bl {vg_rsa_pss_sha1_encode}
 25:
 	b 23f
+	.cfi_restore x30
 22:
+	.cfi_offset x30, -160
 	bl {vg_rsa_pss_md5_encode}
 23:
 	cbz w0, 216f
@@ -144,15 +169,25 @@ vg_rsa_pss_sign_precomputed:
 	add x6, x20, #2560
 	add x7, x23, #0
 	ldr x19, [sp, #96]
+	.cfi_restore x19
 	ldr x20, [sp, #104]
+	.cfi_restore x20
 	ldr x9, [sp, #464]
 	add x16, sp, #0
 	str x9, [x16, #96]
 	ldr x9, [sp, #472]
 	add x16, sp, #0
 	str x9, [x16, #104]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_offset x22, -216
+	.cfi_offset x28, -168
 	bl {vg_rsa_private_checked_precomputed}
 	b 217f
+	.cfi_offset x19, -240
+	.cfi_offset x20, -232
+	.cfi_restore x22
+	.cfi_restore x28
 216:
 	ldr x14, [sp, #216]
 	add x13, x23, #0
@@ -164,9 +199,22 @@ vg_rsa_pss_sign_precomputed:
 	cbnz x13, 218b
 	movz x0, #0, lsl #0
 	ldr x19, [sp, #96]
+	.cfi_restore x19
 	ldr x20, [sp, #104]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_offset x22, -216
+	.cfi_offset x28, -168
 217:
 	b 21f
+	.cfi_offset x19, -240
+	.cfi_offset x20, -232
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x28
+	.cfi_restore x30
 20:
 	ldr x14, [sp, #216]
 	add x13, x23, #0
@@ -178,24 +226,46 @@ vg_rsa_pss_sign_precomputed:
 	cbnz x13, 219b
 	movz x0, #0, lsl #0
 	ldr x19, [sp, #96]
+	.cfi_restore x19
 	ldr x20, [sp, #104]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_offset x22, -216
+	.cfi_offset x24, -200
+	.cfi_offset x25, -192
+	.cfi_offset x26, -184
+	.cfi_offset x28, -168
+	.cfi_offset x30, -160
 21:
 	add x16, sp, #0
 	ldr x21, [x16, #112]
+	.cfi_restore x21
 	ldr x22, [x16, #120]
+	.cfi_restore x22
 	ldr x23, [x16, #128]
+	.cfi_restore x23
 	ldr x24, [x16, #136]
+	.cfi_restore x24
 	ldr x25, [x16, #144]
+	.cfi_restore x25
 	ldr x26, [x16, #152]
+	.cfi_restore x26
 	ldr x27, [x16, #160]
+	.cfi_restore x27
 	ldr x28, [x16, #168]
+	.cfi_restore x28
 	ldr x30, [x16, #176]
+	.cfi_restore x30
 	add sp, sp, #336
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #3584
+	.cfi_def_cfa_offset 3584
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #56, lsl #0
@@ -208,11 +278,15 @@ vg_rsa_pss_sign_precomputed:
 	sub x10, x10, #1
 	cbnz x10, 220b
 	add sp, sp, #3584
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_rsa_pss_verify_precomputed:
+	.cfi_startproc
 	sub sp, sp, #336
+	.cfi_def_cfa_offset 336
 	ldr x10, [sp, #384]
 	add x16, sp, #0
 	str x19, [x16, #96]
@@ -232,12 +306,14 @@ vg_rsa_pss_verify_precomputed:
 	str x4, [x16, #208]
 	str x6, [x16, #216]
 	add x23, x1, #0
+	.cfi_offset x23, -208
 	ldr x9, [sp, #336]
 	str x9, [x16, #232]
 	ldr x9, [sp, #344]
 	add w9, w9, #0
 	str x9, [x16, #264]
 	ldr x20, [sp, #352]
+	.cfi_offset x20, -232
 	ldr x9, [sp, #360]
 	str x9, [x16, #240]
 	ldr x9, [sp, #368]
@@ -245,17 +321,23 @@ vg_rsa_pss_verify_precomputed:
 	ldr x9, [sp, #376]
 	str x9, [x16, #320]
 	ldr x27, [x10, #40]
+	.cfi_offset x27, -176
 	add x19, x20, #2048
+	.cfi_offset x19, -240
 	add x21, x20, #2304
+	.cfi_offset x21, -224
 	ldrb w10, [x0, #0]
 	cbz x10, 20f
 	clz x9, x10
 	lsl x24, x23, #3
+	.cfi_offset x24, -200
 	add x24, x24, #55
 	sub x24, x24, x9
 	add x25, x24, #7
+	.cfi_offset x25, -192
 	lsr x25, x25, #3
 	sub x26, x23, x25
+	.cfi_offset x26, -184
 	add x16, sp, #0
 	movz x9, #8192, lsl #0
 	add x9, x20, x9
@@ -271,6 +353,9 @@ vg_rsa_pss_verify_precomputed:
 	ldr x5, [sp, #200]
 	ldr x6, [sp, #216]
 	add x7, x23, #0
+	.cfi_offset x22, -216
+	.cfi_offset x28, -168
+	.cfi_offset x30, -160
 	bl {vg_rsa_public_precomputed_checked}
 	add x1, x20, x26
 	ldrb w9, [x20, #0]
@@ -340,27 +425,54 @@ vg_rsa_pss_verify_precomputed:
 23:
 	and x0, x0, x26
 	b 21f
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x28
+	.cfi_restore x30
 20:
 	movz x0, #0, lsl #0
+	.cfi_offset x22, -216
+	.cfi_offset x24, -200
+	.cfi_offset x25, -192
+	.cfi_offset x26, -184
+	.cfi_offset x28, -168
+	.cfi_offset x30, -160
 21:
 	add x16, sp, #0
 	ldr x19, [x16, #96]
+	.cfi_restore x19
 	ldr x20, [x16, #104]
+	.cfi_restore x20
 	ldr x21, [x16, #112]
+	.cfi_restore x21
 	ldr x22, [x16, #120]
+	.cfi_restore x22
 	ldr x23, [x16, #128]
+	.cfi_restore x23
 	ldr x24, [x16, #136]
+	.cfi_restore x24
 	ldr x25, [x16, #144]
+	.cfi_restore x25
 	ldr x26, [x16, #152]
+	.cfi_restore x26
 	ldr x27, [x16, #160]
+	.cfi_restore x27
 	ldr x28, [x16, #168]
+	.cfi_restore x28
 	ldr x30, [x16, #176]
+	.cfi_restore x30
 	add sp, sp, #336
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #960
+	.cfi_def_cfa_offset 960
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #15, lsl #0
@@ -373,5 +485,7 @@ vg_rsa_pss_verify_precomputed:
 	sub x10, x10, #1
 	cbnz x10, 216b
 	add sp, sp, #960
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

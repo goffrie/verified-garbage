@@ -5,6 +5,9 @@
 // gives.
 
 vg_ec_secp256k1_compress_public_key:
+	.cfi_startproc
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add x4, x2, #0
 	add x6, x1, #0
 	add x3, x1, #1
@@ -15,6 +18,7 @@ vg_ec_secp256k1_compress_public_key:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	ldr x5, [x3, #24]
 	rev x5, x5
@@ -236,8 +240,11 @@ vg_ec_secp256k1_compress_public_key:
 	and x1, x1, x2
 	str x1, [x0, #1472]
 	mov v28.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_check_point}
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #1472]
 	ldr x1, [x0, #1216]
 	movz x2, #1, lsl #0
@@ -266,6 +273,7 @@ vg_ec_secp256k1_compress_public_key:
 	add x17, x20, #1
 	str x1, [x17, #0]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
@@ -290,9 +298,11 @@ vg_ec_secp256k1_compress_public_key:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ec_secp256k1_decompress_public_key:
+	.cfi_startproc
 	add x4, x2, #0
 	add x6, x1, #0
 	add x3, x1, #1
@@ -303,6 +313,7 @@ vg_ec_secp256k1_decompress_public_key:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	ldr x5, [x3, #24]
 	rev x5, x5
@@ -541,8 +552,17 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1312, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1152]
 	ldr x1, [x0, #1000]
@@ -562,8 +582,16 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1152, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1376]
 	ldr x1, [x0, #1000]
@@ -583,8 +611,16 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1152, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1408]
 	ldr x1, [x0, #1000]
@@ -604,8 +640,16 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1152, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1376]
 	ldr x1, [x0, #1000]
@@ -687,8 +731,16 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #2, lsl #0
 	movz x2, #1408, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #512]
 	ldr x1, [x0, #1000]
@@ -700,8 +752,16 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #2, lsl #0
 	movz x2, #1408, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #544]
 	ldr x1, [x0, #1000]
@@ -713,18 +773,42 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #4, lsl #0
 	movz x2, #544, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #4, lsl #0
 	movz x2, #544, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #3, lsl #0
 	movz x2, #512, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #576]
 	ldr x1, [x0, #1000]
@@ -736,8 +820,16 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #12, lsl #0
 	movz x2, #576, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #608]
 	ldr x1, [x0, #1000]
@@ -749,8 +841,16 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #23, lsl #0
 	movz x2, #608, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #640]
 	ldr x1, [x0, #1000]
@@ -762,8 +862,16 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #45, lsl #0
 	movz x2, #640, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #672]
 	ldr x1, [x0, #1000]
@@ -775,38 +883,94 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #89, lsl #0
 	movz x2, #672, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #45, lsl #0
 	movz x2, #640, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #4, lsl #0
 	movz x2, #544, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #24, lsl #0
 	movz x2, #608, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #7, lsl #0
 	movz x2, #512, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2, lsl #0
 	movz x2, #992, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #192, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1216]
 	ldr x1, [x0, #1000]
@@ -887,8 +1051,16 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1312, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1184]
 	ldr x1, [x0, #1000]
@@ -908,8 +1080,16 @@ vg_ec_secp256k1_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1184, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_secp256k1_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1376]
 	ldr x1, [x0, #1000]
@@ -1013,6 +1193,7 @@ vg_ec_secp256k1_decompress_public_key:
 	rev x1, x1
 	str x1, [x6, #32]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
@@ -1041,4 +1222,5 @@ vg_ec_secp256k1_decompress_public_key:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6

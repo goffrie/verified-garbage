@@ -11,12 +11,23 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha512_compress() {
     core::arch::naked_asm!(
-        r"cbz x2, 20f
+        r".cfi_startproc
+cbz x2, 20f
 .inst 0x4e081e72,0x4e181e92,0x4e081eb3,0x4e181ed3,0x4e081ef4,0x4e181f14,0x4e081f35,0x4e181f55
 .inst 0x4e081f76,0x4e181f96,0x4e081c10,0x4e181c30,0x4e081c51",
         concat!("adrp x3, ", vg_sym_page!("{VG_SHA512_K}")),
         concat!("add x3, x3, ", vg_sym_pageoff!("{VG_SHA512_K}")),
-        r"21:
+        r".cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+21:
 .inst 0x4e183e00,0xa940340c,0xa9413c0e,0xa9424410,0xa9435013,0xa9445815,0xa9456017,0xa9466819
 .inst 0xa947701b,0xdac00d8c,0xdac00dad,0xdac00dce,0xdac00def,0xdac00e10,0xdac00e31,0xdac00e73
 .inst 0xdac00e94,0xdac00eb5,0xdac00ed6,0xdac00ef7,0xdac00f18,0xdac00f39,0xdac00f5a,0xdac00f7b
@@ -297,10 +308,30 @@ pub(crate) unsafe extern "C" fn vg_sha512_compress() {
 .inst 0x8b0e00c6,0x8b0f00e7,0x8b100108,0x8b110129,0x8b13014a,0x8b14016b,0xa9001404,0xa9011c06
 .inst 0xa9022408,0xa9032c0a,0x4e083e20,0xd1000400,0x4e081c11
 cbnz x0, 21b
-.inst 0x4e083e53,0x4e183e54,0x4e083e75,0x4e183e76,0x4e083e97,0x4e183e98,0x4e083eb9,0x4e183eba
-.inst 0x4e083edb,0x4e183edc,0x4e183e01
+.inst 0x4e083e53
+.cfi_restore x19
+.inst 0x4e183e54
+.cfi_restore x20
+.inst 0x4e083e75
+.cfi_restore x21
+.inst 0x4e183e76
+.cfi_restore x22
+.inst 0x4e083e97
+.cfi_restore x23
+.inst 0x4e183e98
+.cfi_restore x24
+.inst 0x4e083eb9
+.cfi_restore x25
+.inst 0x4e183eba
+.cfi_restore x26
+.inst 0x4e083edb
+.cfi_restore x27
+.inst 0x4e183edc
+.cfi_restore x28
+.inst 0x4e183e01
 20:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_SHA512_K = sym crate::consts::VG_SHA512_K,
     )

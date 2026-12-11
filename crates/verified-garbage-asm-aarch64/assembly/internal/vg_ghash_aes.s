@@ -5,6 +5,19 @@
 // gives.
 
 vg_ghash_aes:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x4
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr q6, [x0, #0]
 	rev64 v6.16b, v6.16b
 	movz x5, #49664, lsl #48
@@ -369,4 +382,5 @@ vg_ghash_aes:
 	rev64 v0.16b, v0.16b
 	str q0, [x1, #0]
 	ret
+	.cfi_endproc
 	.p2align 6

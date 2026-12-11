@@ -5,10 +5,15 @@
 // gives.
 
 vg_mldsa87_verify_with_cache_sha3:
+	.cfi_startproc
 	str x21, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	str x22, [sp, #-16]!
+	.cfi_def_cfa_offset 32
 	add x21, x4, #0
+	.cfi_offset x21, -16
 	add x22, x5, #0
+	.cfi_offset x22, -32
 	str x24, [x3, #840]
 	str x25, [x3, #848]
 	str x26, [x3, #856]
@@ -16,17 +21,26 @@ vg_mldsa87_verify_with_cache_sha3:
 	str x28, [x3, #872]
 	str x30, [x3, #880]
 	add x25, x0, #0
+	.cfi_escape 0x10, 25, 3, 115, 208, 6
 	add x26, x1, #0
+	.cfi_escape 0x10, 26, 3, 115, 216, 6
 	add x27, x2, #0
+	.cfi_escape 0x10, 27, 3, 115, 224, 6
 	add x28, x3, #0
+	.cfi_escape 0x10, 28, 3, 140, 232, 6
 	movz x24, #1, lsl #0
+	.cfi_escape 0x10, 24, 3, 140, 200, 6
 	movz x0, #4544, lsl #0
 	add x0, x27, x0
 	movz x1, #83, lsl #0
 	movz x2, #75, lsl #0
 	movz x3, #62464, lsl #0
+	.cfi_escape 0x10, 25, 3, 140, 208, 6
+	.cfi_escape 0x10, 26, 3, 140, 216, 6
+	.cfi_escape 0x10, 27, 3, 140, 224, 6
 	add x3, x28, x3
 	movz x4, #2048, lsl #0
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	bl {vg_mldsa_hint_bit_unpack}
 	and w24, w24, w0
 	cbnz x24, 20f
@@ -200,6 +214,15 @@ vg_mldsa87_verify_with_cache_sha3:
 	movz w2, #13312, lsl #0
 	movk w2, #1, lsl #16
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3_sha3}
 	and w24, w24, w0
 	cbnz w0, 24f
@@ -1052,6 +1075,11 @@ vg_mldsa87_verify_with_cache_sha3:
 	ldr x27, [x28, #864]
 	ldr x28, [x28, #872]
 	ldr x22, [sp], #16
+	.cfi_def_cfa_offset 16
+	.cfi_restore x22
 	ldr x21, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x21
 	ret
+	.cfi_endproc
 	.p2align 6

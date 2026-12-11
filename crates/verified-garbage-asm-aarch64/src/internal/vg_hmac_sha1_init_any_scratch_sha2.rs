@@ -11,12 +11,27 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_hmac_sha1_init_any_scratch_sha2() {
     core::arch::naked_asm!(
-        r".inst 0xf900e093,0xf900e494,0xf900e895,0xf900ec96,0xf900f098,0xf900f49e,0xf900f897,0x91000097
-.inst 0x91000053,0x91000074,0x91000015,0x91000036,0xd346fe89
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.inst 0xf900e093,0xf900e494,0xf900e895,0xf900ec96,0xf900f098,0xf900f49e,0xf900f897,0x91000097
+.cfi_escape 0x10, 23, 3, 135, 240, 3
+.inst 0x91000053
+.cfi_escape 0x10, 19, 3, 135, 192, 3
+.inst 0x91000074
+.cfi_escape 0x10, 20, 3, 135, 200, 3
+.inst 0x91000015
+.cfi_escape 0x10, 21, 3, 135, 208, 3
+.inst 0x91000036
+.cfi_escape 0x10, 22, 3, 135, 216, 3
+.inst 0xd346fe89
 cbz x9, 20f
 .inst 0xd1010289
 cbz x9, 22f
 .inst 0x910c32e0
+.cfi_escape 0x10, 30, 3, 135, 232, 3
 bl {vg_sha1_init}
 .inst 0x910c32e0,0xd2800001,0x91000262,0x91000283,0x910002e4
 bl {vg_sha1_update_scratch_sha2}
@@ -24,16 +39,33 @@ bl {vg_sha1_update_scratch_sha2}
 bl {vg_sha1_finalize_scratch_sha2}
 .inst 0x910e22e2,0xd2800283
 b 23f
+.cfi_restore x30
 22:
 .inst 0x91000262,0x91000283
+.cfi_escape 0x10, 30, 3, 135, 232, 3
 23:
 b 21f
+.cfi_restore x30
 20:
 .inst 0x91000262,0x91000283
+.cfi_escape 0x10, 30, 3, 135, 232, 3
 21:
 .inst 0x910002a0,0x910002c1,0x910002e4
 bl {vg_hmac_sha1_init_scratch_sha2}
-.inst 0xf940e2f3,0xf940e6f4,0xf940eaf5,0xf940eef6,0xf940f2f8,0xf940f6fe,0xf940faf7,0xd65f03c0
+.inst 0xf940e2f3
+.cfi_restore x19
+.inst 0xf940e6f4
+.cfi_restore x20
+.inst 0xf940eaf5
+.cfi_restore x21
+.inst 0xf940eef6
+.cfi_restore x22
+.inst 0xf940f2f8,0xf940f6fe
+.cfi_restore x30
+.inst 0xf940faf7
+.cfi_restore x23
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha1_init = sym crate::sha1::vg_sha1_init,
         vg_sha1_update_scratch_sha2 = sym crate::sha1::vg_sha1_update_scratch_sha2::vg_sha1_update_scratch_sha2,

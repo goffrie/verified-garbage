@@ -5,9 +5,12 @@
 // gives.
 
 vg_brainpoolp320r1_mul:
+	.cfi_startproc
+	.cfi_same_value x0
 	str x30, [x0, #2184]
 	str x19, [x0, #2192]
 	movz x19, #40, lsl #0
+	.cfi_escape 0x10, 19, 3, 112, 144, 17
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -90,6 +93,7 @@ vg_brainpoolp320r1_mul:
 	ldr x1, [x0, #216]
 	str x1, [x0, #736]
 	movz x19, #320, lsl #0
+	.cfi_escape 0x10, 30, 3, 112, 136, 17
 21:
 	sub x19, x19, #1
 	ldr q31, [x0, #624]
@@ -108,7 +112,17 @@ vg_brainpoolp320r1_mul:
 	str q31, [x0, #960]
 	ldr x1, [x0, #736]
 	str x1, [x0, #976]
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
 	bl {vg_brainpoolp320r1_verify_add}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
 	movz x7, #0, lsl #0
 	add x16, x0, x19
 	ldrb w1, [x16, #1864]
@@ -173,9 +187,22 @@ vg_brainpoolp320r1_mul:
 	ldr x1, [x0, #296]
 	and x1, x1, x3
 	str x1, [x0, #976]
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
 	bl {vg_brainpoolp320r1_verify_add}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
 	cbnz x19, 21b
 	ldr x30, [x0, #2184]
+	.cfi_restore x30
 	ldr x19, [x0, #2192]
+	.cfi_restore x19
 	ret
+	.cfi_endproc
 	.p2align 6

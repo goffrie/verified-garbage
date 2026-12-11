@@ -5,11 +5,19 @@
 // gives.
 
 vg_cmac_aes_subkeys_aes:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	str x19, [x3, #16]
 	str x20, [x3, #24]
 	str x30, [x3, #32]
 	add x19, x2, #0
+	.cfi_escape 0x10, 19, 2, 115, 16
 	add x20, x3, #0
+	.cfi_escape 0x10, 20, 2, 132, 24
 	movz x9, #0, lsl #0
 	str x9, [x3, #0]
 	str x9, [x3, #8]
@@ -17,8 +25,10 @@ vg_cmac_aes_subkeys_aes:
 	str x9, [x2, #8]
 	add x2, x20, #0
 	add x3, x19, #0
+	.cfi_escape 0x10, 19, 2, 132, 16
 	movz x4, #1, lsl #0
 	add x5, x20, #128
+	.cfi_escape 0x10, 30, 2, 132, 32
 	bl {vg_aes_ctr32_aes}
 	ldr x9, [x19, #0]
 	ldr x10, [x19, #8]
@@ -57,7 +67,11 @@ vg_cmac_aes_subkeys_aes:
 	str x9, [x19, #16]
 	str x10, [x19, #24]
 	ldr x30, [x20, #32]
+	.cfi_restore x30
 	ldr x19, [x20, #16]
+	.cfi_restore x19
 	ldr x20, [x20, #24]
+	.cfi_restore x20
 	ret
+	.cfi_endproc
 	.p2align 6

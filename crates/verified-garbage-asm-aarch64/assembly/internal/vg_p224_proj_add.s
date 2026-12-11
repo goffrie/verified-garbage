@@ -5,9 +5,12 @@
 // gives.
 
 vg_p224_proj_add:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v31.d[0], x30
 	add x14, x0, #512
 	add x15, x0, #704
+	.cfi_undefined x30
 	bl {vg_p224_mul4_mod_p}
 	str x12, [x0, #800]
 	str x13, [x0, #808]
@@ -995,5 +998,7 @@ vg_p224_proj_add:
 	str x10, [x0, #688]
 	str x11, [x0, #696]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

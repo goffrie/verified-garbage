@@ -11,12 +11,22 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_windows() {
     core::arch::naked_asm!(
-        r".inst 0xd2802002,0xd29fffe3,0xf2bfffe3,0xd2802004,0xd2800085
+        r".cfi_startproc
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd2802002,0xd29fffe3,0xf2bfffe3,0xd2802004,0xd2800085
 20:
 .inst 0xb9400006,0x91001000,0xd34efcc7,0x8a0400e7,0x8b0200e7,0xb9000027,0x8b0300c6,0xd35efcc6
 .inst 0x8a0500c6,0x8b060021,0xd1000442
 cbnz x2, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

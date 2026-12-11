@@ -5,6 +5,7 @@
 // gives.
 
 vg_ffdh_generate_key_precompute:
+	.cfi_startproc
 	str x0, [x5, #128]
 	str x2, [x5, #136]
 	str x3, [x5, #152]
@@ -182,27 +183,45 @@ vg_ffdh_generate_key_precompute:
 	lsr x3, x3, #63
 	cbz x3, 215f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_pub}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 216f
 215:
 	ldr x12, [x0, #48]
 	sub x13, x12, #2
 	cbz x13, 217f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_norm}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 218f
 217:
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_start}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x13, #6, lsl #0
 	str x13, [x0, #208]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 219:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_4_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x13, [x0, #208]
 	sub x13, x13, #1
 	str x13, [x0, #208]
@@ -247,8 +266,10 @@ vg_ffdh_generate_key_precompute:
 	add x16, x8, x16
 	str x9, [x16, #0]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	movz x3, #0, lsl #0
 	ldr x17, [x0, #128]
 	ldr x12, [x0, #48]
@@ -289,8 +310,10 @@ vg_ffdh_generate_key_precompute:
 226:
 	cbnz x2, 224b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	movz x3, #1, lsl #0
 	ldr x17, [x0, #128]
 	ldr x12, [x0, #48]
@@ -326,8 +349,10 @@ vg_ffdh_generate_key_precompute:
 	str x3, [x0, #208]
 230:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #208]
 	sub x3, x3, #1
 	str x3, [x0, #208]
@@ -382,8 +407,10 @@ vg_ffdh_generate_key_precompute:
 	sub x14, x14, #1
 	cbnz x14, 234b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_5_1}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #232]
 	ldr x4, [x0, #216]
 	add x3, x3, x4
@@ -449,9 +476,11 @@ vg_ffdh_generate_key_precompute:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ffdh_generate_key_search_cached:
+	.cfi_startproc
 	add x14, sp, #0
 	ldr x8, [x14, #32]
 	ldr x9, [x14, #0]
@@ -460,6 +489,7 @@ vg_ffdh_generate_key_search_cached:
 	ldr x12, [x14, #24]
 	str x19, [x8, #32]
 	add x19, x8, #0
+	.cfi_undefined x19
 	movz x13, #0, lsl #0
 	str x0, [x19, #40]
 	str x2, [x19, #48]
@@ -472,6 +502,17 @@ vg_ffdh_generate_key_search_cached:
 	str x12, [x19, #104]
 	str x4, [x19, #120]
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 20:
 	ldr x9, [x19, #0]
 	cbz x9, 21f
@@ -485,6 +526,7 @@ vg_ffdh_generate_key_search_cached:
 	csel x12, x14, x13, hs
 	cbz x12, 25f
 	sub sp, sp, #48
+	.cfi_def_cfa_offset 64
 	ldr x12, [sp, #104]
 	ldr x13, [sp, #112]
 	ldr x0, [x19, #40]
@@ -505,6 +547,7 @@ vg_ffdh_generate_key_search_cached:
 	str x13, [x11, #32]
 	bl {vg_ffdh_generate_key_cached}
 	add sp, sp, #48
+	.cfi_def_cfa_offset 16
 	add w9, w0, #0
 	ldr x11, [x19, #16]
 	ldr x12, [x19, #72]
@@ -648,6 +691,8 @@ vg_ffdh_generate_key_search_cached:
 	sub x9, x9, #4
 	cbz x9, 20b
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	ldr x1, [x19, #120]
 	ldr x2, [x19, #88]
 	ldr x0, [x19, #112]
@@ -687,15 +732,19 @@ vg_ffdh_generate_key_search_cached:
 	tst x1, x1
 	add w0, w0, #0
 	sub sp, sp, #64
+	.cfi_def_cfa_offset 64
 	movi v31.2d, #0
 	add x9, sp, #0
 	stp q31, q31, [x9, #0]
 	stp q31, q31, [x9, #32]
 	add sp, sp, #64
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ffdh_check_public:
+	.cfi_startproc
 	str x0, [x5, #128]
 	str x1, [x5, #136]
 	str x2, [x5, #144]
@@ -978,19 +1027,35 @@ vg_ffdh_check_public:
 	lsr x3, x3, #63
 	cbz x3, 219f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 220f
 219:
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_start}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x13, #6, lsl #0
 	str x13, [x0, #208]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 221:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_4_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x13, [x0, #208]
 	sub x13, x13, #1
 	str x13, [x0, #208]
@@ -1028,6 +1093,7 @@ vg_ffdh_check_public:
 225:
 	cbnz x2, 223b
 	str x30, [x0, #248]
+	.cfi_undefined x30
 	bl {vg_ffdh_pow}
 	ldr x30, [x0, #248]
 	ldr x12, [x0, #48]
@@ -1050,16 +1116,82 @@ vg_ffdh_check_public:
 	csel x9, x7, x8, hs
 	add x0, x9, #0
 	b 217f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 216:
 	movz x0, #1, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 217:
 	b 215f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 214:
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 215:
 	b 21f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 20:
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 21:
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
@@ -1105,9 +1237,11 @@ vg_ffdh_check_public:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ffdh_check_domain:
+	.cfi_startproc
 	str x0, [x3, #136]
 	str x1, [x3, #152]
 	str x2, [x3, #144]
@@ -1728,8 +1862,10 @@ vg_ffdh_check_domain:
 	ldr x12, [x0, #48]
 	ldr x15, [x0, #56]
 	movz x7, #0, lsl #0
+	.cfi_undefined x30
 	bl {vg_mont_mul_words}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	mov v30.d[1], x30
 	ldr x8, [x0, #80]
 	ldr x9, [x0, #120]
@@ -1740,8 +1876,10 @@ vg_ffdh_check_domain:
 	ldr x12, [x0, #48]
 	ldr x15, [x0, #56]
 	movz x7, #0, lsl #0
+	.cfi_undefined x30
 	bl {vg_mont_mul_words}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	ldr x9, [x0, #96]
 	ldr x17, [x0, #104]
 	ldr x10, [x0, #64]
@@ -1934,19 +2072,35 @@ vg_ffdh_check_domain:
 	lsr x3, x3, #63
 	cbz x3, 260f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 261f
 260:
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_start}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x13, #6, lsl #0
 	str x13, [x0, #208]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 262:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_4_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x13, [x0, #208]
 	sub x13, x13, #1
 	str x13, [x0, #208]
@@ -1984,6 +2138,7 @@ vg_ffdh_check_domain:
 266:
 	cbnz x2, 264b
 	str x30, [x0, #248]
+	.cfi_undefined x30
 	bl {vg_ffdh_pow}
 	ldr x30, [x0, #248]
 	ldr x12, [x0, #48]
@@ -2006,28 +2161,160 @@ vg_ffdh_check_domain:
 	csel x9, x7, x8, hs
 	add x0, x9, #0
 	b 254f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 253:
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 254:
 	b 234f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 233:
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 234:
 	b 225f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 224:
 	movz x0, #1, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 225:
 	b 223f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 222:
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 223:
 	b 29f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 28:
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 29:
 	b 27f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 26:
 	movz x0, #1, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 27:
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
@@ -2073,9 +2360,11 @@ vg_ffdh_check_domain:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ffdh_exchange:
+	.cfi_startproc
 	ldr x8, [sp, #8]
 	str x0, [x8, #176]
 	str x2, [x8, #128]
@@ -2251,19 +2540,35 @@ vg_ffdh_exchange:
 	lsr x3, x3, #63
 	cbz x3, 27f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 28f
 27:
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_start}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x13, #6, lsl #0
 	str x13, [x0, #208]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 29:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_4_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x13, [x0, #208]
 	sub x13, x13, #1
 	str x13, [x0, #208]
@@ -2301,6 +2606,7 @@ vg_ffdh_exchange:
 213:
 	cbnz x2, 211b
 	str x30, [x0, #248]
+	.cfi_undefined x30
 	bl {vg_ffdh_pow}
 	ldr x30, [x0, #248]
 	ldr x12, [x0, #48]
@@ -2385,8 +2691,30 @@ vg_ffdh_exchange:
 	cbnz x9, 217b
 	ldr x0, [x0, #240]
 	b 21f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 20:
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 21:
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
@@ -2432,9 +2760,11 @@ vg_ffdh_exchange:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ffdh_check_private:
+	.cfi_startproc
 	str x0, [x7, #128]
 	str x1, [x7, #136]
 	str x2, [x7, #144]
@@ -2839,19 +3169,35 @@ vg_ffdh_check_private:
 	lsr x3, x3, #63
 	cbz x3, 232f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 233f
 232:
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_start}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x13, #6, lsl #0
 	str x13, [x0, #208]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 234:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_4_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x13, [x0, #208]
 	sub x13, x13, #1
 	str x13, [x0, #208]
@@ -2889,6 +3235,7 @@ vg_ffdh_check_private:
 238:
 	cbnz x2, 236b
 	str x30, [x0, #248]
+	.cfi_undefined x30
 	bl {vg_ffdh_pow}
 	ldr x30, [x0, #248]
 	ldr x8, [x0, #104]
@@ -2942,16 +3289,82 @@ vg_ffdh_check_private:
 	csel x9, x7, x8, hs
 	add x0, x9, #0
 	b 231f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 230:
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 231:
 	b 222f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 221:
 	movz x0, #2, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 222:
 	b 21f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 20:
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 21:
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
@@ -2997,9 +3410,11 @@ vg_ffdh_check_private:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ffdh_derive_public:
+	.cfi_startproc
 	str x0, [x7, #176]
 	str x2, [x7, #128]
 	str x3, [x7, #136]
@@ -3318,19 +3733,35 @@ vg_ffdh_derive_public:
 	lsr x3, x3, #63
 	cbz x3, 223f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 224f
 223:
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_start}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x13, #6, lsl #0
 	str x13, [x0, #208]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 225:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_4_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x13, [x0, #208]
 	sub x13, x13, #1
 	str x13, [x0, #208]
@@ -3368,6 +3799,7 @@ vg_ffdh_derive_public:
 229:
 	cbnz x2, 227b
 	str x30, [x0, #248]
+	.cfi_undefined x30
 	bl {vg_ffdh_pow}
 	ldr x30, [x0, #248]
 	ldr x12, [x0, #48]
@@ -3455,6 +3887,17 @@ vg_ffdh_derive_public:
 	lsl x9, x9, #1
 	sub x0, x0, x9
 	b 222f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 221:
 	ldr x0, [x0, #128]
 	ldr x1, [x0, #176]
@@ -3466,10 +3909,43 @@ vg_ffdh_derive_public:
 	sub x2, x2, #1
 	cbnz x2, 236b
 	movz x0, #2, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 222:
 	b 21f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 20:
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 21:
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
@@ -3515,9 +3991,18 @@ vg_ffdh_derive_public:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ffdh_parameter_generation_init:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
 	movz x11, #0, lsl #0
 	movz x12, #1, lsl #0
 	movz x9, #512, lsl #0
@@ -3567,9 +4052,20 @@ vg_ffdh_parameter_generation_init:
 	movz x0, #0, lsl #0
 21:
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ffdh_key_generation_init:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x15
 	movz x9, #64, lsl #0
 	movz x11, #0, lsl #0
 	movz x12, #1, lsl #0
@@ -3596,15 +4092,18 @@ vg_ffdh_key_generation_init:
 	movz x0, #0, lsl #0
 21:
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ffdh_generate_parameters:
+	.cfi_startproc
 	add x14, sp, #0
 	ldr x8, [x14, #8]
 	ldr x9, [x14, #0]
 	add w4, w4, #0
 	str x19, [x8, #32]
 	add x19, x8, #0
+	.cfi_undefined x19
 	movz x13, #0, lsl #0
 	str x0, [x19, #40]
 	str x1, [x19, #48]
@@ -3617,10 +4116,22 @@ vg_ffdh_generate_parameters:
 	str x7, [x19, #104]
 	str x9, [x19, #120]
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 20:
 	ldr x9, [x19, #0]
 	cbz x9, 21f
 	sub sp, sp, #16
+	.cfi_def_cfa_offset 32
 	ldr x0, [x19, #40]
 	ldr x1, [x19, #48]
 	ldr x2, [x19, #56]
@@ -3634,6 +4145,7 @@ vg_ffdh_generate_parameters:
 	str x9, [x11, #0]
 	bl {vg_ffdh_parameter_candidate_sieved}
 	add sp, sp, #16
+	.cfi_def_cfa_offset 16
 	add w9, w0, #0
 	ldr x11, [x19, #56]
 	ldr x10, [x11, #0]
@@ -3724,6 +4236,8 @@ vg_ffdh_generate_parameters:
 	sub x9, x9, #4
 	cbz x9, 20b
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	ldr x1, [x19, #56]
 	ldr x2, [x19, #96]
 	ldr x0, [x19, #112]
@@ -3763,9 +4277,12 @@ vg_ffdh_generate_parameters:
 	tst x1, x1
 	add w0, w0, #0
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	movi v31.2d, #0
 	add x9, sp, #0
 	stp q31, q31, [x9, #0]
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -11,10 +11,17 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_sample_in_ball_sha3() {
     core::arch::naked_asm!(
-        r".inst 0xf903f099,0xf903f49a,0xf903f89b,0xf903fc9e,0x91000099,0x9100007a,0x1100005b,0x91000003
-.inst 0x91000024,0xd2800009,0xa9002729,0xa9012729,0xa9022729,0xa9032729,0xa9042729,0xa9052729
-.inst 0xa9062729,0xa9072729,0xa9082729,0xa9092729,0xa90a2729,0xa90b2729,0xf9006329,0x91000320
-.inst 0xd2801101,0xd2800002,0x91032325
+        r".cfi_startproc
+.inst 0xf903f099,0xf903f49a,0xf903f89b,0xf903fc9e,0x91000099
+.cfi_escape 0x10, 25, 3, 137, 224, 15
+.inst 0x9100007a
+.cfi_escape 0x10, 26, 3, 137, 232, 15
+.inst 0x1100005b
+.cfi_escape 0x10, 27, 3, 137, 240, 15
+.inst 0x91000003,0x91000024,0xd2800009,0xa9002729,0xa9012729,0xa9022729,0xa9032729,0xa9042729
+.inst 0xa9052729,0xa9062729,0xa9072729,0xa9082729,0xa9092729,0xa90a2729,0xa90b2729,0xf9006329
+.inst 0x91000320,0xd2801101,0xd2800002,0x91032325
+.cfi_escape 0x10, 30, 3, 137, 248, 15
 bl {vg_keccak_absorb_scratch_sha3}
 .inst 0x91000002,0x91000320,0xd2801101,0xd28003e3,0x91032324
 bl {vg_keccak_pad_scratch_sha3}
@@ -67,7 +74,16 @@ b 210f
 cbnz x5, 27b
 26:
 25:
-.inst 0xd348fd40,0xf943ff3e,0xf943f73a,0xf943fb3b,0xf943f339,0xd65f03c0
+.inst 0xd348fd40,0xf943ff3e
+.cfi_restore x30
+.inst 0xf943f73a
+.cfi_restore x26
+.inst 0xf943fb3b
+.cfi_restore x27
+.inst 0xf943f339
+.cfi_restore x25
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_keccak_absorb_scratch_sha3 = sym crate::ed448::vg_keccak_absorb_scratch_sha3::vg_keccak_absorb_scratch_sha3,
         vg_keccak_pad_scratch_sha3 = sym crate::ed448::vg_keccak_pad_scratch_sha3::vg_keccak_pad_scratch_sha3,

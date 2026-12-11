@@ -5,6 +5,8 @@
 // gives.
 
 vg_p256_zaddu:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v31.d[0], x30
 	ldr x1, [x0, #608]
 	ldr x2, [x0, #704]
@@ -26,20 +28,30 @@ vg_p256_zaddu:
 	adcs x15, x6, x15
 	umulh x17, x3, x3
 	mul x20, x3, x3
+	.cfi_undefined x20
 	sub x16, x16, x14
 	mul x21, x3, x15
+	.cfi_undefined x21
 	adcs x9, x9, x13
 	umulh x22, x3, x15
+	.cfi_undefined x22
 	mul x23, x15, x15
+	.cfi_undefined x23
 	umulh x24, x15, x15
+	.cfi_undefined x24
 	mul x25, x3, x9
+	.cfi_undefined x25
 	adc x12, x12, x16
 	umulh x26, x3, x9
+	.cfi_undefined x26
 	adds x25, x22, x25
 	lsl x27, x20, #32
+	.cfi_undefined x27
 	mul x28, x3, x12
+	.cfi_undefined x28
 	adcs x28, x28, x26
 	umulh x30, x3, x12
+	.cfi_undefined x30
 	mul x6, x15, x9
 	umulh x14, x15, x9
 	mul x16, x15, x12
@@ -1113,5 +1125,7 @@ vg_p256_zaddu:
 	str x2, [x0, #5448]
 	str x25, [x0, #5456]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

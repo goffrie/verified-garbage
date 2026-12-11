@@ -11,7 +11,10 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_cast5_encrypt_block() {
     core::arch::naked_asm!(
-        r".inst 0xb9400045,0x5ac008a5,0xb9400446,0x5ac008c6,0x9100000c,0xd342fc27,0x910004e7,0xd1004028
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.inst 0xb9400045,0x5ac008a5,0xb9400446,0x5ac008c6,0x9100000c,0xd342fc27,0x910004e7,0xd1004028
 20:
 .inst 0xb9400189,0x0b060124,0xb940418d,0x5280002e,0x6a0e01bf,0x13847c8f,0x1a8411e4,0x53017dad
 .inst 0x5280002e,0x6a0e01bf,0x1384788f,0x1a8411e4,0x53017dad,0x5280002e,0x6a0e01bf,0x1384708f
@@ -79,6 +82,7 @@ cbnz x11, 26b
 .inst 0x2a0600c5,0x2a040086,0x9100118c
 25:
 .inst 0x5ac008c6,0xb9000046,0x5ac008a5,0xb9000445,0x91002042,0xd1000463,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_CAST5_S1234 = sym crate::consts::VG_CAST5_S1234,
     )

@@ -11,7 +11,22 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_brainpoolp224r1_setup() {
     core::arch::naked_asm!(
-        r".inst 0x91005071,0xf9400225,0xdac00ca5,0xf9021005,0x91003071,0xf9400225,0xdac00ca5,0xf9021405
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x91005071,0xf9400225,0xdac00ca5,0xf9021005,0x91003071,0xf9400225,0xdac00ca5,0xf9021405
 .inst 0x91001071,0xf9400225,0xdac00ca5,0xf9021805,0xf9400065,0xdac00ca5,0xd360fca5,0xf9021c05
 .inst 0x91005031,0xf9400225,0xdac00ca5,0xf9022005,0x91003031,0xf9400225,0xdac00ca5,0xf9022405
 .inst 0x91001031,0xf9400225,0xdac00ca5,0xf9022805,0xf9400025,0xdac00ca5,0xd360fca5,0xf9022c05
@@ -40,6 +55,7 @@ pub(crate) unsafe extern "C" fn vg_brainpoolp224r1_setup() {
 .inst 0xf900cc01,0xd29152e1,0xf2a37ac1,0xf2d35641,0xf2f67181,0xf900d001,0xd286c761,0xf2a59d41
 .inst 0xf2c615a1,0xf2fb5d01,0xf900d401,0xd28e3d41,0xf2af6b01,0xf2d64881,0xf2e387e1,0xf900d801
 .inst 0x92e00001,0xf902e001,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

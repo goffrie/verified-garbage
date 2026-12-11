@@ -5,8 +5,11 @@
 // gives.
 
 vg_ed448_sign_cached_core:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #320
+	.cfi_def_cfa_offset 336
 	add x15, sp, #256
 	str x0, [x15, #0]
 	add x15, sp, #264
@@ -59,6 +62,7 @@ vg_ed448_sign_cached_core:
 	ldr x5, [sp, #208]
 	add x5, x5, #256
 	ldr x16, [sp, #336]
+	.cfi_offset x30, -16
 	blr x16
 	add x2, x0, #0
 	ldr x0, [sp, #208]
@@ -201,7 +205,27 @@ vg_ed448_sign_cached_core:
 	add x1, x1, #57
 	ldr x2, [sp, #208]
 	add x2, x2, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_ed448_scalar_base}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x15, [sp, #208]
 	add x15, x15, #0
 	movz x14, #0, lsl #0
@@ -308,6 +332,10 @@ vg_ed448_sign_cached_core:
 	add x4, x4, #0
 	bl {vg_ed448_scalar_mul_add}
 	add sp, sp, #320
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,10 @@
 // gives.
 
 vg_ed448_r56_add_affine:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x3
+	.cfi_same_value x12
 	ldr x0, [x3, #704]
 	dup v30.2d, x12
 	movi v31.2d, #0
@@ -33,6 +37,7 @@ vg_ed448_r56_add_affine:
 	trn2 v3.2d, v0.2d, v1.2d
 	and v0.16b, v2.16b, v30.16b
 	movz x25, #65535, lsl #0
+	.cfi_undefined x25
 	ushr v1.2d, v2.2d, #28
 	uzp1 v2.4s, v0.4s, v1.4s
 	movk x25, #65535, lsl #16
@@ -46,6 +51,7 @@ vg_ed448_r56_add_affine:
 	ldr q0, [x3, #480]
 	ldr q1, [x3, #608]
 	movz x26, #0, lsl #0
+	.cfi_undefined x26
 	trn1 v2.2d, v0.2d, v1.2d
 	trn2 v3.2d, v0.2d, v1.2d
 	add x10, x0, x6
@@ -122,9 +128,11 @@ vg_ed448_r56_add_affine:
 	ushr v5.2d, v6.2d, #28
 	uzp1 v6.4s, v4.4s, v5.4s
 	mul x21, x6, x6
+	.cfi_undefined x21
 	str q6, [x3, #4224]
 	and v4.16b, v7.16b, v30.16b
 	umulh x22, x6, x6
+	.cfi_undefined x22
 	ushr v5.2d, v7.2d, #28
 	uzp1 v7.4s, v4.4s, v5.4s
 	ldr x17, [x3, #3680]
@@ -132,9 +140,11 @@ vg_ed448_r56_add_affine:
 	ldr q4, [x3, #880]
 	ldr q5, [x3, #1008]
 	mul x27, x17, x9
+	.cfi_undefined x27
 	trn1 v6.2d, v4.2d, v5.2d
 	trn2 v7.2d, v4.2d, v5.2d
 	umulh x28, x17, x9
+	.cfi_undefined x28
 	and v4.16b, v6.16b, v30.16b
 	ushr v5.2d, v6.2d, #28
 	mul x15, x8, x8
@@ -264,6 +274,7 @@ vg_ed448_r56_add_affine:
 	umull2 v2.2d, v23.4s, v27.4s
 	umlal v2.2d, v24.2s, v27.2s
 	extr x23, x22, x21, #56
+	.cfi_undefined x23
 	umull2 v4.2d, v24.4s, v27.4s
 	umlal v4.2d, v25.2s, v27.2s
 	and x15, x27, x25
@@ -273,6 +284,7 @@ vg_ed448_r56_add_affine:
 	umull2 v8.2d, v26.4s, v27.4s
 	ldr q27, [x3, #4176]
 	extr x24, x28, x27, #56
+	.cfi_undefined x24
 	umlal v2.2d, v23.2s, v27.2s
 	umlal2 v4.2d, v23.4s, v27.4s
 	umlal v4.2d, v24.2s, v27.2s
@@ -3364,4 +3376,5 @@ vg_ed448_r56_add_affine:
 	str q8, [x3, #496]
 	str q9, [x3, #624]
 	ret
+	.cfi_endproc
 	.p2align 6

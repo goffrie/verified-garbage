@@ -11,7 +11,10 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_dsa_candidate_build() {
     core::arch::naked_asm!(
-        r".inst 0xf940180c,0xf940700b,0x91040008,0xd2800007,0x91000110,0x9100098e
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x10
+.inst 0xf940180c,0xf940700b,0x91040008,0xd2800007,0x91000110,0x9100098e
 20:
 .inst 0xf9000207,0x91002210,0xd10005ce
 cbnz x14, 20b
@@ -100,6 +103,7 @@ b 220f
 .inst 0xd1000421,0x39000023,0xd348fc63,0x91000442,0xd1000529
 cbnz x9, 218b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

@@ -5,6 +5,10 @@
 // gives.
 
 vg_mldsa_rej_ntt_parse:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x8
+	.cfi_same_value x9
 	movz x6, #256, lsl #0
 	movk x6, #65282, lsl #16
 	movk x6, #1027, lsl #32
@@ -282,4 +286,5 @@ vg_mldsa_rej_ntt_parse:
 	cbnz x16, 29b
 28:
 	ret
+	.cfi_endproc
 	.p2align 6

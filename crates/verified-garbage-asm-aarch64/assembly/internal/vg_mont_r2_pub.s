@@ -5,6 +5,9 @@
 // gives.
 
 vg_mont_r2_pub:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x8
 	ldr x11, [x0, #96]
 	ldr x9, [x0, #64]
 	ldr x6, [x0, #88]
@@ -168,4 +171,5 @@ vg_mont_r2_pub:
 	str x13, [x0, #208]
 	cbnz x13, 22b
 	ret
+	.cfi_endproc
 	.p2align 6

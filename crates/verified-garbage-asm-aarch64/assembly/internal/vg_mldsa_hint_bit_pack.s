@@ -5,6 +5,13 @@
 // gives.
 
 vg_mldsa_hint_bit_pack:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x11
+	.cfi_same_value x13
+	.cfi_same_value x14
 	add x2, x3, x4
 	sub x2, x2, #48
 	movi v0.2d, #0
@@ -62,4 +69,5 @@ vg_mldsa_hint_bit_pack:
 	orr x10, x9, x10
 	str x10, [x2, #40]
 	ret
+	.cfi_endproc
 	.p2align 6

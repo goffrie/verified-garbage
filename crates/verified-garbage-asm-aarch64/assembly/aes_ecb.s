@@ -5,6 +5,17 @@
 // gives.
 
 vg_aes_ecb_encrypt_aes:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr q16, [x0, #0]
 	ldr q17, [x0, #16]
 	ldr q18, [x0, #32]
@@ -341,9 +352,21 @@ vg_aes_ecb_encrypt_aes:
 	movi v29.2d, #0
 	movi v30.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_ecb_decrypt_aes:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr q16, [x0, #0]
 	ldr q17, [x0, #16]
 	ldr q18, [x0, #32]
@@ -692,12 +715,20 @@ vg_aes_ecb_decrypt_aes:
 	movi v29.2d, #0
 	movi v30.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_ecb_encrypt_neon:
+	.cfi_startproc
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x4, [sp, #8]
+	.cfi_offset x30, -32
 	bl {vg_aes_encrypt_blocks_neon}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -705,7 +736,9 @@ vg_aes_ecb_encrypt_neon:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -746,17 +779,27 @@ vg_aes_ecb_encrypt_neon:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	movi v31.2d, #0
 	add x9, sp, #0
 	stp q31, q31, [x9, #0]
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_ecb_decrypt_neon:
+	.cfi_startproc
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x4, [sp, #8]
+	.cfi_offset x30, -32
 	bl {vg_aes_decrypt_blocks_neon}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -764,7 +807,9 @@ vg_aes_ecb_decrypt_neon:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -805,17 +850,31 @@ vg_aes_ecb_decrypt_neon:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	movi v31.2d, #0
 	add x9, sp, #0
 	stp q31, q31, [x9, #0]
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_ecb_encrypt:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x4, [sp, #8]
+	.cfi_offset x30, -32
 	bl {vg_aes_encrypt_blocks}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -823,7 +882,9 @@ vg_aes_ecb_encrypt:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -859,17 +920,31 @@ vg_aes_ecb_encrypt:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	movi v31.2d, #0
 	add x9, sp, #0
 	stp q31, q31, [x9, #0]
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_ecb_decrypt:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x4, [sp, #8]
+	.cfi_offset x30, -32
 	bl {vg_aes_decrypt_blocks}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -877,7 +952,9 @@ vg_aes_ecb_decrypt:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -913,9 +990,12 @@ vg_aes_ecb_decrypt:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	movi v31.2d, #0
 	add x9, sp, #0
 	stp q31, q31, [x9, #0]
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,7 @@
 // gives.
 
 vg_ffdh_generate_key_cached:
+	.cfi_startproc
 	ldr x8, [sp, #8]
 	ldr x9, [sp, #24]
 	str x0, [x8, #184]
@@ -242,8 +243,20 @@ vg_ffdh_generate_key_cached:
 	add x16, x8, x16
 	str x9, [x16, #0]
 	mov v31.d[0], x30
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #176]
 	str x3, [x0, #208]
 	ldr x3, [x0, #128]
@@ -254,8 +267,10 @@ vg_ffdh_generate_key_cached:
 	str x3, [x0, #240]
 219:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #184]
 	ldr x2, [x0, #144]
 	ldr x9, [x0, #208]
@@ -428,15 +443,19 @@ vg_ffdh_generate_key_cached:
 	sub x3, x11, #32
 	cbnz x3, 241b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_5}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #208]
 	sub x3, x3, #1
 	str x3, [x0, #208]
 	cbnz x3, 219b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x16, [x0, #120]
 	ldr x17, [x0, #112]
 	ldr x14, [x0, #48]
@@ -525,6 +544,16 @@ vg_ffdh_generate_key_cached:
 	lsl x9, x9, #1
 	sub x0, x0, x9
 	b 217f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 216:
 	ldr x1, [x0, #184]
 	ldr x2, [x0, #144]
@@ -543,6 +572,17 @@ vg_ffdh_generate_key_cached:
 	sub x2, x2, #1
 	cbnz x2, 251b
 	movz x0, #2, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 217:
 	ret
+	.cfi_endproc
 	.p2align 6

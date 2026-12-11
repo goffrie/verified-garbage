@@ -11,9 +11,31 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha1_state_digest() {
     core::arch::naked_asm!(
-        r".inst 0x9100026a,0x910002ab,0x91000013,0x91000035,0xb9400269,0x5ac00929,0xb90002a9,0xb9400669
-.inst 0x5ac00929,0xb90006a9,0xb9400a69,0x5ac00929,0xb9000aa9,0xb9400e69,0x5ac00929,0xb9000ea9
-.inst 0xb9401269,0x5ac00929,0xb90012a9,0x91000153,0x91000175,0xd65f03c0
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x9100026a,0x910002ab,0x91000013
+.cfi_register x19, x10
+.inst 0x91000035
+.cfi_register x21, x11
+.inst 0xb9400269,0x5ac00929,0xb90002a9,0xb9400669,0x5ac00929,0xb90006a9,0xb9400a69,0x5ac00929
+.inst 0xb9000aa9,0xb9400e69,0x5ac00929,0xb9000ea9,0xb9401269,0x5ac00929,0xb90012a9,0x91000153
+.cfi_restore x19
+.inst 0x91000175
+.cfi_restore x21
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

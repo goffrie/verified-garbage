@@ -5,6 +5,22 @@
 // gives.
 
 vg_sha384_init:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x9, #40664, lsl #0
 	movk x9, #49413, lsl #16
 	movk x9, #40285, lsl #32
@@ -46,9 +62,26 @@ vg_sha384_init:
 	movk x9, #18357, lsl #48
 	str x9, [x0, #56]
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_init:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x9, #51464, lsl #0
 	movk x9, #62396, lsl #16
 	movk x9, #58983, lsl #32
@@ -90,9 +123,26 @@ vg_sha512_init:
 	movk x9, #23520, lsl #48
 	str x9, [x0, #56]
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_224_init:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x9, #19874, lsl #0
 	movk x9, #6484, lsl #16
 	movk x9, #14280, lsl #32
@@ -134,9 +184,26 @@ vg_sha512_224_init:
 	movk x9, #4370, lsl #48
 	str x9, [x0, #56]
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_256_init:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x9, #63276, lsl #0
 	movk x9, #64555, lsl #16
 	movk x9, #8596, lsl #32
@@ -178,12 +245,22 @@ vg_sha512_256_init:
 	movk x9, #3767, lsl #48
 	str x9, [x0, #56]
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha384_finalize_sha512:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	add x3, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 704
 	str x19, [x3, #640]
 	str x20, [x3, #648]
 	str x21, [x3, #656]
@@ -191,17 +268,24 @@ vg_sha384_finalize_sha512:
 	str x23, [x3, #672]
 	str x24, [x3, #680]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x3, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x1, #0
+	.cfi_offset x22, -24
 	movz x9, #127, lsl #0
 	and x23, x22, x9
+	.cfi_offset x23, -16
 	movz x9, #128, lsl #0
 	add x12, x19, x23
 	strb w9, [x12, #64]
 	add x23, x23, #1
 	add x24, x23, #15
+	.cfi_offset x24, -8
 	lsr x24, x24, #7
+	.cfi_offset x30, -704
 20:
 	movz x11, #128, lsl #0
 	cbz x24, 21f
@@ -268,13 +352,22 @@ vg_sha384_finalize_sha512:
 	rev x9, x9
 	str x9, [x21, #40]
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
+	.cfi_restore x24
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 688
+	.cfi_restore x30
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -312,6 +405,7 @@ vg_sha384_finalize_sha512:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #704
+	.cfi_def_cfa_offset 704
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #11, lsl #0
@@ -324,19 +418,30 @@ vg_sha384_finalize_sha512:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #704
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha384_digest_sha512:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	add x10, sp, #832
 	stp x19, x21, [x10, #0]
 	stp x22, x25, [x10, #16]
 	stp x26, x27, [x10, #32]
 	stp x28, x30, [x10, #48]
 	add x25, x1, #0
+	.cfi_offset x25, -40
 	add x26, x2, #0
+	.cfi_offset x26, -32
 	add x27, x0, #0
+	.cfi_offset x27, -24
 	add x0, sp, #0
 	movz x9, #40664, lsl #0
 	movk x9, #49413, lsl #16
@@ -375,11 +480,13 @@ vg_sha384_digest_sha512:
 	movk x10, #18357, lsl #48
 	stp x9, x10, [x0, #48]
 	lsr x28, x25, #7
+	.cfi_offset x28, -16
 	cbz x28, 20f
 	add x0, sp, #0
 	add x1, x27, #0
 	add x2, x28, #0
 	add x3, sp, #192
+	.cfi_offset x30, -8
 	bl {vg_sha512_compress_sha512}
 	lsl x9, x28, #7
 	add x27, x27, x9
@@ -469,7 +576,9 @@ vg_sha384_digest_sha512:
 	stp x9, x9, [x12, #112]
 28:
 	add x19, sp, #0
+	.cfi_offset x19, -64
 	add x22, x25, #0
+	.cfi_offset x22, -48
 	lsr x9, x22, #61
 	rev x9, x9
 	str x9, [x19, #176]
@@ -489,6 +598,7 @@ vg_sha384_digest_sha512:
 	bl {vg_sha512_compress_sha512}
 	add x19, sp, #0
 	add x21, x26, #0
+	.cfi_offset x21, -56
 	ldr x9, [x19, #0]
 	rev x9, x9
 	str x9, [x21, #0]
@@ -509,10 +619,19 @@ vg_sha384_digest_sha512:
 	str x9, [x21, #40]
 	add x16, sp, #832
 	ldp x19, x21, [x16, #0]
+	.cfi_restore x19
+	.cfi_restore x21
 	ldp x22, x25, [x16, #16]
+	.cfi_restore x22
+	.cfi_restore x25
 	ldp x26, x27, [x16, #32]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x16, #48]
+	.cfi_restore x28
+	.cfi_restore x30
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -553,6 +672,7 @@ vg_sha384_digest_sha512:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #14, lsl #0
@@ -565,13 +685,18 @@ vg_sha384_digest_sha512:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha384_finalize:
+	.cfi_startproc
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	add x3, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 704
 	str x19, [x3, #640]
 	str x20, [x3, #648]
 	str x21, [x3, #656]
@@ -579,17 +704,24 @@ vg_sha384_finalize:
 	str x23, [x3, #672]
 	str x24, [x3, #680]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x3, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x1, #0
+	.cfi_offset x22, -24
 	movz x9, #127, lsl #0
 	and x23, x22, x9
+	.cfi_offset x23, -16
 	movz x9, #128, lsl #0
 	add x12, x19, x23
 	strb w9, [x12, #64]
 	add x23, x23, #1
 	add x24, x23, #15
+	.cfi_offset x24, -8
 	lsr x24, x24, #7
+	.cfi_offset x30, -704
 20:
 	movz x11, #128, lsl #0
 	cbz x24, 21f
@@ -633,7 +765,15 @@ vg_sha384_finalize:
 	add x0, x19, #0
 	movz x2, #1, lsl #0
 	add x3, x20, #0
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha512_compress}
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	movz x23, #0, lsl #0
 	sub x24, x24, #1
 	cbz x24, 20b
@@ -656,13 +796,22 @@ vg_sha384_finalize:
 	rev x9, x9
 	str x9, [x21, #40]
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
+	.cfi_restore x24
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 688
+	.cfi_restore x30
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -690,6 +839,7 @@ vg_sha384_finalize:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #704
+	.cfi_def_cfa_offset 704
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #11, lsl #0
@@ -702,19 +852,26 @@ vg_sha384_finalize:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #704
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha384_digest:
+	.cfi_startproc
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	add x10, sp, #832
 	stp x19, x21, [x10, #0]
 	stp x22, x25, [x10, #16]
 	stp x26, x27, [x10, #32]
 	stp x28, x30, [x10, #48]
 	add x25, x1, #0
+	.cfi_offset x25, -40
 	add x26, x2, #0
+	.cfi_offset x26, -32
 	add x27, x0, #0
+	.cfi_offset x27, -24
 	add x0, sp, #0
 	movz x9, #40664, lsl #0
 	movk x9, #49413, lsl #16
@@ -753,12 +910,26 @@ vg_sha384_digest:
 	movk x10, #18357, lsl #48
 	stp x9, x10, [x0, #48]
 	lsr x28, x25, #7
+	.cfi_offset x28, -16
 	cbz x28, 20f
 	add x0, sp, #0
 	add x1, x27, #0
 	add x2, x28, #0
 	add x3, sp, #192
+	.cfi_offset x19, -64
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_offset x22, -48
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_offset x30, -8
 	bl {vg_sha512_compress}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
 	lsl x9, x28, #7
 	add x27, x27, x9
 20:
@@ -834,7 +1005,19 @@ vg_sha384_digest:
 	add x1, sp, #64
 	movz x2, #1, lsl #0
 	add x3, sp, #192
+	.cfi_offset x19, -64
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_offset x22, -48
+	.cfi_undefined x23
+	.cfi_undefined x24
 	bl {vg_sha512_compress}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
 	movz x9, #0, lsl #0
 	add x12, sp, #64
 	stp x9, x9, [x12, #0]
@@ -847,7 +1030,9 @@ vg_sha384_digest:
 	stp x9, x9, [x12, #112]
 28:
 	add x19, sp, #0
+	.cfi_offset x19, -64
 	add x22, x25, #0
+	.cfi_offset x22, -48
 	lsr x9, x22, #61
 	rev x9, x9
 	str x9, [x19, #176]
@@ -864,9 +1049,18 @@ vg_sha384_digest:
 	add x1, sp, #64
 	movz x2, #1, lsl #0
 	add x3, sp, #192
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_undefined x23
+	.cfi_undefined x24
 	bl {vg_sha512_compress}
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x23
+	.cfi_restore x24
 	add x19, sp, #0
 	add x21, x26, #0
+	.cfi_offset x21, -56
 	ldr x9, [x19, #0]
 	rev x9, x9
 	str x9, [x21, #0]
@@ -887,10 +1081,19 @@ vg_sha384_digest:
 	str x9, [x21, #40]
 	add x16, sp, #832
 	ldp x19, x21, [x16, #0]
+	.cfi_restore x19
+	.cfi_restore x21
 	ldp x22, x25, [x16, #16]
+	.cfi_restore x22
+	.cfi_restore x25
 	ldp x26, x27, [x16, #32]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x16, #48]
+	.cfi_restore x28
+	.cfi_restore x30
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -923,6 +1126,7 @@ vg_sha384_digest:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #14, lsl #0
@@ -935,13 +1139,24 @@ vg_sha384_digest:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_update_sha512:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	add x4, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 704
 	str x19, [x4, #640]
 	str x20, [x4, #648]
 	str x21, [x4, #656]
@@ -949,12 +1164,18 @@ vg_sha512_update_sha512:
 	str x23, [x4, #672]
 	str x24, [x4, #680]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x4, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x3, #0
+	.cfi_offset x22, -24
 	movz x9, #127, lsl #0
 	and x23, x1, x9
+	.cfi_offset x23, -16
 	cbz x22, 20f
+	.cfi_offset x30, -704
 21:
 	movz x10, #0, lsl #0
 	cbz x23, 22f
@@ -1070,13 +1291,21 @@ vg_sha512_update_sha512:
 	cbnz x22, 21b
 20:
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 688
+	.cfi_restore x30
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1115,6 +1344,7 @@ vg_sha512_update_sha512:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #704
+	.cfi_def_cfa_offset 704
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #11, lsl #0
@@ -1127,13 +1357,24 @@ vg_sha512_update_sha512:
 	sub x10, x10, #1
 	cbnz x10, 227b
 	add sp, sp, #704
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_finalize_sha512:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	add x3, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 704
 	str x19, [x3, #640]
 	str x20, [x3, #648]
 	str x21, [x3, #656]
@@ -1141,17 +1382,24 @@ vg_sha512_finalize_sha512:
 	str x23, [x3, #672]
 	str x24, [x3, #680]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x3, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x1, #0
+	.cfi_offset x22, -24
 	movz x9, #127, lsl #0
 	and x23, x22, x9
+	.cfi_offset x23, -16
 	movz x9, #128, lsl #0
 	add x12, x19, x23
 	strb w9, [x12, #64]
 	add x23, x23, #1
 	add x24, x23, #15
+	.cfi_offset x24, -8
 	lsr x24, x24, #7
+	.cfi_offset x30, -704
 20:
 	movz x11, #128, lsl #0
 	cbz x24, 21f
@@ -1224,13 +1472,22 @@ vg_sha512_finalize_sha512:
 	rev x9, x9
 	str x9, [x21, #56]
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
+	.cfi_restore x24
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 688
+	.cfi_restore x30
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1268,6 +1525,7 @@ vg_sha512_finalize_sha512:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #704
+	.cfi_def_cfa_offset 704
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #11, lsl #0
@@ -1280,19 +1538,30 @@ vg_sha512_finalize_sha512:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #704
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_digest_sha512:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	add x10, sp, #832
 	stp x19, x21, [x10, #0]
 	stp x22, x25, [x10, #16]
 	stp x26, x27, [x10, #32]
 	stp x28, x30, [x10, #48]
 	add x25, x1, #0
+	.cfi_offset x25, -40
 	add x26, x2, #0
+	.cfi_offset x26, -32
 	add x27, x0, #0
+	.cfi_offset x27, -24
 	add x0, sp, #0
 	movz x9, #51464, lsl #0
 	movk x9, #62396, lsl #16
@@ -1331,11 +1600,13 @@ vg_sha512_digest_sha512:
 	movk x10, #23520, lsl #48
 	stp x9, x10, [x0, #48]
 	lsr x28, x25, #7
+	.cfi_offset x28, -16
 	cbz x28, 20f
 	add x0, sp, #0
 	add x1, x27, #0
 	add x2, x28, #0
 	add x3, sp, #192
+	.cfi_offset x30, -8
 	bl {vg_sha512_compress_sha512}
 	lsl x9, x28, #7
 	add x27, x27, x9
@@ -1425,7 +1696,9 @@ vg_sha512_digest_sha512:
 	stp x9, x9, [x12, #112]
 28:
 	add x19, sp, #0
+	.cfi_offset x19, -64
 	add x22, x25, #0
+	.cfi_offset x22, -48
 	lsr x9, x22, #61
 	rev x9, x9
 	str x9, [x19, #176]
@@ -1445,6 +1718,7 @@ vg_sha512_digest_sha512:
 	bl {vg_sha512_compress_sha512}
 	add x19, sp, #0
 	add x21, x26, #0
+	.cfi_offset x21, -56
 	ldr x9, [x19, #0]
 	rev x9, x9
 	str x9, [x21, #0]
@@ -1471,10 +1745,19 @@ vg_sha512_digest_sha512:
 	str x9, [x21, #56]
 	add x16, sp, #832
 	ldp x19, x21, [x16, #0]
+	.cfi_restore x19
+	.cfi_restore x21
 	ldp x22, x25, [x16, #16]
+	.cfi_restore x22
+	.cfi_restore x25
 	ldp x26, x27, [x16, #32]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x16, #48]
+	.cfi_restore x28
+	.cfi_restore x30
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1515,6 +1798,7 @@ vg_sha512_digest_sha512:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #14, lsl #0
@@ -1527,13 +1811,18 @@ vg_sha512_digest_sha512:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_update:
+	.cfi_startproc
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	add x4, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 704
 	str x19, [x4, #640]
 	str x20, [x4, #648]
 	str x21, [x4, #656]
@@ -1541,12 +1830,18 @@ vg_sha512_update:
 	str x23, [x4, #672]
 	str x24, [x4, #680]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x4, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x3, #0
+	.cfi_offset x22, -24
 	movz x9, #127, lsl #0
 	and x23, x1, x9
+	.cfi_offset x23, -16
 	cbz x22, 20f
+	.cfi_offset x30, -704
 21:
 	movz x10, #0, lsl #0
 	cbz x23, 22f
@@ -1657,18 +1952,36 @@ vg_sha512_update:
 	add x0, x19, #0
 	add x2, x10, #0
 	add x3, x20, #0
+	.cfi_offset x24, -8
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha512_compress}
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 226:
 	cbnz x22, 21b
 20:
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 688
+	.cfi_restore x30
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1696,6 +2009,7 @@ vg_sha512_update:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #704
+	.cfi_def_cfa_offset 704
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #11, lsl #0
@@ -1708,13 +2022,18 @@ vg_sha512_update:
 	sub x10, x10, #1
 	cbnz x10, 227b
 	add sp, sp, #704
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_finalize:
+	.cfi_startproc
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	add x3, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 704
 	str x19, [x3, #640]
 	str x20, [x3, #648]
 	str x21, [x3, #656]
@@ -1722,17 +2041,24 @@ vg_sha512_finalize:
 	str x23, [x3, #672]
 	str x24, [x3, #680]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x3, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x1, #0
+	.cfi_offset x22, -24
 	movz x9, #127, lsl #0
 	and x23, x22, x9
+	.cfi_offset x23, -16
 	movz x9, #128, lsl #0
 	add x12, x19, x23
 	strb w9, [x12, #64]
 	add x23, x23, #1
 	add x24, x23, #15
+	.cfi_offset x24, -8
 	lsr x24, x24, #7
+	.cfi_offset x30, -704
 20:
 	movz x11, #128, lsl #0
 	cbz x24, 21f
@@ -1776,7 +2102,15 @@ vg_sha512_finalize:
 	add x0, x19, #0
 	movz x2, #1, lsl #0
 	add x3, x20, #0
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha512_compress}
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	movz x23, #0, lsl #0
 	sub x24, x24, #1
 	cbz x24, 20b
@@ -1805,13 +2139,22 @@ vg_sha512_finalize:
 	rev x9, x9
 	str x9, [x21, #56]
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
+	.cfi_restore x24
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 688
+	.cfi_restore x30
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1839,6 +2182,7 @@ vg_sha512_finalize:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #704
+	.cfi_def_cfa_offset 704
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #11, lsl #0
@@ -1851,19 +2195,26 @@ vg_sha512_finalize:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #704
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_digest:
+	.cfi_startproc
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	add x10, sp, #832
 	stp x19, x21, [x10, #0]
 	stp x22, x25, [x10, #16]
 	stp x26, x27, [x10, #32]
 	stp x28, x30, [x10, #48]
 	add x25, x1, #0
+	.cfi_offset x25, -40
 	add x26, x2, #0
+	.cfi_offset x26, -32
 	add x27, x0, #0
+	.cfi_offset x27, -24
 	add x0, sp, #0
 	movz x9, #51464, lsl #0
 	movk x9, #62396, lsl #16
@@ -1902,12 +2253,26 @@ vg_sha512_digest:
 	movk x10, #23520, lsl #48
 	stp x9, x10, [x0, #48]
 	lsr x28, x25, #7
+	.cfi_offset x28, -16
 	cbz x28, 20f
 	add x0, sp, #0
 	add x1, x27, #0
 	add x2, x28, #0
 	add x3, sp, #192
+	.cfi_offset x19, -64
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_offset x22, -48
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_offset x30, -8
 	bl {vg_sha512_compress}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
 	lsl x9, x28, #7
 	add x27, x27, x9
 20:
@@ -1983,7 +2348,19 @@ vg_sha512_digest:
 	add x1, sp, #64
 	movz x2, #1, lsl #0
 	add x3, sp, #192
+	.cfi_offset x19, -64
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_offset x22, -48
+	.cfi_undefined x23
+	.cfi_undefined x24
 	bl {vg_sha512_compress}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
 	movz x9, #0, lsl #0
 	add x12, sp, #64
 	stp x9, x9, [x12, #0]
@@ -1996,7 +2373,9 @@ vg_sha512_digest:
 	stp x9, x9, [x12, #112]
 28:
 	add x19, sp, #0
+	.cfi_offset x19, -64
 	add x22, x25, #0
+	.cfi_offset x22, -48
 	lsr x9, x22, #61
 	rev x9, x9
 	str x9, [x19, #176]
@@ -2013,9 +2392,18 @@ vg_sha512_digest:
 	add x1, sp, #64
 	movz x2, #1, lsl #0
 	add x3, sp, #192
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_undefined x23
+	.cfi_undefined x24
 	bl {vg_sha512_compress}
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x23
+	.cfi_restore x24
 	add x19, sp, #0
 	add x21, x26, #0
+	.cfi_offset x21, -56
 	ldr x9, [x19, #0]
 	rev x9, x9
 	str x9, [x21, #0]
@@ -2042,10 +2430,19 @@ vg_sha512_digest:
 	str x9, [x21, #56]
 	add x16, sp, #832
 	ldp x19, x21, [x16, #0]
+	.cfi_restore x19
+	.cfi_restore x21
 	ldp x22, x25, [x16, #16]
+	.cfi_restore x22
+	.cfi_restore x25
 	ldp x26, x27, [x16, #32]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x16, #48]
+	.cfi_restore x28
+	.cfi_restore x30
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -2078,6 +2475,7 @@ vg_sha512_digest:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #14, lsl #0
@@ -2090,13 +2488,24 @@ vg_sha512_digest:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_224_finalize_sha512:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	add x3, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 704
 	str x19, [x3, #640]
 	str x20, [x3, #648]
 	str x21, [x3, #656]
@@ -2104,17 +2513,24 @@ vg_sha512_224_finalize_sha512:
 	str x23, [x3, #672]
 	str x24, [x3, #680]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x3, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x1, #0
+	.cfi_offset x22, -24
 	movz x9, #127, lsl #0
 	and x23, x22, x9
+	.cfi_offset x23, -16
 	movz x9, #128, lsl #0
 	add x12, x19, x23
 	strb w9, [x12, #64]
 	add x23, x23, #1
 	add x24, x23, #15
+	.cfi_offset x24, -8
 	lsr x24, x24, #7
+	.cfi_offset x30, -704
 20:
 	movz x11, #128, lsl #0
 	cbz x24, 21f
@@ -2175,13 +2591,22 @@ vg_sha512_224_finalize_sha512:
 	rev w9, w9
 	str w9, [x21, #24]
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
+	.cfi_restore x24
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 688
+	.cfi_restore x30
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -2219,6 +2644,7 @@ vg_sha512_224_finalize_sha512:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #704
+	.cfi_def_cfa_offset 704
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #11, lsl #0
@@ -2231,19 +2657,30 @@ vg_sha512_224_finalize_sha512:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #704
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_224_digest_sha512:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	add x10, sp, #832
 	stp x19, x21, [x10, #0]
 	stp x22, x25, [x10, #16]
 	stp x26, x27, [x10, #32]
 	stp x28, x30, [x10, #48]
 	add x25, x1, #0
+	.cfi_offset x25, -40
 	add x26, x2, #0
+	.cfi_offset x26, -32
 	add x27, x0, #0
+	.cfi_offset x27, -24
 	add x0, sp, #0
 	movz x9, #19874, lsl #0
 	movk x9, #6484, lsl #16
@@ -2282,11 +2719,13 @@ vg_sha512_224_digest_sha512:
 	movk x10, #4370, lsl #48
 	stp x9, x10, [x0, #48]
 	lsr x28, x25, #7
+	.cfi_offset x28, -16
 	cbz x28, 20f
 	add x0, sp, #0
 	add x1, x27, #0
 	add x2, x28, #0
 	add x3, sp, #192
+	.cfi_offset x30, -8
 	bl {vg_sha512_compress_sha512}
 	lsl x9, x28, #7
 	add x27, x27, x9
@@ -2376,7 +2815,9 @@ vg_sha512_224_digest_sha512:
 	stp x9, x9, [x12, #112]
 28:
 	add x19, sp, #0
+	.cfi_offset x19, -64
 	add x22, x25, #0
+	.cfi_offset x22, -48
 	lsr x9, x22, #61
 	rev x9, x9
 	str x9, [x19, #176]
@@ -2396,6 +2837,7 @@ vg_sha512_224_digest_sha512:
 	bl {vg_sha512_compress_sha512}
 	add x19, sp, #0
 	add x21, x26, #0
+	.cfi_offset x21, -56
 	ldr x9, [x19, #0]
 	rev x9, x9
 	str x9, [x21, #0]
@@ -2410,10 +2852,19 @@ vg_sha512_224_digest_sha512:
 	str w9, [x21, #24]
 	add x16, sp, #832
 	ldp x19, x21, [x16, #0]
+	.cfi_restore x19
+	.cfi_restore x21
 	ldp x22, x25, [x16, #16]
+	.cfi_restore x22
+	.cfi_restore x25
 	ldp x26, x27, [x16, #32]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x16, #48]
+	.cfi_restore x28
+	.cfi_restore x30
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -2454,6 +2905,7 @@ vg_sha512_224_digest_sha512:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #14, lsl #0
@@ -2466,13 +2918,18 @@ vg_sha512_224_digest_sha512:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_224_finalize:
+	.cfi_startproc
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	add x3, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 704
 	str x19, [x3, #640]
 	str x20, [x3, #648]
 	str x21, [x3, #656]
@@ -2480,17 +2937,24 @@ vg_sha512_224_finalize:
 	str x23, [x3, #672]
 	str x24, [x3, #680]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x3, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x1, #0
+	.cfi_offset x22, -24
 	movz x9, #127, lsl #0
 	and x23, x22, x9
+	.cfi_offset x23, -16
 	movz x9, #128, lsl #0
 	add x12, x19, x23
 	strb w9, [x12, #64]
 	add x23, x23, #1
 	add x24, x23, #15
+	.cfi_offset x24, -8
 	lsr x24, x24, #7
+	.cfi_offset x30, -704
 20:
 	movz x11, #128, lsl #0
 	cbz x24, 21f
@@ -2534,7 +2998,15 @@ vg_sha512_224_finalize:
 	add x0, x19, #0
 	movz x2, #1, lsl #0
 	add x3, x20, #0
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha512_compress}
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	movz x23, #0, lsl #0
 	sub x24, x24, #1
 	cbz x24, 20b
@@ -2551,13 +3023,22 @@ vg_sha512_224_finalize:
 	rev w9, w9
 	str w9, [x21, #24]
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
+	.cfi_restore x24
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 688
+	.cfi_restore x30
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -2585,6 +3066,7 @@ vg_sha512_224_finalize:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #704
+	.cfi_def_cfa_offset 704
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #11, lsl #0
@@ -2597,19 +3079,26 @@ vg_sha512_224_finalize:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #704
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_224_digest:
+	.cfi_startproc
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	add x10, sp, #832
 	stp x19, x21, [x10, #0]
 	stp x22, x25, [x10, #16]
 	stp x26, x27, [x10, #32]
 	stp x28, x30, [x10, #48]
 	add x25, x1, #0
+	.cfi_offset x25, -40
 	add x26, x2, #0
+	.cfi_offset x26, -32
 	add x27, x0, #0
+	.cfi_offset x27, -24
 	add x0, sp, #0
 	movz x9, #19874, lsl #0
 	movk x9, #6484, lsl #16
@@ -2648,12 +3137,26 @@ vg_sha512_224_digest:
 	movk x10, #4370, lsl #48
 	stp x9, x10, [x0, #48]
 	lsr x28, x25, #7
+	.cfi_offset x28, -16
 	cbz x28, 20f
 	add x0, sp, #0
 	add x1, x27, #0
 	add x2, x28, #0
 	add x3, sp, #192
+	.cfi_offset x19, -64
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_offset x22, -48
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_offset x30, -8
 	bl {vg_sha512_compress}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
 	lsl x9, x28, #7
 	add x27, x27, x9
 20:
@@ -2729,7 +3232,19 @@ vg_sha512_224_digest:
 	add x1, sp, #64
 	movz x2, #1, lsl #0
 	add x3, sp, #192
+	.cfi_offset x19, -64
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_offset x22, -48
+	.cfi_undefined x23
+	.cfi_undefined x24
 	bl {vg_sha512_compress}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
 	movz x9, #0, lsl #0
 	add x12, sp, #64
 	stp x9, x9, [x12, #0]
@@ -2742,7 +3257,9 @@ vg_sha512_224_digest:
 	stp x9, x9, [x12, #112]
 28:
 	add x19, sp, #0
+	.cfi_offset x19, -64
 	add x22, x25, #0
+	.cfi_offset x22, -48
 	lsr x9, x22, #61
 	rev x9, x9
 	str x9, [x19, #176]
@@ -2759,9 +3276,18 @@ vg_sha512_224_digest:
 	add x1, sp, #64
 	movz x2, #1, lsl #0
 	add x3, sp, #192
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_undefined x23
+	.cfi_undefined x24
 	bl {vg_sha512_compress}
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x23
+	.cfi_restore x24
 	add x19, sp, #0
 	add x21, x26, #0
+	.cfi_offset x21, -56
 	ldr x9, [x19, #0]
 	rev x9, x9
 	str x9, [x21, #0]
@@ -2776,10 +3302,19 @@ vg_sha512_224_digest:
 	str w9, [x21, #24]
 	add x16, sp, #832
 	ldp x19, x21, [x16, #0]
+	.cfi_restore x19
+	.cfi_restore x21
 	ldp x22, x25, [x16, #16]
+	.cfi_restore x22
+	.cfi_restore x25
 	ldp x26, x27, [x16, #32]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x16, #48]
+	.cfi_restore x28
+	.cfi_restore x30
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -2812,6 +3347,7 @@ vg_sha512_224_digest:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #14, lsl #0
@@ -2824,13 +3360,24 @@ vg_sha512_224_digest:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_256_finalize_sha512:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	add x3, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 704
 	str x19, [x3, #640]
 	str x20, [x3, #648]
 	str x21, [x3, #656]
@@ -2838,17 +3385,24 @@ vg_sha512_256_finalize_sha512:
 	str x23, [x3, #672]
 	str x24, [x3, #680]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x3, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x1, #0
+	.cfi_offset x22, -24
 	movz x9, #127, lsl #0
 	and x23, x22, x9
+	.cfi_offset x23, -16
 	movz x9, #128, lsl #0
 	add x12, x19, x23
 	strb w9, [x12, #64]
 	add x23, x23, #1
 	add x24, x23, #15
+	.cfi_offset x24, -8
 	lsr x24, x24, #7
+	.cfi_offset x30, -704
 20:
 	movz x11, #128, lsl #0
 	cbz x24, 21f
@@ -2909,13 +3463,22 @@ vg_sha512_256_finalize_sha512:
 	rev x9, x9
 	str x9, [x21, #24]
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
+	.cfi_restore x24
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 688
+	.cfi_restore x30
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -2953,6 +3516,7 @@ vg_sha512_256_finalize_sha512:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #704
+	.cfi_def_cfa_offset 704
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #11, lsl #0
@@ -2965,19 +3529,30 @@ vg_sha512_256_finalize_sha512:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #704
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_256_digest_sha512:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	add x10, sp, #832
 	stp x19, x21, [x10, #0]
 	stp x22, x25, [x10, #16]
 	stp x26, x27, [x10, #32]
 	stp x28, x30, [x10, #48]
 	add x25, x1, #0
+	.cfi_offset x25, -40
 	add x26, x2, #0
+	.cfi_offset x26, -32
 	add x27, x0, #0
+	.cfi_offset x27, -24
 	add x0, sp, #0
 	movz x9, #63276, lsl #0
 	movk x9, #64555, lsl #16
@@ -3016,11 +3591,13 @@ vg_sha512_256_digest_sha512:
 	movk x10, #3767, lsl #48
 	stp x9, x10, [x0, #48]
 	lsr x28, x25, #7
+	.cfi_offset x28, -16
 	cbz x28, 20f
 	add x0, sp, #0
 	add x1, x27, #0
 	add x2, x28, #0
 	add x3, sp, #192
+	.cfi_offset x30, -8
 	bl {vg_sha512_compress_sha512}
 	lsl x9, x28, #7
 	add x27, x27, x9
@@ -3110,7 +3687,9 @@ vg_sha512_256_digest_sha512:
 	stp x9, x9, [x12, #112]
 28:
 	add x19, sp, #0
+	.cfi_offset x19, -64
 	add x22, x25, #0
+	.cfi_offset x22, -48
 	lsr x9, x22, #61
 	rev x9, x9
 	str x9, [x19, #176]
@@ -3130,6 +3709,7 @@ vg_sha512_256_digest_sha512:
 	bl {vg_sha512_compress_sha512}
 	add x19, sp, #0
 	add x21, x26, #0
+	.cfi_offset x21, -56
 	ldr x9, [x19, #0]
 	rev x9, x9
 	str x9, [x21, #0]
@@ -3144,10 +3724,19 @@ vg_sha512_256_digest_sha512:
 	str x9, [x21, #24]
 	add x16, sp, #832
 	ldp x19, x21, [x16, #0]
+	.cfi_restore x19
+	.cfi_restore x21
 	ldp x22, x25, [x16, #16]
+	.cfi_restore x22
+	.cfi_restore x25
 	ldp x26, x27, [x16, #32]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x16, #48]
+	.cfi_restore x28
+	.cfi_restore x30
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -3188,6 +3777,7 @@ vg_sha512_256_digest_sha512:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #14, lsl #0
@@ -3200,13 +3790,18 @@ vg_sha512_256_digest_sha512:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_256_finalize:
+	.cfi_startproc
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	add x3, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 704
 	str x19, [x3, #640]
 	str x20, [x3, #648]
 	str x21, [x3, #656]
@@ -3214,17 +3809,24 @@ vg_sha512_256_finalize:
 	str x23, [x3, #672]
 	str x24, [x3, #680]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x3, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x1, #0
+	.cfi_offset x22, -24
 	movz x9, #127, lsl #0
 	and x23, x22, x9
+	.cfi_offset x23, -16
 	movz x9, #128, lsl #0
 	add x12, x19, x23
 	strb w9, [x12, #64]
 	add x23, x23, #1
 	add x24, x23, #15
+	.cfi_offset x24, -8
 	lsr x24, x24, #7
+	.cfi_offset x30, -704
 20:
 	movz x11, #128, lsl #0
 	cbz x24, 21f
@@ -3268,7 +3870,15 @@ vg_sha512_256_finalize:
 	add x0, x19, #0
 	movz x2, #1, lsl #0
 	add x3, x20, #0
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha512_compress}
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	movz x23, #0, lsl #0
 	sub x24, x24, #1
 	cbz x24, 20b
@@ -3285,13 +3895,22 @@ vg_sha512_256_finalize:
 	rev x9, x9
 	str x9, [x21, #24]
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
+	.cfi_restore x24
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 688
+	.cfi_restore x30
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -3319,6 +3938,7 @@ vg_sha512_256_finalize:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #704
+	.cfi_def_cfa_offset 704
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #11, lsl #0
@@ -3331,19 +3951,26 @@ vg_sha512_256_finalize:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #704
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sha512_256_digest:
+	.cfi_startproc
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	add x10, sp, #832
 	stp x19, x21, [x10, #0]
 	stp x22, x25, [x10, #16]
 	stp x26, x27, [x10, #32]
 	stp x28, x30, [x10, #48]
 	add x25, x1, #0
+	.cfi_offset x25, -40
 	add x26, x2, #0
+	.cfi_offset x26, -32
 	add x27, x0, #0
+	.cfi_offset x27, -24
 	add x0, sp, #0
 	movz x9, #63276, lsl #0
 	movk x9, #64555, lsl #16
@@ -3382,12 +4009,26 @@ vg_sha512_256_digest:
 	movk x10, #3767, lsl #48
 	stp x9, x10, [x0, #48]
 	lsr x28, x25, #7
+	.cfi_offset x28, -16
 	cbz x28, 20f
 	add x0, sp, #0
 	add x1, x27, #0
 	add x2, x28, #0
 	add x3, sp, #192
+	.cfi_offset x19, -64
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_offset x22, -48
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_offset x30, -8
 	bl {vg_sha512_compress}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
 	lsl x9, x28, #7
 	add x27, x27, x9
 20:
@@ -3463,7 +4104,19 @@ vg_sha512_256_digest:
 	add x1, sp, #64
 	movz x2, #1, lsl #0
 	add x3, sp, #192
+	.cfi_offset x19, -64
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_offset x22, -48
+	.cfi_undefined x23
+	.cfi_undefined x24
 	bl {vg_sha512_compress}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
 	movz x9, #0, lsl #0
 	add x12, sp, #64
 	stp x9, x9, [x12, #0]
@@ -3476,7 +4129,9 @@ vg_sha512_256_digest:
 	stp x9, x9, [x12, #112]
 28:
 	add x19, sp, #0
+	.cfi_offset x19, -64
 	add x22, x25, #0
+	.cfi_offset x22, -48
 	lsr x9, x22, #61
 	rev x9, x9
 	str x9, [x19, #176]
@@ -3493,9 +4148,18 @@ vg_sha512_256_digest:
 	add x1, sp, #64
 	movz x2, #1, lsl #0
 	add x3, sp, #192
+	.cfi_undefined x20
+	.cfi_offset x21, -56
+	.cfi_undefined x23
+	.cfi_undefined x24
 	bl {vg_sha512_compress}
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x23
+	.cfi_restore x24
 	add x19, sp, #0
 	add x21, x26, #0
+	.cfi_offset x21, -56
 	ldr x9, [x19, #0]
 	rev x9, x9
 	str x9, [x21, #0]
@@ -3510,10 +4174,19 @@ vg_sha512_256_digest:
 	str x9, [x21, #24]
 	add x16, sp, #832
 	ldp x19, x21, [x16, #0]
+	.cfi_restore x19
+	.cfi_restore x21
 	ldp x22, x25, [x16, #16]
+	.cfi_restore x22
+	.cfi_restore x25
 	ldp x26, x27, [x16, #32]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x16, #48]
+	.cfi_restore x28
+	.cfi_restore x30
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -3546,6 +4219,7 @@ vg_sha512_256_digest:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #896
+	.cfi_def_cfa_offset 896
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #14, lsl #0
@@ -3558,5 +4232,7 @@ vg_sha512_256_digest:
 	sub x10, x10, #1
 	cbnz x10, 29b
 	add sp, sp, #896
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

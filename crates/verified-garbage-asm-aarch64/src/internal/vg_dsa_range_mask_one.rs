@@ -11,7 +11,17 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_dsa_range_mask_one() {
     core::arch::naked_asm!(
-        r".inst 0xf940180c,0xf9402410,0xf940020f,0xd341fdef,0x91002210,0xd100058e
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x6
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x13
+.inst 0xf940180c,0xf9402410,0xf940020f,0xd341fdef,0x91002210,0xd100058e
 20:
 .inst 0xf9400203,0xaa0301ef,0x91002210,0xd10005ce
 cbnz x14, 20b
@@ -21,6 +31,7 @@ cbnz x14, 20b
 cbnz x14, 21b
 .inst 0xd2800003,0xd1000464,0x9a842065,0xea0f01ff,0xd2800003,0xd1000464,0x9a831083,0x8a050063
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

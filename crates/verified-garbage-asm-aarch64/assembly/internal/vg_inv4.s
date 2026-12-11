@@ -5,11 +5,14 @@
 // gives.
 
 vg_inv4:
+	.cfi_startproc
+	.cfi_same_value x0
 	str x19, [x0, #2560]
 	movz x11, #1, lsl #0
 	movz x12, #0, lsl #0
 	movz x1, #1, lsl #0
 	movz x19, #10, lsl #0
+	.cfi_escape 0x10, 19, 3, 112, 128, 20
 	ldr x2, [x0, #2568]
 	str x2, [x0, #2272]
 	ldr x2, [x0, #2576]
@@ -53,16 +56,20 @@ vg_inv4:
 	movz x6, #0, lsl #0
 	movz x7, #1, lsl #0
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_divsteps59}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	movz x12, #0, lsl #0
 	add x2, x0, #2272
 	add x3, x0, #2312
 	add x8, x0, #2512
 	movz x9, #5, lsl #0
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_inv_lin}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x2, [x0, #2512]
 	ldr x3, [x0, #2520]
 	extr x8, x3, x2, #59
@@ -95,8 +102,10 @@ vg_inv4:
 	add x8, x0, #2512
 	movz x9, #5, lsl #0
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_inv_lin}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	orr x16, x4, x4
 	orr x17, x5, x5
 	orr x4, x6, x6
@@ -149,8 +158,10 @@ vg_inv4:
 	add x8, x0, #2512
 	movz x9, #5, lsl #0
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_inv_lin}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x2, [x0, #2512]
 	ldr x17, [x0, #2664]
 	mul x16, x2, x17
@@ -222,8 +233,10 @@ vg_inv4:
 	add x8, x0, #2512
 	movz x9, #5, lsl #0
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_inv_lin}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	orr x16, x4, x4
 	orr x17, x5, x5
 	orr x4, x6, x6
@@ -439,5 +452,7 @@ vg_inv4:
 	eor x1, x1, x2
 	str x1, [x0, #1016]
 	ldr x19, [x0, #2560]
+	.cfi_restore x19
 	ret
+	.cfi_endproc
 	.p2align 6

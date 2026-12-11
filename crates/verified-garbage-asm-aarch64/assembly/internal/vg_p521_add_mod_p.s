@@ -5,6 +5,12 @@
 // gives.
 
 vg_p521_add_mod_p:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
 	ldr x8, [x3, #0]
 	ldr x9, [x3, #8]
 	ldr x10, [x3, #16]
@@ -14,6 +20,7 @@ vg_p521_add_mod_p:
 	ldr x14, [x3, #48]
 	ldr x15, [x3, #56]
 	ldr x21, [x3, #64]
+	.cfi_undefined x21
 	movz x7, #0, lsl #0
 	ldr x2, [x4, #0]
 	adds x8, x8, x2
@@ -66,4 +73,5 @@ vg_p521_add_mod_p:
 	str x15, [x5, #56]
 	str x21, [x5, #64]
 	ret
+	.cfi_endproc
 	.p2align 6

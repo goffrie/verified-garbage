@@ -5,6 +5,14 @@
 // gives.
 
 vg_mont_square_redc:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x7
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x15
 	add x13, x12, #0
 	movz x5, #0, lsl #0
 20:
@@ -88,4 +96,5 @@ vg_mont_square_redc:
 	str x5, [x16, #0]
 	str x7, [x16, #8]
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -11,12 +11,34 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_gcm_init_core() {
     core::arch::naked_asm!(
-        r".inst 0xd12803ff,0x910003e3,0xa908d474,0xa909dc76,0xa90ae478,0xa90bec7a,0xa90cf87c,0xf9004073
-.inst 0x91000073,0x91000055,0xd342fc36,0x91001ad6,0x91080263
+        r".cfi_startproc
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x910003e3,0xa908d474,0xa909dc76,0xa90ae478,0xa90bec7a,0xa90cf87c,0xf9004073,0x91000073
+.cfi_offset x19, -2432
+.inst 0x91000055
+.cfi_offset x21, -2416
+.inst 0xd342fc36
+.cfi_offset x22, -2408
+.inst 0x91001ad6,0x91080263
+.cfi_offset x30, -2352
 bl {vg_aes_expand_key_scratch}
 .inst 0xd2800009,0xf9007aa9,0xf9007ea9,0xf9003269,0xf9003669,0x910002a0,0x910002c1,0x91018262
-.inst 0x9103c2a3,0xd2800024,0x91080265,0x4e083d30,0xd63f0200,0xa948d674,0xa949de76,0xa94ae678
-.inst 0xa94bee7a,0xa94cfa7c,0xf9404273,0x912803ff,0xd65f03c0
+.inst 0x9103c2a3,0xd2800024,0x91080265,0x4e083d30,0xd63f0200,0xa948d674
+.cfi_restore x21
+.inst 0xa949de76
+.cfi_restore x22
+.inst 0xa94ae678,0xa94bee7a,0xa94cfa7c
+.cfi_restore x30
+.inst 0xf9404273
+.cfi_restore x19
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_aes_expand_key_scratch = sym crate::aes::vg_aes_expand_key_scratch::vg_aes_expand_key_scratch,
     )

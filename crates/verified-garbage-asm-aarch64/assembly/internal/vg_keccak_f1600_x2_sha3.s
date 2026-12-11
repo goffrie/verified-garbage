@@ -5,6 +5,23 @@
 // gives.
 
 vg_keccak_f1600_x2_sha3:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	str q8, [x1, #0]
 	str q9, [x1, #16]
 	str q10, [x1, #32]
@@ -286,4 +303,5 @@ vg_keccak_f1600_x2_sha3:
 	ldr q14, [x1, #96]
 	ldr q15, [x1, #112]
 	ret
+	.cfi_endproc
 	.p2align 6

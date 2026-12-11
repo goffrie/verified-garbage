@@ -11,7 +11,15 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_cast5_batch() {
     core::arch::naked_asm!(
-        r".inst 0x910001d0",
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.inst 0x910001d0",
         concat!("adrp x9, ", vg_sym_page!("{VG_CAST5_PLANES}")),
         concat!("add x9, x9, ", vg_sym_pageoff!("{VG_CAST5_PLANES}")),
         r".inst 0x3dc00094,0x3dc00495,0x6e200a94,0x6e200ab5,0x4e951a84,0x4e955a88,0x3dc00894,0x3dc00c95
@@ -144,6 +152,7 @@ cbnz x13, 26b
 .inst 0x4e857935,0x6e200a94,0x6e200ab5,0x3d800894,0x3d800c95,0x4e863954,0x4e867955,0x6e200a94
 .inst 0x6e200ab5,0x3d801094,0x3d801495,0x4e873974,0x4e877975,0x6e200a94,0x6e200ab5,0x3d801894
 .inst 0x3d801c95,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_CAST5_PLANES = sym crate::consts::VG_CAST5_PLANES,
     )

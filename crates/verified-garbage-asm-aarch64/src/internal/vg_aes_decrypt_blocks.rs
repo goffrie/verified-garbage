@@ -11,7 +11,17 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_decrypt_blocks() {
     core::arch::naked_asm!(
-        r"cbz x3, 20f
+        r".cfi_startproc
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+cbz x3, 20f
 .inst 0x91000009,0x9100002a
 21:
 .inst 0x3dc00040,0xd37cec26,0x8b060000",
@@ -39,6 +49,7 @@ cbnz x1, 22b
 cbnz x3, 21b
 20:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_AES_VPERM_DEC = sym crate::consts::VG_AES_VPERM_DEC,
     )

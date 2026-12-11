@@ -5,6 +5,7 @@
 // gives.
 
 vg_gf448_r56_sqr:
+	.cfi_startproc
 	mov v21.d[0], x30
 	mov v21.d[1], x21
 	mov v22.d[0], x22
@@ -18,6 +19,15 @@ vg_gf448_r56_sqr:
 	add x12, x3, #0
 	add x1, x0, x1
 	add x3, x0, #0
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 20:
 	bl {vg_gf448_r56_square}
 	add x10, x1, #0
@@ -26,13 +36,23 @@ vg_gf448_r56_sqr:
 	movz x12, #65535, lsl #0
 	movk x12, #4095, lsl #16
 	umov x30, v21.d[0]
+	.cfi_restore x30
 	umov x21, v21.d[1]
+	.cfi_restore x21
 	umov x22, v22.d[0]
+	.cfi_restore x22
 	umov x23, v22.d[1]
+	.cfi_restore x23
 	umov x24, v23.d[0]
+	.cfi_restore x24
 	umov x25, v23.d[1]
+	.cfi_restore x25
 	umov x26, v24.d[0]
+	.cfi_restore x26
 	umov x27, v24.d[1]
+	.cfi_restore x27
 	umov x28, v25.d[0]
+	.cfi_restore x28
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,13 @@
 // gives.
 
 vg_seed_g16:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
 	ldr x6, [x5, #384]
 	ldr x7, [x5, #392]
 	ldr x8, [x5, #400]
@@ -18,14 +25,17 @@ vg_seed_g16:
 	movk x17, #21845, lsl #32
 	movk x17, #21845, lsl #48
 	movz x19, #13107, lsl #0
+	.cfi_undefined x19
 	movk x19, #13107, lsl #16
 	movk x19, #13107, lsl #32
 	movk x19, #13107, lsl #48
 	movz x20, #3855, lsl #0
+	.cfi_undefined x20
 	movk x20, #3855, lsl #16
 	movk x20, #3855, lsl #32
 	movk x20, #3855, lsl #48
 	eor x21, x10, x6, ror #4
+	.cfi_undefined x21
 	and x21, x21, x20
 	eor x10, x10, x21
 	eor x6, x6, x21, ror #60
@@ -80,7 +90,9 @@ vg_seed_g16:
 	add x19, x10, #0
 	add x20, x11, #0
 	add x23, x12, #0
+	.cfi_undefined x23
 	add x24, x13, #0
+	.cfi_undefined x24
 	add x6, x14, #0
 	eor x6, x6, x15
 	eor x6, x6, x17
@@ -108,6 +120,7 @@ vg_seed_g16:
 	eor x13, x13, x20
 	eor x13, x13, x23
 	movz x28, #0, lsl #0
+	.cfi_undefined x28
 	sub x28, x28, #1
 	eor x8, x11, x8
 	eor x14, x8, x7
@@ -122,13 +135,17 @@ vg_seed_g16:
 	eor x20, x17, x10
 	eor x21, x17, x15
 	eor x22, x11, x13
+	.cfi_undefined x22
 	eor x23, x20, x22
 	and x24, x20, x17
 	eor x25, x16, x10
+	.cfi_undefined x25
 	eor x10, x9, x10
 	eor x9, x20, x9
 	and x26, x22, x15
+	.cfi_undefined x26
 	and x27, x25, x9
+	.cfi_undefined x27
 	eor x7, x25, x7
 	eor x26, x27, x26
 	str x17, [x5, #0]
@@ -587,4 +604,5 @@ vg_seed_g16:
 	eor x22, x22, x25
 	str x22, [x5, #440]
 	ret
+	.cfi_endproc
 	.p2align 6

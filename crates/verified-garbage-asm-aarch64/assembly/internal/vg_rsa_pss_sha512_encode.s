@@ -5,7 +5,9 @@
 // gives.
 
 vg_rsa_pss_sha512_encode:
+	.cfi_startproc
 	sub sp, sp, #336
+	.cfi_def_cfa_offset 336
 	add x16, sp, #0
 	str x19, [x16, #96]
 	str x20, [x16, #104]
@@ -23,9 +25,13 @@ vg_rsa_pss_sha512_encode:
 	str x3, [x16, #224]
 	str x4, [x16, #232]
 	add x23, x1, #0
+	.cfi_offset x23, -208
 	add x20, x6, #0
+	.cfi_offset x20, -232
 	add x19, x20, #2048
+	.cfi_offset x19, -240
 	add x21, x20, #2304
+	.cfi_offset x21, -224
 	lsl x9, x23, #3
 	sub x9, x9, x5
 	movz x11, #0, lsl #0
@@ -98,8 +104,10 @@ vg_rsa_pss_sha512_encode:
 	orr x10, x10, x13
 	cbnz x10, 22f
 	add x25, x9, #1
+	.cfi_offset x25, -192
 	ldr x9, [sp, #256]
 	add x24, x20, #2560
+	.cfi_offset x24, -200
 	add x24, x24, x9
 	add x10, x20, #3584
 	movz x9, #0, lsl #0
@@ -135,6 +143,7 @@ vg_rsa_pss_sha512_encode:
 26:
 	ldr x9, [sp, #232]
 	ldr x22, [sp, #328]
+	.cfi_offset x22, -216
 	add x22, x9, x22
 	add x22, x22, #8
 	add x9, x22, #16
@@ -144,6 +153,7 @@ vg_rsa_pss_sha512_encode:
 	str x9, [x16, #280]
 	add x0, x19, #0
 	ldr x16, [sp, #296]
+	.cfi_offset x30, -160
 	blr x16
 	add x10, x20, #3584
 	movz x11, #0, lsl #0
@@ -200,6 +210,7 @@ vg_rsa_pss_sha512_encode:
 	sub x12, x12, #1
 	cbnz x12, 29b
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -176
 211:
 	lsl x1, x27, #7
 	add x1, x1, x20
@@ -208,7 +219,11 @@ vg_rsa_pss_sha512_encode:
 	movz x2, #1, lsl #0
 	add x3, x20, #0
 	ldr x16, [sp, #312]
+	.cfi_offset x26, -184
+	.cfi_offset x28, -168
 	blr x16
+	.cfi_restore x26
+	.cfi_restore x28
 	add x15, x22, #16
 	lsr x15, x15, #7
 	eor x13, x27, x15
@@ -279,6 +294,7 @@ vg_rsa_pss_sha512_encode:
 	movz x10, #188, lsl #0
 	strb w10, [x9, #0]
 	sub sp, sp, #272
+	.cfi_def_cfa_offset 608
 	add x9, sp, #0
 	add x10, x20, #512
 	str x10, [x9, #96]
@@ -312,7 +328,11 @@ vg_rsa_pss_sha512_encode:
 	add x4, x4, #3520
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #8]
+	.cfi_offset x26, -184
+	.cfi_offset x28, -168
 	blr x16
+	.cfi_restore x26
+	.cfi_restore x28
 	ldr x2, [sp, #96]
 	add x2, x2, #3456
 	ldr x10, [sp, #136]
@@ -331,7 +351,11 @@ vg_rsa_pss_sha512_encode:
 	add x4, x4, #3520
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #8]
+	.cfi_offset x26, -184
+	.cfi_offset x28, -168
 	blr x16
+	.cfi_restore x26
+	.cfi_restore x28
 	ldr x0, [sp, #96]
 	add x0, x0, #3072
 	ldr x1, [sp, #112]
@@ -342,7 +366,11 @@ vg_rsa_pss_sha512_encode:
 	add x3, x3, #3520
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #16]
+	.cfi_offset x26, -184
+	.cfi_offset x28, -168
 	blr x16
+	.cfi_restore x26
+	.cfi_restore x28
 	ldr x11, [sp, #96]
 	add x11, x11, #3328
 	ldr x10, [sp, #144]
@@ -375,6 +403,7 @@ vg_rsa_pss_sha512_encode:
 	sbc x12, x12, x12
 	cbnz x12, 217b
 	add sp, sp, #272
+	.cfi_def_cfa_offset 336
 	ldrb w9, [x24, #0]
 	ldr x10, [sp, #248]
 	and x9, x9, x10
@@ -391,25 +420,56 @@ vg_rsa_pss_sha512_encode:
 	cbnz x12, 219b
 	movz x0, #1, lsl #0
 	b 23f
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x27
+	.cfi_restore x30
 22:
 	movz x0, #0, lsl #0
+	.cfi_offset x22, -216
+	.cfi_offset x24, -200
+	.cfi_offset x25, -192
+	.cfi_offset x27, -176
+	.cfi_offset x30, -160
 23:
 	b 21f
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x27
+	.cfi_restore x30
 20:
 	movz x0, #0, lsl #0
+	.cfi_offset x22, -216
+	.cfi_offset x24, -200
+	.cfi_offset x25, -192
+	.cfi_offset x27, -176
+	.cfi_offset x30, -160
 21:
 	add x16, sp, #0
 	ldr x19, [x16, #96]
+	.cfi_restore x19
 	ldr x20, [x16, #104]
+	.cfi_restore x20
 	ldr x21, [x16, #112]
+	.cfi_restore x21
 	ldr x22, [x16, #120]
+	.cfi_restore x22
 	ldr x23, [x16, #128]
+	.cfi_restore x23
 	ldr x24, [x16, #136]
+	.cfi_restore x24
 	ldr x25, [x16, #144]
+	.cfi_restore x25
 	ldr x26, [x16, #152]
 	ldr x27, [x16, #160]
+	.cfi_restore x27
 	ldr x28, [x16, #168]
 	ldr x30, [x16, #176]
+	.cfi_restore x30
 	add sp, sp, #336
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

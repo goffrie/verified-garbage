@@ -11,7 +11,21 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ghash_neon() {
     core::arch::naked_asm!(
-        r"cbz x3, 20f
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x4
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+cbz x3, 20f
 .inst 0x3dc00001,0x4e200821,0x6f410423,0x4f415422,0x6e034064,0x6e241c42,0x4f410425,0xd2f84005
 .inst 0x6f00e406,0x4e081ca6,0x4e261ca5,0x6e251c53,0x6e13427b,0x6e3b1e7b,0x4f585670,0x4f505671
 .inst 0x4f485672,0x6f780674,0x6f700675,0x6f680676,0x6f600677,0x4f585778,0x4f505779,0x4f48577a
@@ -38,6 +52,7 @@ cbnz x3, 21b
 .inst 0x4e200800,0x3d800020
 20:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

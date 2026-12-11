@@ -11,11 +11,28 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem_prf_out() {
     core::arch::naked_asm!(
-        r".inst 0xf9400389,0xf9000049,0xf9400789,0xf9000449,0xf9400b89,0xf9000849,0xf9400f89,0xf9000c49
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf9400389,0xf9000049,0xf9400789,0xf9000449,0xf9400b89,0xf9000849,0xf9400f89,0xf9000c49
 .inst 0xf9401389,0xf9001049,0xf9401789,0xf9001449,0xf9401b89,0xf9001849,0xf9401f89,0xf9001c49
 .inst 0xf9402389,0xf9002049,0xf9402789,0xf9002449,0xf9402b89,0xf9002849,0xf9402f89,0xf9002c49
 .inst 0xf9403389,0xf9003049,0xf9403789,0xf9003449,0xf9403b89,0xf9003849,0xf9403f89,0xf9003c49
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

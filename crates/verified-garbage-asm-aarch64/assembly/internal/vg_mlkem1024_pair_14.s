@@ -5,6 +5,7 @@
 // gives.
 
 vg_mlkem1024_pair_14:
+	.cfi_startproc
 	add x2, x28, #1176
 	str x19, [x2, #1800]
 	str x20, [x2, #1808]
@@ -13,6 +14,7 @@ vg_mlkem1024_pair_14:
 	str x23, [x2, #1832]
 	str x30, [x2, #1840]
 	add x19, x2, #0
+	.cfi_escape 0x10, 19, 3, 131, 136, 14
 	movi v0.2d, #0
 	str q0, [x19, #0]
 	str q0, [x19, #16]
@@ -62,41 +64,60 @@ vg_mlkem1024_pair_14:
 	dup v0.2d, x6
 	str q0, [x19, #320]
 	add x20, x19, #400
+	.cfi_escape 0x10, 20, 3, 131, 144, 14
 	add x21, x19, #904
+	.cfi_escape 0x10, 21, 3, 131, 152, 14
 	movz x22, #3, lsl #0
+	.cfi_escape 0x10, 22, 3, 131, 160, 14
 20:
 	add x1, x19, #768
 	add x1, x1, #768
 	str x30, [x1, #128]
 	add x0, x19, #0
 	ldr x16, [sp, #0]
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	blr x16
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	str x30, [x19, #1664]
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	bl {vg_mlkem_squeeze_pair}
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	sub x22, x22, #1
 	cbnz x22, 20b
 	movz x21, #18584, lsl #0
 	add x21, x28, x21
 	movz x23, #19608, lsl #0
+	.cfi_escape 0x10, 23, 3, 131, 168, 14
 	add x23, x28, x23
 	add x20, x19, #400
 	add x1, x19, #1680
 	movz x22, #1, lsl #0
 	str x30, [x19, #1664]
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	bl {vg_mlkem_reject_both_w16}
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	cbz x6, 21f
 	b 22f
 21:
+	.cfi_undefined x24
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	bl {vg_mlkem_extra_pair_w16}
 22:
 	ldr x30, [x19, #1840]
+	.cfi_restore x30
 	ldr x23, [x19, #1832]
+	.cfi_restore x23
 	ldr x22, [x19, #1824]
+	.cfi_restore x22
 	ldr x21, [x19, #1816]
+	.cfi_restore x21
 	ldr x20, [x19, #1808]
+	.cfi_restore x20
 	ldr x19, [x19, #1800]
+	.cfi_restore x19
 	ret
+	.cfi_endproc
 	.p2align 6

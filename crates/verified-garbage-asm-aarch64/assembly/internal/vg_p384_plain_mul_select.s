@@ -5,21 +5,28 @@
 // gives.
 
 vg_p384_plain_mul_select:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v29.d[0], x30
 	umov x30, v29.d[1]
+	.cfi_undefined x30
 	movz x7, #0, lsl #0
 	cmeq v18.2d, v19.2d, v24.2d
 	ldp x8, x9, [x27, #0]
 	add v19.2d, v19.2d, v20.2d
 	ldp x10, x16, [x27, #16]
 	ldp x24, x25, [x27, #32]
+	.cfi_undefined x24
+	.cfi_undefined x25
 	ldr q17, [x30, #0]
 	ldr x1, [x26, #0]
 	bit v0.16b, v17.16b, v18.16b
 	mul x17, x1, x8
 	mul x22, x1, x9
+	.cfi_undefined x22
 	ldr q17, [x30, #16]
 	mul x23, x1, x10
+	.cfi_undefined x23
 	mul x11, x1, x16
 	bit v1.16b, v17.16b, v18.16b
 	mul x12, x1, x24
@@ -108,6 +115,7 @@ vg_p384_plain_mul_select:
 	adcs x15, x15, x2
 	bit v3.16b, v17.16b, v18.16b
 	adc x21, x7, x7
+	.cfi_undefined x21
 	ldr q17, [x30, #256]
 	umulh x2, x1, x8
 	adds x11, x11, x2
@@ -381,5 +389,7 @@ vg_p384_plain_mul_select:
 	add x30, x30, #960
 	mov v29.d[1], x30
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

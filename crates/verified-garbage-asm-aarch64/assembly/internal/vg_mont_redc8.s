@@ -5,9 +5,23 @@
 // gives.
 
 vg_mont_redc8:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x7
 	mov v29.d[1], x30
 	lsr x12, x12, #3
 	movz x10, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 20:
 	ldr x19, [x8, #0]
 	ldr x20, [x8, #8]
@@ -703,5 +717,7 @@ vg_mont_redc8:
 	str x7, [x16, #8]
 	ldr x10, [x0, #64]
 	umov x30, v29.d[1]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

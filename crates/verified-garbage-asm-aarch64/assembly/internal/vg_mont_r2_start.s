@@ -5,6 +5,12 @@
 // gives.
 
 vg_mont_r2_start:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x11
+	.cfi_same_value x15
 	ldr x12, [x0, #48]
 	ldr x8, [x0, #64]
 	sub x4, x12, #1
@@ -95,4 +101,5 @@ vg_mont_r2_start:
 	str x13, [x0, #208]
 	cbnz x13, 23b
 	ret
+	.cfi_endproc
 	.p2align 6

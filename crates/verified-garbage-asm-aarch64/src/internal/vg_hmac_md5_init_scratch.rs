@@ -11,17 +11,52 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_hmac_md5_init_scratch() {
     core::arch::naked_asm!(
-        r".inst 0xf9003893,0xf9003c94,0xf9004095,0xf9004496,0xf9004898,0xf9004c9e,0xf9005097,0x91000013
-.inst 0x91000094,0x91000035,0x91000056,0x91000097,0x91000078,0x91000260
+        r".cfi_startproc
+.cfi_same_value x8
+.inst 0xf9003893,0xf9003c94,0xf9004095,0xf9004496,0xf9004898,0xf9004c9e,0xf9005097,0x91000013
+.cfi_escape 0x10, 19, 3, 116, 240, 0
+.inst 0x91000094
+.cfi_escape 0x10, 20, 3, 132, 248, 0
+.inst 0x91000035
+.cfi_escape 0x10, 21, 3, 132, 128, 1
+.inst 0x91000056
+.cfi_escape 0x10, 22, 3, 132, 136, 1
+.inst 0x91000097
+.cfi_escape 0x10, 23, 3, 132, 160, 1
+.inst 0x91000078
+.cfi_escape 0x10, 24, 3, 132, 144, 1
+.inst 0x91000260
+.cfi_escape 0x10, 30, 3, 132, 152, 1
 bl {vg_md5_init}
 .inst 0x910002a0
 bl {vg_md5_init}
 bl {vg_hmac_keys_16_64}
 .inst 0x91000260,0xd2800022,0x91000283
+.cfi_escape 0x10, 19, 3, 132, 240, 0
 bl {vg_md5_compress}
 .inst 0x910002b3,0x910042a1,0x91000260,0xd2800022,0x91000283
 bl {vg_md5_compress}
-.inst 0xf9403af3,0xf9403ef4,0xf94042f5,0xf94046f6,0xf9404af8,0xf9404efe,0xf94052f7,0xd65f03c0
+.inst 0xf9403af3
+.cfi_restore x19
+.inst 0xf9403ef4
+.cfi_restore x20
+.cfi_escape 0x10, 21, 3, 135, 128, 1
+.cfi_escape 0x10, 22, 3, 135, 136, 1
+.cfi_escape 0x10, 23, 3, 135, 160, 1
+.cfi_escape 0x10, 24, 3, 135, 144, 1
+.cfi_escape 0x10, 30, 3, 135, 152, 1
+.inst 0xf94042f5
+.cfi_restore x21
+.inst 0xf94046f6
+.cfi_restore x22
+.inst 0xf9404af8
+.cfi_restore x24
+.inst 0xf9404efe
+.cfi_restore x30
+.inst 0xf94052f7
+.cfi_restore x23
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_md5_init = sym crate::md5::vg_md5_init,
         vg_hmac_keys_16_64 = sym crate::ecdsa_brainpoolp224r1::vg_hmac_keys_16_64::vg_hmac_keys_16_64,

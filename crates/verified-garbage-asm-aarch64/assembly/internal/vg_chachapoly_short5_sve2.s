@@ -5,8 +5,12 @@
 // gives.
 
 vg_chachapoly_short5_sve2:
+	.cfi_startproc
+	.cfi_same_value x0
 	add x19, x2, #0
+	.cfi_undefined x19
 	add x26, x1, #0
+	.cfi_undefined x26
 	ldr w4, [x0, #0]
 	dup v0.4s, w4
 	ldr w4, [x0, #4]
@@ -449,4 +453,5 @@ vg_chachapoly_short5_sve2:
 	str q31, [x1, #48]
 	sub x1, x1, #256
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,8 @@
 // gives.
 
 vg_p256_dblu:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v31.d[0], x30
 	ldr x1, [x0, #1280]
 	ldr x2, [x0, #1288]
@@ -24,18 +26,28 @@ vg_p256_dblu:
 	ldr x16, [x0, #1448]
 	mul x17, x15, x16
 	umulh x20, x15, x15
+	.cfi_undefined x20
 	lsl x21, x8, #32
+	.cfi_undefined x21
 	umulh x22, x15, x16
+	.cfi_undefined x22
 	adds x7, x5, x7
 	umulh x23, x1, x11
+	.cfi_undefined x23
 	ldr x24, [x0, #1456]
+	.cfi_undefined x24
 	mul x25, x15, x24
+	.cfi_undefined x25
 	mul x26, x15, x15
+	.cfi_undefined x26
 	adcs x12, x12, x9
 	umulh x27, x2, x6
+	.cfi_undefined x27
 	mul x28, x2, x11
+	.cfi_undefined x28
 	adcs x28, x23, x28
 	umulh x30, x2, x11
+	.cfi_undefined x30
 	mul x5, x6, x11
 	adcs x5, x5, x30
 	umulh x9, x6, x11
@@ -1032,5 +1044,7 @@ vg_p256_dblu:
 	str x4, [x0, #5448]
 	str x13, [x0, #5456]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,9 @@
 // gives.
 
 vg_sm3_compress:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x3
 	cbz x2, 20f
 21:
 	ldr w4, [x0, #0]
@@ -2732,4 +2735,5 @@ vg_sm3_compress:
 	cbnz x2, 21b
 20:
 	ret
+	.cfi_endproc
 	.p2align 6

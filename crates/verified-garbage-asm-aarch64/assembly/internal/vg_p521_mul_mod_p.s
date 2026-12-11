@@ -5,6 +5,8 @@
 // gives.
 
 vg_p521_mul_mod_p:
+	.cfi_startproc
+	.cfi_same_value x0
 	add w1, w1, #0
 	add w2, w2, #0
 	add w3, w3, #0
@@ -18,7 +20,9 @@ vg_p521_mul_mod_p:
 	mov v19.d[1], x28
 	mov v20.d[0], x30
 	add x30, x0, x1
+	.cfi_undefined x30
 	add x28, x0, x2
+	.cfi_undefined x28
 	add x3, x0, x3
 	ldr x4, [x3, #0]
 	ldr x5, [x3, #8]
@@ -26,9 +30,13 @@ vg_p521_mul_mod_p:
 	ldr x17, [x3, #24]
 	ldr x6, [x3, #32]
 	ldr x24, [x3, #40]
+	.cfi_undefined x24
 	ldr x25, [x3, #48]
+	.cfi_undefined x25
 	ldr x26, [x3, #56]
+	.cfi_undefined x26
 	ldr x27, [x3, #64]
+	.cfi_undefined x27
 	movz x7, #0, lsl #0
 	movz x8, #0, lsl #0
 	movz x9, #0, lsl #0
@@ -39,8 +47,11 @@ vg_p521_mul_mod_p:
 	movz x14, #0, lsl #0
 	movz x15, #0, lsl #0
 	movz x21, #0, lsl #0
+	.cfi_undefined x21
 	movz x22, #0, lsl #0
+	.cfi_undefined x22
 	movz x23, #0, lsl #0
+	.cfi_undefined x23
 	ldr x1, [x28, #0]
 	mul x2, x1, x4
 	adds x8, x8, x2
@@ -471,13 +482,23 @@ vg_p521_mul_mod_p:
 	str x13, [x30, #56]
 	str x14, [x30, #64]
 	umov x21, v16.d[0]
+	.cfi_restore x21
 	umov x22, v16.d[1]
+	.cfi_restore x22
 	umov x23, v17.d[0]
+	.cfi_restore x23
 	umov x24, v17.d[1]
+	.cfi_restore x24
 	umov x25, v18.d[0]
+	.cfi_restore x25
 	umov x26, v18.d[1]
+	.cfi_restore x26
 	umov x27, v19.d[0]
+	.cfi_restore x27
 	umov x28, v19.d[1]
+	.cfi_restore x28
 	umov x30, v20.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

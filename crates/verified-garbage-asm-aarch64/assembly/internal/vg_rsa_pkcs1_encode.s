@@ -5,6 +5,17 @@
 // gives.
 
 vg_rsa_pkcs1_encode:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
 	sub w0, w10, #0
 	cbz w0, 20f
 	sub w0, w10, #1
@@ -861,4 +872,5 @@ vg_rsa_pkcs1_encode:
 	movz x0, #0, lsl #0
 225:
 	ret
+	.cfi_endproc
 	.p2align 6

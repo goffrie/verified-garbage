@@ -11,19 +11,46 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_square_window5() {
     core::arch::naked_asm!(
-        r".inst 0xf940180c,0xd344fd83,0xd28000e4,0x8a040184
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0xf940180c,0xd344fd83,0xd28000e4,0x8a040184
 cbnz x3, 20f
 .inst 0x4e081fdf
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_rsa_square_6_6}
-.inst 0x4e083ffe,0x4e081fdf
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0x4e081fdf
+.cfi_undefined x30
 bl {vg_rsa_square_6_6}
-.inst 0x4e083ffe,0x4e081fdf
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0x4e081fdf
+.cfi_undefined x30
 bl {vg_rsa_square_6_6}
-.inst 0x4e083ffe,0x4e081fdf
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0x4e081fdf
+.cfi_undefined x30
 bl {vg_rsa_square_6_6}
-.inst 0x4e083ffe,0x4e081fdf
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0x4e081fdf
+.cfi_undefined x30
 bl {vg_rsa_square_6_6}
-.inst 0x4e083ffe,0xf940180c,0xd343fd83,0xd28000e4,0x8a040184
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0xf940180c,0xd343fd83,0xd28000e4,0x8a040184
 cbnz x3, 22f
 .inst 0xf9406403,0xf9006803,0xd2800003,0xf9007003
 24:
@@ -70,15 +97,19 @@ cbnz x13, 210b
 cbnz x3, 212f
 .inst 0x4e181fde,0xf9402808,0xf9403409,0xf940200a,0xf940380b,0xf9403805,0xf9402c06,0xf940180c
 .inst 0xf9401c0f,0xd2800007
+.cfi_undefined x30
 bl {vg_mont_mul_words}
 .inst 0x4e183fde
+.cfi_restore x30
 b 213f
 212:
 cbz x4, 214f
 .inst 0x4e181fde,0xf9402808,0xf9403409,0xf940200a,0xf940380b,0xf9403805,0xf9402c06,0xf940180c
 .inst 0xf9401c0f,0xd2800007
+.cfi_undefined x30
 bl {vg_mont_mul_words}
 .inst 0x4e183fde
+.cfi_restore x30
 b 215f
 214:
 .inst 0x4e181fde,0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007
@@ -89,6 +120,7 @@ b 215f
 cbnz x14, 216b
 .inst 0xf9000207,0xf9000607,0x4e081e70,0x4e081e91,0x4e081eb2,0x4e081ed3,0x4e081ef4,0x4e081f15
 .inst 0x4e081f36,0x4e081f57,0x4e081f78,0x4e081f99,0x4e081fda,0xf9403808,0xd343fd8c
+.cfi_undefined x30
 217:
 .inst 0xf9403811,0xcb110110,0xf940280d,0x910041ad,0x8b0d0210,0xf9403411,0xf940180f,0xd343fdef
 .inst 0xd280000a,0x9100020d,0x91000221
@@ -96,31 +128,70 @@ bl {vg_mont_row8}
 .inst 0x91010108,0xd100058c
 cbnz x12, 217b
 .inst 0x4e083e13,0x4e083e34,0x4e083e55,0x4e083e76,0x4e083e97,0x4e083eb8,0x4e083ed9,0x4e083efa
-.inst 0x4e083f1b,0x4e083f3c,0x4e083f5e,0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c
-.inst 0xf9401c0f,0xd2800007,0xf9403810,0xf9000213,0xf9000614,0xf9000a15,0xf9000e16,0xf9001217
-.inst 0xf9001618,0xf9001a19,0xf9001e1a,0xf900221b,0xf900261c,0xf9002a1e
+.inst 0x4e083f1b,0x4e083f3c,0x4e083f5e
+.cfi_restore x30
+.inst 0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007,0xf9403810
+.inst 0xf9000213,0xf9000614,0xf9000a15,0xf9000e16,0xf9001217,0xf9001618,0xf9001a19,0xf9001e1a
+.inst 0xf900221b,0xf900261c,0xf9002a1e
+.cfi_undefined x30
 bl {vg_mont_redc8}
 .inst 0xf9403810,0xf9400213,0xf9400614,0xf9400a15,0xf9400e16,0xf9401217,0xf9401618,0xf9401a19
 .inst 0xf9401e1a,0xf940221b,0xf940261c,0xf9402a1e,0xf9403805,0xf9402806
 bl {vg_mont_finish4}
 .inst 0x4e183fde
+.cfi_restore x30
 215:
 213:
 .inst 0xd2800003,0xf9006c03,0xf9005003
 b 21f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 20:
 cbz x4, 218f
 .inst 0x4e081fdf
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_rsa_square_6_6}
-.inst 0x4e083ffe,0x4e081fdf
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0x4e081fdf
+.cfi_undefined x30
 bl {vg_rsa_square_6_6}
-.inst 0x4e083ffe,0x4e081fdf
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0x4e081fdf
+.cfi_undefined x30
 bl {vg_rsa_square_6_6}
-.inst 0x4e083ffe,0x4e081fdf
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0x4e081fdf
+.cfi_undefined x30
 bl {vg_rsa_square_6_6}
-.inst 0x4e083ffe,0x4e081fdf
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0x4e081fdf
+.cfi_undefined x30
 bl {vg_rsa_square_6_6}
-.inst 0x4e083ffe,0xf940180c,0xd343fd83,0xd28000e4,0x8a040184
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0xf940180c,0xd343fd83,0xd28000e4,0x8a040184
 cbnz x3, 220f
 .inst 0xf9406403,0xf9006803,0xd2800003,0xf9007003
 222:
@@ -167,15 +238,19 @@ cbnz x13, 228b
 cbnz x3, 230f
 .inst 0x4e181fde,0xf9402808,0xf9403409,0xf940200a,0xf940380b,0xf9403805,0xf9402c06,0xf940180c
 .inst 0xf9401c0f,0xd2800007
+.cfi_undefined x30
 bl {vg_mont_mul_words}
 .inst 0x4e183fde
+.cfi_restore x30
 b 231f
 230:
 cbz x4, 232f
 .inst 0x4e181fde,0xf9402808,0xf9403409,0xf940200a,0xf940380b,0xf9403805,0xf9402c06,0xf940180c
 .inst 0xf9401c0f,0xd2800007
+.cfi_undefined x30
 bl {vg_mont_mul_words}
 .inst 0x4e183fde
+.cfi_restore x30
 b 233f
 232:
 .inst 0x4e181fde,0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007
@@ -186,6 +261,7 @@ b 233f
 cbnz x14, 234b
 .inst 0xf9000207,0xf9000607,0x4e081e70,0x4e081e91,0x4e081eb2,0x4e081ed3,0x4e081ef4,0x4e081f15
 .inst 0x4e081f36,0x4e081f57,0x4e081f78,0x4e081f99,0x4e081fda,0xf9403808,0xd343fd8c
+.cfi_undefined x30
 235:
 .inst 0xf9403811,0xcb110110,0xf940280d,0x910041ad,0x8b0d0210,0xf9403411,0xf940180f,0xd343fdef
 .inst 0xd280000a,0x9100020d,0x91000221
@@ -193,21 +269,46 @@ bl {vg_mont_row8}
 .inst 0x91010108,0xd100058c
 cbnz x12, 235b
 .inst 0x4e083e13,0x4e083e34,0x4e083e55,0x4e083e76,0x4e083e97,0x4e083eb8,0x4e083ed9,0x4e083efa
-.inst 0x4e083f1b,0x4e083f3c,0x4e083f5e,0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c
-.inst 0xf9401c0f,0xd2800007,0xf9403810,0xf9000213,0xf9000614,0xf9000a15,0xf9000e16,0xf9001217
-.inst 0xf9001618,0xf9001a19,0xf9001e1a,0xf900221b,0xf900261c,0xf9002a1e
+.inst 0x4e083f1b,0x4e083f3c,0x4e083f5e
+.cfi_restore x30
+.inst 0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007,0xf9403810
+.inst 0xf9000213,0xf9000614,0xf9000a15,0xf9000e16,0xf9001217,0xf9001618,0xf9001a19,0xf9001e1a
+.inst 0xf900221b,0xf900261c,0xf9002a1e
+.cfi_undefined x30
 bl {vg_mont_redc8}
 .inst 0xf9403810,0xf9400213,0xf9400614,0xf9400a15,0xf9400e16,0xf9401217,0xf9401618,0xf9401a19
 .inst 0xf9401e1a,0xf940221b,0xf940261c,0xf9402a1e,0xf9403805,0xf9402806
 bl {vg_mont_finish4}
 .inst 0x4e183fde
+.cfi_restore x30
 233:
 231:
 .inst 0xd2800003,0xf9006c03,0xf9005003
 b 219f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 218:
 .inst 0x4e181fde,0x4e081e60,0x4e081e81,0x4e081ea2,0x4e081ec3,0x4e081ee4,0x4e081f05,0x4e081f26
 .inst 0x4e081f5b,0x4e081f7c,0x4e081f9d,0x4e081fde,0xd28000a3,0xf9005003
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 236:
 .inst 0xf9402808,0x91004108,0xf940180c,0xd2800007,0xd37ced8e,0x8b0e0110,0xf9000207,0xf9000607
 .inst 0xf9403808,0xd343fd8c
@@ -383,11 +484,40 @@ cbnz x12, 246b
 bl {vg_mont_redc8}
 .inst 0xf9403805,0xf9402806
 bl {vg_mont_finish4}
-.inst 0x4e083c13,0x4e083c34,0x4e083c55,0x4e083c76,0x4e083c97,0x4e083cb8,0x4e083cd9,0x4e083f7a
-.inst 0x4e083f9b,0x4e083fbc,0x4e083fde,0xd2800003,0xf9006c03,0xf9005003,0x4e183fde
+.inst 0x4e083c13
+.cfi_restore x19
+.inst 0x4e083c34
+.cfi_restore x20
+.inst 0x4e083c55
+.cfi_restore x21
+.inst 0x4e083c76
+.cfi_restore x22
+.inst 0x4e083c97
+.cfi_restore x23
+.inst 0x4e083cb8
+.cfi_restore x24
+.inst 0x4e083cd9
+.cfi_restore x25
+.inst 0x4e083f7a
+.cfi_restore x26
+.inst 0x4e083f9b
+.cfi_restore x27
+.inst 0x4e083fbc,0x4e083fde
+.cfi_restore x30
+.inst 0xd2800003,0xf9006c03,0xf9005003,0x4e183fde
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
 219:
 21:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_rsa_square_6_6 = sym crate::rsa::vg_rsa_square_6_6::vg_rsa_square_6_6,
         vg_mont_mul_words = sym crate::dsa::vg_mont_mul_words::vg_mont_mul_words,

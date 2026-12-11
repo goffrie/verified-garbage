@@ -5,6 +5,13 @@
 // gives.
 
 vg_rsa_sqrt_correct:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
 	sub x15, x7, x9
 	and x4, x1, x15
 	sub x5, x1, #1
@@ -49,4 +56,5 @@ vg_rsa_sqrt_correct:
 	eor x4, x4, x5
 	and x9, x9, x4
 	ret
+	.cfi_endproc
 	.p2align 6

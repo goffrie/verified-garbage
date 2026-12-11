@@ -11,18 +11,32 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_dsa_parameter_search_core() {
     core::arch::naked_asm!(
-        r".inst 0xd10783ff,0xf9009bf3,0xf9009ff4,0xf900a3f5,0xf900a7f6,0xf900abf7,0xf900aff8,0xf900b3f9
-.inst 0xf900b7fa,0xf900bbfb,0xf900bffc,0x4e083d09,0xf900c3e9,0x4e083d29,0xf900c7e9,0x4e083d49
-.inst 0xf900cbe9,0x4e083d69,0xf900cfe9,0x4e083d89,0xf900d3e9,0x4e083da9,0xf900d7e9,0x4e083dc9
-.inst 0xf900dbe9,0x4e083de9,0xf900dfe9,0xf90097fe,0xf94000e8,0xf94004e9,0xf9001be0,0xf9001fe1
-.inst 0xf90023e3,0xf90027e4,0xf9002fe3,0xf9003be3,0xf9003fe4,0xf90017e5,0xf90047e9,0xd2800003
-.inst 0xf9002be3,0xf90037e3,0xf900e3e2,0xf900e7e7,0xf900ebe8,0xf94017e3,0xd28c0004,0x8b040063
-.inst 0xf9000fe3,0xf94017e3,0xd28c0804,0x8b040063,0xf90013e3,0xf94017e3,0xd2880004,0x8b040063
-.inst 0xf90033e3,0xd2800003,0xf90043e3,0xf94047e3,0xd1020064
+        r".cfi_startproc
+.inst 0xd10783ff
+.cfi_def_cfa_offset 480
+.inst 0xf9009bf3,0xf9009ff4,0xf900a3f5,0xf900a7f6,0xf900abf7,0xf900aff8,0xf900b3f9,0xf900b7fa
+.inst 0xf900bbfb,0xf900bffc,0x4e083d09,0xf900c3e9,0x4e083d29,0xf900c7e9,0x4e083d49,0xf900cbe9
+.inst 0x4e083d69,0xf900cfe9,0x4e083d89,0xf900d3e9,0x4e083da9,0xf900d7e9,0x4e083dc9,0xf900dbe9
+.inst 0x4e083de9,0xf900dfe9,0xf90097fe,0xf94000e8,0xf94004e9,0xf9001be0,0xf9001fe1,0xf90023e3
+.inst 0xf90027e4,0xf9002fe3,0xf9003be3,0xf9003fe4,0xf90017e5,0xf90047e9,0xd2800003,0xf9002be3
+.inst 0xf90037e3,0xf900e3e2,0xf900e7e7,0xf900ebe8,0xf94017e3,0xd28c0004,0x8b040063,0xf9000fe3
+.inst 0xf94017e3,0xd28c0804,0x8b040063,0xf90013e3,0xf94017e3,0xd2880004,0x8b040063,0xf90033e3
+.inst 0xd2800003,0xf90043e3,0xf94047e3,0xd1020064
 cbz x4, 20f
 .inst 0xd1040064
 cbz x4, 22f
 .inst 0xd2800403,0xf9004be3,0xf9006be3
+.cfi_offset x19, -176
+.cfi_offset x20, -168
+.cfi_offset x21, -160
+.cfi_offset x22, -152
+.cfi_offset x23, -144
+.cfi_offset x24, -136
+.cfi_offset x25, -128
+.cfi_offset x26, -120
+.cfi_offset x27, -112
+.cfi_offset x28, -104
+.cfi_offset x30, -184
 24:
 .inst 0xf94043e0,0xf940ebe3,0xf900efe0
 cbz x3, 25f
@@ -339,8 +353,30 @@ cbnz x9, 281b
 277:
 .inst 0xf940efe0
 b 23f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_restore x30
 22:
 .inst 0xd2800403,0xf9004be3,0xf9006be3
+.cfi_offset x19, -176
+.cfi_offset x20, -168
+.cfi_offset x21, -160
+.cfi_offset x22, -152
+.cfi_offset x23, -144
+.cfi_offset x24, -136
+.cfi_offset x25, -128
+.cfi_offset x26, -120
+.cfi_offset x27, -112
+.cfi_offset x28, -104
+.cfi_offset x30, -184
 282:
 .inst 0xf94043e0,0xf940ebe3,0xf900efe0
 cbz x3, 283f
@@ -606,8 +642,30 @@ cbnz x9, 2147b
 .inst 0xf940efe0
 23:
 b 21f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_restore x30
 20:
 .inst 0xd2800283,0xf9004be3,0xf9006be3
+.cfi_offset x19, -176
+.cfi_offset x20, -168
+.cfi_offset x21, -160
+.cfi_offset x22, -152
+.cfi_offset x23, -144
+.cfi_offset x24, -136
+.cfi_offset x25, -128
+.cfi_offset x26, -120
+.cfi_offset x27, -112
+.cfi_offset x28, -104
+.cfi_offset x30, -184
 2148:
 .inst 0xf94043e0,0xf940ebe3,0xf900efe0
 cbz x3, 2149f
@@ -861,8 +919,32 @@ cbnz x9, 2210b
 21:
 .inst 0xf940c3e9,0x4e081d28,0xf940c7e9,0x4e081d29,0xf940cbe9,0x4e081d2a,0xf940cfe9,0x4e081d2b
 .inst 0xf940d3e9,0x4e081d2c,0xf940d7e9,0x4e081d2d,0xf940dbe9,0x4e081d2e,0xf940dfe9,0x4e081d2f
-.inst 0xf9409bf3,0xf9409ff4,0xf940a3f5,0xf940a7f6,0xf940abf7,0xf940aff8,0xf940b3f9,0xf940b7fa
-.inst 0xf940bbfb,0xf940bffc,0xf94097fe,0x910783ff,0xd65f03c0
+.inst 0xf9409bf3
+.cfi_restore x19
+.inst 0xf9409ff4
+.cfi_restore x20
+.inst 0xf940a3f5
+.cfi_restore x21
+.inst 0xf940a7f6
+.cfi_restore x22
+.inst 0xf940abf7
+.cfi_restore x23
+.inst 0xf940aff8
+.cfi_restore x24
+.inst 0xf940b3f9
+.cfi_restore x25
+.inst 0xf940b7fa
+.cfi_restore x26
+.inst 0xf940bbfb
+.cfi_restore x27
+.inst 0xf940bffc
+.cfi_restore x28
+.inst 0xf94097fe
+.cfi_restore x30
+.inst 0x910783ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_dsa_probable_prime_256 = sym crate::dsa::vg_dsa_probable_prime_256::vg_dsa_probable_prime_256,
         vg_dsa_seed_add_32 = sym crate::dsa::vg_dsa_seed_add_32::vg_dsa_seed_add_32,

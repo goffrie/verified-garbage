@@ -5,9 +5,20 @@
 // gives.
 
 vg_dsa_generator_search:
+	.cfi_startproc
 	movz x0, #0, lsl #0
 	add x15, sp, #160
 	str x0, [x15, #0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 20:
 	ldr x3, [sp, #104]
 	ldr x4, [sp, #160]
@@ -147,8 +158,10 @@ vg_dsa_generator_search:
 	sub x3, x3, #1
 	str x3, [x16, #0]
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_range_mask_one}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	cbz x3, 211f
 	ldr x0, [sp, #40]
 	ldr x3, [sp, #168]
@@ -289,11 +302,15 @@ vg_dsa_generator_search:
 	movz x4, #3456, lsl #0
 	add x0, x0, x4
 	mov v28.d[0], x30
+	.cfi_undefined x30
 	bl {vg_dsa_public_power}
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_finish}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	ldr x0, [sp, #40]
 	movz x3, #28672, lsl #0
 	add x0, x0, x3
@@ -408,8 +425,10 @@ vg_dsa_generator_search:
 224:
 	cbnz x2, 222b
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_dsa_range_mask_one}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	cbz x3, 225f
 	movz x3, #1, lsl #0
 	str x3, [sp, #152]
@@ -434,4 +453,5 @@ vg_dsa_generator_search:
 22:
 	cbz x0, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

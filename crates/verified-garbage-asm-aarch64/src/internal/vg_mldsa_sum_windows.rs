@@ -11,7 +11,16 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_sum_windows() {
     core::arch::naked_asm!(
-        r".inst 0x4e040cb8,0x6f00e419,0xd280008a
+        r".cfi_startproc
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x4e040cb8,0x6f00e419,0xd280008a
 20:
 .inst 0x6f00e410,0x6f00e414,0x6f00e411,0x6f00e415,0x6f00e412,0x6f00e416,0x6f00e413,0x6f00e417
 .inst 0x91000068
@@ -34,6 +43,7 @@ cbnz x8, 21b
 .inst 0xd37ef466,0xcb060021,0x91010042,0x91040000,0xd100054a
 cbnz x10, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

@@ -5,6 +5,8 @@
 // gives.
 
 vg_rsa_generate_init:
+	.cfi_startproc
+	.cfi_same_value x1
 	movz x9, #0, lsl #0
 	movz x10, #0, lsl #0
 	cbz x3, 20f
@@ -87,15 +89,19 @@ vg_rsa_generate_init:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_rsa_generate:
+	.cfi_startproc
 	sub sp, sp, #160
+	.cfi_def_cfa_offset 160
 	add x14, sp, #0
 	ldr x9, [x7, #8]
 	ldr x10, [x7, #48]
 	str x19, [x14, #72]
 	add x19, x14, #0
+	.cfi_offset x19, -88
 	str x0, [x19, #0]
 	str x2, [x19, #16]
 	str x3, [x19, #24]
@@ -116,6 +122,7 @@ vg_rsa_generate:
 	csel x12, x13, x12, hs
 	str x12, [x19, #88]
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 176
 	ldr x9, [x19, #0]
 	ldr x10, [x19, #8]
 	str x9, [x19, #96]
@@ -145,8 +152,19 @@ vg_rsa_generate:
 	add x1, x1, #1
 	sub x2, x2, #1
 	cbnz x2, 21b
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -176
 22:
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 208
 	ldr x8, [x19, #56]
 	ldr x10, [x8, #32]
 	ldr x1, [x19, #8]
@@ -175,6 +193,7 @@ vg_rsa_generate:
 	str x8, [x15, #24]
 	bl {vg_rsa_prime_search}
 	add sp, sp, #32
+	.cfi_def_cfa_offset 176
 	add w9, w0, #0
 	ldr x11, [x19, #16]
 	ldr x10, [x11, #0]
@@ -189,6 +208,7 @@ vg_rsa_generate:
 	ldr x10, [x8, #32]
 	cbz x10, 29f
 	sub sp, sp, #80
+	.cfi_def_cfa_offset 256
 	ldr x5, [x19, #8]
 	ldr x0, [x19, #0]
 	ldr x10, [x19, #56]
@@ -218,6 +238,7 @@ vg_rsa_generate:
 	str x12, [x15, #72]
 	bl {vg_rsa_keygen_key}
 	add sp, sp, #80
+	.cfi_def_cfa_offset 176
 	add w9, w0, #0
 	sub x12, x9, #1
 	cbz x12, 211f
@@ -346,12 +367,16 @@ vg_rsa_generate:
 	sub x9, x9, #4
 	cbz x9, 22b
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 160
+	.cfi_restore x30
 	ldr x1, [x19, #16]
 	ldr x2, [x19, #64]
 	ldr x0, [x19, #80]
 	ldr x19, [x19, #72]
 	str x2, [x1, #0]
 	add sp, sp, #160
+	.cfi_def_cfa_offset 0
+	.cfi_undefined x19
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -386,6 +411,7 @@ vg_rsa_generate:
 	tst x1, x1
 	add w0, w0, #0
 	sub sp, sp, #416
+	.cfi_def_cfa_offset 416
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #6, lsl #0
@@ -400,5 +426,7 @@ vg_rsa_generate:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #416
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

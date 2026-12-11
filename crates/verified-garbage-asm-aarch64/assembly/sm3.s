@@ -5,6 +5,22 @@
 // gives.
 
 vg_sm3_init:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz w9, #5743, lsl #0
 	movk w9, #29568, lsl #16
 	str w9, [x0, #0]
@@ -30,12 +46,22 @@ vg_sm3_init:
 	movk w9, #45307, lsl #16
 	str w9, [x0, #28]
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm3_update_sm3:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	add x4, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 128
 	str x19, [x4, #64]
 	str x20, [x4, #72]
 	str x21, [x4, #80]
@@ -43,12 +69,18 @@ vg_sm3_update_sm3:
 	str x23, [x4, #96]
 	str x24, [x4, #104]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x4, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x3, #0
+	.cfi_offset x22, -24
 	movz x9, #63, lsl #0
 	and x23, x1, x9
+	.cfi_offset x23, -16
 	cbz x22, 20f
+	.cfi_offset x30, -128
 21:
 	movz x10, #0, lsl #0
 	cbz x23, 22f
@@ -164,13 +196,21 @@ vg_sm3_update_sm3:
 	cbnz x22, 21b
 20:
 	ldr x19, [x20, #64]
+	.cfi_restore x19
 	ldr x21, [x20, #80]
+	.cfi_restore x21
 	ldr x22, [x20, #88]
+	.cfi_restore x22
 	ldr x23, [x20, #96]
+	.cfi_restore x23
 	ldr x24, [x20, #104]
 	ldr x20, [x20, #72]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 112
+	.cfi_restore x30
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -200,6 +240,7 @@ vg_sm3_update_sm3:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -211,13 +252,25 @@ vg_sm3_update_sm3:
 	str q31, [x9, #96]
 	str q31, [x9, #112]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm3_finalize_sm3:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	add x3, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 128
 	str x19, [x3, #64]
 	str x20, [x3, #72]
 	str x21, [x3, #80]
@@ -225,17 +278,24 @@ vg_sm3_finalize_sm3:
 	str x23, [x3, #96]
 	str x24, [x3, #104]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x3, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x1, #0
+	.cfi_offset x22, -24
 	movz x9, #63, lsl #0
 	and x23, x22, x9
+	.cfi_offset x23, -16
 	movz x9, #128, lsl #0
 	add x12, x19, x23
 	strb w9, [x12, #32]
 	add x23, x23, #1
 	add x24, x23, #7
+	.cfi_offset x24, -8
 	lsr x24, x24, #6
+	.cfi_offset x30, -128
 20:
 	movz x11, #64, lsl #0
 	cbz x24, 21f
@@ -305,13 +365,22 @@ vg_sm3_finalize_sm3:
 	rev w9, w9
 	str w9, [x21, #28]
 	ldr x19, [x20, #64]
+	.cfi_restore x19
 	ldr x21, [x20, #80]
+	.cfi_restore x21
 	ldr x22, [x20, #88]
+	.cfi_restore x22
 	ldr x23, [x20, #96]
+	.cfi_restore x23
 	ldr x24, [x20, #104]
+	.cfi_restore x24
 	ldr x20, [x20, #72]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 112
+	.cfi_restore x30
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -340,6 +409,7 @@ vg_sm3_finalize_sm3:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -351,13 +421,18 @@ vg_sm3_finalize_sm3:
 	str q31, [x9, #96]
 	str q31, [x9, #112]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm3_update:
+	.cfi_startproc
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	add x4, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 128
 	str x19, [x4, #64]
 	str x20, [x4, #72]
 	str x21, [x4, #80]
@@ -365,12 +440,18 @@ vg_sm3_update:
 	str x23, [x4, #96]
 	str x24, [x4, #104]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x4, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x3, #0
+	.cfi_offset x22, -24
 	movz x9, #63, lsl #0
 	and x23, x1, x9
+	.cfi_offset x23, -16
 	cbz x22, 20f
+	.cfi_offset x30, -128
 21:
 	movz x10, #0, lsl #0
 	cbz x23, 22f
@@ -486,13 +567,21 @@ vg_sm3_update:
 	cbnz x22, 21b
 20:
 	ldr x19, [x20, #64]
+	.cfi_restore x19
 	ldr x21, [x20, #80]
+	.cfi_restore x21
 	ldr x22, [x20, #88]
+	.cfi_restore x22
 	ldr x23, [x20, #96]
+	.cfi_restore x23
 	ldr x24, [x20, #104]
 	ldr x20, [x20, #72]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 112
+	.cfi_restore x30
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -513,6 +602,7 @@ vg_sm3_update:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -524,13 +614,18 @@ vg_sm3_update:
 	str q31, [x9, #96]
 	str q31, [x9, #112]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm3_finalize:
+	.cfi_startproc
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	add x3, sp, #0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 128
 	str x19, [x3, #64]
 	str x20, [x3, #72]
 	str x21, [x3, #80]
@@ -538,17 +633,24 @@ vg_sm3_finalize:
 	str x23, [x3, #96]
 	str x24, [x3, #104]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x20, x3, #0
+	.cfi_offset x20, -40
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x1, #0
+	.cfi_offset x22, -24
 	movz x9, #63, lsl #0
 	and x23, x22, x9
+	.cfi_offset x23, -16
 	movz x9, #128, lsl #0
 	add x12, x19, x23
 	strb w9, [x12, #32]
 	add x23, x23, #1
 	add x24, x23, #7
+	.cfi_offset x24, -8
 	lsr x24, x24, #6
+	.cfi_offset x30, -128
 20:
 	movz x11, #64, lsl #0
 	cbz x24, 21f
@@ -618,13 +720,22 @@ vg_sm3_finalize:
 	rev w9, w9
 	str w9, [x21, #28]
 	ldr x19, [x20, #64]
+	.cfi_restore x19
 	ldr x21, [x20, #80]
+	.cfi_restore x21
 	ldr x22, [x20, #88]
+	.cfi_restore x22
 	ldr x23, [x20, #96]
+	.cfi_restore x23
 	ldr x24, [x20, #104]
+	.cfi_restore x24
 	ldr x20, [x20, #72]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 112
+	.cfi_restore x30
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -645,6 +756,7 @@ vg_sm3_finalize:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #128
+	.cfi_def_cfa_offset 128
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -656,5 +768,7 @@ vg_sm3_finalize:
 	str q31, [x9, #96]
 	str q31, [x9, #112]
 	add sp, sp, #128
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

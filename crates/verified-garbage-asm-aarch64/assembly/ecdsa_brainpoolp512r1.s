@@ -5,7 +5,9 @@
 // gives.
 
 vg_ecdsa_brainpoolp512r1_verify:
+	.cfi_startproc
 	sub sp, sp, #80
+	.cfi_def_cfa_offset 80
 	add x5, sp, #0
 	lsr x10, x2, #7
 	movz x11, #127, lsl #0
@@ -52,10 +54,14 @@ vg_ecdsa_brainpoolp512r1_verify:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp512r1_setup}
 	ldr x30, [x0, #56]
+	.cfi_restore x30
 	movz x19, #64, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 24:
 	sub x19, x19, #1
@@ -227,8 +233,21 @@ vg_ecdsa_brainpoolp512r1_verify:
 	and x1, x1, x2
 	str x1, [x0, #2880]
 	mov v28.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp512r1_check_point}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #2048]
 	ldr x2, [x0, #128]
@@ -331,8 +350,22 @@ vg_ecdsa_brainpoolp512r1_verify:
 	movz x1, #2432, lsl #0
 	movz x2, #1984, lsl #0
 	movz x3, #704, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp512r1_mul_mod_n}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #128]
 	str x1, [x0, #5104]
 	ldr x1, [x0, #136]
@@ -411,44 +444,130 @@ vg_ecdsa_brainpoolp512r1_verify:
 	movk x1, #44361, lsl #48
 	str x1, [x0, #5296]
 	mov v29.d[0], x30
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_inv8}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2624, lsl #0
 	movz x2, #2112, lsl #0
 	movz x3, #704, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp512r1_mul_mod_n}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2560, lsl #0
 	movz x2, #2048, lsl #0
 	movz x3, #704, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp512r1_mul_mod_n}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2688, lsl #0
 	movz x2, #2624, lsl #0
 	movz x3, #1920, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp512r1_mul_mod_n}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2752, lsl #0
 	movz x2, #2560, lsl #0
 	movz x3, #1920, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp512r1_mul_mod_n}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2240, lsl #0
 	movz x2, #2688, lsl #0
 	movz x3, #320, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp512r1_mul_mod_n}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #2304, lsl #0
 	movz x2, #2752, lsl #0
 	movz x3, #320, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp512r1_mul_mod_n}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	movz x19, #64, lsl #0
 	movz x5, #1, lsl #0
 25:
@@ -554,6 +673,9 @@ vg_ecdsa_brainpoolp512r1_verify:
 	movk x1, #37890, lsl #48
 	str x1, [x0, #888]
 	movz x19, #15, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 27:
 	sub x19, x19, #1
 	movz x5, #3, lsl #0
@@ -895,7 +1017,13 @@ vg_ecdsa_brainpoolp512r1_verify:
 	ldr x1, [x0, #440]
 	str x1, [x0, #1528]
 29:
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	bl {vg_brainpoolp512r1_verify_add}
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
 	movz x2, #15, lsl #0
 	sub x2, x2, x19
 	sub x2, x2, #1
@@ -1062,7 +1190,13 @@ vg_ecdsa_brainpoolp512r1_verify:
 	str x1, [x0, #1520]
 	ldr x1, [x0, #1144]
 	str x1, [x0, #1528]
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	bl {vg_brainpoolp512r1_verify_add}
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
 	ldr x1, [x0, #960]
 	str x1, [x0, #1344]
 	ldr x1, [x0, #968]
@@ -1111,7 +1245,13 @@ vg_ecdsa_brainpoolp512r1_verify:
 	str x1, [x0, #1520]
 	ldr x1, [x0, #1144]
 	str x1, [x0, #1528]
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	bl {vg_brainpoolp512r1_verify_add}
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
 	lsl x16, x19, #1
 	add x16, x0, x16
 	movz x2, #0, lsl #0
@@ -1186,7 +1326,13 @@ vg_ecdsa_brainpoolp512r1_verify:
 	str x4, [x0, #1520]
 	ldr x4, [x16, #184]
 	str x4, [x0, #1528]
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	bl {vg_brainpoolp512r1_verify_add}
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
 215:
 	cbnz x19, 214b
 	movz x1, #61957, lsl #0
@@ -1300,41 +1446,70 @@ vg_ecdsa_brainpoolp512r1_verify:
 	mov v30.d[0], x25
 	mov v30.d[1], x24
 	add x23, x0, #2240
+	.cfi_escape 0x10, 23, 3, 135, 224, 110
 	add x25, x0, #2048
+	.cfi_escape 0x10, 25, 3, 135, 240, 110
 	add x24, x0, #2240
+	.cfi_escape 0x10, 24, 3, 135, 232, 110
 	bl {vg_brainpoolp512r1_prod}
 	umov x30, v31.d[1]
 	umov x23, v31.d[0]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 3, 137, 168, 112
+	.cfi_escape 0x10, 25, 3, 137, 176, 112
 	umov x25, v30.d[0]
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_restore x25
 	umov x24, v30.d[1]
+	.cfi_restore x24
 	mov v31.d[1], x30
 	mov v31.d[0], x23
 	mov v30.d[0], x25
 	mov v30.d[1], x24
 	add x23, x0, #2304
+	.cfi_escape 0x10, 23, 3, 135, 160, 110
 	add x25, x0, #2240
+	.cfi_escape 0x10, 25, 3, 135, 176, 110
 	add x24, x0, #1088
+	.cfi_escape 0x10, 24, 3, 135, 168, 110
 	bl {vg_brainpoolp512r1_prod}
 	add x23, x0, #2624
+	.cfi_escape 0x10, 23, 3, 135, 224, 107
+	.cfi_escape 0x10, 24, 3, 135, 232, 107
+	.cfi_escape 0x10, 25, 3, 135, 240, 107
 	add x25, x0, #960
 	add x24, x0, #2304
 	bl {vg_sub8_mod}
 	add x23, x0, #2240
+	.cfi_escape 0x10, 23, 3, 135, 224, 110
+	.cfi_escape 0x10, 24, 3, 135, 232, 110
+	.cfi_escape 0x10, 25, 3, 135, 240, 110
 	add x25, x0, #2240
 	add x24, x0, #1920
 	bl {vg_add8_mod}
 	add x23, x0, #2304
+	.cfi_escape 0x10, 23, 3, 135, 160, 110
+	.cfi_escape 0x10, 24, 3, 135, 168, 110
+	.cfi_escape 0x10, 25, 3, 135, 176, 110
 	add x25, x0, #2240
 	add x24, x0, #1088
 	bl {vg_brainpoolp512r1_prod}
 	add x23, x0, #2496
+	.cfi_escape 0x10, 23, 3, 135, 224, 108
+	.cfi_escape 0x10, 24, 3, 135, 232, 108
+	.cfi_escape 0x10, 25, 3, 135, 240, 108
 	add x25, x0, #960
 	add x24, x0, #2304
 	bl {vg_sub8_mod}
 	umov x30, v31.d[1]
 	umov x23, v31.d[0]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 3, 136, 168, 110
+	.cfi_escape 0x10, 25, 3, 136, 176, 110
 	umov x25, v30.d[0]
+	.cfi_restore x25
 	umov x24, v30.d[1]
+	.cfi_restore x24
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #2624]
 	ldr x2, [x0, #2632]
@@ -1429,12 +1604,18 @@ vg_ecdsa_brainpoolp512r1_verify:
 	str x1, [x0, #2880]
 	ldr x3, [x0, #2880]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
+	.cfi_restore x21
+	.cfi_restore x22
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x30
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	add sp, sp, #80
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1465,20 +1646,26 @@ vg_ecdsa_brainpoolp512r1_verify:
 	tst x1, x1
 	add w0, w0, #0
 	sub sp, sp, #80
+	.cfi_def_cfa_offset 80
 	movi v31.2d, #0
 	add x9, sp, #0
 	stp q31, q31, [x9, #0]
 	stp q31, q31, [x9, #32]
 	str q31, [x9, #64]
 	add sp, sp, #80
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ecdsa_brainpoolp512r1_sign:
+	.cfi_startproc
 	ldr x6, [x5, #32]
 	ldr x7, [x5, #40]
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #608
+	.cfi_def_cfa_offset 624
 	add x15, sp, #0
 	str x0, [x15, #208]
 	str x1, [x15, #200]
@@ -1716,7 +1903,28 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #224]
@@ -1726,7 +1934,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #224]
@@ -1739,7 +1967,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1753,7 +2001,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1764,7 +2032,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x9, [sp, #184]
 	add x11, x9, #1216
 	add x12, x9, #832
@@ -1785,7 +2073,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1799,7 +2107,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x9, [sp, #184]
 	ldr x10, [sp, #200]
 	add x15, sp, #0
@@ -1860,7 +2188,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #224]
@@ -1873,7 +2221,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1887,7 +2255,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1898,7 +2286,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x9, [sp, #184]
 	add x11, x9, #1216
 	add x12, x9, #832
@@ -1919,7 +2327,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1933,7 +2361,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	movz x9, #128, lsl #0
 	add x15, sp, #0
 	str x9, [x15, #176]
@@ -1962,7 +2410,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1976,7 +2444,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add x11, sp, #64
 	add x12, sp, #464
 	ldr x9, [sp, #128]
@@ -2003,7 +2491,13 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x2, sp, #320
 	add x3, sp, #464
 	ldr x4, [sp, #184]
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_ecdsa_brainpoolp512r1_sign_k}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x9, [sp, #176]
 	sub x9, x9, #1
 	add x15, sp, #0
@@ -2032,7 +2526,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #224]
@@ -2042,7 +2556,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #224]
@@ -2055,7 +2589,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -2069,7 +2623,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -2080,7 +2654,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x9, [sp, #184]
 	add x11, x9, #1216
 	add x12, x9, #832
@@ -2101,7 +2695,27 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -2115,17 +2729,43 @@ vg_ecdsa_brainpoolp512r1_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	movz x12, #1, lsl #0
 29:
 	cbnz x12, 24b
 	add sp, sp, #608
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #640
+	.cfi_def_cfa_offset 640
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #10, lsl #0
@@ -2138,5 +2778,7 @@ vg_ecdsa_brainpoolp512r1_sign:
 	sub x10, x10, #1
 	cbnz x10, 211b
 	add sp, sp, #640
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

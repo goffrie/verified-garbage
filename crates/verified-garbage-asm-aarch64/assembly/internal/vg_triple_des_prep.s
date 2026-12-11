@@ -5,6 +5,19 @@
 // gives.
 
 vg_triple_des_prep:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	str x19, [x15, #384]
 	str x20, [x15, #392]
 	str x21, [x15, #400]
@@ -214,27 +227,36 @@ vg_triple_des_prep:
 	movz x6, #192, lsl #0
 	dup v6.16b, w6
 	movz x19, #16, lsl #32
+	.cfi_escape 0x10, 19, 3, 127, 128, 3
 	movk x19, #32, lsl #48
 	movz x20, #8208, lsl #0
+	.cfi_escape 0x10, 20, 3, 127, 136, 3
 	movk x20, #2064, lsl #16
 	movk x20, #4096, lsl #32
 	movk x20, #512, lsl #48
 	movz x21, #1026, lsl #0
+	.cfi_escape 0x10, 21, 3, 127, 144, 3
 	movk x21, #288, lsl #32
 	movk x21, #256, lsl #48
 	movz x22, #2080, lsl #0
+	.cfi_escape 0x10, 22, 3, 127, 152, 3
 	movk x22, #1282, lsl #16
 	movk x22, #2048, lsl #32
 	movk x22, #8198, lsl #48
 	movz x23, #4, lsl #16
+	.cfi_escape 0x10, 23, 3, 127, 160, 3
 	movz x24, #2048, lsl #48
+	.cfi_escape 0x10, 24, 3, 127, 168, 3
 	movz x25, #257, lsl #0
+	.cfi_escape 0x10, 25, 3, 127, 176, 3
 	movk x25, #512, lsl #16
 	movk x25, #1032, lsl #32
 	movk x25, #8, lsl #48
 	movz x26, #8201, lsl #16
+	.cfi_escape 0x10, 26, 3, 127, 184, 3
 	movk x26, #4096, lsl #48
 	movz x27, #4608, lsl #0
+	.cfi_escape 0x10, 27, 3, 127, 192, 3
 	movk x27, #4096, lsl #16
 	movk x27, #517, lsl #32
 	movk x27, #1, lsl #48
@@ -245,4 +267,5 @@ vg_triple_des_prep:
 	movk x8, #8194, lsl #32
 	movk x8, #16, lsl #48
 	ret
+	.cfi_endproc
 	.p2align 6

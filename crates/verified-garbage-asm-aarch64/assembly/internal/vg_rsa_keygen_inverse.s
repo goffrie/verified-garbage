@@ -5,6 +5,8 @@
 // gives.
 
 vg_rsa_keygen_inverse:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v19.d[0], x1
 	mov v19.d[1], x2
 	movz x16, #3, lsl #0
@@ -141,8 +143,10 @@ vg_rsa_keygen_inverse:
 	lsl x14, x11, #32
 	add x14, x14, x12
 	mov v17.d[1], x30
+	.cfi_undefined x30
 	bl {vg_divsteps59}
 	umov x30, v17.d[1]
+	.cfi_restore x30
 	mov v18.d[0], x1
 	mov v16.d[0], x4
 	mov v16.d[1], x5
@@ -162,8 +166,10 @@ vg_rsa_keygen_inverse:
 	lsr x10, x5, #63
 	sub x10, x13, x10
 	lsr x19, x6, #63
+	.cfi_undefined x19
 	sub x19, x13, x19
 	lsr x20, x7, #63
+	.cfi_undefined x20
 	sub x20, x13, x20
 	movz x16, #3, lsl #0
 	madd x16, x16, x11, x0
@@ -175,11 +181,16 @@ vg_rsa_keygen_inverse:
 	ldr x3, [x17, #0]
 	movz x13, #0, lsl #0
 	movz x25, #0, lsl #0
+	.cfi_undefined x25
 	mul x26, x4, x2
+	.cfi_undefined x26
 	umulh x21, x4, x2
+	.cfi_undefined x21
 	and x22, x2, x9
+	.cfi_undefined x22
 	sub x21, x21, x22
 	umulh x23, x5, x3
+	.cfi_undefined x23
 	and x22, x3, x10
 	sub x23, x23, x22
 	mul x22, x5, x3
@@ -190,6 +201,7 @@ vg_rsa_keygen_inverse:
 	adds x26, x26, x13
 	sbc x13, x21, x22
 	mul x27, x6, x2
+	.cfi_undefined x27
 	umulh x21, x6, x2
 	and x22, x2, x19
 	sub x21, x21, x22
@@ -204,6 +216,7 @@ vg_rsa_keygen_inverse:
 	adds x27, x27, x25
 	sbc x25, x21, x22
 	add x14, x12, #0
+	.cfi_undefined x24
 24:
 	ldr x2, [x16, #8]
 	ldr x3, [x17, #8]
@@ -268,6 +281,7 @@ vg_rsa_keygen_inverse:
 	extr x22, x25, x27, #59
 	str x22, [x17, #0]
 	umov x28, v18.d[1]
+	.cfi_undefined x28
 	movz x16, #7, lsl #0
 	madd x16, x16, x11, x0
 	add x16, x16, #256
@@ -290,6 +304,7 @@ vg_rsa_keygen_inverse:
 	movz x28, #0, lsl #0
 	movz x23, #0, lsl #0
 	movz x30, #0, lsl #0
+	.cfi_undefined x30
 	movz x13, #0, lsl #0
 	movz x25, #0, lsl #0
 	mul x1, x4, x2
@@ -447,16 +462,27 @@ vg_rsa_keygen_inverse:
 	str x13, [x16, #0]
 	str x25, [x17, #0]
 	umov x30, v25.d[0]
+	.cfi_restore x30
 	umov x19, v20.d[0]
+	.cfi_restore x19
 	umov x20, v20.d[1]
+	.cfi_restore x20
 	umov x21, v21.d[0]
+	.cfi_restore x21
 	umov x22, v21.d[1]
+	.cfi_restore x22
 	umov x23, v22.d[0]
+	.cfi_restore x23
 	umov x24, v22.d[1]
+	.cfi_restore x24
 	umov x25, v23.d[0]
+	.cfi_restore x25
 	umov x26, v23.d[1]
+	.cfi_restore x26
 	umov x27, v24.d[0]
+	.cfi_restore x27
 	umov x28, v24.d[1]
+	.cfi_restore x28
 	cbnz x15, 23b
 	movz x16, #3, lsl #0
 	madd x16, x16, x11, x0
@@ -688,4 +714,5 @@ vg_rsa_keygen_inverse:
 	movi v25.2d, #0
 	movi v26.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6

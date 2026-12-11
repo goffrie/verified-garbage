@@ -16,10 +16,27 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm3_init(state: *mut [u8; 96]) {
     core::arch::naked_asm!(
-        r".inst 0x5282cde9,0x72ae7009,0xb9000009,0x52965729,0x72a92289,0xb9000409,0x52885ae9,0x72a2e489
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x5282cde9,0x72ae7009,0xb9000009,0x52965729,0x72a92289,0xb9000409,0x52885ae9,0x72a2e489
 .inst 0xb9000809,0x5280c009,0x72bb5149,0xb9000c09,0x52861789,0x72b52de9,0xb9001009,0x52871549
 .inst 0x72a2c629,0xb9001409,0x529dc9a9,0x72bc71a9,0xb9001809,0x5281c9c9,0x72b61f69,0xb9001c09
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -43,9 +60,29 @@ pub const VG_SM3_UPDATE_SM3_FEATURES: verified_garbage_cpu::Features = verified_
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm3_update_sm3(state: *mut [u8; 96], count: u64, data: *const u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd101c3ff,0x910003e4,0xf81f0ffe,0xf9002093,0xf9002494,0xf9002895,0xf9002c96,0xf9003097
-.inst 0xf9003498,0x91000013,0x91000094,0x91000055,0x91000076,0xd28007e9,0x8a090037
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x910003e4,0xf81f0ffe
+.cfi_def_cfa_offset 128
+.inst 0xf9002093,0xf9002494,0xf9002895,0xf9002c96,0xf9003097,0xf9003498,0x91000013
+.cfi_offset x19, -48
+.inst 0x91000094
+.cfi_offset x20, -40
+.inst 0x91000055
+.cfi_offset x21, -32
+.inst 0x91000076
+.cfi_offset x22, -24
+.inst 0xd28007e9,0x8a090037
+.cfi_offset x23, -16
 cbz x22, 20f
+.cfi_offset x30, -128
 21:
 .inst 0xd280000a
 cbz x23, 22f
@@ -120,13 +157,31 @@ bl {vg_sm3_compress_sm3}
 226:
 cbnz x22, 21b
 20:
-.inst 0xf9402293,0xf9402a95,0xf9402e96,0xf9403297,0xf9403698,0xf9402694,0xf84107fe,0x9101c3ff
+.inst 0xf9402293
+.cfi_restore x19
+.inst 0xf9402a95
+.cfi_restore x21
+.inst 0xf9402e96
+.cfi_restore x22
+.inst 0xf9403297
+.cfi_restore x23
+.inst 0xf9403698,0xf9402694
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 112
+.cfi_restore x30
+.inst 0x9101c3ff
+.cfi_def_cfa_offset 0
 .inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800009,0xd280000a,0xd280000b,0xd280000c
 .inst 0xd280000d,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404
 .inst 0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414
-.inst 0x6f00e415,0x6f00e416,0xea01003f,0xd2800000,0xd10203ff,0x6f00e41f,0x910003e9,0x3d80013f
-.inst 0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f,0x3d80193f,0x3d801d3f,0x910203ff
+.inst 0x6f00e415,0x6f00e416,0xea01003f,0xd2800000,0xd10203ff
+.cfi_def_cfa_offset 128
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f
+.inst 0x3d80193f,0x3d801d3f,0x910203ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm3_compress_sm3 = sym super::sm3::vg_sm3_compress_sm3::vg_sm3_compress_sm3,
     )
@@ -152,9 +207,32 @@ pub const VG_SM3_FINALIZE_SM3_FEATURES: verified_garbage_cpu::Features = verifie
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm3_finalize_sm3(state: *mut [u8; 96], count: u64, out: *mut [u8; 32]) {
     core::arch::naked_asm!(
-        r".inst 0xd101c3ff,0x910003e3,0xf81f0ffe,0xf9002073,0xf9002474,0xf9002875,0xf9002c76,0xf9003077
-.inst 0xf9003478,0x91000013,0x91000074,0x91000055,0x91000036,0xd28007e9,0x8a0902d7,0xd2801009
-.inst 0x8b17026c,0x39008189,0x910006f7,0x91001ef8,0xd346ff18
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x910003e3,0xf81f0ffe
+.cfi_def_cfa_offset 128
+.inst 0xf9002073,0xf9002474,0xf9002875,0xf9002c76,0xf9003077,0xf9003478,0x91000013
+.cfi_offset x19, -48
+.inst 0x91000074
+.cfi_offset x20, -40
+.inst 0x91000055
+.cfi_offset x21, -32
+.inst 0x91000036
+.cfi_offset x22, -24
+.inst 0xd28007e9,0x8a0902d7
+.cfi_offset x23, -16
+.inst 0xd2801009,0x8b17026c,0x39008189,0x910006f7,0x91001ef8
+.cfi_offset x24, -8
+.inst 0xd346ff18
+.cfi_offset x30, -128
 20:
 .inst 0xd280080b
 cbz x24, 21f
@@ -185,12 +263,33 @@ cbz x24, 20b
 .inst 0xb9400269,0x5ac00929,0xb90002a9,0xb9400669,0x5ac00929,0xb90006a9,0xb9400a69,0x5ac00929
 .inst 0xb9000aa9,0xb9400e69,0x5ac00929,0xb9000ea9,0xb9401269,0x5ac00929,0xb90012a9,0xb9401669
 .inst 0x5ac00929,0xb90016a9,0xb9401a69,0x5ac00929,0xb9001aa9,0xb9401e69,0x5ac00929,0xb9001ea9
-.inst 0xf9402293,0xf9402a95,0xf9402e96,0xf9403297,0xf9403698,0xf9402694,0xf84107fe,0x9101c3ff
+.inst 0xf9402293
+.cfi_restore x19
+.inst 0xf9402a95
+.cfi_restore x21
+.inst 0xf9402e96
+.cfi_restore x22
+.inst 0xf9403297
+.cfi_restore x23
+.inst 0xf9403698
+.cfi_restore x24
+.inst 0xf9402694
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 112
+.cfi_restore x30
+.inst 0x9101c3ff
+.cfi_def_cfa_offset 0
 .inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800009,0xd280000b,0xd280000c,0xd280000d
 .inst 0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405
 .inst 0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415
-.inst 0x6f00e416,0xea01003f,0xd2800000,0xd10203ff,0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f
-.inst 0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f,0x3d80193f,0x3d801d3f,0x910203ff,0xd65f03c0
+.inst 0x6f00e416,0xea01003f,0xd2800000,0xd10203ff
+.cfi_def_cfa_offset 128
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f
+.inst 0x3d80193f,0x3d801d3f,0x910203ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm3_compress_sm3 = sym super::sm3::vg_sm3_compress_sm3::vg_sm3_compress_sm3,
     )
@@ -211,9 +310,23 @@ cbz x24, 20b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm3_update(state: *mut [u8; 96], count: u64, data: *const u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd101c3ff,0x910003e4,0xf81f0ffe,0xf9002093,0xf9002494,0xf9002895,0xf9002c96,0xf9003097
-.inst 0xf9003498,0x91000013,0x91000094,0x91000055,0x91000076,0xd28007e9,0x8a090037
+        r".cfi_startproc
+.inst 0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x910003e4,0xf81f0ffe
+.cfi_def_cfa_offset 128
+.inst 0xf9002093,0xf9002494,0xf9002895,0xf9002c96,0xf9003097,0xf9003498,0x91000013
+.cfi_offset x19, -48
+.inst 0x91000094
+.cfi_offset x20, -40
+.inst 0x91000055
+.cfi_offset x21, -32
+.inst 0x91000076
+.cfi_offset x22, -24
+.inst 0xd28007e9,0x8a090037
+.cfi_offset x23, -16
 cbz x22, 20f
+.cfi_offset x30, -128
 21:
 .inst 0xd280000a
 cbz x23, 22f
@@ -288,11 +401,30 @@ bl {vg_sm3_compress}
 226:
 cbnz x22, 21b
 20:
-.inst 0xf9402293,0xf9402a95,0xf9402e96,0xf9403297,0xf9403698,0xf9402694,0xf84107fe,0x9101c3ff
+.inst 0xf9402293
+.cfi_restore x19
+.inst 0xf9402a95
+.cfi_restore x21
+.inst 0xf9402e96
+.cfi_restore x22
+.inst 0xf9403297
+.cfi_restore x23
+.inst 0xf9403698,0xf9402694
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 112
+.cfi_restore x30
+.inst 0x9101c3ff
+.cfi_def_cfa_offset 0
 .inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
 .inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
-.inst 0xd2800011,0xea01003f,0xd2800000,0xd10203ff,0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f
-.inst 0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f,0x3d80193f,0x3d801d3f,0x910203ff,0xd65f03c0
+.inst 0xd2800011,0xea01003f,0xd2800000,0xd10203ff
+.cfi_def_cfa_offset 128
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f
+.inst 0x3d80193f,0x3d801d3f,0x910203ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm3_compress = sym super::sm3::vg_sm3_compress::vg_sm3_compress,
     )
@@ -314,9 +446,25 @@ cbnz x22, 21b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm3_finalize(state: *mut [u8; 96], count: u64, out: *mut [u8; 32]) {
     core::arch::naked_asm!(
-        r".inst 0xd101c3ff,0x910003e3,0xf81f0ffe,0xf9002073,0xf9002474,0xf9002875,0xf9002c76,0xf9003077
-.inst 0xf9003478,0x91000013,0x91000074,0x91000055,0x91000036,0xd28007e9,0x8a0902d7,0xd2801009
-.inst 0x8b17026c,0x39008189,0x910006f7,0x91001ef8,0xd346ff18
+        r".cfi_startproc
+.inst 0xd101c3ff
+.cfi_def_cfa_offset 112
+.inst 0x910003e3,0xf81f0ffe
+.cfi_def_cfa_offset 128
+.inst 0xf9002073,0xf9002474,0xf9002875,0xf9002c76,0xf9003077,0xf9003478,0x91000013
+.cfi_offset x19, -48
+.inst 0x91000074
+.cfi_offset x20, -40
+.inst 0x91000055
+.cfi_offset x21, -32
+.inst 0x91000036
+.cfi_offset x22, -24
+.inst 0xd28007e9,0x8a0902d7
+.cfi_offset x23, -16
+.inst 0xd2801009,0x8b17026c,0x39008189,0x910006f7,0x91001ef8
+.cfi_offset x24, -8
+.inst 0xd346ff18
+.cfi_offset x30, -128
 20:
 .inst 0xd280080b
 cbz x24, 21f
@@ -347,11 +495,32 @@ cbz x24, 20b
 .inst 0xb9400269,0x5ac00929,0xb90002a9,0xb9400669,0x5ac00929,0xb90006a9,0xb9400a69,0x5ac00929
 .inst 0xb9000aa9,0xb9400e69,0x5ac00929,0xb9000ea9,0xb9401269,0x5ac00929,0xb90012a9,0xb9401669
 .inst 0x5ac00929,0xb90016a9,0xb9401a69,0x5ac00929,0xb9001aa9,0xb9401e69,0x5ac00929,0xb9001ea9
-.inst 0xf9402293,0xf9402a95,0xf9402e96,0xf9403297,0xf9403698,0xf9402694,0xf84107fe,0x9101c3ff
+.inst 0xf9402293
+.cfi_restore x19
+.inst 0xf9402a95
+.cfi_restore x21
+.inst 0xf9402e96
+.cfi_restore x22
+.inst 0xf9403297
+.cfi_restore x23
+.inst 0xf9403698
+.cfi_restore x24
+.inst 0xf9402694
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 112
+.cfi_restore x30
+.inst 0x9101c3ff
+.cfi_def_cfa_offset 0
 .inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
 .inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
-.inst 0xd2800011,0xea01003f,0xd2800000,0xd10203ff,0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f
-.inst 0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f,0x3d80193f,0x3d801d3f,0x910203ff,0xd65f03c0
+.inst 0xd2800011,0xea01003f,0xd2800000,0xd10203ff
+.cfi_def_cfa_offset 128
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x3d80113f,0x3d80153f
+.inst 0x3d80193f,0x3d801d3f,0x910203ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm3_compress = sym super::sm3::vg_sm3_compress::vg_sm3_compress,
     )

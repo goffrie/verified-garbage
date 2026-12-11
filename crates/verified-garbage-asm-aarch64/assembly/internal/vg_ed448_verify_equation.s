@@ -5,12 +5,14 @@
 // gives.
 
 vg_ed448_verify_equation:
+	.cfi_startproc
 	movz x12, #65535, lsl #0
 	movk x12, #4095, lsl #16
 	str x19, [x3, #0]
 	str x20, [x3, #8]
 	str x30, [x3, #3008]
 	movz x20, #0, lsl #0
+	.cfi_escape 0x10, 20, 2, 115, 8
 	add x4, x3, #64
 20:
 	str x20, [x4, #0]
@@ -196,6 +198,7 @@ vg_ed448_verify_equation:
 	str q14, [x3, #4832]
 	str q15, [x3, #4848]
 	movz x19, #0, lsl #0
+	.cfi_escape 0x10, 19, 2, 115, 0
 	movz x8, #1, lsl #0
 21:
 	add x11, x1, x19
@@ -310,6 +313,7 @@ vg_ed448_verify_equation:
 	orr x20, x20, x5
 	ldrb w5, [x1, #113]
 	orr x20, x20, x5
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 22:
 	add x7, x0, #0
 	ldr x4, [x7, #0]
@@ -446,7 +450,29 @@ vg_ed448_verify_equation:
 	movz x1, #1600, lsl #0
 	movz x2, #1216, lsl #0
 	movz x3, #1, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_sqr}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -505,7 +531,29 @@ vg_ed448_verify_equation:
 	movz x1, #576, lsl #0
 	movz x2, #1472, lsl #0
 	movz x3, #1600, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_mul}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -564,7 +612,29 @@ vg_ed448_verify_equation:
 	movz x1, #576, lsl #0
 	movz x2, #1728, lsl #0
 	movz x3, #448, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_mul}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -575,7 +645,29 @@ vg_ed448_verify_equation:
 	movz x1, #576, lsl #0
 	movz x2, #576, lsl #0
 	movz x3, #1, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_sqr}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -586,7 +678,29 @@ vg_ed448_verify_equation:
 	movz x1, #704, lsl #0
 	movz x2, #1728, lsl #0
 	movz x3, #1, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_sqr}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -597,7 +711,29 @@ vg_ed448_verify_equation:
 	movz x1, #704, lsl #0
 	movz x2, #704, lsl #0
 	movz x3, #1728, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_mul}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -608,7 +744,29 @@ vg_ed448_verify_equation:
 	movz x1, #1088, lsl #0
 	movz x2, #704, lsl #0
 	movz x3, #448, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_mul}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -619,12 +777,56 @@ vg_ed448_verify_equation:
 	movz x1, #1600, lsl #0
 	movz x2, #1088, lsl #0
 	movz x3, #576, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_mul}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
 	add x0, x3, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_pow_p34}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	mov v26.d[0], x19
 	mov v26.d[1], x30
 	add x19, x1, #0
@@ -632,7 +834,29 @@ vg_ed448_verify_equation:
 	movz x1, #1088, lsl #0
 	movz x2, #1088, lsl #0
 	movz x3, #2752, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_mul}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -643,7 +867,29 @@ vg_ed448_verify_equation:
 	movz x1, #1600, lsl #0
 	movz x2, #1088, lsl #0
 	movz x3, #1, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_sqr}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -654,7 +900,29 @@ vg_ed448_verify_equation:
 	movz x1, #1600, lsl #0
 	movz x2, #1600, lsl #0
 	movz x3, #448, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_mul}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -1004,7 +1272,29 @@ vg_ed448_verify_equation:
 	movz x1, #832, lsl #0
 	movz x2, #1088, lsl #0
 	movz x3, #1344, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_mul}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -1132,7 +1422,29 @@ vg_ed448_verify_equation:
 	movz x1, #832, lsl #0
 	movz x2, #832, lsl #0
 	movz x3, #2624, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_mul}
+	.cfi_escape 0x10, 19, 2, 115, 0
+	.cfi_escape 0x10, 20, 2, 115, 8
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 115, 192, 23
 	add x1, x19, #0
 	umov x19, v26.d[0]
 	umov x30, v26.d[1]
@@ -1302,7 +1614,29 @@ vg_ed448_verify_equation:
 	ldr x4, [x3, #760]
 	str x4, [x8, #5176]
 	add x0, x3, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_ed448_r56_point_double}
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 	ldr x4, [x3, #448]
 	str x4, [x3, #832]
 	ldr x4, [x3, #456]
@@ -1402,7 +1736,29 @@ vg_ed448_verify_equation:
 	movz x19, #1, lsl #0
 28:
 	add x0, x3, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_ed448_r56_point_add}
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 	lsl x8, x19, #7
 	lsl x9, x19, #6
 	add x8, x8, x9
@@ -1689,10 +2045,33 @@ vg_ed448_verify_equation:
 	orr x9, x9, x4
 	cbz x9, 213b
 	add x19, x19, #1
+	.cfi_escape 0x10, 21, 3, 113, 128, 17
 214:
 	sub x19, x19, #1
 	add x0, x3, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_ed448_r56_point_double}
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_escape 0x10, 21, 3, 113, 128, 17
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 	add x2, x3, x19
 	add x2, x2, #3400
 	add x2, x2, #3400
@@ -1805,15 +2184,29 @@ vg_ed448_verify_equation:
 	str x28, [x3, #7416]
 	movz x12, #65535, lsl #0
 	movk x12, #4095, lsl #16
+	.cfi_escape 0x10, 22, 3, 113, 136, 17
+	.cfi_escape 0x10, 23, 3, 113, 144, 17
+	.cfi_escape 0x10, 24, 3, 113, 152, 17
+	.cfi_escape 0x10, 25, 3, 113, 160, 17
+	.cfi_escape 0x10, 26, 3, 113, 168, 17
+	.cfi_escape 0x10, 27, 3, 113, 176, 17
+	.cfi_escape 0x10, 28, 3, 113, 184, 17
 	bl {vg_ed448_r56_add_affine}
 	ldr x21, [x3, #7360]
 	ldr x22, [x3, #7368]
+	.cfi_restore x22
 	ldr x23, [x3, #7376]
+	.cfi_restore x23
 	ldr x24, [x3, #7384]
+	.cfi_restore x24
 	ldr x25, [x3, #7392]
+	.cfi_restore x25
 	ldr x26, [x3, #7400]
+	.cfi_restore x26
 	ldr x27, [x3, #7408]
+	.cfi_restore x27
 	ldr x28, [x3, #7416]
+	.cfi_restore x28
 216:
 	add x2, x3, x19
 	ldrb w11, [x2, #3072]
@@ -1932,14 +2325,80 @@ vg_ed448_verify_equation:
 	str x4, [x3, #888]
 222:
 	add x0, x3, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_ed448_r56_point_add}
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_escape 0x10, 21, 3, 113, 128, 17
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 220:
 	add x9, x19, #0
 	cbnz x9, 214b
 	add x0, x3, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_ed448_r56_point_double}
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_escape 0x10, 21, 3, 113, 128, 17
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 	add x0, x3, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_ed448_r56_point_double}
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_escape 0x10, 21, 3, 113, 128, 17
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 	ldr x4, [x3, #448]
 	str x4, [x3, #64]
 	ldr x4, [x3, #456]
@@ -2037,52 +2496,184 @@ vg_ed448_verify_equation:
 	movz x4, #0, lsl #48
 	str x4, [x3, #760]
 	add x0, x3, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_ed448_r56_point_double}
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_escape 0x10, 21, 3, 113, 128, 17
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 	add x0, x3, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_ed448_r56_point_double}
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_escape 0x10, 21, 3, 113, 128, 17
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 	mov v26.d[0], x19
 	mov v26.d[1], x30
 	add x19, x1, #0
 	add x0, x3, #0
 	movz x1, #1600, lsl #0
+	.cfi_escape 0x10, 19, 3, 131, 192, 122
+	.cfi_escape 0x10, 20, 3, 131, 200, 122
+	.cfi_escape 0x10, 21, 3, 131, 128, 17
+	.cfi_escape 0x10, 30, 3, 131, 128, 18
 	movz x2, #64, lsl #0
 	movz x3, #704, lsl #0
+	.cfi_escape 0x10, 22, 3, 131, 136, 17
+	.cfi_escape 0x10, 23, 3, 131, 144, 17
+	.cfi_escape 0x10, 24, 3, 131, 152, 17
+	.cfi_escape 0x10, 25, 3, 131, 160, 17
+	.cfi_escape 0x10, 26, 3, 131, 168, 17
+	.cfi_escape 0x10, 27, 3, 131, 176, 17
+	.cfi_escape 0x10, 28, 3, 131, 184, 17
 	bl {vg_gf448_r56_mul}
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add x1, x19, #0
 	umov x19, v26.d[0]
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_escape 0x10, 21, 3, 113, 128, 17
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 	umov x30, v26.d[1]
 	mov v26.d[0], x19
 	mov v26.d[1], x30
 	add x19, x1, #0
 	add x0, x3, #0
 	movz x1, #1728, lsl #0
+	.cfi_escape 0x10, 19, 3, 131, 192, 122
+	.cfi_escape 0x10, 20, 3, 131, 200, 122
+	.cfi_escape 0x10, 21, 3, 131, 128, 17
+	.cfi_escape 0x10, 30, 3, 131, 128, 18
 	movz x2, #448, lsl #0
 	movz x3, #320, lsl #0
+	.cfi_escape 0x10, 22, 3, 131, 136, 17
+	.cfi_escape 0x10, 23, 3, 131, 144, 17
+	.cfi_escape 0x10, 24, 3, 131, 152, 17
+	.cfi_escape 0x10, 25, 3, 131, 160, 17
+	.cfi_escape 0x10, 26, 3, 131, 168, 17
+	.cfi_escape 0x10, 27, 3, 131, 176, 17
+	.cfi_escape 0x10, 28, 3, 131, 184, 17
 	bl {vg_gf448_r56_mul}
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add x1, x19, #0
 	umov x19, v26.d[0]
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_escape 0x10, 21, 3, 113, 128, 17
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 	umov x30, v26.d[1]
 	mov v26.d[0], x19
 	mov v26.d[1], x30
 	add x19, x1, #0
 	add x0, x3, #0
 	movz x1, #1856, lsl #0
+	.cfi_escape 0x10, 19, 3, 131, 192, 122
+	.cfi_escape 0x10, 20, 3, 131, 200, 122
+	.cfi_escape 0x10, 21, 3, 131, 128, 17
+	.cfi_escape 0x10, 30, 3, 131, 128, 18
 	movz x2, #192, lsl #0
 	movz x3, #704, lsl #0
+	.cfi_escape 0x10, 22, 3, 131, 136, 17
+	.cfi_escape 0x10, 23, 3, 131, 144, 17
+	.cfi_escape 0x10, 24, 3, 131, 152, 17
+	.cfi_escape 0x10, 25, 3, 131, 160, 17
+	.cfi_escape 0x10, 26, 3, 131, 168, 17
+	.cfi_escape 0x10, 27, 3, 131, 176, 17
+	.cfi_escape 0x10, 28, 3, 131, 184, 17
 	bl {vg_gf448_r56_mul}
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add x1, x19, #0
 	umov x19, v26.d[0]
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_escape 0x10, 21, 3, 113, 128, 17
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 	umov x30, v26.d[1]
 	mov v26.d[0], x19
 	mov v26.d[1], x30
 	add x19, x1, #0
 	add x0, x3, #0
 	movz x1, #1984, lsl #0
+	.cfi_escape 0x10, 19, 3, 131, 192, 122
+	.cfi_escape 0x10, 20, 3, 131, 200, 122
+	.cfi_escape 0x10, 21, 3, 131, 128, 17
+	.cfi_escape 0x10, 30, 3, 131, 128, 18
 	movz x2, #576, lsl #0
 	movz x3, #320, lsl #0
+	.cfi_escape 0x10, 22, 3, 131, 136, 17
+	.cfi_escape 0x10, 23, 3, 131, 144, 17
+	.cfi_escape 0x10, 24, 3, 131, 152, 17
+	.cfi_escape 0x10, 25, 3, 131, 160, 17
+	.cfi_escape 0x10, 26, 3, 131, 168, 17
+	.cfi_escape 0x10, 27, 3, 131, 176, 17
+	.cfi_escape 0x10, 28, 3, 131, 184, 17
 	bl {vg_gf448_r56_mul}
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add x1, x19, #0
 	umov x19, v26.d[0]
+	.cfi_escape 0x10, 19, 3, 113, 192, 122
+	.cfi_escape 0x10, 20, 3, 113, 200, 122
+	.cfi_escape 0x10, 21, 3, 113, 128, 17
+	.cfi_escape 0x10, 30, 3, 113, 128, 18
 	umov x30, v26.d[1]
 	movz x19, #2, lsl #0
 223:
@@ -2267,9 +2858,13 @@ vg_ed448_verify_equation:
 	adc x5, x6, x6
 	add x0, x5, #0
 	ldr x19, [x3, #0]
+	.cfi_restore x19
 	ldr x20, [x3, #8]
+	.cfi_restore x20
 	ldr x30, [x3, #3008]
+	.cfi_restore x30
 	ldr x21, [x3, #2880]
+	.cfi_restore x21
 	ldr x22, [x3, #2888]
 	ldr x23, [x3, #2896]
 	ldr x24, [x3, #2904]
@@ -2286,4 +2881,5 @@ vg_ed448_verify_equation:
 	ldr q14, [x3, #4832]
 	ldr q15, [x3, #4848]
 	ret
+	.cfi_endproc
 	.p2align 6

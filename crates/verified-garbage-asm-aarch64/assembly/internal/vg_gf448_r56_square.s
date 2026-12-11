@@ -5,6 +5,10 @@
 // gives.
 
 vg_gf448_r56_square:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x3
+	.cfi_same_value x12
 	ldr x0, [x10, #0]
 	ldr x2, [x10, #8]
 	ldr x4, [x10, #16]
@@ -14,10 +18,12 @@ vg_gf448_r56_square:
 	ldr x8, [x10, #48]
 	ldr x9, [x10, #56]
 	movz x25, #65535, lsl #0
+	.cfi_undefined x25
 	movk x25, #65535, lsl #16
 	movk x25, #65535, lsl #32
 	movk x25, #255, lsl #48
 	movz x26, #0, lsl #0
+	.cfi_undefined x26
 	add x10, x0, x6
 	add x11, x2, x7
 	add x13, x4, x8
@@ -41,10 +47,14 @@ vg_gf448_r56_square:
 	add x15, x13, x13
 	str x15, [x3, #3712]
 	mul x21, x6, x6
+	.cfi_undefined x21
 	umulh x22, x6, x6
+	.cfi_undefined x22
 	ldr x17, [x3, #3680]
 	mul x27, x17, x9
+	.cfi_undefined x27
 	umulh x28, x17, x9
+	.cfi_undefined x28
 	mul x15, x8, x8
 	umulh x16, x8, x8
 	adds x27, x27, x15
@@ -84,9 +94,11 @@ vg_gf448_r56_square:
 	and x15, x21, x25
 	str x15, [x1, #0]
 	extr x23, x22, x21, #56
+	.cfi_undefined x23
 	and x15, x27, x25
 	str x15, [x1, #32]
 	extr x24, x28, x27, #56
+	.cfi_undefined x24
 	ldr x17, [x3, #3672]
 	mul x21, x17, x7
 	umulh x22, x17, x7
@@ -236,4 +248,5 @@ vg_gf448_r56_square:
 	str x6, [x1, #32]
 	str x7, [x1, #40]
 	ret
+	.cfi_endproc
 	.p2align 6

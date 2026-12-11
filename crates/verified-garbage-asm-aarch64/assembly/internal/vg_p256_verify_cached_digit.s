@@ -5,6 +5,8 @@
 // gives.
 
 vg_p256_verify_cached_digit:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v31.d[0], x30
 	add x16, x0, x19
 	ldrb w2, [x16, #1824]
@@ -131,6 +133,16 @@ vg_p256_verify_cached_digit:
 	subs x16, x1, x5
 	sbc x2, x7, x7
 	cbnz x2, 26f
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_p256_cached_add_head}
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #896]
@@ -609,6 +621,16 @@ vg_p256_verify_cached_digit:
 211:
 29:
 	b 27f
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 26:
 	ldr x1, [x0, #512]
 	str x1, [x0, #608]
@@ -634,8 +656,28 @@ vg_p256_verify_cached_digit:
 	str x1, [x0, #688]
 	ldr x1, [x0, #600]
 	str x1, [x0, #696]
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 27:
 	b 25f
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 24:
 	ldr x1, [x0, #704]
 	str x1, [x0, #608]
@@ -661,6 +703,16 @@ vg_p256_verify_cached_digit:
 	str x1, [x0, #688]
 	ldr x1, [x0, #792]
 	str x1, [x0, #696]
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 25:
 	ldr x1, [x0, #608]
 	str x1, [x0, #512]
@@ -688,5 +740,7 @@ vg_p256_verify_cached_digit:
 	str x1, [x0, #600]
 21:
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

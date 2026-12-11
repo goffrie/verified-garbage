@@ -5,7 +5,21 @@
 // gives.
 
 vg_sm4_ofb_sm4:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #16]
@@ -19,8 +33,11 @@ vg_sm4_ofb_sm4:
 	str x27, [x5, #80]
 	str x28, [x5, #88]
 	add x19, x1, #0
+	.cfi_offset x19, -96
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x19, #0]
 	str x6, [x5, #0]
 	ldr x6, [x19, #8]
@@ -65,11 +82,14 @@ vg_sm4_ofb_sm4:
 	ldr x6, [x5, #8]
 	str x6, [x19, #8]
 	ldr x19, [x5, #16]
+	.cfi_restore x19
 	ldr x20, [x5, #24]
 	ldr x21, [x5, #32]
 	ldr x22, [x5, #40]
 	ldr x23, [x5, #48]
+	.cfi_restore x23
 	ldr x24, [x5, #56]
+	.cfi_restore x24
 	ldr x25, [x5, #64]
 	ldr x26, [x5, #72]
 	ldr x27, [x5, #80]
@@ -84,6 +104,7 @@ vg_sm4_ofb_sm4:
 	stp x17, x17, [x16, #80]
 	stp x17, x17, [x16, #96]
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x7, #0, lsl #0
 	movi v0.2d, #0
@@ -96,10 +117,13 @@ vg_sm4_ofb_sm4:
 	movi v22.2d, #0
 	movi v23.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_ofb:
+	.cfi_startproc
 	sub sp, sp, #3264
+	.cfi_def_cfa_offset 3264
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #3168]
@@ -113,11 +137,18 @@ vg_sm4_ofb:
 	str x27, [x5, #3232]
 	str x28, [x5, #3240]
 	add x19, x1, #0
+	.cfi_offset x19, -96
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	add x20, x30, #0
+	.cfi_offset x20, -88
+	.cfi_offset x21, -80
+	.cfi_register x30, x20
 	bl {vg_sm4_serial_prepare}
 	add x30, x20, #0
+	.cfi_restore x30
 	ldr x6, [x19, #0]
 	str x6, [x5, #768]
 	ldr x6, [x19, #8]
@@ -127,8 +158,10 @@ vg_sm4_ofb:
 	add x14, x5, #256
 	movz x21, #4, lsl #0
 	add x20, x30, #0
+	.cfi_register x30, x20
 	bl {vg_sm4_serial_crypt}
 	add x30, x20, #0
+	.cfi_restore x30
 	ldr x6, [x23, #0]
 	ldr x7, [x5, #768]
 	eor x6, x6, x7
@@ -146,21 +179,30 @@ vg_sm4_ofb:
 	ldr x6, [x5, #776]
 	str x6, [x19, #8]
 	ldr x19, [x5, #3168]
+	.cfi_restore x19
 	ldr x20, [x5, #3176]
+	.cfi_restore x20
 	ldr x21, [x5, #3184]
+	.cfi_restore x21
 	ldr x22, [x5, #3192]
 	ldr x23, [x5, #3200]
+	.cfi_restore x23
 	ldr x24, [x5, #3208]
+	.cfi_restore x24
 	ldr x25, [x5, #3216]
 	ldr x26, [x5, #3224]
 	ldr x27, [x5, #3232]
 	ldr x28, [x5, #3240]
 	add sp, sp, #3264
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #3264
+	.cfi_def_cfa_offset 3264
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #51, lsl #0
@@ -173,11 +215,25 @@ vg_sm4_ofb:
 	sub x10, x10, #1
 	cbnz x10, 22b
 	add sp, sp, #3264
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_ofb_final_sm4:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #16]
@@ -191,8 +247,11 @@ vg_sm4_ofb_final_sm4:
 	str x27, [x5, #80]
 	str x28, [x5, #88]
 	add x19, x1, #0
+	.cfi_offset x19, -96
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x19, #0]
 	str x6, [x5, #0]
 	ldr x6, [x19, #8]
@@ -252,11 +311,14 @@ vg_sm4_ofb_final_sm4:
 	ldr x6, [x5, #8]
 	str x6, [x19, #8]
 	ldr x19, [x5, #16]
+	.cfi_restore x19
 	ldr x20, [x5, #24]
 	ldr x21, [x5, #32]
 	ldr x22, [x5, #40]
 	ldr x23, [x5, #48]
+	.cfi_restore x23
 	ldr x24, [x5, #56]
+	.cfi_restore x24
 	ldr x25, [x5, #64]
 	ldr x26, [x5, #72]
 	ldr x27, [x5, #80]
@@ -271,6 +333,7 @@ vg_sm4_ofb_final_sm4:
 	stp x17, x17, [x16, #80]
 	stp x17, x17, [x16, #96]
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x7, #0, lsl #0
 	movi v0.2d, #0
@@ -283,10 +346,13 @@ vg_sm4_ofb_final_sm4:
 	movi v22.2d, #0
 	movi v23.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_ofb_final:
+	.cfi_startproc
 	sub sp, sp, #3264
+	.cfi_def_cfa_offset 3264
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #3168]
@@ -300,11 +366,18 @@ vg_sm4_ofb_final:
 	str x27, [x5, #3232]
 	str x28, [x5, #3240]
 	add x19, x1, #0
+	.cfi_offset x19, -96
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	add x20, x30, #0
+	.cfi_offset x20, -88
+	.cfi_offset x21, -80
+	.cfi_register x30, x20
 	bl {vg_sm4_serial_prepare}
 	add x30, x20, #0
+	.cfi_restore x30
 	ldr x6, [x19, #0]
 	str x6, [x5, #768]
 	ldr x6, [x19, #8]
@@ -314,8 +387,10 @@ vg_sm4_ofb_final:
 	add x14, x5, #256
 	movz x21, #4, lsl #0
 	add x20, x30, #0
+	.cfi_register x30, x20
 	bl {vg_sm4_serial_crypt}
 	add x30, x20, #0
+	.cfi_restore x30
 	lsr x8, x24, #4
 	cbz x8, 22f
 	ldr x6, [x23, #0]
@@ -348,21 +423,30 @@ vg_sm4_ofb_final:
 	ldr x6, [x5, #776]
 	str x6, [x19, #8]
 	ldr x19, [x5, #3168]
+	.cfi_restore x19
 	ldr x20, [x5, #3176]
+	.cfi_restore x20
 	ldr x21, [x5, #3184]
+	.cfi_restore x21
 	ldr x22, [x5, #3192]
 	ldr x23, [x5, #3200]
+	.cfi_restore x23
 	ldr x24, [x5, #3208]
+	.cfi_restore x24
 	ldr x25, [x5, #3216]
 	ldr x26, [x5, #3224]
 	ldr x27, [x5, #3232]
 	ldr x28, [x5, #3240]
 	add sp, sp, #3264
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #3264
+	.cfi_def_cfa_offset 3264
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #51, lsl #0
@@ -375,5 +459,7 @@ vg_sm4_ofb_final:
 	sub x10, x10, #1
 	cbnz x10, 25b
 	add sp, sp, #3264
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

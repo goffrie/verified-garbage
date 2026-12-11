@@ -11,10 +11,25 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_set_narrow() {
     core::arch::naked_asm!(
-        r".inst 0xf9404803,0x91003c6c,0xd343fd8c,0xf900180c,0x91000983,0xd37df063,0x91040004,0xf9002004
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf9404803,0x91003c6c,0xd343fd8c,0xf900180c,0x91000983,0xd37df063,0x91040004,0xf9002004
 .inst 0x8b030084,0xf9002404,0x8b030084,0xf9002804,0x8b030084,0xf9002c04,0x8b030084,0xf9003004
 .inst 0x8b030084,0xf9003404,0x8b030084,0xf9003804,0x8b030084,0xf9003c04,0x8b030084,0x91000983
 .inst 0xd37df063,0xf9007003,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

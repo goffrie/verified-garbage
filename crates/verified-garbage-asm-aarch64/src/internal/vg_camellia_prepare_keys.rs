@@ -11,19 +11,28 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_camellia_prepare_keys() {
     core::arch::naked_asm!(
-        r".inst 0x91000065,0xf905c0b3,0xf905c4b4,0xf905c8b5,0xf905ccb6,0xf905d0b7,0xf905d4b8,0xf905d8b9
-.inst 0xf905dcba,0xf905e0bb,0xf905e4bc,0xd2801ff5,0xf2a01ff5,0xf2c01ff5,0xf2e01ff5,0xf900c0b5
-.inst 0xd29fe015,0xf2bfe015,0xf2dfe015,0xf2ffe015,0xf900c4b5,0xd2800015,0xf2dfe015,0xf2e01ff5
-.inst 0xf900c8b5,0xd29fe015,0xf2a01ff5,0xf900ccb5,0xd2800015,0xf2bfe015,0xf2c01ff5,0xf900d0b5
-.inst 0xd1004835,0x910003c3
+        r".cfi_startproc
+.cfi_same_value x2
+.cfi_same_value x14
+.inst 0x91000065,0xf905c0b3,0xf905c4b4,0xf905c8b5,0xf905ccb6,0xf905d0b7,0xf905d4b8,0xf905d8b9
+.inst 0xf905dcba,0xf905e0bb,0xf905e4bc,0xd2801ff5
+.cfi_escape 0x10, 21, 3, 115, 144, 23
+.inst 0xf2a01ff5,0xf2c01ff5,0xf2e01ff5,0xf900c0b5,0xd29fe015,0xf2bfe015,0xf2dfe015,0xf2ffe015
+.inst 0xf900c4b5,0xd2800015,0xf2dfe015,0xf2e01ff5,0xf900c8b5,0xd29fe015,0xf2a01ff5,0xf900ccb5
+.inst 0xd2800015,0xf2bfe015,0xf2c01ff5,0xf900d0b5,0xd1004835,0x910003c3
+.cfi_escape 0x10, 21, 3, 117, 144, 23
 cbz x2, 20f
 cbz x21, 22f
 .inst 0x910000a4,0x912c0084,0x91040000,0xd28003d6
+.cfi_escape 0x10, 22, 3, 116, 152, 1
 b 23f
+.cfi_restore x22
 22:
 .inst 0x910000a4,0x91240084,0x91030000,0xd28002d6
+.cfi_escape 0x10, 22, 3, 117, 152, 23
 23:
 .inst 0x910000a1,0x910c0021
+.cfi_register x30, x3
 bl {vg_camellia_prepare_key}
 .inst 0x91002000
 bl {vg_camellia_prepare_key}
@@ -37,21 +46,33 @@ bl {vg_camellia_prepare_key}
 .inst 0x91002000
 bl {vg_camellia_prepare_key}
 b 21f
+.cfi_restore x22
+.cfi_restore x30
 20:
 cbz x21, 25f
 .inst 0x910000a4,0x912c0084,0xd2800456
+.cfi_escape 0x10, 22, 3, 116, 152, 1
 b 26f
+.cfi_restore x22
 25:
 .inst 0x910000a4,0x91240084,0xd2800356
+.cfi_escape 0x10, 22, 3, 117, 152, 23
 26:
 .inst 0x910000a1,0x910c0021
+.cfi_register x30, x3
 27:
 bl {vg_camellia_prepare_key}
 .inst 0x91002000,0xd10006d6
 cbnz x22, 27b
 21:
-.inst 0x9100007e,0xf945c0b3,0xf945c4b4,0xf945c8b5,0xf945ccb6,0xf945d0b7,0xf945d4b8,0xf945d8b9
-.inst 0xf945dcba,0xf945e0bb,0xf945e4bc,0xd65f03c0
+.inst 0x9100007e
+.cfi_restore x30
+.inst 0xf945c0b3,0xf945c4b4,0xf945c8b5
+.cfi_restore x21
+.inst 0xf945ccb6
+.cfi_restore x22
+.inst 0xf945d0b7,0xf945d4b8,0xf945d8b9,0xf945dcba,0xf945e0bb,0xf945e4bc,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_camellia_prepare_key = sym crate::camellia::vg_camellia_prepare_key::vg_camellia_prepare_key,
     )

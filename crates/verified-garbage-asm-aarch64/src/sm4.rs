@@ -22,13 +22,30 @@ pub const VG_SM4_EXPAND_KEY_SM4_FEATURES: verified_garbage_cpu::Features = verif
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_expand_key_sm4(key: *const [u8; 16], schedule: *mut [u8; 128]) {
     core::arch::naked_asm!(
-        r".inst 0x3dc00000,0x6e200800",
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x3dc00000,0x6e200800",
         concat!("adrp x9, ", vg_sym_page!("{VG_SM4_FK_CK}")),
         concat!("add x9, x9, ", vg_sym_pageoff!("{VG_SM4_FK_CK}")),
         r".inst 0x3dc00121,0x6e211c00,0x3dc00521,0xce61c800,0x3d800020,0x3dc00921,0xce61c800,0x3d800420
 .inst 0x3dc00d21,0xce61c800,0x3d800820,0x3dc01121,0xce61c800,0x3d800c20,0x3dc01521,0xce61c800
 .inst 0x3d801020,0x3dc01921,0xce61c800,0x3d801420,0x3dc01d21,0xce61c800,0x3d801820,0x3dc02121
 .inst 0xce61c800,0x3d801c20,0xd2800009,0x6f00e400,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_SM4_FK_CK = sym super::consts::VG_SM4_FK_CK,
     )
@@ -49,13 +66,23 @@ pub(crate) unsafe extern "C" fn vg_sm4_expand_key_sm4(key: *const [u8; 16], sche
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_expand_key(key: *const [u8; 16], schedule: *mut [u8; 128]) {
     core::arch::naked_asm!(
-        r".inst 0x910003cd
+        r".cfi_startproc
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x14
+.inst 0x910003cd
+.cfi_register x30, x13
 bl {vg_sm4_expand_key_core}
-.inst 0x910001be,0xd2800001,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a,0xd280000b
-.inst 0xd280000c,0xd280000d,0xd280000f,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402
-.inst 0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412
-.inst 0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a
-.inst 0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd65f03c0
+.inst 0x910001be
+.cfi_restore x30
+.inst 0xd2800001,0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a,0xd280000b,0xd280000c
+.inst 0xd280000d,0xd280000f,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403
+.inst 0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413
+.inst 0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b
+.inst 0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_expand_key_core = sym super::sm4::vg_sm4_expand_key_core::vg_sm4_expand_key_core,
     )
@@ -80,7 +107,21 @@ pub const VG_SM4_ECB_ENCRYPT_SM4_FEATURES: verified_garbage_cpu::Features = veri
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_ecb_encrypt_sm4(schedule: *const [u8; 128], data: *mut [u8; 16], n: usize) {
     core::arch::naked_asm!(
-        r".inst 0x3dc00010,0x3dc00411,0x3dc00812,0x3dc00c13,0x3dc01014,0x3dc01415,0x3dc01816,0x3dc01c17
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x3dc00010,0x3dc00411,0x3dc00812,0x3dc00c13,0x3dc01014,0x3dc01415,0x3dc01816,0x3dc01c17
 .inst 0xd343fc4d
 cbz x13, 20f
 21:
@@ -109,6 +150,7 @@ cbnz x2, 23b
 .inst 0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407
 .inst 0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -132,7 +174,21 @@ pub const VG_SM4_ECB_DECRYPT_SM4_FEATURES: verified_garbage_cpu::Features = veri
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_ecb_decrypt_sm4(schedule: *const [u8; 128], data: *mut [u8; 16], n: usize) {
     core::arch::naked_asm!(
-        r".inst 0x3dc01c10,0x4ea00a10,0x6e104210,0x3dc01811,0x4ea00a31,0x6e114231,0x3dc01412,0x4ea00a52
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x3dc01c10,0x4ea00a10,0x6e104210,0x3dc01811,0x4ea00a31,0x6e114231,0x3dc01412,0x4ea00a52
 .inst 0x6e124252,0x3dc01013,0x4ea00a73,0x6e134273,0x3dc00c14,0x4ea00a94,0x6e144294,0x3dc00815
 .inst 0x4ea00ab5,0x6e1542b5,0x3dc00416,0x4ea00ad6,0x6e1642d6,0x3dc00017,0x4ea00af7,0x6e1742f7
 .inst 0xd343fc4d
@@ -163,6 +219,7 @@ cbnz x2, 23b
 .inst 0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407
 .inst 0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -182,13 +239,22 @@ cbnz x2, 23b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_ecb_encrypt(schedule: *const [u8; 128], data: *mut [u8; 16], n: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd13303ff,0x910003e3,0x9100044d,0xd343fdad
+        r".cfi_startproc
+.inst 0xd13303ff
+.cfi_def_cfa_offset 3264
+.inst 0x910003e3,0x9100044d,0xd343fdad
 cbz x13, 20f
 .inst 0x91000065,0xf90630b3,0xf90634b4,0xf90638b5,0xf9063cb6,0xf90640b7,0xf90644b8,0xf90648b9
-.inst 0xf9064cba,0xf90650bb,0xf90654bc,0x91000037,0x91000058,0x4e080fdc,0x4e080cbb,0x4e080efd
-.inst 0x4e080f1e,0xd2800001,0x910000a2,0xd2803183
+.inst 0xf9064cba,0xf90650bb,0xf90654bc,0x91000037
+.cfi_offset x23, -64
+.inst 0x91000058
+.cfi_offset x24, -56
+.inst 0x4e080fdc,0x4e080cbb,0x4e080efd,0x4e080f1e,0xd2800001,0x910000a2,0xd2803183
+.cfi_undefined x30
 bl {vg_sm4_prepare_keys}
-.inst 0x4e083f65,0x4e083f9e,0x4e083fb7,0x4e083fd8
+.inst 0x4e083f65,0x4e083f9e
+.cfi_restore x30
+.inst 0x4e083fb7,0x4e083fd8
 cbz x24, 22f
 23:
 .inst 0xd344ff0d
@@ -203,8 +269,12 @@ b 25f
 .inst 0xf94001e8,0xf90001c8,0xf94005e8,0xf90005c8,0x910041ce,0x910041ef,0xd1000631
 cbnz x17, 26b
 .inst 0x4e080fdc,0x4e080cbb,0x4e080efd,0x4e080f1e,0x910000a0,0xd2803181
+.cfi_undefined x30
 bl {vg_sm4_crypt_prepared}
-.inst 0x4e083f65,0x4e083f9e,0x4e083fb7,0x4e083fd8,0xd344ff0d
+.cfi_register x30, x1
+.inst 0x4e083f65,0x4e083f9e
+.cfi_restore x30
+.inst 0x4e083fb7,0x4e083fd8,0xd344ff0d
 cbnz x13, 27f
 .inst 0x91000310
 b 28f
@@ -218,14 +288,25 @@ cbnz x17, 29b
 .inst 0x910001d7,0xcb100318
 cbnz x24, 23b
 22:
-.inst 0xf94630b3,0xf94634b4,0xf94638b5,0xf9463cb6,0xf94640b7,0xf94644b8,0xf94648b9,0xf9464cba
-.inst 0xf94650bb,0xf94654bc
+.inst 0xf94630b3,0xf94634b4,0xf94638b5,0xf9463cb6,0xf94640b7
+.cfi_restore x23
+.inst 0xf94644b8
+.cfi_restore x24
+.inst 0xf94648b9,0xf9464cba,0xf94650bb,0xf94654bc
 b 21f
 20:
 .inst 0x91000065,0xf90630b3,0xf90634b4,0xf90638b5,0xf9063cb6,0xf90640b7,0xf90644b8,0xf90648b9
-.inst 0xf9064cba,0xf90650bb,0xf90654bc,0x91000037,0x91000058,0x910003d4
+.inst 0xf9064cba,0xf90650bb,0xf90654bc,0x91000037
+.cfi_offset x23, -64
+.inst 0x91000058
+.cfi_offset x24, -56
+.inst 0x910003d4
+.cfi_offset x20, -88
+.cfi_offset x21, -80
+.cfi_register x30, x20
 bl {vg_sm4_serial_prepare}
 .inst 0x9100029e
+.cfi_restore x30
 cbz x24, 210f
 211:
 .inst 0xd340ff0d
@@ -240,8 +321,11 @@ b 213f
 .inst 0xf94001e8,0xf90001c8,0xf94005e8,0xf90005c8,0x910041ce,0x910041ef,0xd1000631
 cbnz x17, 214b
 .inst 0x910400ae,0xd2800095,0x910003d4
+.cfi_register x30, x20
 bl {vg_sm4_serial_crypt}
-.inst 0x9100029e,0xd340ff0d
+.inst 0x9100029e
+.cfi_restore x30
+.inst 0xd340ff0d
 cbnz x13, 215f
 .inst 0x91000310
 b 216f
@@ -255,16 +339,33 @@ cbnz x17, 217b
 .inst 0x910001d7,0xcb100318
 cbnz x24, 211b
 210:
-.inst 0xf94630b3,0xf94634b4,0xf94638b5,0xf9463cb6,0xf94640b7,0xf94644b8,0xf94648b9,0xf9464cba
-.inst 0xf94650bb,0xf94654bc
+.inst 0xf94630b3,0xf94634b4
+.cfi_restore x20
+.inst 0xf94638b5
+.cfi_restore x21
+.inst 0xf9463cb6,0xf94640b7
+.cfi_restore x23
+.inst 0xf94644b8
+.cfi_restore x24
+.inst 0xf94648b9,0xf9464cba,0xf94650bb,0xf94654bc
 21:
-.inst 0x913303ff,0x910003c9
+.inst 0x913303ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13303ff,0x6f00e41f,0x910003e9,0xd280066a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13303ff
+.cfi_def_cfa_offset 3264
+.inst 0x6f00e41f,0x910003e9,0xd280066a
 218:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 218b
-.inst 0x913303ff,0xd65f03c0
+.inst 0x913303ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_prepare_keys = sym super::sm4::vg_sm4_prepare_keys::vg_sm4_prepare_keys,
         vg_sm4_crypt_prepared = sym super::sm4::vg_sm4_crypt_prepared::vg_sm4_crypt_prepared,
@@ -289,13 +390,22 @@ cbnz x10, 218b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_ecb_decrypt(schedule: *const [u8; 128], data: *mut [u8; 16], n: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd13303ff,0x910003e3,0x9100044d,0xd343fdad
+        r".cfi_startproc
+.inst 0xd13303ff
+.cfi_def_cfa_offset 3264
+.inst 0x910003e3,0x9100044d,0xd343fdad
 cbz x13, 20f
 .inst 0x91000065,0xf90630b3,0xf90634b4,0xf90638b5,0xf9063cb6,0xf90640b7,0xf90644b8,0xf90648b9
-.inst 0xf9064cba,0xf90650bb,0xf90654bc,0x91000037,0x91000058,0x4e080fdc,0x4e080cbb,0x4e080efd
-.inst 0x4e080f1e,0xd2800021,0x910000a2,0xd2803183
+.inst 0xf9064cba,0xf90650bb,0xf90654bc,0x91000037
+.cfi_offset x23, -64
+.inst 0x91000058
+.cfi_offset x24, -56
+.inst 0x4e080fdc,0x4e080cbb,0x4e080efd,0x4e080f1e,0xd2800021,0x910000a2,0xd2803183
+.cfi_undefined x30
 bl {vg_sm4_prepare_keys}
-.inst 0x4e083f65,0x4e083f9e,0x4e083fb7,0x4e083fd8
+.inst 0x4e083f65,0x4e083f9e
+.cfi_restore x30
+.inst 0x4e083fb7,0x4e083fd8
 cbz x24, 22f
 23:
 .inst 0xd344ff0d
@@ -310,8 +420,12 @@ b 25f
 .inst 0xf94001e8,0xf90001c8,0xf94005e8,0xf90005c8,0x910041ce,0x910041ef,0xd1000631
 cbnz x17, 26b
 .inst 0x4e080fdc,0x4e080cbb,0x4e080efd,0x4e080f1e,0x910000a0,0xd2803181
+.cfi_undefined x30
 bl {vg_sm4_crypt_prepared}
-.inst 0x4e083f65,0x4e083f9e,0x4e083fb7,0x4e083fd8,0xd344ff0d
+.cfi_register x30, x1
+.inst 0x4e083f65,0x4e083f9e
+.cfi_restore x30
+.inst 0x4e083fb7,0x4e083fd8,0xd344ff0d
 cbnz x13, 27f
 .inst 0x91000310
 b 28f
@@ -325,14 +439,25 @@ cbnz x17, 29b
 .inst 0x910001d7,0xcb100318
 cbnz x24, 23b
 22:
-.inst 0xf94630b3,0xf94634b4,0xf94638b5,0xf9463cb6,0xf94640b7,0xf94644b8,0xf94648b9,0xf9464cba
-.inst 0xf94650bb,0xf94654bc
+.inst 0xf94630b3,0xf94634b4,0xf94638b5,0xf9463cb6,0xf94640b7
+.cfi_restore x23
+.inst 0xf94644b8
+.cfi_restore x24
+.inst 0xf94648b9,0xf9464cba,0xf94650bb,0xf94654bc
 b 21f
 20:
 .inst 0x91000065,0xf90630b3,0xf90634b4,0xf90638b5,0xf9063cb6,0xf90640b7,0xf90644b8,0xf90648b9
-.inst 0xf9064cba,0xf90650bb,0xf90654bc,0x91000037,0x91000058,0x910003d4
+.inst 0xf9064cba,0xf90650bb,0xf90654bc,0x91000037
+.cfi_offset x23, -64
+.inst 0x91000058
+.cfi_offset x24, -56
+.inst 0x910003d4
+.cfi_offset x20, -88
+.cfi_offset x21, -80
+.cfi_register x30, x20
 bl {vg_sm4_serial_prepare}
 .inst 0x9100029e
+.cfi_restore x30
 cbz x24, 210f
 211:
 .inst 0xd340ff0d
@@ -347,8 +472,11 @@ b 213f
 .inst 0xf94001e8,0xf90001c8,0xf94005e8,0xf90005c8,0x910041ce,0x910041ef,0xd1000631
 cbnz x17, 214b
 .inst 0x9105f0ae,0xd2800015,0xd10012b5,0x910003d4
+.cfi_register x30, x20
 bl {vg_sm4_serial_crypt}
-.inst 0x9100029e,0xd340ff0d
+.inst 0x9100029e
+.cfi_restore x30
+.inst 0xd340ff0d
 cbnz x13, 215f
 .inst 0x91000310
 b 216f
@@ -362,16 +490,33 @@ cbnz x17, 217b
 .inst 0x910001d7,0xcb100318
 cbnz x24, 211b
 210:
-.inst 0xf94630b3,0xf94634b4,0xf94638b5,0xf9463cb6,0xf94640b7,0xf94644b8,0xf94648b9,0xf9464cba
-.inst 0xf94650bb,0xf94654bc
+.inst 0xf94630b3,0xf94634b4
+.cfi_restore x20
+.inst 0xf94638b5
+.cfi_restore x21
+.inst 0xf9463cb6,0xf94640b7
+.cfi_restore x23
+.inst 0xf94644b8
+.cfi_restore x24
+.inst 0xf94648b9,0xf9464cba,0xf94650bb,0xf94654bc
 21:
-.inst 0x913303ff,0x910003c9
+.inst 0x913303ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13303ff,0x6f00e41f,0x910003e9,0xd280066a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13303ff
+.cfi_def_cfa_offset 3264
+.inst 0x6f00e41f,0x910003e9,0xd280066a
 218:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 218b
-.inst 0x913303ff,0xd65f03c0
+.inst 0x913303ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sm4_prepare_keys = sym super::sm4::vg_sm4_prepare_keys::vg_sm4_prepare_keys,
         vg_sm4_crypt_prepared = sym super::sm4::vg_sm4_crypt_prepared::vg_sm4_crypt_prepared,

@@ -5,7 +5,9 @@
 // gives.
 
 vg_ecdsa_p224_verify:
+	.cfi_startproc
 	sub sp, sp, #80
+	.cfi_def_cfa_offset 80
 	add x5, sp, #0
 	lsr x10, x2, #7
 	movz x11, #127, lsl #0
@@ -52,6 +54,7 @@ vg_ecdsa_p224_verify:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	add x17, x3, #20
 	ldr x5, [x17, #0]
@@ -260,6 +263,7 @@ vg_ecdsa_p224_verify:
 	movn x1, #0, lsl #48
 	str x1, [x0, #1472]
 	movz x19, #32, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 24:
 	sub x19, x19, #1
@@ -365,8 +369,11 @@ vg_ecdsa_p224_verify:
 	and x1, x1, x2
 	str x1, [x0, #1472]
 	mov v28.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_check_point}
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1056]
 	ldr x2, [x0, #96]
@@ -428,8 +435,10 @@ vg_ecdsa_p224_verify:
 	mov v29.d[0], x30
 	add x14, x0, #1024
 	add x15, x0, #384
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1248]
 	str x13, [x0, #1256]
 	str x8, [x0, #1264]
@@ -474,13 +483,17 @@ vg_ecdsa_p224_verify:
 	movk x1, #55010, lsl #48
 	str x1, [x0, #2664]
 	mov v29.d[0], x30
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_inv4}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	add x14, x0, #1088
 	add x15, x0, #384
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1344]
 	str x13, [x0, #1352]
 	str x8, [x0, #1360]
@@ -488,8 +501,10 @@ vg_ecdsa_p224_verify:
 	mov v29.d[0], x30
 	add x14, x0, #1056
 	add x15, x0, #384
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1312]
 	str x13, [x0, #1320]
 	str x8, [x0, #1328]
@@ -497,8 +512,10 @@ vg_ecdsa_p224_verify:
 	mov v29.d[0], x30
 	add x14, x0, #1344
 	add x15, x0, #992
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1376]
 	str x13, [x0, #1384]
 	str x8, [x0, #1392]
@@ -506,8 +523,10 @@ vg_ecdsa_p224_verify:
 	mov v29.d[0], x30
 	add x14, x0, #1312
 	add x15, x0, #992
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1408]
 	str x13, [x0, #1416]
 	str x8, [x0, #1424]
@@ -515,8 +534,10 @@ vg_ecdsa_p224_verify:
 	mov v29.d[0], x30
 	add x14, x0, #1376
 	add x15, x0, #192
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1152]
 	str x13, [x0, #1160]
 	str x8, [x0, #1168]
@@ -524,8 +545,10 @@ vg_ecdsa_p224_verify:
 	mov v29.d[0], x30
 	add x14, x0, #1408
 	add x15, x0, #192
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1184]
 	str x13, [x0, #1192]
 	str x8, [x0, #1200]
@@ -776,8 +799,10 @@ vg_ecdsa_p224_verify:
 	eor x1, x1, x2
 	str x1, [x0, #760]
 	mov v29.d[0], x30
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_proj_add}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #608]
 	str x1, [x0, #512]
 	ldr x1, [x0, #616]
@@ -908,6 +933,7 @@ vg_ecdsa_p224_verify:
 	strb w2, [x17, #1831]
 	cbnz x19, 27b
 	mov v29.d[1], x30
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_window}
 	umov x30, v29.d[1]
 	ldr x1, [x0, #288]
@@ -1606,12 +1632,16 @@ vg_ecdsa_p224_verify:
 	str x1, [x0, #1472]
 	ldr x3, [x0, #1472]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x30
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	add sp, sp, #80
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1635,20 +1665,26 @@ vg_ecdsa_p224_verify:
 	tst x1, x1
 	add w0, w0, #0
 	sub sp, sp, #80
+	.cfi_def_cfa_offset 80
 	movi v31.2d, #0
 	add x9, sp, #0
 	stp q31, q31, [x9, #0]
 	stp q31, q31, [x9, #32]
 	str q31, [x9, #64]
 	add sp, sp, #80
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ecdsa_p224_sign:
+	.cfi_startproc
 	ldr x6, [x5, #32]
 	ldr x7, [x5, #40]
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #608
+	.cfi_def_cfa_offset 624
 	add x15, sp, #0
 	str x0, [x15, #208]
 	str x1, [x15, #200]
@@ -1810,7 +1846,28 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #224]
@@ -1820,7 +1877,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #224]
@@ -1833,7 +1910,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1847,7 +1944,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1858,7 +1975,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x9, [sp, #184]
 	add x11, x9, #1216
 	add x12, x9, #832
@@ -1879,7 +2016,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1893,7 +2050,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x9, [sp, #184]
 	ldr x10, [sp, #200]
 	add x15, sp, #0
@@ -1942,7 +2119,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #224]
@@ -1955,7 +2152,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1969,7 +2186,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -1980,7 +2217,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x9, [sp, #184]
 	add x11, x9, #1216
 	add x12, x9, #832
@@ -2001,7 +2258,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -2015,7 +2292,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	movz x9, #8, lsl #0
 	add x15, sp, #0
 	str x9, [x15, #176]
@@ -2044,7 +2341,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -2058,7 +2375,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	add x11, sp, #64
 	add x12, sp, #464
 	ldr x9, [sp, #128]
@@ -2114,7 +2451,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #224]
@@ -2124,7 +2481,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #224]
@@ -2137,7 +2514,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -2151,7 +2548,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -2162,7 +2579,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #0]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x9, [sp, #184]
 	add x11, x9, #1216
 	add x12, x9, #832
@@ -2183,7 +2620,27 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #184]
 	add x0, x0, #1216
 	ldr x1, [sp, #184]
@@ -2197,17 +2654,43 @@ vg_ecdsa_p224_sign:
 	add x4, x4, #1600
 	ldr x16, [sp, #600]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	movz x12, #1, lsl #0
 29:
 	cbnz x12, 24b
 	add sp, sp, #608
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #640
+	.cfi_def_cfa_offset 640
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #10, lsl #0
@@ -2220,5 +2703,7 @@ vg_ecdsa_p224_sign:
 	sub x10, x10, #1
 	cbnz x10, 211b
 	add sp, sp, #640
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

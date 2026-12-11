@@ -5,6 +5,14 @@
 // gives.
 
 vg_dsa_finish:
+	.cfi_startproc
+	.cfi_same_value x4
+	.cfi_same_value x7
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
 	ldr x5, [x0, #128]
 	ldr x1, [x5, #160]
 	ldr x9, [x5, #168]
@@ -31,4 +39,5 @@ vg_dsa_finish:
 	cbnz x9, 20b
 	ldr x0, [x0, #128]
 	ret
+	.cfi_endproc
 	.p2align 6

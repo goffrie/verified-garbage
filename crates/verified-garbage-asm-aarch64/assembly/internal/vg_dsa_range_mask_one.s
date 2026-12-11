@@ -5,6 +5,16 @@
 // gives.
 
 vg_dsa_range_mask_one:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x6
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x13
 	ldr x12, [x0, #48]
 	ldr x16, [x0, #72]
 	ldr x15, [x16, #0]
@@ -39,4 +49,5 @@ vg_dsa_range_mask_one:
 	csel x3, x4, x3, ne
 	and x3, x3, x5
 	ret
+	.cfi_endproc
 	.p2align 6

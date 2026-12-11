@@ -5,6 +5,12 @@
 // gives.
 
 vg_mldsa_fused_pair_h:
+	.cfi_startproc
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
 	add x13, x0, #0
 	add x14, x1, #0
 	add x15, x2, #0
@@ -1076,4 +1082,5 @@ vg_mldsa_fused_pair_h:
 	ldr q14, [x2, #2016]
 	ldr q15, [x2, #2032]
 	ret
+	.cfi_endproc
 	.p2align 6

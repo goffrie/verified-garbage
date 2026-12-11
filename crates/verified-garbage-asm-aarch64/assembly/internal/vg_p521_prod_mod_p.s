@@ -5,6 +5,8 @@
 // gives.
 
 vg_p521_prod_mod_p:
+	.cfi_startproc
+	.cfi_same_value x0
 	add w1, w1, #0
 	add w2, w2, #0
 	add w3, w3, #0
@@ -18,9 +20,12 @@ vg_p521_prod_mod_p:
 	mov v19.d[1], x28
 	mov v20.d[0], x30
 	add x30, x0, x1
+	.cfi_undefined x30
 	add x28, x0, x2
+	.cfi_undefined x28
 	add x3, x0, x3
 	add x27, x3, #0
+	.cfi_undefined x27
 	ldr x3, [x27, #0]
 	ldr x4, [x27, #8]
 	ldr x5, [x27, #16]
@@ -28,7 +33,9 @@ vg_p521_prod_mod_p:
 	ldr x16, [x27, #32]
 	ldr x17, [x27, #40]
 	ldr x24, [x27, #48]
+	.cfi_undefined x24
 	ldr x25, [x27, #56]
+	.cfi_undefined x25
 	movz x7, #0, lsl #0
 	ldr x1, [x28, #0]
 	mul x8, x1, x3
@@ -41,6 +48,7 @@ vg_p521_prod_mod_p:
 	mul x15, x1, x25
 	ldr x2, [x27, #64]
 	mul x21, x1, x2
+	.cfi_undefined x21
 	umulh x2, x1, x3
 	adds x9, x9, x2
 	umulh x2, x1, x4
@@ -60,6 +68,7 @@ vg_p521_prod_mod_p:
 	ldr x2, [x27, #64]
 	umulh x2, x1, x2
 	adc x22, x2, x7
+	.cfi_undefined x22
 	ldr x1, [x28, #8]
 	mul x2, x1, x3
 	adds x9, x9, x2
@@ -83,6 +92,7 @@ vg_p521_prod_mod_p:
 	ldr x2, [x27, #64]
 	umulh x2, x1, x2
 	adc x23, x2, x7
+	.cfi_undefined x23
 	umulh x2, x1, x3
 	adds x10, x10, x2
 	umulh x2, x1, x4
@@ -426,13 +436,22 @@ vg_p521_prod_mod_p:
 	str x13, [x30, #56]
 	str x14, [x30, #64]
 	umov x21, v16.d[0]
+	.cfi_restore x21
 	umov x22, v16.d[1]
+	.cfi_restore x22
 	umov x23, v17.d[0]
+	.cfi_restore x23
 	umov x24, v17.d[1]
+	.cfi_restore x24
 	umov x25, v18.d[0]
+	.cfi_restore x25
 	umov x26, v18.d[1]
 	umov x27, v19.d[0]
+	.cfi_restore x27
 	umov x28, v19.d[1]
+	.cfi_restore x28
 	umov x30, v20.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

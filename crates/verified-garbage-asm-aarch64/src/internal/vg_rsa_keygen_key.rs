@@ -11,7 +11,8 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_keygen_key() {
     core::arch::naked_asm!(
-        r".inst 0xf94023e8,0xf9004100,0xf9004901,0xf9004502,0xf9005504,0xf9005d05,0xf9006106,0xf94003e9
+        r".cfi_startproc
+.inst 0xf94023e8,0xf9004100,0xf9004901,0xf9004502,0xf9005504,0xf9005d05,0xf9006106,0xf94003e9
 .inst 0xf9006509,0xf9400be9,0xf9006909,0xf94013e9,0xf9006d09,0xf9401be9,0xf9004d09,0xf9401fe9
 .inst 0xf9005109,0x91000100,0xf9404803,0x91001c6c,0xd343fd8c,0xf900180c,0x91000983,0xd37df063
 .inst 0x91040004,0xf9002004,0x8b030084,0xf9002404,0x8b030084,0xf9002804,0x8b030084,0xf9002c04
@@ -235,13 +236,38 @@ cbnz x14, 245b
 .inst 0xf940180c,0xf940700b,0xd355fd83
 cbz x3, 246f
 .inst 0x4e181fde
+.cfi_undefined x30
 bl {vg_rsa_keygen_inverse_bits}
 .inst 0x4e183fde
+.cfi_restore x30
 b 247f
 246:
 .inst 0x4e181fdf
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_rsa_keygen_inverse}
-.inst 0x4e183ffe,0x6f00e41f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x6f00e41f
 247:
 .inst 0xf940180c,0xf940700b,0xd28001c8,0x9b0b0108,0x91040108,0xd2800007,0x91000110,0x9100098e
 248:
@@ -407,13 +433,38 @@ cbnz x14, 285b
 .inst 0xf940180c,0xf940700b,0xd355fd83
 cbz x3, 286f
 .inst 0x4e181fde
+.cfi_undefined x30
 bl {vg_rsa_keygen_inverse_bits}
 .inst 0x4e183fde
+.cfi_restore x30
 b 287f
 286:
 .inst 0x4e181fdf
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_rsa_keygen_inverse}
-.inst 0x4e183ffe,0x6f00e41f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x6f00e41f
 287:
 .inst 0xf940180c,0xf940700b,0xd28001c8,0x9b0b0108,0x91040108,0xd2800007,0x91000110,0x9100098e
 288:
@@ -513,13 +564,38 @@ cbnz x14, 2107b
 .inst 0xf940180c,0xf940700b,0xd355fd83
 cbz x3, 2108f
 .inst 0x4e181fde
+.cfi_undefined x30
 bl {vg_rsa_keygen_inverse_bits}
 .inst 0x4e183fde
+.cfi_restore x30
 b 2109f
 2108:
 .inst 0x4e181fdf
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_rsa_keygen_inverse}
-.inst 0x4e183ffe,0x6f00e41f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x6f00e41f
 2109:
 .inst 0xf940180c,0xf940700b,0xd28001c8,0x9b0b0108,0x91040108,0xd2800007,0x91000110,0x9100098e
 2110:
@@ -648,9 +724,32 @@ cbnz x14, 2132b
 .inst 0xf9000207,0x91002210,0xd10005ce
 cbnz x14, 2133b
 .inst 0xf940180c,0xf940700b,0xd341fd8c,0x4e181fdf
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_rsa_keygen_inverse}
-.inst 0x4e183ffe,0x6f00e41f,0xd2800068,0x9b0b0108,0x91040108,0xd37df183,0x8b030108,0xd343fd6d
-.inst 0xd10009ad,0xcb0c01ad,0x91000183,0x910001ac,0xd2800007,0x91000110,0x9100098e
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x6f00e41f,0xd2800068,0x9b0b0108,0x91040108,0xd37df183,0x8b030108,0xd343fd6d,0xd10009ad
+.inst 0xcb0c01ad,0x91000183,0x910001ac,0xd2800007,0x91000110,0x9100098e
 2134:
 .inst 0xf9000207,0x91002210,0xd10005ce
 cbnz x14, 2134b
@@ -926,6 +1025,7 @@ cbnz x2, 2194b
 .inst 0xd2800040
 2122:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_rsa_keygen_inverse_bits = sym crate::rsa_keygen::vg_rsa_keygen_inverse_bits::vg_rsa_keygen_inverse_bits,
         vg_rsa_keygen_inverse = sym crate::rsa_keygen::vg_rsa_keygen_inverse::vg_rsa_keygen_inverse,

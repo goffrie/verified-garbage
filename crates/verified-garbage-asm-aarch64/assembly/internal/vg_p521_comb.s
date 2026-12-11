@@ -5,6 +5,7 @@
 // gives.
 
 vg_p521_comb:
+	.cfi_startproc
 	mov v27.d[0], x30
 	ldr x1, [x0, #2296]
 	str x1, [x0, #5392]
@@ -49,23 +50,29 @@ vg_p521_comb:
 	str x28, [x0, #3976]
 	mov v30.d[1], x20
 	movn x28, #0, lsl #0
+	.cfi_escape 0x10, 28, 3, 112, 136, 31
 	lsr x28, x28, #6
 	ldr x16, [x0, #1296]
 	movz x17, #1, lsl #0
 	and x16, x16, x17
 	str x16, [x0, #1512]
 	add x27, x0, #1296
+	.cfi_escape 0x10, 27, 3, 139, 240, 20
 	ldp x1, x2, [x27, #0]
 	ldp x3, x4, [x27, #16]
 	ldp x5, x6, [x27, #32]
 	ldp x7, x8, [x27, #48]
 	ldr x9, [x27, #64]
 	add x27, x0, #1368
+	.cfi_escape 0x10, 27, 3, 139, 168, 20
 	ldp x10, x11, [x27, #0]
 	ldp x12, x13, [x27, #16]
 	ldp x14, x15, [x27, #32]
 	ldp x19, x20, [x27, #48]
+	.cfi_undefined x19
+	.cfi_undefined x20
 	ldr x21, [x27, #64]
+	.cfi_undefined x21
 	subs x10, x10, x1
 	sbcs x11, x11, x2
 	sbcs x12, x12, x3
@@ -97,6 +104,7 @@ vg_p521_comb:
 	extr x2, x2, x1, #63
 	lsl x1, x1, #1
 	add x27, x0, #1440
+	.cfi_escape 0x10, 27, 3, 139, 224, 19
 	stp x1, x2, [x27, #0]
 	stp x3, x4, [x27, #16]
 	stp x5, x6, [x27, #32]
@@ -104,6 +112,10 @@ vg_p521_comb:
 	str x9, [x27, #64]
 	movz x16, #76, lsl #0
 	mov v30.d[0], x16
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_escape 0x10, 27, 3, 112, 128, 31
+	.cfi_undefined x30
 	bl {vg_p521_comb_point}
 	add x27, x0, #936
 	ldp x1, x2, [x27, #0]
@@ -152,10 +164,14 @@ vg_p521_comb:
 	ldp x7, x8, [x27, #48]
 	ldr x9, [x27, #64]
 	add x27, x0, #360
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_escape 0x10, 26, 3, 139, 144, 28
 	bl {vg_p521_mul58}
 	umov x16, v30.d[0]
 	sub x16, x16, #1
 	mov v30.d[0], x16
+	.cfi_escape 0x10, 26, 3, 112, 248, 30
 	bl {vg_p521_comb_point}
 	ldr x10, [x0, #1520]
 	lsr x16, x10, #7
@@ -1042,9 +1058,13 @@ vg_p521_comb:
 	lsr x16, x8, #51
 	str x16, [x27, #136]
 	umov x20, v30.d[1]
+	.cfi_restore x20
 	ldr x26, [x0, #3960]
+	.cfi_restore x26
 	ldr x27, [x0, #3968]
+	.cfi_restore x27
 	ldr x28, [x0, #3976]
+	.cfi_restore x28
 	sub x0, x0, #2048
 	sub x0, x0, #2048
 	ldr x8, [x0, #5680]
@@ -1228,5 +1248,7 @@ vg_p521_comb:
 	str x15, [x0, #1272]
 	str x21, [x0, #1280]
 	umov x30, v27.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

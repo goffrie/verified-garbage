@@ -11,12 +11,34 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_keccak_absorb_scratch_sha3() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xf90100b3,0xf90104b4,0xf90108b5,0xf9010cb6,0xf90110b7,0xf90114b8,0x91000013
-.inst 0x910000b4,0x91000035,0x91000056,0x91000077,0x91000098
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xf90100b3,0xf90104b4,0xf90108b5,0xf9010cb6,0xf90110b7,0xf90114b8,0x91000013
+.cfi_escape 0x10, 19, 3, 117, 128, 4
+.inst 0x910000b4
+.cfi_escape 0x10, 20, 3, 132, 136, 4
+.inst 0x91000035
+.cfi_escape 0x10, 21, 3, 132, 144, 4
+.inst 0x91000056
+.cfi_escape 0x10, 22, 3, 132, 152, 4
+.inst 0x91000077
+.cfi_escape 0x10, 23, 3, 132, 160, 4
+.inst 0x91000098
+.cfi_escape 0x10, 24, 3, 132, 168, 4
 cbnz x22, 20f
 .inst 0xcb150309,0xd37ffd29
 cbnz x9, 21f
 .inst 0x91000260,0x910002a1,0x910002e2,0x91000303,0x91000284
+.cfi_offset x30, -16
 bl {vg_keccak_absorb_blocks_sha3}
 .inst 0xcb000309,0x8b0902f7,0x91000018
 21:
@@ -48,8 +70,23 @@ bl {vg_keccak_absorb_blocks_sha3}
 28:
 cbnz x24, 23b
 22:
-.inst 0x910002c0,0xf9410293,0xf9410a95,0xf9410e96,0xf9411297,0xf9411698,0xf9410694,0xf84107fe
+.inst 0x910002c0,0xf9410293
+.cfi_restore x19
+.inst 0xf9410a95
+.cfi_restore x21
+.inst 0xf9410e96
+.cfi_restore x22
+.inst 0xf9411297
+.cfi_restore x23
+.inst 0xf9411698
+.cfi_restore x24
+.inst 0xf9410694
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_keccak_absorb_blocks_sha3 = sym crate::ed448::vg_keccak_absorb_blocks_sha3::vg_keccak_absorb_blocks_sha3,
         vg_keccak_f1600_sha3 = sym crate::ed448::vg_keccak_f1600_sha3::vg_keccak_f1600_sha3,

@@ -11,28 +11,61 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem1024_pair_14() {
     core::arch::naked_asm!(
-        r".inst 0x91126382,0xf9038453,0xf9038854,0xf9038c55,0xf9039056,0xf9039457,0xf903985e,0x91000053
+        r".cfi_startproc
+.inst 0x91126382,0xf9038453,0xf9038854,0xf9038c55,0xf9039056,0xf9039457,0xf903985e,0x91000053
+.cfi_escape 0x10, 19, 3, 131, 136, 14
 .inst 0x6f00e400,0x3d800260,0x3d800660,0x3d800a60,0x3d800e60,0x3d801260,0x3d801660,0x3d801a60
 .inst 0x3d801e60,0x3d802260,0x3d802660,0x3d802a60,0x3d802e60,0x3d803260,0x3d803660,0x3d803a60
 .inst 0x3d803e60,0x3d804260,0x3d804660,0x3d804a60,0x3d804e60,0x3d805260,0x3d805660,0x3d805a60
 .inst 0x3d805e60,0x3d806260,0xf941a786,0x4e080cc0,0x3d800260,0xf941ab86,0x4e080cc0,0x3d800660
 .inst 0xf941af86,0x4e080cc0,0x3d800a60,0xf941b386,0x4e080cc0,0x3d800e60,0xd2806046,0xf2a003e6
 .inst 0xd2806067,0xf2a003e7,0x4e080cc0,0x4e181ce0,0x3d801260,0xd2f00006,0x4e080cc0,0x3d805260
-.inst 0x91064274,0x910e2275,0xd2800076
+.inst 0x91064274
+.cfi_escape 0x10, 20, 3, 131, 144, 14
+.inst 0x910e2275
+.cfi_escape 0x10, 21, 3, 131, 152, 14
+.inst 0xd2800076
+.cfi_escape 0x10, 22, 3, 131, 160, 14
 20:
-.inst 0x910c0261,0x910c0021,0xf900403e,0x91000260,0xf94003f0,0xd63f0200,0xf943427e,0xf903427e
+.inst 0x910c0261,0x910c0021,0xf900403e,0x91000260,0xf94003f0
+.cfi_escape 0x10, 30, 3, 131, 128, 13
+.inst 0xd63f0200,0xf943427e
+.cfi_restore x30
+.inst 0xf903427e
+.cfi_escape 0x10, 30, 3, 131, 128, 13
 bl {vg_mlkem_squeeze_pair}
-.inst 0xf943427e,0xd10006d6
+.inst 0xf943427e
+.cfi_restore x30
+.inst 0xd10006d6
 cbnz x22, 20b
-.inst 0xd2891315,0x8b150395,0xd2899317,0x8b170397,0x91064274,0x911a4261,0xd2800036,0xf903427e
+.inst 0xd2891315,0x8b150395,0xd2899317
+.cfi_escape 0x10, 23, 3, 131, 168, 14
+.inst 0x8b170397,0x91064274,0x911a4261,0xd2800036,0xf903427e
+.cfi_escape 0x10, 30, 3, 131, 128, 13
 bl {vg_mlkem_reject_both_w16}
 .inst 0xf943427e
+.cfi_restore x30
 cbz x6, 21f
 b 22f
 21:
+.cfi_undefined x24
+.cfi_escape 0x10, 30, 3, 131, 128, 13
 bl {vg_mlkem_extra_pair_w16}
 22:
-.inst 0xf9439a7e,0xf9439677,0xf9439276,0xf9438e75,0xf9438a74,0xf9438673,0xd65f03c0
+.inst 0xf9439a7e
+.cfi_restore x30
+.inst 0xf9439677
+.cfi_restore x23
+.inst 0xf9439276
+.cfi_restore x22
+.inst 0xf9438e75
+.cfi_restore x21
+.inst 0xf9438a74
+.cfi_restore x20
+.inst 0xf9438673
+.cfi_restore x19
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mlkem_squeeze_pair = sym crate::mlkem1024::vg_mlkem_squeeze_pair::vg_mlkem_squeeze_pair,
         vg_mlkem_reject_both_w16 = sym crate::mlkem1024::vg_mlkem_reject_both_w16::vg_mlkem_reject_both_w16,

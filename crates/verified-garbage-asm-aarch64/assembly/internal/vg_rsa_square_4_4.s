@@ -5,6 +5,8 @@
 // gives.
 
 vg_rsa_square_4_4:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v30.d[1], x30
 	ldr x12, [x0, #48]
 	lsr x3, x12, #4
@@ -23,8 +25,10 @@ vg_rsa_square_4_4:
 	ldr x12, [x0, #48]
 	ldr x15, [x0, #56]
 	movz x7, #0, lsl #0
+	.cfi_undefined x30
 	bl {vg_mont_mul_words}
 	b 23f
+	.cfi_restore x30
 22:
 	ldr x8, [x0, #80]
 	add x8, x8, #16
@@ -33,6 +37,7 @@ vg_rsa_square_4_4:
 	ldr x12, [x0, #48]
 	ldr x15, [x0, #56]
 	movz x7, #0, lsl #0
+	.cfi_undefined x30
 	bl {vg_mont_square_wide}
 	bl {vg_mont_square_redc}
 	ldr x5, [x0, #96]
@@ -40,6 +45,7 @@ vg_rsa_square_4_4:
 	bl {vg_mont_finish}
 23:
 	b 21f
+	.cfi_restore x30
 20:
 	cbz x4, 24f
 	ldr x12, [x0, #48]
@@ -54,8 +60,10 @@ vg_rsa_square_4_4:
 	ldr x12, [x0, #48]
 	ldr x15, [x0, #56]
 	movz x7, #0, lsl #0
+	.cfi_undefined x30
 	bl {vg_mont_mul_words}
 	b 27f
+	.cfi_restore x30
 26:
 	ldr x8, [x0, #80]
 	add x8, x8, #16
@@ -64,6 +72,7 @@ vg_rsa_square_4_4:
 	ldr x12, [x0, #48]
 	ldr x15, [x0, #56]
 	movz x7, #0, lsl #0
+	.cfi_undefined x30
 	bl {vg_mont_square_wide}
 	bl {vg_mont_square_redc}
 	ldr x5, [x0, #96]
@@ -71,6 +80,7 @@ vg_rsa_square_4_4:
 	bl {vg_mont_finish}
 27:
 	b 25f
+	.cfi_restore x30
 24:
 	ldr x8, [x0, #80]
 	add x8, x8, #16
@@ -202,6 +212,17 @@ vg_rsa_square_4_4:
 	str x27, [x16, #64]
 	str x28, [x16, #72]
 	str x30, [x16, #80]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mont_redc8}
 	ldr x16, [x0, #96]
 	ldr x19, [x16, #0]
@@ -221,5 +242,7 @@ vg_rsa_square_4_4:
 25:
 21:
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

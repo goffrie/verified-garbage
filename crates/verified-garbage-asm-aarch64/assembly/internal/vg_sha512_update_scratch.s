@@ -5,7 +5,9 @@
 // gives.
 
 vg_sha512_update_scratch:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	str x19, [x4, #640]
 	str x20, [x4, #648]
 	str x21, [x4, #656]
@@ -13,12 +15,19 @@ vg_sha512_update_scratch:
 	str x23, [x4, #672]
 	str x24, [x4, #680]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 116, 128, 5
 	add x20, x4, #0
+	.cfi_escape 0x10, 20, 3, 132, 136, 5
 	add x21, x2, #0
+	.cfi_escape 0x10, 21, 3, 132, 144, 5
 	add x22, x3, #0
+	.cfi_escape 0x10, 22, 3, 132, 152, 5
 	movz x9, #127, lsl #0
 	and x23, x1, x9
+	.cfi_escape 0x10, 23, 3, 132, 160, 5
 	cbz x22, 20f
+	.cfi_escape 0x10, 19, 3, 132, 128, 5
+	.cfi_offset x30, -16
 21:
 	movz x10, #0, lsl #0
 	cbz x23, 22f
@@ -129,16 +138,44 @@ vg_sha512_update_scratch:
 	add x0, x19, #0
 	add x2, x10, #0
 	add x3, x20, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_sha512_compress}
+	.cfi_escape 0x10, 19, 3, 132, 128, 5
+	.cfi_escape 0x10, 20, 3, 132, 136, 5
+	.cfi_escape 0x10, 21, 3, 132, 144, 5
+	.cfi_escape 0x10, 22, 3, 132, 152, 5
+	.cfi_escape 0x10, 23, 3, 132, 160, 5
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 226:
 	cbnz x22, 21b
 20:
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

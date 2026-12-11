@@ -5,16 +5,22 @@
 // gives.
 
 vg_mldsa_mask3_sha3:
+	.cfi_startproc
 	str x19, [x3, #736]
 	str x20, [x3, #744]
 	str x21, [x3, #752]
 	str x22, [x3, #760]
 	str x23, [x3, #768]
 	add x19, x3, #0
+	.cfi_escape 0x10, 19, 3, 131, 224, 5
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 3, 131, 232, 5
 	add x21, x1, #0
+	.cfi_escape 0x10, 21, 3, 131, 240, 5
 	add x22, x2, #0
+	.cfi_escape 0x10, 22, 3, 131, 248, 5
 	add x23, x4, #0
+	.cfi_escape 0x10, 23, 3, 131, 128, 6
 	movz x6, #0, lsl #0
 	str x6, [x19, #0]
 	str x6, [x19, #8]
@@ -151,6 +157,17 @@ vg_mldsa_mask3_sha3:
 	movz x9, #32768, lsl #48
 	dup v0.2d, x9
 	str q0, [x2, #256]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 20:
 	add x5, x19, #400
 	ldp x6, x7, [x21, #0]
@@ -269,4 +286,5 @@ vg_mldsa_mask3_sha3:
 	ldr x23, [x19, #768]
 	ldr x19, [x19, #736]
 	ret
+	.cfi_endproc
 	.p2align 6

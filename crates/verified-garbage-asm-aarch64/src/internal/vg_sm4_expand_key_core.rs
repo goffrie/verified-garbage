@@ -11,7 +11,15 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_expand_key_core() {
     core::arch::naked_asm!(
-        r".inst 0xd2921ac6,0xf2bfdd26,0xf2dc3986,0xf2f6e7a6,0xd296c2c7,0xf2b84287,0xf2df6507,0xf2e0a587
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x13
+.cfi_same_value x14
+.inst 0xd2921ac6,0xf2bfdd26,0xf2dc3986,0xf2f6e7a6,0xd296c2c7,0xf2b84287,0xf2df6507,0xf2e0a587
 .inst 0x4e081cd0,0x4e181cf0,0xd28ce566,0xf2aed346,0xf2d7c546,0xf2f86086,0xd2889547,0xf2a4c267
 .inst 0xf2d0c927,0xf2f320c7,0x4e081cd1,0x4e181cf1,0xd2885386,0xf2be8a06,0xf2ddf226,0xf2ef5306
 .inst 0xd28a8667,0xf2a86167,0xf2d9fda7,0xf2ec5587,0x4e081cd2,0x4e181cf2,0xd2967c86,0xf2b52386
@@ -50,6 +58,7 @@ pub(crate) unsafe extern "C" fn vg_sm4_expand_key_core() {
 .inst 0x52800e0f,0x4e010de0,0x4e2084e7,0x91004021,0xd100058c
 cbnz x12, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

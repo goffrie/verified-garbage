@@ -5,6 +5,13 @@
 // gives.
 
 vg_aes_expand_key_scratch:
+	.cfi_startproc
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	adrp x6, {VG_AES_SBOX}
 	add x6, x6, {VG_AES_SBOX}
 	ldr q16, [x6, #0]
@@ -127,4 +134,5 @@ vg_aes_expand_key_scratch:
 	ldr x27, [x5, #448]
 	ldr x28, [x5, #456]
 	ret
+	.cfi_endproc
 	.p2align 6

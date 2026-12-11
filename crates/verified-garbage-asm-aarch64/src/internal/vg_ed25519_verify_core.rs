@@ -11,8 +11,14 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ed25519_verify_core() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xd10503ff,0x910403ef,0xf90001e0,0x910423ef,0xf90001e1,0x910443ef,0xf90001e2
-.inst 0x910463ef,0xf90001e3,0x910483ef,0xf90001e4,0x9104a3ef,0xf90001e5,0xf94093e0,0x91000000
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xd10503ff
+.cfi_def_cfa_offset 336
+.inst 0x910403ef,0xf90001e0,0x910423ef,0xf90001e1,0x910443ef,0xf90001e2,0x910463ef,0xf90001e3
+.inst 0x910483ef,0xf90001e4,0x9104a3ef,0xf90001e5,0xf94093e0,0x91000000
+.cfi_offset x30, -16
 bl {vg_sha512_init}
 .inst 0xf94093e0,0x91000000,0xd2800001,0xf9408fe2,0x91000042,0xd2800403,0xf94093e4,0x91030084
 .inst 0xf940abf0,0xd63f0200,0xf94093e0,0x91000000,0xd2800401,0xf94083e2,0x91000042,0xd2800403
@@ -25,7 +31,13 @@ bl {vg_ed25519_scalar_reduce}
 .inst 0xf90059ee,0x910003ef,0xd280000e,0xf9005dee,0xf94083e0,0x91000000,0xf9408fe1,0x91000021
 .inst 0x910203e2,0xf94093e3,0x91000063
 bl {vg_ed25519_verify_equation}
-.inst 0x910503ff,0xf84107fe,0xd65f03c0
+.inst 0x910503ff
+.cfi_def_cfa_offset 16
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha512_init = sym crate::sha512::vg_sha512_init,
         vg_ed25519_scalar_reduce = sym crate::ed25519::vg_ed25519_scalar_reduce::vg_ed25519_scalar_reduce,

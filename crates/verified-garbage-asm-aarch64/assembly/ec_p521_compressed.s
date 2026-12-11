@@ -5,6 +5,7 @@
 // gives.
 
 vg_ec_p521_compress_public_key:
+	.cfi_startproc
 	add x4, x2, #0
 	add x6, x1, #0
 	add x3, x1, #1
@@ -15,6 +16,7 @@ vg_ec_p521_compress_public_key:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	add x17, x3, #58
 	ldr x5, [x17, #0]
@@ -537,8 +539,27 @@ vg_ec_p521_compress_public_key:
 	and x1, x1, x2
 	str x1, [x0, #3232]
 	mov v28.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p521_check_point}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #3232]
 	ldr x1, [x0, #2656]
 	movz x2, #1, lsl #0
@@ -592,6 +613,7 @@ vg_ec_p521_compress_public_key:
 	strb w2, [x20, #1]
 	strb w1, [x20, #2]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
@@ -629,9 +651,11 @@ vg_ec_p521_compress_public_key:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ec_p521_decompress_public_key:
+	.cfi_startproc
 	add x4, x2, #0
 	add x6, x1, #0
 	add x3, x1, #1
@@ -642,6 +666,7 @@ vg_ec_p521_decompress_public_key:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	add x17, x3, #58
 	ldr x5, [x17, #0]
@@ -1165,26 +1190,89 @@ vg_ec_p521_decompress_public_key:
 	movz x1, #2512, lsl #0
 	movz x2, #2440, lsl #0
 	movz x3, #2872, lsl #0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p521_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #3016, lsl #0
 	movz x2, #2512, lsl #0
 	movz x3, #2512, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p521_sqr_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #3088, lsl #0
 	movz x2, #3016, lsl #0
 	movz x3, #2512, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p521_prod_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #3016, lsl #0
 	movz x2, #496, lsl #0
 	movz x3, #2512, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p521_prod_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x8, [x0, #3088]
 	ldr x9, [x0, #3096]
 	ldr x10, [x0, #3104]
@@ -1194,6 +1282,7 @@ vg_ec_p521_decompress_public_key:
 	ldr x14, [x0, #3136]
 	ldr x15, [x0, #3144]
 	ldr x21, [x0, #3152]
+	.cfi_escape 0x10, 21, 2, 112, 16
 	movz x7, #0, lsl #0
 	ldr x2, [x0, #3016]
 	adds x8, x8, x2
@@ -1324,21 +1413,48 @@ vg_ec_p521_decompress_public_key:
 	ldr x1, [x0, #3152]
 	str x1, [x0, #2216]
 	movz x19, #519, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 20:
 	sub x19, x19, #1
 	mov v29.d[0], x30
 	movz x1, #2152, lsl #0
 	movz x2, #2152, lsl #0
 	movz x3, #2152, lsl #0
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p521_sqr_mod_p}
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	cbnz x19, 20b
 	mov v29.d[0], x30
 	movz x1, #2656, lsl #0
 	movz x2, #2152, lsl #0
 	movz x3, #352, lsl #0
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p521_mul_mod_p}
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x8, [x0, #280]
 	ldr x9, [x0, #288]
 	ldr x10, [x0, #296]
@@ -1452,14 +1568,38 @@ vg_ec_p521_decompress_public_key:
 	movz x1, #2584, lsl #0
 	movz x2, #2656, lsl #0
 	movz x3, #2872, lsl #0
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p521_prod_mod_p}
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	movz x1, #3016, lsl #0
 	movz x2, #2584, lsl #0
 	movz x3, #2584, lsl #0
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p521_sqr_mod_p}
+	.cfi_restore x22
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x28
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x8, [x0, #3016]
 	ldr x9, [x0, #3024]
 	ldr x10, [x0, #3032]
@@ -1641,7 +1781,10 @@ vg_ec_p521_decompress_public_key:
 	strb w2, [x6, #66]
 	strb w1, [x6, #67]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
+	.cfi_restore x21
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
 	movz x1, #1, lsl #0
@@ -1674,4 +1817,5 @@ vg_ec_p521_decompress_public_key:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -11,7 +11,18 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_store_be() {
     core::arch::naked_asm!(
-        r".inst 0xd2800002,0xd28000e6
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x4
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd2800002,0xd28000e6
 20:
 .inst 0x8a060045
 cbz x5, 21f
@@ -22,6 +33,7 @@ b 22f
 .inst 0xd1000421,0x39000023,0xd348fc63,0x91000442,0xd1000529
 cbnz x9, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

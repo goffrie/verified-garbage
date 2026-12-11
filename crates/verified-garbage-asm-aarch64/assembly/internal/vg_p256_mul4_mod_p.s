@@ -5,6 +5,10 @@
 // gives.
 
 vg_p256_mul4_mod_p:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x7, #0, lsl #0
 	ldr x4, [x15, #0]
 	ldr x5, [x15, #8]
@@ -136,4 +140,5 @@ vg_p256_mul4_mod_p:
 	csel x8, x4, x8, hs
 	csel x9, x5, x9, hs
 	ret
+	.cfi_endproc
 	.p2align 6

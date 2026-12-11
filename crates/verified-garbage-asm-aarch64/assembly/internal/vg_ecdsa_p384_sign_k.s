@@ -5,11 +5,13 @@
 // gives.
 
 vg_ecdsa_p384_sign_k:
+	.cfi_startproc
 	stp x19, x20, [x4, #0]
 	stp x21, x22, [x4, #16]
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	ldr x5, [x3, #40]
 	rev x5, x5
@@ -304,6 +306,7 @@ vg_ecdsa_p384_sign_k:
 	movn x1, #0, lsl #48
 	str x1, [x0, #2176]
 	movz x19, #48, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -335,7 +338,23 @@ vg_ecdsa_p384_sign_k:
 	and x2, x2, x5
 	strb w2, [x17, #2231]
 	cbnz x19, 20b
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x30
 	bl {vg_p384_comb}
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_escape 0x10, 30, 2, 112, 56
 	ldr x1, [x0, #64]
 	str x1, [x0, #3816]
 	ldr x1, [x0, #72]
@@ -387,13 +406,25 @@ vg_ecdsa_p384_sign_k:
 	movz x1, #1696, lsl #0
 	movz x2, #736, lsl #0
 	movz x3, #1456, lsl #0
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_p384_mul_mod_p}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x1, #1744, lsl #0
 	movz x2, #1696, lsl #0
 	movz x3, #256, lsl #0
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_p384_mul_mod_p}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	movz x7, #0, lsl #0
 	ldr x8, [x0, #1744]
@@ -444,7 +475,13 @@ vg_ecdsa_p384_sign_k:
 	movz x1, #1840, lsl #0
 	movz x2, #1552, lsl #0
 	movz x3, #544, lsl #0
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_p384_mul_mod_n}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1600]
@@ -607,25 +644,49 @@ vg_ecdsa_p384_sign_k:
 	movz x1, #1888, lsl #0
 	movz x2, #1792, lsl #0
 	movz x3, #544, lsl #0
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_p384_mul_mod_n}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x1, #1936, lsl #0
 	movz x2, #1600, lsl #0
 	movz x3, #544, lsl #0
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_p384_mul_mod_n}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x1, #1984, lsl #0
 	movz x2, #1648, lsl #0
 	movz x3, #544, lsl #0
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_p384_mul_mod_n}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x1, #2032, lsl #0
 	movz x2, #1888, lsl #0
 	movz x3, #1936, lsl #0
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_p384_mul_mod_n}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	movz x7, #0, lsl #0
 	ldr x8, [x0, #2032]
@@ -676,13 +737,25 @@ vg_ecdsa_p384_sign_k:
 	movz x1, #2080, lsl #0
 	movz x2, #1456, lsl #0
 	movz x3, #2032, lsl #0
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_p384_mul_mod_n}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x1, #2128, lsl #0
 	movz x2, #2080, lsl #0
 	movz x3, #256, lsl #0
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_p384_mul_mod_n}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #2128]
@@ -751,10 +824,19 @@ vg_ecdsa_p384_sign_k:
 	rev x1, x1
 	str x1, [x20, #48]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
+	.cfi_restore x21
+	.cfi_restore x22
 	ldp x23, x24, [x0, #32]
+	.cfi_restore x23
+	.cfi_restore x24
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x25
+	.cfi_restore x30
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	ret
+	.cfi_endproc
 	.p2align 6

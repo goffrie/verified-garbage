@@ -5,6 +5,7 @@
 // gives.
 
 vg_keccak_absorb_blocks:
+	.cfi_startproc
 	dup v16.2d, x19
 	dup v17.2d, x20
 	dup v18.2d, x21
@@ -53,22 +54,33 @@ vg_keccak_absorb_blocks:
 	ldr x15, [x16, #120]
 	ror x15, x15, #60
 	ldr x19, [x16, #128]
+	.cfi_undefined x19
 	ldr x20, [x16, #136]
+	.cfi_undefined x20
 	ror x20, x20, #41
 	ldr x21, [x16, #144]
+	.cfi_undefined x21
 	ror x21, x21, #56
 	ldr x22, [x16, #152]
+	.cfi_undefined x22
 	ror x22, x22, #23
 	ldr x23, [x16, #160]
+	.cfi_undefined x23
 	ror x23, x23, #31
 	ldr x24, [x16, #168]
+	.cfi_undefined x24
 	ror x24, x24, #19
 	ldr x25, [x16, #176]
+	.cfi_undefined x25
 	ror x25, x25, #21
 	ldr x26, [x16, #184]
+	.cfi_undefined x26
 	ror x26, x26, #31
 	ldr x27, [x16, #192]
+	.cfi_undefined x27
 	ror x27, x27, #19
+	.cfi_undefined x28
+	.cfi_undefined x30
 20:
 	umov x16, v1.d[0]
 	ldr x17, [x16, #0]
@@ -191,16 +203,28 @@ vg_keccak_absorb_blocks:
 	ror x27, x27, #45
 	str x27, [x16, #192]
 	umov x19, v16.d[0]
+	.cfi_restore x19
 	umov x20, v17.d[0]
+	.cfi_restore x20
 	umov x21, v18.d[0]
+	.cfi_restore x21
 	umov x22, v19.d[0]
+	.cfi_restore x22
 	umov x23, v20.d[0]
+	.cfi_restore x23
 	umov x24, v21.d[0]
+	.cfi_restore x24
 	umov x25, v22.d[0]
+	.cfi_restore x25
 	umov x26, v23.d[0]
+	.cfi_restore x26
 	umov x27, v24.d[0]
+	.cfi_restore x27
 	umov x28, v25.d[0]
+	.cfi_restore x28
 	umov x30, v26.d[0]
+	.cfi_restore x30
 	umov x0, v2.d[0]
 	ret
+	.cfi_endproc
 	.p2align 6

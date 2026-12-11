@@ -17,7 +17,17 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ct_eq(a: *const u8, a_len: usize, b: *const u8, b_len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd2800004,0xcb030029
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd2800004,0xcb030029
 cbz x9, 20f
 .inst 0x52800000
 b 21f
@@ -31,6 +41,7 @@ cbnz x9, 23b
 .inst 0xd1000484,0xd37ffc80
 21:
 .inst 0xd2800004,0xd2800006,0xd2800007,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

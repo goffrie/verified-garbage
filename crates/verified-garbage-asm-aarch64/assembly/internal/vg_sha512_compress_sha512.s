@@ -5,6 +5,20 @@
 // gives.
 
 vg_sha512_compress_sha512:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x3
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	cbz x2, 20f
 	adrp x4, {VG_SHA512_K}
 	add x4, x4, {VG_SHA512_K}
@@ -585,4 +599,5 @@ vg_sha512_compress_sha512:
 	cbnz x2, 21b
 20:
 	ret
+	.cfi_endproc
 	.p2align 6

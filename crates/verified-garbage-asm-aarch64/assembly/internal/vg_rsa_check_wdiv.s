@@ -5,6 +5,8 @@
 // gives.
 
 vg_rsa_check_wdiv:
+	.cfi_startproc
+	.cfi_same_value x0
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x8, #5, lsl #0
@@ -207,4 +209,5 @@ vg_rsa_check_wdiv:
 	sub x8, x8, #1
 	cbnz x8, 24b
 	ret
+	.cfi_endproc
 	.p2align 6

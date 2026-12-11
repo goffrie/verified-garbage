@@ -5,6 +5,7 @@
 // gives.
 
 vg_keccak_f1600_lanes:
+	.cfi_startproc
 	dup v27.2d, x30
 	adrp x16, {VG_KECCAK_RC}
 	add x16, x16, {VG_KECCAK_RC}
@@ -18,6 +19,7 @@ vg_keccak_f1600_lanes:
 	eor x17, x17, x15, ror #4
 	eor x17, x17, x23, ror #33
 	eor x30, x2, x7, ror #15
+	.cfi_undefined x30
 	eor x30, x30, x12, ror #48
 	eor x30, x30, x20, ror #56
 	eor x30, x30, x25, ror #12
@@ -33,6 +35,7 @@ vg_keccak_f1600_lanes:
 	eor x11, x11, x27, ror #14
 	str x24, [x28, #16]
 	eor x24, x11, x16, ror #14
+	.cfi_escape 0x10, 24, 2, 140, 16
 	eor x16, x16, x1, ror #17
 	eor x1, x1, x17, ror #63
 	eor x17, x17, x30, ror #30
@@ -42,21 +45,28 @@ vg_keccak_f1600_lanes:
 	eor x10, x10, x24, ror #23
 	eor x15, x15, x24, ror #27
 	eor x23, x23, x24, ror #62
+	.cfi_undefined x23
 	eor x2, x2, x16, ror #15
 	eor x7, x7, x16
 	eor x12, x12, x16, ror #31
 	eor x20, x20, x16, ror #23
+	.cfi_undefined x20
 	eor x25, x25, x16, ror #3
+	.cfi_undefined x25
 	eor x3, x3, x30, ror #31
 	eor x8, x8, x30, ror #59
 	eor x13, x13, x30, ror #62
 	eor x21, x21, x30, ror #23
+	.cfi_undefined x21
 	eor x26, x26, x30, ror #62
+	.cfi_undefined x26
 	eor x4, x4, x1, ror #33
 	eor x9, x9, x1, ror #18
 	eor x14, x14, x1, ror #49
 	eor x22, x22, x1, ror #23
+	.cfi_undefined x22
 	eor x27, x27, x1, ror #19
+	.cfi_undefined x27
 	eor x11, x6, x17, ror #38
 	bic x24, x21, x12, ror #49
 	bic x16, x27, x21, ror #20
@@ -72,6 +82,7 @@ vg_keccak_f1600_lanes:
 	bic x24, x3, x25, ror #10
 	bic x16, x9, x3, ror #10
 	bic x19, x10, x9, ror #21
+	.cfi_undefined x19
 	eor x19, x3, x19, ror #33
 	bic x3, x11, x10, ror #50
 	eor x3, x9, x3, ror #57
@@ -141,6 +152,7 @@ vg_keccak_f1600_lanes:
 	eor x22, x22, x11, ror #10
 	eor x22, x22, x2, ror #14
 	str x24, [x28, #16]
+	.cfi_undefined x24
 	eor x24, x22, x16, ror #14
 	eor x16, x16, x12, ror #17
 	eor x12, x12, x17, ror #63
@@ -2626,5 +2638,7 @@ vg_keccak_f1600_lanes:
 	ldr x16, [x16, #184]
 	eor x0, x0, x16
 	umov x30, v27.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

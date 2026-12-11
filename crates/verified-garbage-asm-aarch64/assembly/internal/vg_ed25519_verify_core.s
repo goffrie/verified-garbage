@@ -5,8 +5,11 @@
 // gives.
 
 vg_ed25519_verify_core:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #320
+	.cfi_def_cfa_offset 336
 	add x15, sp, #256
 	str x0, [x15, #0]
 	add x15, sp, #264
@@ -21,6 +24,7 @@ vg_ed25519_verify_core:
 	str x5, [x15, #0]
 	ldr x0, [sp, #288]
 	add x0, x0, #0
+	.cfi_offset x30, -16
 	bl {vg_sha512_init}
 	ldr x0, [sp, #288]
 	add x0, x0, #0
@@ -88,6 +92,10 @@ vg_ed25519_verify_core:
 	add x3, x3, #0
 	bl {vg_ed25519_verify_equation}
 	add sp, sp, #320
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

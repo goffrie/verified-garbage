@@ -5,6 +5,8 @@
 // gives.
 
 vg_brainpoolp320r1_check_point:
+	.cfi_startproc
+	.cfi_same_value x0
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1384]
 	ldr x2, [x0, #64]
@@ -52,8 +54,14 @@ vg_brainpoolp320r1_check_point:
 	mov v27.d[0], x24
 	mov v27.d[1], x25
 	add x21, x0, #1424
+	.cfi_undefined x21
 	add x22, x0, #1384
+	.cfi_undefined x22
 	add x23, x0, #1624
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x30
 	bl {vg_brainpoolp320r1_prod}
 	add x21, x0, #1464
 	add x22, x0, #1504
@@ -88,11 +96,17 @@ vg_brainpoolp320r1_check_point:
 	add x23, x0, #1744
 	bl {vg_sub5_mod}
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	umov x21, v31.d[0]
+	.cfi_restore x21
 	umov x22, v30.d[0]
+	.cfi_restore x22
 	umov x23, v30.d[1]
+	.cfi_restore x23
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1704]
 	ldr x2, [x0, #1712]
@@ -171,4 +185,5 @@ vg_brainpoolp320r1_check_point:
 	eor x1, x1, x2
 	str x1, [x0, #1816]
 	ret
+	.cfi_endproc
 	.p2align 6

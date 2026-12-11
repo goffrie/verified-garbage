@@ -5,9 +5,12 @@
 // gives.
 
 vg_p192_verify_add:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v31.d[1], x30
 	add x14, x0, #512
 	add x15, x0, #704
+	.cfi_undefined x30
 	bl {vg_p192_mul4_mod_p}
 	str x12, [x0, #800]
 	str x13, [x0, #808]
@@ -833,6 +836,7 @@ vg_p192_verify_add:
 	str x10, [x0, #688]
 	str x11, [x0, #696]
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	ldr x1, [x0, #608]
 	str x1, [x0, #512]
 	ldr x1, [x0, #616]
@@ -858,4 +862,5 @@ vg_p192_verify_add:
 	ldr x1, [x0, #696]
 	str x1, [x0, #600]
 	ret
+	.cfi_endproc
 	.p2align 6

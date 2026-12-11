@@ -5,7 +5,15 @@
 // gives.
 
 vg_sha1_update_scratch_sha2:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	str x19, [x4, #112]
 	str x20, [x4, #120]
 	str x21, [x4, #128]
@@ -13,12 +21,19 @@ vg_sha1_update_scratch_sha2:
 	str x23, [x4, #144]
 	str x24, [x4, #152]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 116, 240, 0
 	add x20, x4, #0
+	.cfi_escape 0x10, 20, 3, 132, 248, 0
 	add x21, x2, #0
+	.cfi_escape 0x10, 21, 3, 132, 128, 1
 	add x22, x3, #0
+	.cfi_escape 0x10, 22, 3, 132, 136, 1
 	movz x9, #63, lsl #0
 	and x23, x1, x9
+	.cfi_escape 0x10, 23, 3, 132, 144, 1
 	cbz x22, 20f
+	.cfi_escape 0x10, 19, 3, 132, 240, 0
+	.cfi_offset x30, -16
 21:
 	movz x10, #0, lsl #0
 	cbz x23, 22f
@@ -136,11 +151,19 @@ vg_sha1_update_scratch_sha2:
 	cbnz x22, 21b
 20:
 	ldr x19, [x20, #112]
+	.cfi_restore x19
 	ldr x21, [x20, #128]
+	.cfi_restore x21
 	ldr x22, [x20, #136]
+	.cfi_restore x22
 	ldr x23, [x20, #144]
+	.cfi_restore x23
 	ldr x24, [x20, #152]
 	ldr x20, [x20, #120]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

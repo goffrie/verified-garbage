@@ -5,6 +5,8 @@
 // gives.
 
 vg_add8_mod:
+	.cfi_startproc
+	.cfi_same_value x0
 	movz x7, #0, lsl #0
 	ldr x8, [x25, #0]
 	ldr x9, [x25, #8]
@@ -31,6 +33,7 @@ vg_add8_mod:
 	ldr x2, [x24, #56]
 	adcs x15, x15, x2
 	adc x21, x7, x7
+	.cfi_undefined x21
 	ldr x2, [x0, #64]
 	subs x1, x8, x2
 	ldr x2, [x0, #72]
@@ -47,6 +50,7 @@ vg_add8_mod:
 	sbcs x17, x14, x2
 	ldr x2, [x0, #120]
 	sbcs x24, x15, x2
+	.cfi_undefined x24
 	sbcs x2, x21, x7
 	csel x8, x1, x8, hs
 	csel x9, x3, x9, hs
@@ -65,4 +69,5 @@ vg_add8_mod:
 	str x14, [x23, #48]
 	str x15, [x23, #56]
 	ret
+	.cfi_endproc
 	.p2align 6

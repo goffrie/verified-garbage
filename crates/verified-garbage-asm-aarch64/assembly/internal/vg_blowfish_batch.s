@@ -5,6 +5,20 @@
 // gives.
 
 vg_blowfish_batch:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr q20, [x4, #0]
 	ldr q21, [x4, #16]
 	rev32 v20.16b, v20.16b
@@ -301,4 +315,5 @@ vg_blowfish_batch:
 	str q20, [x4, #96]
 	str q21, [x4, #112]
 	ret
+	.cfi_endproc
 	.p2align 6

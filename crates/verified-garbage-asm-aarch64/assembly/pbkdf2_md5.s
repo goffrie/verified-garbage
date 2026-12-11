@@ -5,7 +5,9 @@
 // gives.
 
 vg_pbkdf2_hmac_md5:
+	.cfi_startproc
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	add x7, sp, #0
 	add x10, x4, #0
 	add x4, x7, #0
@@ -17,19 +19,25 @@ vg_pbkdf2_hmac_md5:
 	str x30, [x4, #424]
 	str x23, [x4, #432]
 	add x23, x4, #0
+	.cfi_offset x23, -592
 	str x5, [x23, #440]
 	sub w9, w10, #1
 	str x9, [x23, #448]
 	str x6, [x23, #456]
 	add x19, x0, #0
+	.cfi_offset x19, -640
 	add x20, x1, #0
+	.cfi_offset x20, -632
 	add x21, x2, #0
+	.cfi_offset x21, -624
 	add x22, x3, #0
+	.cfi_offset x22, -616
 	lsr x9, x20, #6
 	cbz x9, 20f
 	sub x9, x20, #64
 	cbz x9, 22f
 	add x0, x23, #704
+	.cfi_offset x30, -600
 	bl {vg_md5_init}
 	add x0, x23, #704
 	movz x1, #0, lsl #0
@@ -45,14 +53,18 @@ vg_pbkdf2_hmac_md5:
 	add x2, x23, #816
 	movz x3, #16, lsl #0
 	b 23f
+	.cfi_restore x30
 22:
 	add x2, x19, #0
 	add x3, x20, #0
+	.cfi_offset x30, -600
 23:
 	b 21f
+	.cfi_restore x30
 20:
 	add x2, x19, #0
 	add x3, x20, #0
+	.cfi_offset x30, -600
 21:
 	add x0, x23, #464
 	add x1, x23, #544
@@ -81,6 +93,7 @@ vg_pbkdf2_hmac_md5:
 	ldr x21, [x23, #456]
 	movz x19, #1, lsl #0
 	cbz x21, 24f
+	.cfi_offset x24, -608
 25:
 	add x12, x23, #624
 	add x13, x23, #704
@@ -139,18 +152,29 @@ vg_pbkdf2_hmac_md5:
 	cbnz x21, 25b
 24:
 	ldr x19, [x23, #384]
+	.cfi_restore x19
 	ldr x20, [x23, #392]
+	.cfi_restore x20
 	ldr x21, [x23, #400]
+	.cfi_restore x21
 	ldr x22, [x23, #408]
+	.cfi_restore x22
 	ldr x24, [x23, #416]
+	.cfi_restore x24
 	ldr x30, [x23, #424]
+	.cfi_restore x30
 	ldr x23, [x23, #432]
+	.cfi_restore x23
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1040
+	.cfi_def_cfa_offset 1040
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -164,5 +188,7 @@ vg_pbkdf2_hmac_md5:
 	cbnz x10, 28b
 	str q31, [x9, #0]
 	add sp, sp, #1040
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

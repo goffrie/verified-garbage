@@ -5,6 +5,14 @@
 // gives.
 
 vg_inv_lin:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x12
 	lsr x10, x4, #63
 	sub x10, x12, x10
 	lsr x11, x5, #63
@@ -34,4 +42,5 @@ vg_inv_lin:
 	sub x9, x9, #1
 	cbnz x9, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

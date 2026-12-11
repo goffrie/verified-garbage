@@ -5,6 +5,8 @@
 // gives.
 
 vg_p384_plain_double:
+	.cfi_startproc
+	.cfi_same_value x0
 	ldr x1, [x0, #96]
 	ldr x2, [x0, #104]
 	ldr x3, [x0, #112]
@@ -81,7 +83,9 @@ vg_p384_plain_double:
 	adcs x10, x10, x10
 	adcs x11, x11, x11
 	adc x20, x7, x7
+	.cfi_undefined x20
 	umulh x21, x1, x1
+	.cfi_undefined x21
 	adds x21, x17, x21
 	mul x17, x2, x2
 	adcs x17, x12, x17
@@ -105,11 +109,17 @@ vg_p384_plain_double:
 	adc x11, x20, x11
 	mul x20, x1, x1
 	extr x22, x7, x11, #32
+	.cfi_undefined x22
 	extr x23, x11, x13, #32
+	.cfi_undefined x23
 	extr x24, x13, x10, #32
+	.cfi_undefined x24
 	extr x25, x10, x16, #32
+	.cfi_undefined x25
 	extr x26, x16, x8, #32
+	.cfi_undefined x26
 	extr x27, x8, x15, #32
+	.cfi_undefined x27
 	adds x20, x20, x15
 	adcs x21, x21, x8
 	adcs x17, x17, x16
@@ -117,6 +127,7 @@ vg_p384_plain_double:
 	adcs x9, x9, x13
 	adcs x14, x14, x11
 	adc x28, x7, x7
+	.cfi_undefined x28
 	adds x1, x27, x15
 	adcs x8, x26, x8
 	adcs x16, x25, x16
@@ -1897,4 +1908,5 @@ vg_p384_plain_double:
 	str x5, [x0, #80]
 	str x21, [x0, #88]
 	ret
+	.cfi_endproc
 	.p2align 6

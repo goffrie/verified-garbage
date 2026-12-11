@@ -5,6 +5,8 @@
 // gives.
 
 vg_aes_gcm_seal_batches_aes:
+	.cfi_startproc
+	.cfi_same_value x8
 	umov x0, v8.d[0]
 	umov x1, v9.d[0]
 	umov x2, v10.d[0]
@@ -2180,4 +2182,5 @@ vg_aes_gcm_seal_batches_aes:
 	mov v14.d[0], x6
 	mov v15.d[0], x7
 	ret
+	.cfi_endproc
 	.p2align 6

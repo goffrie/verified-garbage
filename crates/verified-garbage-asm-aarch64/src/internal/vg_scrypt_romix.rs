@@ -11,12 +11,26 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_scrypt_romix() {
     core::arch::naked_asm!(
-        r".inst 0xf9004093,0xf9004494,0xf9004896,0xf9004c97,0xf9005098,0xf900549e,0xf9005895,0x91000013
-.inst 0x91000054,0x91000095,0xd379e036,0x91000029,0xd280002a,0x8b03006b
+        r".cfi_startproc
+.inst 0xf9004093,0xf9004494,0xf9004896,0xf9004c97,0xf9005098,0xf900549e,0xf9005895,0x91000013
+.cfi_escape 0x10, 19, 3, 116, 128, 1
+.inst 0x91000054
+.cfi_escape 0x10, 20, 3, 116, 136, 1
+.inst 0x91000095
+.cfi_escape 0x10, 21, 3, 133, 176, 1
+.inst 0xd379e036
+.cfi_escape 0x10, 22, 3, 133, 144, 1
+.inst 0x91000029,0xd280002a,0x8b03006b
 20:
 .inst 0x8b090129,0x8b0a014a,0xcb0b012c
 cbnz x12, 20b
-.inst 0xd341fd4a,0xf9005eaa,0x91000157,0x91000298
+.inst 0xd341fd4a,0xf9005eaa,0x91000157
+.cfi_escape 0x10, 23, 3, 133, 152, 1
+.inst 0x91000298
+.cfi_escape 0x10, 19, 3, 133, 128, 1
+.cfi_escape 0x10, 20, 3, 133, 136, 1
+.cfi_escape 0x10, 24, 3, 133, 160, 1
+.cfi_escape 0x10, 30, 3, 133, 168, 1
 21:
 .inst 0x91000269,0x9100030a,0xd343fecb
 22:
@@ -39,7 +53,22 @@ cbnz x12, 24b
 bl {vg_scrypt_blockmix}
 .inst 0xd10006f7
 cbnz x23, 23b
-.inst 0xf94042b3,0xf94046b4,0xf9404ab6,0xf9404eb7,0xf94052b8,0xf94056be,0xf9405ab5,0xd65f03c0
+.inst 0xf94042b3
+.cfi_restore x19
+.inst 0xf94046b4
+.cfi_restore x20
+.inst 0xf9404ab6
+.cfi_restore x22
+.inst 0xf9404eb7
+.cfi_restore x23
+.inst 0xf94052b8
+.cfi_restore x24
+.inst 0xf94056be
+.cfi_restore x30
+.inst 0xf9405ab5
+.cfi_restore x21
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_scrypt_blockmix = sym crate::scrypt::vg_scrypt_blockmix::vg_scrypt_blockmix,
     )

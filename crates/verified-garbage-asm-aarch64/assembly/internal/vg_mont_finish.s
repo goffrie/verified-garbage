@@ -5,6 +5,17 @@
 // gives.
 
 vg_mont_finish:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x15
 	add x16, x8, #0
 	add x17, x10, #0
 	add x13, x6, #0
@@ -35,4 +46,5 @@ vg_mont_finish:
 	sub x14, x14, #1
 	cbnz x14, 21b
 	ret
+	.cfi_endproc
 	.p2align 6

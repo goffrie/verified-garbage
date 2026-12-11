@@ -5,6 +5,9 @@
 // gives.
 
 vg_clear_regs:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x9
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -47,4 +50,5 @@ vg_clear_regs:
 	movi v31.2d, #0
 	tst x1, x1
 	ret
+	.cfi_endproc
 	.p2align 6

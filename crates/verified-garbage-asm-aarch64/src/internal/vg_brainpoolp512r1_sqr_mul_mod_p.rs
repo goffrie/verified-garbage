@@ -11,15 +11,39 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_brainpoolp512r1_sqr_mul_mod_p() {
     core::arch::naked_asm!(
-        r".inst 0x4e081e70,0x4e181fd0,0x4e081ef1,0x4e181f31,0x4e081f12,0x4e181eb2,0x4e081ed3,0xd370bc53
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0x4e081e70,0x4e181fd0,0x4e081ef1,0x4e181f31,0x4e081f12,0x4e181eb2,0x4e081ed3,0xd370bc53
+.cfi_undefined x19
 .inst 0x8b010273
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x30
 20:
 .inst 0xd1000821,0xd37ffc21,0xd350fe62,0xd11e0042,0x9b027c21,0x911e0018,0x8b010318,0x911e0017
 .inst 0x911e0019
 bl {vg_brainpoolp512r1_prod}
 .inst 0xd1000673,0xd29fffe1,0x8a130021
 cbnz x1, 20b
-.inst 0x4e083e13,0x4e183e1e,0x4e083e37,0x4e183e39,0x4e083e58,0x4e183e55,0x4e083e76,0xd65f03c0
+.inst 0x4e083e13
+.cfi_restore x19
+.inst 0x4e183e1e
+.cfi_restore x30
+.inst 0x4e083e37
+.cfi_restore x23
+.inst 0x4e183e39
+.cfi_restore x25
+.inst 0x4e083e58
+.cfi_restore x24
+.inst 0x4e183e55
+.cfi_restore x21
+.inst 0x4e083e76
+.cfi_restore x22
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_brainpoolp512r1_prod = sym crate::ec_brainpoolp512r1::vg_brainpoolp512r1_prod::vg_brainpoolp512r1_prod,
     )

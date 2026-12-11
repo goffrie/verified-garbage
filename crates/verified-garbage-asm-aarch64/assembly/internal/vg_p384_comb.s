@@ -5,6 +5,7 @@
 // gives.
 
 vg_p384_comb:
+	.cfi_startproc
 	mov v27.d[0], x30
 	ldr x1, [x0, #1552]
 	str x1, [x0, #4576]
@@ -37,16 +38,21 @@ vg_p384_comb:
 	str x28, [x0, #3976]
 	mov v30.d[1], x20
 	add x26, x0, #480
+	.cfi_escape 0x10, 26, 3, 138, 152, 27
 	ldp x17, x22, [x26, #0]
+	.cfi_undefined x22
 	ldp x23, x11, [x26, #16]
+	.cfi_undefined x23
 	ldp x12, x13, [x26, #32]
 	add x26, x0, #528
+	.cfi_escape 0x10, 26, 3, 138, 232, 26
 	ldp x1, x2, [x26, #0]
 	ldp x8, x9, [x26, #16]
 	ldp x10, x16, [x26, #32]
 	subs x14, x1, x17
 	sbcs x15, x2, x22
 	sbcs x21, x8, x23
+	.cfi_undefined x21
 	sbcs x4, x9, x11
 	sbcs x5, x10, x12
 	sbcs x6, x16, x13
@@ -55,6 +61,7 @@ vg_p384_comb:
 	sub x3, x3, x2
 	str x3, [x0, #784]
 	movz x20, #1, lsl #0
+	.cfi_undefined x20
 	subs x3, x3, x20
 	csel x17, x14, x17, hs
 	csel x22, x15, x22, hs
@@ -63,6 +70,7 @@ vg_p384_comb:
 	csel x12, x5, x12, hs
 	csel x13, x6, x13, hs
 	lsr x24, x13, #63
+	.cfi_undefined x24
 	extr x16, x13, x12, #63
 	extr x10, x12, x11, #63
 	extr x9, x11, x23, #63
@@ -70,12 +78,16 @@ vg_p384_comb:
 	extr x2, x22, x17, #63
 	lsl x1, x17, #1
 	add x28, x0, #672
+	.cfi_escape 0x10, 28, 3, 138, 248, 26
 	stp x1, x2, [x28, #0]
 	stp x8, x9, [x28, #16]
 	stp x10, x16, [x28, #32]
 	str x24, [x0, #720]
 	movz x16, #56, lsl #0
 	mov v30.d[0], x16
+	.cfi_escape 0x10, 26, 3, 112, 248, 30
+	.cfi_escape 0x10, 28, 3, 112, 136, 31
+	.cfi_undefined x30
 	bl {vg_p384_comb_point}
 	add x26, x0, #480
 	ldp x17, x22, [x26, #0]
@@ -123,8 +135,11 @@ vg_p384_comb:
 	umov x16, v30.d[0]
 	sub x16, x16, #1
 	mov v30.d[0], x16
+	.cfi_undefined x25
+	.cfi_escape 0x10, 27, 3, 138, 240, 26
 20:
 	add x26, x0, #672
+	.cfi_escape 0x10, 27, 3, 138, 224, 25
 	ldp x17, x22, [x26, #0]
 	ldp x23, x11, [x26, #16]
 	ldp x12, x13, [x26, #32]
@@ -234,22 +249,27 @@ vg_p384_comb:
 	mov v29.d[1], x16
 	add x28, x0, #576
 	add x26, x0, #480
+	.cfi_escape 0x10, 27, 3, 138, 160, 27
 	add x27, x0, #96
 	bl {vg_p384_plain_mul_select}
 	add x28, x0, #624
 	add x26, x0, #528
+	.cfi_escape 0x10, 27, 3, 138, 240, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul_select}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
 	add x27, x0, #0
 	bl {vg_p384_plain_sub}
 	add x28, x0, #624
 	add x26, x0, #48
+	.cfi_escape 0x10, 27, 3, 138, 208, 30
 	add x27, x0, #624
 	bl {vg_p384_plain_sub}
 	add x28, x0, #288
 	add x26, x0, #576
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
 	add x27, x0, #0
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #576
@@ -258,22 +278,27 @@ vg_p384_comb:
 	bl {vg_p384_plain_mul_neg_select}
 	add x28, x0, #240
 	add x26, x0, #0
+	.cfi_escape 0x10, 27, 3, 138, 128, 31
 	add x27, x0, #288
 	bl {vg_p384_plain_mul_neg_select}
 	add x28, x0, #288
 	add x26, x0, #96
+	.cfi_escape 0x10, 27, 3, 138, 160, 30
 	add x27, x0, #288
 	bl {vg_p384_plain_mul_select}
 	add x28, x0, #336
 	add x26, x0, #144
+	.cfi_escape 0x10, 27, 3, 138, 240, 29
 	add x27, x0, #576
 	bl {vg_p384_plain_mul_neg_select}
 	add x28, x0, #192
 	add x26, x0, #624
+	.cfi_escape 0x10, 27, 3, 138, 144, 26
 	add x27, x0, #240
 	bl {vg_p384_plain_sqr_add}
 	add x28, x0, #192
 	add x26, x0, #192
+	.cfi_escape 0x10, 27, 3, 138, 192, 29
 	add x27, x0, #576
 	bl {vg_p384_plain_add}
 	add x28, x0, #240
@@ -282,10 +307,12 @@ vg_p384_comb:
 	bl {vg_p384_plain_add}
 	add x28, x0, #384
 	add x26, x0, #48
+	.cfi_escape 0x10, 27, 3, 138, 208, 30
 	add x27, x0, #576
 	bl {vg_p384_plain_mul_wide}
 	add x28, x0, #240
 	add x26, x0, #624
+	.cfi_escape 0x10, 27, 3, 138, 144, 26
 	add x27, x0, #240
 	bl {vg_p384_plain_mul_add}
 	ldr x2, [x0, #776]
@@ -363,6 +390,7 @@ vg_p384_comb:
 	ldr x3, [x0, #768]
 	lsr x3, x3, #7
 	add x26, x0, #528
+	.cfi_escape 0x10, 27, 3, 138, 240, 26
 	ldp x17, x22, [x26, #0]
 	ldp x23, x11, [x26, #16]
 	ldp x12, x13, [x26, #32]
@@ -393,6 +421,7 @@ vg_p384_comb:
 	mov v30.d[0], x16
 	cbnz x16, 20b
 	add x26, x0, #48
+	.cfi_escape 0x10, 27, 3, 138, 208, 30
 	ldp x17, x22, [x26, #0]
 	ldp x23, x11, [x26, #16]
 	ldp x12, x13, [x26, #32]
@@ -402,6 +431,7 @@ vg_p384_comb:
 	stp x12, x13, [x28, #32]
 	ldr x3, [x0, #784]
 	add x26, x0, #528
+	.cfi_escape 0x10, 27, 3, 138, 240, 26
 	ldp x17, x22, [x26, #0]
 	ldp x23, x11, [x26, #16]
 	ldp x12, x13, [x26, #32]
@@ -429,20 +459,28 @@ vg_p384_comb:
 	stp x12, x13, [x28, #32]
 	add x28, x0, #0
 	add x26, x0, #0
+	.cfi_escape 0x10, 27, 3, 138, 128, 31
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #48
 	add x26, x0, #528
+	.cfi_escape 0x10, 27, 3, 138, 240, 26
 	add x27, x0, #96
 	bl {vg_p384_plain_mul}
 	add x28, x0, #96
 	add x26, x0, #96
+	.cfi_escape 0x10, 27, 3, 138, 160, 30
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	umov x20, v30.d[1]
+	.cfi_restore x20
 	ldr x26, [x0, #3960]
+	.cfi_restore x26
+	.cfi_escape 0x10, 27, 3, 139, 240, 29
 	ldr x27, [x0, #3968]
+	.cfi_restore x27
 	ldr x28, [x0, #3976]
+	.cfi_restore x28
 	sub x0, x0, #2048
 	sub x0, x0, #2048
 	ldr x1, [x0, #4096]
@@ -482,5 +520,7 @@ vg_p384_comb:
 	ldr x1, [x0, #4232]
 	str x1, [x0, #872]
 	umov x30, v27.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

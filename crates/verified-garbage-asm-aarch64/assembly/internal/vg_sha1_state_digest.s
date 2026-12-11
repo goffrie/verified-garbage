@@ -5,10 +5,26 @@
 // gives.
 
 vg_sha1_state_digest:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add x10, x19, #0
 	add x11, x21, #0
 	add x19, x0, #0
+	.cfi_register x19, x10
 	add x21, x1, #0
+	.cfi_register x21, x11
 	ldr w9, [x19, #0]
 	rev w9, w9
 	str w9, [x21, #0]
@@ -25,6 +41,9 @@ vg_sha1_state_digest:
 	rev w9, w9
 	str w9, [x21, #16]
 	add x19, x10, #0
+	.cfi_restore x19
 	add x21, x11, #0
+	.cfi_restore x21
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -11,9 +11,20 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_brainpoolp224r1_verify_add() {
     core::arch::naked_asm!(
-        r".inst 0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0xf940200e,0xf940240f
-.inst 0xf9402818,0xf9402c19,0xd2982026,0xf2bc2926,0xf2c42d46,0xf2fc49a6,0x910c8015,0x91080016
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0xf940200e,0xf940240f
+.inst 0xf9402818
+.cfi_undefined x24
+.inst 0xf9402c19
+.cfi_undefined x25
+.inst 0xd2982026,0xf2bc2926,0xf2c42d46,0xf2fc49a6,0x910c8015
+.cfi_undefined x21
+.inst 0x91080016
+.cfi_undefined x22
 .inst 0x910b0017
+.cfi_undefined x23
+.cfi_undefined x30
 bl {vg_brainpoolp224r1_prod}
 .inst 0x910d0015,0x91088016,0x910b8017
 bl {vg_brainpoolp224r1_prod}
@@ -93,10 +104,23 @@ bl {vg_brainpoolp224r1_prod}
 bl {vg_brainpoolp224r1_prod}
 .inst 0x910a8015,0x910a8016,0x910c8017
 bl {vg_add4_mod}
-.inst 0x4e183ffe,0x4e083ff5,0x4e083fd6,0x4e183fd7,0x4e083f78,0x4e183f79,0xf9413001,0xf9010001
-.inst 0xf9413401,0xf9010401,0xf9413801,0xf9010801,0xf9413c01,0xf9010c01,0xf9414001,0xf9011001
-.inst 0xf9414401,0xf9011401,0xf9414801,0xf9011801,0xf9414c01,0xf9011c01,0xf9415001,0xf9012001
-.inst 0xf9415401,0xf9012401,0xf9415801,0xf9012801,0xf9415c01,0xf9012c01,0xd65f03c0
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x4e083ff5
+.cfi_restore x21
+.inst 0x4e083fd6
+.cfi_restore x22
+.inst 0x4e183fd7
+.cfi_restore x23
+.inst 0x4e083f78
+.cfi_restore x24
+.inst 0x4e183f79
+.cfi_restore x25
+.inst 0xf9413001,0xf9010001,0xf9413401,0xf9010401,0xf9413801,0xf9010801,0xf9413c01,0xf9010c01
+.inst 0xf9414001,0xf9011001,0xf9414401,0xf9011401,0xf9414801,0xf9011801,0xf9414c01,0xf9011c01
+.inst 0xf9415001,0xf9012001,0xf9415401,0xf9012401,0xf9415801,0xf9012801,0xf9415c01,0xf9012c01
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_brainpoolp224r1_prod = sym crate::ec_brainpoolp224r1::vg_brainpoolp224r1_prod::vg_brainpoolp224r1_prod,
         vg_add4_mod = sym crate::ec_brainpoolp224r1::vg_add4_mod::vg_add4_mod,

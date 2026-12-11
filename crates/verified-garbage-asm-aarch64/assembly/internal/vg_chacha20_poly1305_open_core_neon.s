@@ -5,10 +5,12 @@
 // gives.
 
 vg_chacha20_poly1305_open_core_neon:
+	.cfi_startproc
 	str x8, [x7, #1280]
 	str x5, [x7, #1288]
 	str x28, [x7, #1296]
 	sub x28, x8, x4
+	.cfi_escape 0x10, 28, 3, 119, 144, 10
 	sub x9, x5, #1
 	sub x10, x5, #64
 	orr x9, x9, x10
@@ -39,10 +41,15 @@ vg_chacha20_poly1305_open_core_neon:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
 	add x24, x2, #0
+	.cfi_escape 0x10, 24, 3, 133, 216, 4
 	add x25, x3, #0
+	.cfi_escape 0x10, 25, 3, 133, 224, 4
 	add x22, x4, #0
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
 	add x23, x5, #0
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #64]
@@ -81,6 +88,8 @@ vg_chacha20_poly1305_open_core_neon:
 	str w9, [x21, #124]
 	add x0, x21, #64
 	add x1, x21, #128
+	.cfi_escape 0x10, 28, 3, 133, 144, 10
+	.cfi_escape 0x10, 30, 3, 133, 232, 4
 	bl {vg_chacha20_block}
 	add x0, x21, #448
 	add x1, x21, #128
@@ -115,6 +124,13 @@ vg_chacha20_poly1305_open_core_neon:
 	movz w9, #1, lsl #0
 	str w9, [x21, #112]
 	b 25f
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_escape 0x10, 28, 3, 119, 144, 10
+	.cfi_restore x30
 24:
 	str x22, [x7, #584]
 	str x23, [x7, #592]
@@ -124,10 +140,15 @@ vg_chacha20_poly1305_open_core_neon:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
 	add x24, x2, #0
+	.cfi_escape 0x10, 24, 3, 133, 216, 4
 	add x25, x3, #0
+	.cfi_escape 0x10, 25, 3, 133, 224, 4
 	add x22, x4, #0
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
 	add x23, x5, #0
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #0]
@@ -182,10 +203,21 @@ vg_chacha20_poly1305_open_core_neon:
 	add x1, x21, #64
 	add x3, x21, #384
 	add x20, x3, #0
+	.cfi_escape 0x10, 19, 3, 132, 248, 1
+	.cfi_escape 0x10, 20, 3, 132, 128, 2
+	.cfi_escape 0x10, 26, 3, 132, 136, 2
+	.cfi_escape 0x10, 28, 3, 132, 144, 7
+	.cfi_escape 0x10, 30, 3, 132, 232, 1
 	bl {vg_chachapoly_short5}
 	ldr x19, [x21, #632]
+	.cfi_restore x19
 	ldr x20, [x21, #640]
+	.cfi_restore x20
+	.cfi_escape 0x10, 26, 3, 133, 136, 5
+	.cfi_escape 0x10, 28, 3, 133, 144, 10
+	.cfi_escape 0x10, 30, 3, 133, 232, 4
 	ldr x26, [x21, #648]
+	.cfi_restore x26
 	add x0, x21, #448
 	add x1, x21, #64
 	bl {vg_poly1305_init}
@@ -315,16 +347,27 @@ vg_chacha20_poly1305_open_core_neon:
 	ldr x22, [x21, #456]
 	ldr x23, [x21, #464]
 	ldr x21, [x21, #448]
+	.cfi_escape 0x10, 21, 3, 112, 128, 4
+	.cfi_escape 0x10, 22, 3, 112, 136, 4
+	.cfi_escape 0x10, 23, 3, 112, 144, 4
+	.cfi_escape 0x10, 24, 3, 112, 152, 4
+	.cfi_escape 0x10, 25, 3, 112, 160, 4
+	.cfi_escape 0x10, 28, 3, 112, 208, 9
+	.cfi_escape 0x10, 30, 3, 112, 168, 4
 	add x4, x1, x28
 	str x20, [x3, #256]
 	str x19, [x3, #264]
 	str x26, [x3, #272]
 	str x27, [x3, #280]
 	add x20, x3, #0
+	.cfi_escape 0x10, 20, 3, 132, 128, 2
 	str q8, [x3, #128]
 	str q9, [x3, #144]
 	add x27, x1, #0
+	.cfi_escape 0x10, 27, 3, 132, 160, 127
 	add x1, x4, #0
+	.cfi_escape 0x10, 19, 3, 132, 136, 2
+	.cfi_escape 0x10, 26, 3, 132, 144, 2
 215:
 	add x19, x2, #0
 	add x26, x1, #0
@@ -384,6 +427,10 @@ vg_chacha20_poly1305_open_core_neon:
 	add w4, w4, #6
 	str w4, [x0, #48]
 	add x20, x27, #0
+	.cfi_escape 0x10, 19, 3, 112, 200, 2
+	.cfi_escape 0x10, 20, 3, 112, 192, 2
+	.cfi_escape 0x10, 26, 3, 112, 208, 2
+	.cfi_escape 0x10, 27, 2, 112, 96
 	bl {vg_chachapoly_phase}
 	sub x27, x20, #256
 	add x20, x0, #64
@@ -514,9 +561,13 @@ vg_chacha20_poly1305_open_core_neon:
 	ldr q8, [x3, #128]
 	ldr q9, [x3, #144]
 	ldr x20, [x3, #256]
+	.cfi_restore x20
 	ldr x19, [x3, #264]
+	.cfi_restore x19
 	ldr x26, [x3, #272]
+	.cfi_restore x26
 	ldr x27, [x3, #280]
+	.cfi_restore x27
 	sub x15, x4, x1
 	add x4, x21, #0
 	add x5, x22, #0
@@ -567,6 +618,13 @@ vg_chacha20_poly1305_open_core_neon:
 	movz x11, #0, lsl #0
 	cbz x9, 216f
 	add x0, x21, #448
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
+	.cfi_escape 0x10, 24, 3, 133, 216, 4
+	.cfi_escape 0x10, 25, 3, 133, 224, 4
+	.cfi_escape 0x10, 28, 3, 133, 144, 10
+	.cfi_escape 0x10, 30, 3, 133, 232, 4
 	add x1, x22, #0
 	lsr x2, x23, #4
 	bl {vg_poly1305_blocks}
@@ -908,6 +966,13 @@ vg_chacha20_poly1305_open_core_neon:
 	bl {vg_poly1305_finalize_scratch}
 23:
 	b 21f
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_escape 0x10, 28, 3, 119, 144, 10
+	.cfi_restore x30
 20:
 	add x9, x5, #63
 	lsr x9, x9, #9
@@ -920,10 +985,15 @@ vg_chacha20_poly1305_open_core_neon:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
 	add x24, x2, #0
+	.cfi_escape 0x10, 24, 3, 133, 216, 4
 	add x25, x3, #0
+	.cfi_escape 0x10, 25, 3, 133, 224, 4
 	add x22, x4, #0
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
 	add x23, x5, #0
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #64]
@@ -962,6 +1032,8 @@ vg_chacha20_poly1305_open_core_neon:
 	str w9, [x21, #124]
 	add x0, x21, #64
 	add x1, x21, #128
+	.cfi_escape 0x10, 28, 3, 133, 144, 10
+	.cfi_escape 0x10, 30, 3, 133, 232, 4
 	bl {vg_chacha20_block}
 	add x0, x21, #448
 	add x1, x21, #128
@@ -1046,8 +1118,19 @@ vg_chacha20_poly1305_open_core_neon:
 	ldr x22, [x21, #456]
 	ldr x23, [x21, #464]
 	ldr x21, [x21, #448]
+	.cfi_escape 0x10, 21, 3, 112, 128, 4
+	.cfi_escape 0x10, 22, 3, 112, 136, 4
+	.cfi_escape 0x10, 23, 3, 112, 144, 4
+	.cfi_escape 0x10, 24, 3, 112, 152, 4
+	.cfi_escape 0x10, 25, 3, 112, 160, 4
+	.cfi_escape 0x10, 28, 3, 112, 208, 9
+	.cfi_escape 0x10, 30, 3, 112, 168, 4
 	add x27, x2, #0
+	.cfi_escape 0x10, 27, 2, 112, 96
 	add x2, x2, x28
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x26
 	bl {vg_chachapoly_pad}
 	sub x15, x2, x27
 	add x2, x27, #0
@@ -1078,6 +1161,7 @@ vg_chacha20_poly1305_open_core_neon:
 	str x5, [x21, #456]
 	str x6, [x21, #464]
 	ldr x27, [x21, #32]
+	.cfi_restore x27
 	ldr x28, [x21, #40]
 	add x22, x1, #0
 	add x23, x2, #0
@@ -1088,6 +1172,13 @@ vg_chacha20_poly1305_open_core_neon:
 	add x24, x22, #448
 	add x23, x25, #448
 	add x0, x21, #448
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
+	.cfi_escape 0x10, 24, 3, 133, 216, 4
+	.cfi_escape 0x10, 25, 3, 133, 224, 4
+	.cfi_escape 0x10, 28, 3, 133, 144, 10
+	.cfi_escape 0x10, 30, 3, 133, 232, 4
 	add x1, x24, #0
 	lsr x2, x25, #4
 	bl {vg_poly1305_blocks}
@@ -1180,6 +1271,16 @@ vg_chacha20_poly1305_open_core_neon:
 	add x3, x21, #632
 	bl {vg_poly1305_finalize_scratch}
 	b 270f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_escape 0x10, 28, 3, 119, 144, 10
+	.cfi_restore x30
 269:
 	str x22, [x7, #584]
 	str x23, [x7, #592]
@@ -1189,10 +1290,15 @@ vg_chacha20_poly1305_open_core_neon:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
 	add x24, x2, #0
+	.cfi_escape 0x10, 24, 3, 133, 216, 4
 	add x25, x3, #0
+	.cfi_escape 0x10, 25, 3, 133, 224, 4
 	add x22, x4, #0
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
 	add x23, x5, #0
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #0]
@@ -1247,10 +1353,21 @@ vg_chacha20_poly1305_open_core_neon:
 	add x1, x21, #64
 	add x3, x21, #384
 	add x20, x3, #0
+	.cfi_escape 0x10, 19, 3, 132, 248, 1
+	.cfi_escape 0x10, 20, 3, 132, 128, 2
+	.cfi_escape 0x10, 26, 3, 132, 136, 2
+	.cfi_escape 0x10, 28, 3, 132, 144, 7
+	.cfi_escape 0x10, 30, 3, 132, 232, 1
 	bl {vg_chachapoly_short5}
 	ldr x19, [x21, #632]
+	.cfi_restore x19
 	ldr x20, [x21, #640]
+	.cfi_restore x20
+	.cfi_escape 0x10, 26, 3, 133, 136, 5
+	.cfi_escape 0x10, 28, 3, 133, 144, 10
+	.cfi_escape 0x10, 30, 3, 133, 232, 4
 	ldr x26, [x21, #648]
+	.cfi_restore x26
 	add x0, x21, #448
 	add x1, x21, #64
 	bl {vg_poly1305_init}
@@ -1698,6 +1815,9 @@ vg_chacha20_poly1305_open_core_neon:
 	add x3, x21, #632
 	bl {vg_poly1305_finalize_scratch}
 280:
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x26
 270:
 21:
 	ldr x12, [x21, #624]
@@ -1729,17 +1849,35 @@ vg_chacha20_poly1305_open_core_neon:
 2103:
 2102:
 	ldr x28, [x21, #1296]
+	.cfi_restore x28
 	ldr x22, [x21, #584]
+	.cfi_restore x22
 	ldr x23, [x21, #592]
+	.cfi_restore x23
 	ldr x24, [x21, #600]
+	.cfi_restore x24
 	ldr x25, [x21, #608]
+	.cfi_restore x25
 	ldr x30, [x21, #616]
+	.cfi_restore x30
 	ldr x6, [x21, #624]
 	ldr x21, [x21, #576]
+	.cfi_restore x21
 	ret
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
+	.cfi_escape 0x10, 24, 3, 133, 216, 4
+	.cfi_escape 0x10, 25, 3, 133, 224, 4
+	.cfi_restore x26
+	.cfi_escape 0x10, 28, 3, 133, 144, 10
+	.cfi_escape 0x10, 30, 3, 133, 232, 4
 216:
 	add x8, x20, #0
 	add x20, x22, #0
+	.cfi_register x20, x8
 	add x7, x22, #0
 	lsr x6, x23, #4
 	str x27, [x21, #32]
@@ -1761,6 +1899,13 @@ vg_chacha20_poly1305_open_core_neon:
 	ldr x22, [x21, #456]
 	ldr x23, [x21, #464]
 	ldr x21, [x21, #448]
+	.cfi_escape 0x10, 21, 3, 112, 128, 4
+	.cfi_escape 0x10, 22, 3, 112, 136, 4
+	.cfi_escape 0x10, 23, 3, 112, 144, 4
+	.cfi_escape 0x10, 24, 3, 112, 152, 4
+	.cfi_escape 0x10, 25, 3, 112, 160, 4
+	.cfi_escape 0x10, 28, 3, 112, 208, 9
+	.cfi_escape 0x10, 30, 3, 112, 168, 4
 	add x15, x28, #0
 	ldr w4, [x0, #0]
 	dup v0.4s, w4
@@ -1811,6 +1956,7 @@ vg_chacha20_poly1305_open_core_neon:
 	movk x4, #3597, lsl #48
 	mov v30.d[1], x4
 	movz x4, #10, lsl #0
+	.cfi_escape 0x10, 27, 2, 112, 96
 242:
 	add v0.4s, v0.4s, v4.4s
 	add v1.4s, v1.4s, v5.4s
@@ -2179,6 +2325,7 @@ vg_chacha20_poly1305_open_core_neon:
 	str x5, [x21, #456]
 	str x6, [x21, #464]
 	ldr x27, [x21, #32]
+	.cfi_restore x27
 	ldr x28, [x21, #40]
 	add x22, x1, #0
 	add x23, x2, #0
@@ -2186,10 +2333,18 @@ vg_chacha20_poly1305_open_core_neon:
 	add x23, x7, x2
 	sub x23, x23, x20
 	add x20, x8, #0
+	.cfi_restore x20
 	add x24, x7, #0
 	add x25, x2, #0
 	add x28, x15, #0
 	add x0, x21, #448
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
+	.cfi_escape 0x10, 24, 3, 133, 216, 4
+	.cfi_escape 0x10, 25, 3, 133, 224, 4
+	.cfi_escape 0x10, 28, 3, 133, 144, 10
+	.cfi_escape 0x10, 30, 3, 133, 232, 4
 	add x1, x22, #0
 	lsr x2, x23, #4
 	bl {vg_poly1305_blocks}
@@ -2247,6 +2402,13 @@ vg_chacha20_poly1305_open_core_neon:
 	cbnz x11, 250b
 249:
 	b 217b
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_escape 0x10, 28, 3, 119, 144, 10
+	.cfi_restore x30
 22:
 	str x22, [x7, #584]
 	str x23, [x7, #592]
@@ -2256,10 +2418,15 @@ vg_chacha20_poly1305_open_core_neon:
 	str x6, [x7, #624]
 	str x21, [x7, #576]
 	add x21, x7, #0
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
 	add x24, x2, #0
+	.cfi_escape 0x10, 24, 3, 133, 216, 4
 	add x25, x3, #0
+	.cfi_escape 0x10, 25, 3, 133, 224, 4
 	add x22, x4, #0
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
 	add x23, x5, #0
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
 	movz w9, #30821, lsl #0
 	movk w9, #24944, lsl #16
 	str w9, [x21, #64]
@@ -2360,6 +2527,8 @@ vg_chacha20_poly1305_open_core_neon:
 	movz x2, #512, lsl #0
 	add x3, x21, #128
 	add x4, x1, #0
+	.cfi_escape 0x10, 28, 3, 133, 144, 10
+	.cfi_escape 0x10, 30, 3, 133, 232, 4
 	bl {vg_chacha20_xor_neon}
 	add x0, x21, #448
 	add x1, x21, #768
@@ -2398,6 +2567,7 @@ vg_chacha20_poly1305_open_core_neon:
 	add x2, x23, #0
 	add x8, x20, #0
 	add x20, x22, #0
+	.cfi_register x20, x8
 	add x7, x22, #0
 	lsr x6, x23, #4
 	str x27, [x21, #32]
@@ -2419,6 +2589,13 @@ vg_chacha20_poly1305_open_core_neon:
 	ldr x22, [x21, #456]
 	ldr x23, [x21, #464]
 	ldr x21, [x21, #448]
+	.cfi_escape 0x10, 21, 3, 112, 128, 4
+	.cfi_escape 0x10, 22, 3, 112, 136, 4
+	.cfi_escape 0x10, 23, 3, 112, 144, 4
+	.cfi_escape 0x10, 24, 3, 112, 152, 4
+	.cfi_escape 0x10, 25, 3, 112, 160, 4
+	.cfi_escape 0x10, 28, 3, 112, 208, 9
+	.cfi_escape 0x10, 30, 3, 112, 168, 4
 	add x15, x28, #0
 	ldr w4, [x0, #0]
 	dup v0.4s, w4
@@ -2469,6 +2646,7 @@ vg_chacha20_poly1305_open_core_neon:
 	movk x4, #3597, lsl #48
 	mov v30.d[1], x4
 	movz x4, #10, lsl #0
+	.cfi_escape 0x10, 27, 2, 112, 96
 253:
 	add v0.4s, v0.4s, v4.4s
 	add v1.4s, v1.4s, v5.4s
@@ -2960,6 +3138,7 @@ vg_chacha20_poly1305_open_core_neon:
 	str x5, [x21, #456]
 	str x6, [x21, #464]
 	ldr x27, [x21, #32]
+	.cfi_restore x27
 	ldr x28, [x21, #40]
 	add x22, x1, #0
 	add x23, x2, #0
@@ -2967,10 +3146,18 @@ vg_chacha20_poly1305_open_core_neon:
 	add x23, x7, x2
 	sub x23, x23, x20
 	add x20, x8, #0
+	.cfi_restore x20
 	add x24, x7, #0
 	add x25, x2, #0
 	add x28, x15, #0
 	add x0, x21, #448
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
+	.cfi_escape 0x10, 24, 3, 133, 216, 4
+	.cfi_escape 0x10, 25, 3, 133, 224, 4
+	.cfi_escape 0x10, 28, 3, 133, 144, 10
+	.cfi_escape 0x10, 30, 3, 133, 232, 4
 	add x1, x22, #0
 	lsr x2, x23, #4
 	bl {vg_poly1305_blocks}
@@ -3097,4 +3284,5 @@ vg_chacha20_poly1305_open_core_neon:
 	add x3, x21, #632
 	bl {vg_poly1305_finalize_scratch}
 	b 23b
+	.cfi_endproc
 	.p2align 6

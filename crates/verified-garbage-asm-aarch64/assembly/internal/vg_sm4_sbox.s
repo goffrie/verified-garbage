@@ -5,24 +5,41 @@
 // gives.
 
 vg_sm4_sbox:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
 	movz x28, #0, lsl #0
+	.cfi_undefined x28
 	sub x28, x28, #1
 	eor x14, x10, x8
 	eor x15, x9, x6
 	eor x16, x7, x15
 	eor x17, x13, x14
 	eor x19, x11, x16
+	.cfi_undefined x19
 	eor x20, x12, x8
+	.cfi_undefined x20
 	eor x10, x13, x10
 	eor x21, x11, x17
+	.cfi_undefined x21
 	eor x22, x12, x21
+	.cfi_undefined x22
 	eor x23, x13, x9
+	.cfi_undefined x23
 	eor x24, x12, x10
+	.cfi_undefined x24
 	eor x25, x11, x14
+	.cfi_undefined x25
 	eor x21, x7, x21
 	eor x21, x21, x28
 	eor x26, x15, x17
+	.cfi_undefined x26
 	eor x27, x6, x24
+	.cfi_undefined x27
 	eor x24, x19, x24
 	str x24, [x5, #0]
 	eor x24, x7, x20
@@ -170,4 +187,5 @@ vg_sm4_sbox:
 	add x9, x19, #0
 	add x7, x24, #0
 	ret
+	.cfi_endproc
 	.p2align 6

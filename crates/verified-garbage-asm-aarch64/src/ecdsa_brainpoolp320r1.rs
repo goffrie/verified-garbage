@@ -21,7 +21,10 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ecdsa_brainpoolp320r1_verify(public: *const [u8; 81], digest: *const u8, digest_len: usize, sig: *const [u8; 80], scratch: *mut [u64; 1024]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10143ff,0x910003e5,0xd347fc4a,0xd2800feb,0x8a0b004c,0x9101618c,0xd347fd8c,0xaa0c014b
+        r".cfi_startproc
+.inst 0xd10143ff
+.cfi_def_cfa_offset 80
+.inst 0x910003e5,0xd347fc4a,0xd2800feb,0x8a0b004c,0x9101618c,0xd347fd8c,0xaa0c014b
 cbnz x11, 20f
 b 21f
 20:
@@ -35,9 +38,16 @@ cbz x2, 22f
 cbnz x2, 23b
 22:
 .inst 0x910000a1,0x91000062,0x91000083,0x91000064,0x91000006,0x91000043,0x9100a048,0x91000402
-.inst 0xa9005093,0xa9015895,0xa9026097,0xa9037899,0x91000014,0x91000080
+.inst 0xa9005093,0xa9015895,0xa9026097,0xa9037899,0x91000014
+.cfi_escape 0x10, 20, 2, 116, 8
+.inst 0x91000080
+.cfi_escape 0x10, 30, 2, 112, 56
 bl {vg_brainpoolp320r1_setup}
-.inst 0xf9401c1e,0xd2800513,0xd2800025
+.inst 0xf9401c1e
+.cfi_restore x30
+.inst 0xd2800513
+.cfi_escape 0x10, 19, 2, 112, 0
+.inst 0xd2800025
 24:
 .inst 0xd1000673,0x8b130010,0x39546201,0xd37df271,0x8b110011,0x8a050022,0x391d2222,0xd341fc22
 .inst 0x8a050042,0x391d2622,0xd342fc22,0x8a050042,0x391d2a22,0xd343fc22,0x8a050042,0x391d2e22
@@ -56,46 +66,259 @@ cbnz x19, 24b
 .inst 0xf9400845,0xdac00ca5,0xf902f805,0xf9400445,0xdac00ca5,0xf902fc05,0xf9400045,0xdac00ca5
 .inst 0xf9030005,0xd2800007,0x394000c1,0xd2800085,0xca050021,0xd2800025,0xeb050030,0xda0700e2
 .inst 0xf9439001,0x8a020021,0xf9039001,0x4e081fdc
+.cfi_escape 0x10, 20, 2, 112, 8
+.cfi_escape 0x10, 21, 2, 112, 16
+.cfi_escape 0x10, 22, 2, 112, 24
+.cfi_escape 0x10, 23, 2, 112, 32
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
+.cfi_escape 0x10, 30, 2, 112, 56
 bl {vg_brainpoolp320r1_check_point}
-.inst 0x4e083f9e,0xd2800007,0xf9428c01,0xf9403402,0xeb020030,0xf9429001,0xf9403802,0xfa020030
-.inst 0xf9429401,0xf9403c02,0xfa020030,0xf9429801,0xf9404002,0xfa020030,0xf9429c01,0xf9404402
-.inst 0xfa020030,0xda0700e2,0x91000044,0xd2800007,0xf9428c01,0xf9429002,0xaa020021,0xf9429402
-.inst 0xaa020021,0xf9429802,0xaa020021,0xf9429c02,0xaa020021,0xeb0100f0,0xda0700e2,0x8a040042
-.inst 0xf9439001,0x8a020021,0xf9039001,0xd2800007,0xf9427801,0xf9403402,0xeb020030,0xf9427c01
-.inst 0xf9403802,0xfa020030,0xf9428001,0xf9403c02,0xfa020030,0xf9428401,0xf9404002,0xfa020030
-.inst 0xf9428801,0xf9404402,0xfa020030,0xda0700e2,0x91000044,0xd2800007,0xf9427801,0xf9427c02
-.inst 0xaa020021,0xf9428002,0xaa020021,0xf9428402,0xaa020021,0xf9428802,0xaa020021,0xeb0100f0
-.inst 0xda0700e2,0x8a040042,0xf9439001,0x8a020021,0xf9039001,0x4e181fdf,0x4e081ebf,0x4e081ede
-.inst 0x4e181efe,0x4e081f1b,0x4e181f3b,0x91182015,0x9113c016,0x91074017
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.inst 0x4e083f9e
+.cfi_restore x30
+.inst 0xd2800007,0xf9428c01,0xf9403402,0xeb020030,0xf9429001,0xf9403802,0xfa020030,0xf9429401
+.inst 0xf9403c02,0xfa020030,0xf9429801,0xf9404002,0xfa020030,0xf9429c01,0xf9404402,0xfa020030
+.inst 0xda0700e2,0x91000044,0xd2800007,0xf9428c01,0xf9429002,0xaa020021,0xf9429402,0xaa020021
+.inst 0xf9429802,0xaa020021,0xf9429c02,0xaa020021,0xeb0100f0,0xda0700e2,0x8a040042,0xf9439001
+.inst 0x8a020021,0xf9039001,0xd2800007,0xf9427801,0xf9403402,0xeb020030,0xf9427c01,0xf9403802
+.inst 0xfa020030,0xf9428001,0xf9403c02,0xfa020030,0xf9428401,0xf9404002,0xfa020030,0xf9428801
+.inst 0xf9404402,0xfa020030,0xda0700e2,0x91000044,0xd2800007,0xf9427801,0xf9427c02,0xaa020021
+.inst 0xf9428002,0xaa020021,0xf9428402,0xaa020021,0xf9428802,0xaa020021,0xeb0100f0,0xda0700e2
+.inst 0x8a040042,0xf9439001,0x8a020021,0xf9039001,0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe
+.inst 0x4e081f1b,0x4e181f3b,0x91182015
+.cfi_escape 0x10, 21, 3, 133, 136, 116
+.inst 0x9113c016
+.cfi_escape 0x10, 22, 3, 133, 144, 116
+.inst 0x91074017
+.cfi_escape 0x10, 23, 3, 133, 152, 116
+.cfi_escape 0x10, 24, 3, 133, 160, 116
+.cfi_escape 0x10, 25, 3, 133, 168, 116
+.cfi_escape 0x10, 30, 3, 133, 176, 116
 bl {vg_brainpoolp320r1_prod_n}
-.inst 0x4e183ffe,0x4e083ff5,0x4e083fd6,0x4e183fd7,0x4e083f78,0x4e183f79,0xf9403401,0xf9063c01
-.inst 0xf9403801,0xf9064001,0xf9403c01,0xf9064401,0xf9404001,0xf9064801,0xf9404401,0xf9064c01
-.inst 0xf9430401,0xf9065001,0xf9430801,0xf9065401,0xf9430c01,0xf9065801,0xf9431001,0xf9065c01
-.inst 0xf9431401,0xf9066001,0xd2969de1,0xf2a8d9c1,0xf2d2bc01,0xf2e8b201,0xf9066401,0xd2837141
-.inst 0xf2a26381,0xf2d030c1,0xf2ef1c21,0xf9066801,0xd28f6aa1,0xf2a88d61,0xf2cac3c1,0xf2fc30c1
-.inst 0xf9066c01,0xd2948741,0xf2aa0fa1,0xf2c87e01,0xf2f91081,0xf9067001,0xd29e02e1,0xf2b65201
-.inst 0xf2c232a1,0xf2f50301,0xf9067401,0xd28841e1,0xf2bf8c41,0xf2dca6a1,0xf2eda841,0xf9067801
-.inst 0x4e081fdd
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x4e083ff5
+.cfi_restore x21
+.cfi_escape 0x10, 22, 3, 134, 168, 118
+.cfi_escape 0x10, 23, 3, 134, 176, 118
+.cfi_escape 0x10, 24, 3, 134, 184, 118
+.cfi_escape 0x10, 25, 3, 134, 192, 118
+.inst 0x4e083fd6
+.cfi_restore x22
+.cfi_escape 0x10, 23, 3, 135, 208, 124
+.cfi_escape 0x10, 24, 3, 135, 216, 124
+.cfi_escape 0x10, 25, 3, 135, 224, 124
+.inst 0x4e183fd7
+.cfi_restore x23
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
+.inst 0x4e083f78
+.cfi_restore x24
+.inst 0x4e183f79
+.cfi_restore x25
+.inst 0xf9403401,0xf9063c01,0xf9403801,0xf9064001,0xf9403c01,0xf9064401,0xf9404001,0xf9064801
+.inst 0xf9404401,0xf9064c01,0xf9430401,0xf9065001,0xf9430801,0xf9065401,0xf9430c01,0xf9065801
+.inst 0xf9431001,0xf9065c01,0xf9431401,0xf9066001,0xd2969de1,0xf2a8d9c1,0xf2d2bc01,0xf2e8b201
+.inst 0xf9066401,0xd2837141,0xf2a26381,0xf2d030c1,0xf2ef1c21,0xf9066801,0xd28f6aa1,0xf2a88d61
+.inst 0xf2cac3c1,0xf2fc30c1,0xf9066c01,0xd2948741,0xf2aa0fa1,0xf2c87e01,0xf2f91081,0xf9067001
+.inst 0xd29e02e1,0xf2b65201,0xf2c232a1,0xf2f50301,0xf9067401,0xd28841e1,0xf2bf8c41,0xf2dca6a1
+.inst 0xf2eda841,0xf9067801,0x4e081fdd
+.cfi_escape 0x10, 30, 2, 112, 56
 bl {vg_inv5}
-.inst 0x4e083fbe,0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x911a0015
-.inst 0x91150016,0x91074017
+.inst 0x4e083fbe
+.cfi_restore x30
+.inst 0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x911a0015
+.cfi_escape 0x10, 21, 3, 133, 144, 115
+.inst 0x91150016
+.cfi_escape 0x10, 22, 3, 133, 152, 115
+.inst 0x91074017
+.cfi_escape 0x10, 23, 3, 133, 160, 115
+.cfi_escape 0x10, 24, 3, 133, 168, 115
+.cfi_escape 0x10, 25, 3, 133, 176, 115
+.cfi_escape 0x10, 30, 3, 133, 184, 115
 bl {vg_brainpoolp320r1_prod_n}
-.inst 0x4e183ffe,0x4e083ff5,0x4e083fd6,0x4e183fd7,0x4e083f78,0x4e183f79,0x4e181fdf,0x4e081ebf
-.inst 0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x91196015,0x91146016,0x91074017
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x4e083ff5
+.cfi_restore x21
+.cfi_escape 0x10, 22, 3, 134, 216, 117
+.cfi_escape 0x10, 23, 3, 134, 224, 117
+.cfi_escape 0x10, 24, 3, 134, 232, 117
+.cfi_escape 0x10, 25, 3, 134, 240, 117
+.inst 0x4e083fd6
+.cfi_restore x22
+.cfi_escape 0x10, 23, 3, 135, 208, 124
+.cfi_escape 0x10, 24, 3, 135, 216, 124
+.cfi_escape 0x10, 25, 3, 135, 224, 124
+.inst 0x4e183fd7
+.cfi_restore x23
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
+.inst 0x4e083f78
+.cfi_restore x24
+.inst 0x4e183f79
+.cfi_restore x25
+.inst 0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x91196015
+.cfi_escape 0x10, 21, 3, 133, 184, 115
+.inst 0x91146016
+.cfi_escape 0x10, 22, 3, 133, 192, 115
+.inst 0x91074017
+.cfi_escape 0x10, 23, 3, 133, 200, 115
+.cfi_escape 0x10, 24, 3, 133, 208, 115
+.cfi_escape 0x10, 25, 3, 133, 216, 115
+.cfi_escape 0x10, 30, 3, 133, 224, 115
 bl {vg_brainpoolp320r1_prod_n}
-.inst 0x4e183ffe,0x4e083ff5,0x4e083fd6,0x4e183fd7,0x4e083f78,0x4e183f79,0x4e181fdf,0x4e081ebf
-.inst 0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x911aa015,0x911a0016,0x91132017
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x4e083ff5
+.cfi_restore x21
+.cfi_escape 0x10, 22, 3, 134, 128, 118
+.cfi_escape 0x10, 23, 3, 134, 136, 118
+.cfi_escape 0x10, 24, 3, 134, 144, 118
+.cfi_escape 0x10, 25, 3, 134, 152, 118
+.inst 0x4e083fd6
+.cfi_restore x22
+.cfi_escape 0x10, 23, 3, 135, 208, 124
+.cfi_escape 0x10, 24, 3, 135, 216, 124
+.cfi_escape 0x10, 25, 3, 135, 224, 124
+.inst 0x4e183fd7
+.cfi_restore x23
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
+.inst 0x4e083f78
+.cfi_restore x24
+.inst 0x4e183f79
+.cfi_restore x25
+.inst 0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x911aa015
+.cfi_escape 0x10, 21, 3, 133, 232, 114
+.inst 0x911a0016
+.cfi_escape 0x10, 22, 3, 133, 240, 114
+.inst 0x91132017
+.cfi_escape 0x10, 23, 3, 133, 248, 114
+.cfi_escape 0x10, 24, 3, 133, 128, 115
+.cfi_escape 0x10, 25, 3, 133, 136, 115
+.cfi_escape 0x10, 30, 3, 133, 144, 115
 bl {vg_brainpoolp320r1_prod_n}
-.inst 0x4e183ffe,0x4e083ff5,0x4e083fd6,0x4e183fd7,0x4e083f78,0x4e183f79,0x4e181fdf,0x4e081ebf
-.inst 0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x911b4015,0x91196016,0x91132017
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x4e083ff5
+.cfi_restore x21
+.cfi_escape 0x10, 22, 3, 134, 152, 115
+.cfi_escape 0x10, 23, 3, 134, 160, 115
+.cfi_escape 0x10, 24, 3, 134, 168, 115
+.cfi_escape 0x10, 25, 3, 134, 176, 115
+.inst 0x4e083fd6
+.cfi_restore x22
+.cfi_escape 0x10, 23, 3, 135, 216, 118
+.cfi_escape 0x10, 24, 3, 135, 224, 118
+.cfi_escape 0x10, 25, 3, 135, 232, 118
+.inst 0x4e183fd7
+.cfi_restore x23
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
+.inst 0x4e083f78
+.cfi_restore x24
+.inst 0x4e183f79
+.cfi_restore x25
+.inst 0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x911b4015
+.cfi_escape 0x10, 21, 3, 133, 192, 114
+.inst 0x91196016
+.cfi_escape 0x10, 22, 3, 133, 200, 114
+.inst 0x91132017
+.cfi_escape 0x10, 23, 3, 133, 208, 114
+.cfi_escape 0x10, 24, 3, 133, 216, 114
+.cfi_escape 0x10, 25, 3, 133, 224, 114
+.cfi_escape 0x10, 30, 3, 133, 232, 114
 bl {vg_brainpoolp320r1_prod_n}
-.inst 0x4e183ffe,0x4e083ff5,0x4e083fd6,0x4e183fd7,0x4e083f78,0x4e183f79,0x4e181fdf,0x4e081ebf
-.inst 0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x91164015,0x911aa016,0x91038017
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x4e083ff5
+.cfi_restore x21
+.cfi_escape 0x10, 22, 3, 134, 192, 115
+.cfi_escape 0x10, 23, 3, 134, 200, 115
+.cfi_escape 0x10, 24, 3, 134, 208, 115
+.cfi_escape 0x10, 25, 3, 134, 216, 115
+.inst 0x4e083fd6
+.cfi_restore x22
+.cfi_escape 0x10, 23, 3, 135, 216, 118
+.cfi_escape 0x10, 24, 3, 135, 224, 118
+.cfi_escape 0x10, 25, 3, 135, 232, 118
+.inst 0x4e183fd7
+.cfi_restore x23
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
+.inst 0x4e083f78
+.cfi_restore x24
+.inst 0x4e183f79
+.cfi_restore x25
+.inst 0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x91164015
+.cfi_escape 0x10, 21, 3, 133, 128, 117
+.inst 0x911aa016
+.cfi_escape 0x10, 22, 3, 133, 136, 117
+.inst 0x91038017
+.cfi_escape 0x10, 23, 3, 133, 144, 117
+.cfi_escape 0x10, 24, 3, 133, 152, 117
+.cfi_escape 0x10, 25, 3, 133, 160, 117
+.cfi_escape 0x10, 30, 3, 133, 168, 117
 bl {vg_brainpoolp320r1_prod_n}
-.inst 0x4e183ffe,0x4e083ff5,0x4e083fd6,0x4e183fd7,0x4e083f78,0x4e183f79,0x4e181fdf,0x4e081ebf
-.inst 0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x9116e015,0x911b4016,0x91038017
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x4e083ff5
+.cfi_restore x21
+.cfi_escape 0x10, 22, 3, 134, 240, 114
+.cfi_escape 0x10, 23, 3, 134, 248, 114
+.cfi_escape 0x10, 24, 3, 134, 128, 115
+.cfi_escape 0x10, 25, 3, 134, 136, 115
+.inst 0x4e083fd6
+.cfi_restore x22
+.cfi_escape 0x10, 23, 3, 135, 192, 126
+.cfi_escape 0x10, 24, 3, 135, 200, 126
+.cfi_escape 0x10, 25, 3, 135, 208, 126
+.inst 0x4e183fd7
+.cfi_restore x23
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
+.inst 0x4e083f78
+.cfi_restore x24
+.inst 0x4e183f79
+.cfi_restore x25
+.inst 0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x9116e015
+.cfi_escape 0x10, 21, 3, 133, 216, 116
+.inst 0x911b4016
+.cfi_escape 0x10, 22, 3, 133, 224, 116
+.inst 0x91038017
+.cfi_escape 0x10, 23, 3, 133, 232, 116
+.cfi_escape 0x10, 24, 3, 133, 240, 116
+.cfi_escape 0x10, 25, 3, 133, 248, 116
+.cfi_escape 0x10, 30, 3, 133, 128, 117
 bl {vg_brainpoolp320r1_prod_n}
-.inst 0x4e183ffe,0x4e083ff5,0x4e083fd6,0x4e183fd7,0x4e083f78,0x4e183f79,0xd2800513,0xd2800025
+.inst 0x4e183ffe
+.cfi_restore x30
+.inst 0x4e083ff5
+.cfi_restore x21
+.cfi_escape 0x10, 22, 3, 134, 200, 114
+.cfi_escape 0x10, 23, 3, 134, 208, 114
+.cfi_escape 0x10, 24, 3, 134, 216, 114
+.cfi_escape 0x10, 25, 3, 134, 224, 114
+.inst 0x4e083fd6
+.cfi_restore x22
+.cfi_escape 0x10, 23, 3, 135, 192, 126
+.cfi_escape 0x10, 24, 3, 135, 200, 126
+.cfi_escape 0x10, 25, 3, 135, 208, 126
+.inst 0x4e183fd7
+.cfi_restore x23
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
+.inst 0x4e083f78
+.cfi_restore x24
+.inst 0x4e183f79
+.cfi_restore x25
+.inst 0xd2800513,0xd2800025
 25:
 .inst 0xd1000673,0x8b130010,0x39564201,0xd37df271,0x8b110011,0x8a050022,0x392e0222,0xd341fc22
 .inst 0x8a050042,0x392e0622,0xd342fc22,0x8a050042,0x392e0a22,0xd343fc22,0x8a050042,0x392e0e22
@@ -113,6 +336,7 @@ cbnz x19, 26b
 .inst 0xf2f3e141,0xf9011401,0xd2922181,0xf2baa601,0xf2c0c821,0xf2eabca1,0xf9011801,0xd2884b61
 .inst 0xf2b87a61,0xf2dc9301,0xf2fe3ec1,0xf9011c01,0xd28b5921,0xf2a1e401,0xf2d023c1,0xf2e25ce1
 .inst 0xf9012001,0xd28001f3
+.cfi_escape 0x10, 30, 2, 112, 56
 27:
 .inst 0xd1000673,0xd2800065,0x8a050262,0xca050042
 cbz x2, 28f
@@ -157,7 +381,17 @@ b 213f
 .inst 0xf9438801,0xf901d001,0xf9438c01,0xf901d401,0xf9408401,0xf901d801,0xf9408801,0xf901dc01
 .inst 0xf9408c01,0xf901e001,0xf9409001,0xf901e401,0xf9409401,0xf901e801
 29:
+.cfi_escape 0x10, 21, 2, 112, 16
+.cfi_escape 0x10, 22, 2, 112, 24
+.cfi_escape 0x10, 23, 2, 112, 32
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
 bl {vg_brainpoolp320r1_verify_add}
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
 .inst 0xd28001e2,0xcb130042,0xd1000442,0xd2800f11,0x9b117c42,0xd2829410,0x8b100010,0x8b020210
 .inst 0xf9413804,0xf9000204,0xf9413c04,0xf9000604,0xf9414004,0xf9000a04,0xf9414404,0xf9000e04
 .inst 0xf9414804,0xf9001204,0xf9414c04,0xf9001604,0xf9415004,0xf9001a04,0xf9415404,0xf9001e04
@@ -174,12 +408,32 @@ cbnz x19, 27b
 .inst 0xf901bc01,0xf9414801,0xf901c001,0xf9414c01,0xf901c401,0xf9415001,0xf901c801,0xf9415401
 .inst 0xf901cc01,0xf9415801,0xf901d001,0xf9415c01,0xf901d401,0xf9416001,0xf901d801,0xf9416401
 .inst 0xf901dc01,0xf9416801,0xf901e001,0xf9416c01,0xf901e401,0xf9417001,0xf901e801
+.cfi_escape 0x10, 21, 2, 112, 16
+.cfi_escape 0x10, 22, 2, 112, 24
+.cfi_escape 0x10, 23, 2, 112, 32
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
 bl {vg_brainpoolp320r1_verify_add}
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
 .inst 0xf9413801,0xf901b001,0xf9413c01,0xf901b401,0xf9414001,0xf901b801,0xf9414401,0xf901bc01
 .inst 0xf9414801,0xf901c001,0xf9414c01,0xf901c401,0xf9415001,0xf901c801,0xf9415401,0xf901cc01
 .inst 0xf9415801,0xf901d001,0xf9415c01,0xf901d401,0xf9416001,0xf901d801,0xf9416401,0xf901dc01
 .inst 0xf9416801,0xf901e001,0xf9416c01,0xf901e401,0xf9417001,0xf901e801
+.cfi_escape 0x10, 21, 2, 112, 16
+.cfi_escape 0x10, 22, 2, 112, 24
+.cfi_escape 0x10, 23, 2, 112, 32
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
 bl {vg_brainpoolp320r1_verify_add}
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
 .inst 0xd37ffa70,0x8b100010,0xd2800002,0x8b020042,0x396e0604,0x8b040042,0x8b020042,0x396e0204
 .inst 0x8b040042,0x91000046,0xd2800002,0x8b020042,0x39730604,0x8b040042,0x8b020042,0x39730204
 .inst 0x8b040042,0xd37ef442,0x8b060042
@@ -189,7 +443,17 @@ cbz x2, 215f
 .inst 0xf9401604,0xf901c404,0xf9401a04,0xf901c804,0xf9401e04,0xf901cc04,0xf9402204,0xf901d004
 .inst 0xf9402604,0xf901d404,0xf9402a04,0xf901d804,0xf9402e04,0xf901dc04,0xf9403204,0xf901e004
 .inst 0xf9403604,0xf901e404,0xf9403a04,0xf901e804
+.cfi_escape 0x10, 21, 2, 112, 16
+.cfi_escape 0x10, 22, 2, 112, 24
+.cfi_escape 0x10, 23, 2, 112, 32
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
 bl {vg_brainpoolp320r1_verify_add}
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
 215:
 cbnz x19, 214b
 .inst 0xd28a5f21,0xf2ae8761,0xf2dd1141,0xf2f329c1,0xf902c801,0xd28f1de1,0xf2b20d21,0xf2d151a1
@@ -201,34 +465,118 @@ cbnz x19, 214b
 .inst 0xf2f61f01,0xf9027401,0xd29362c1,0xf2b59da1,0xf2d7aac1,0xf2eec841,0xf9003401,0xd29267e1
 .inst 0xf2b141a1,0xf2d16481,0xf2e44941,0xf9003801,0xd29f6981,0xf2a80c81,0xf2c00021,0xf9003c01
 .inst 0xd2e00001,0xf9004001,0xf9004401,0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe,0x4e081f1b
-.inst 0x4e181f3b,0x91164015,0x91146016,0x91164017
+.inst 0x4e181f3b,0x91164015
+.cfi_escape 0x10, 21, 3, 133, 128, 117
+.inst 0x91146016
+.cfi_escape 0x10, 22, 3, 133, 136, 117
+.inst 0x91164017
+.cfi_escape 0x10, 23, 3, 133, 144, 117
+.cfi_escape 0x10, 24, 3, 133, 152, 117
+.cfi_escape 0x10, 25, 3, 133, 160, 117
 bl {vg_brainpoolp320r1_prod}
-.inst 0x4e183ffe,0x4e083ff5,0x4e083fd6,0x4e183fd7,0x4e083f78,0x4e183f79,0x4e181fdf,0x4e081ebf
-.inst 0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x9116e015,0x91164016,0x910b0017
+.inst 0x4e183ffe,0x4e083ff5
+.cfi_restore x21
+.cfi_escape 0x10, 22, 3, 134, 128, 118
+.cfi_escape 0x10, 23, 3, 134, 136, 118
+.cfi_escape 0x10, 24, 3, 134, 144, 118
+.cfi_escape 0x10, 25, 3, 134, 152, 118
+.inst 0x4e083fd6
+.cfi_restore x22
+.cfi_escape 0x10, 23, 3, 135, 144, 117
+.cfi_escape 0x10, 24, 3, 135, 152, 117
+.cfi_escape 0x10, 25, 3, 135, 160, 117
+.inst 0x4e183fd7
+.cfi_restore x23
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
+.inst 0x4e083f78
+.cfi_restore x24
+.inst 0x4e183f79
+.cfi_restore x25
+.inst 0x4e181fdf,0x4e081ebf,0x4e081ede,0x4e181efe,0x4e081f1b,0x4e181f3b,0x9116e015
+.cfi_escape 0x10, 21, 3, 133, 216, 116
+.inst 0x91164016
+.cfi_escape 0x10, 22, 3, 133, 224, 116
+.inst 0x910b0017
+.cfi_escape 0x10, 23, 3, 133, 232, 116
+.cfi_escape 0x10, 24, 3, 133, 240, 116
+.cfi_escape 0x10, 25, 3, 133, 248, 116
 bl {vg_brainpoolp320r1_prod}
-.inst 0x911a0015,0x9109c016,0x9116e017
+.inst 0x911a0015
+.cfi_escape 0x10, 21, 3, 133, 144, 115
+.cfi_escape 0x10, 22, 3, 133, 152, 115
+.cfi_escape 0x10, 23, 3, 133, 160, 115
+.cfi_escape 0x10, 24, 3, 133, 168, 115
+.cfi_escape 0x10, 25, 3, 133, 176, 115
+.inst 0x9109c016,0x9116e017
 bl {vg_sub5_mod}
-.inst 0x91164015,0x91164016,0x91132017
+.inst 0x91164015
+.cfi_escape 0x10, 21, 3, 133, 128, 117
+.cfi_escape 0x10, 22, 3, 133, 136, 117
+.cfi_escape 0x10, 23, 3, 133, 144, 117
+.cfi_escape 0x10, 24, 3, 133, 152, 117
+.cfi_escape 0x10, 25, 3, 133, 160, 117
+.inst 0x91164016,0x91132017
 bl {vg_add5_mod}
-.inst 0x9116e015,0x91164016,0x910b0017
+.inst 0x9116e015
+.cfi_escape 0x10, 21, 3, 133, 216, 116
+.cfi_escape 0x10, 22, 3, 133, 224, 116
+.cfi_escape 0x10, 23, 3, 133, 232, 116
+.cfi_escape 0x10, 24, 3, 133, 240, 116
+.cfi_escape 0x10, 25, 3, 133, 248, 116
+.inst 0x91164016,0x910b0017
 bl {vg_brainpoolp320r1_prod}
-.inst 0x9118c015,0x9109c016,0x9116e017
+.inst 0x9118c015
+.cfi_escape 0x10, 21, 3, 133, 224, 115
+.cfi_escape 0x10, 22, 3, 133, 232, 115
+.cfi_escape 0x10, 23, 3, 133, 240, 115
+.cfi_escape 0x10, 24, 3, 133, 248, 115
+.cfi_escape 0x10, 25, 3, 133, 128, 116
+.inst 0x9109c016,0x9116e017
 bl {vg_sub5_mod}
-.inst 0x4e183ffe,0x4e083ff5,0x4e083fd6,0x4e183fd7,0x4e083f78,0x4e183f79,0xd2800007,0xf9434001
-.inst 0xf9434402,0xaa020021,0xf9434802,0xaa020021,0xf9434c02,0xaa020021,0xf9435002,0xaa020021
-.inst 0xd2800025,0xeb050030,0xda0700e2,0x91000044,0xd2800007,0xf9428c01,0xf9403402,0xeb020030
-.inst 0xf9429001,0xf9403802,0xfa020030,0xf9429401,0xf9403c02,0xfa020030,0xf9429801,0xf9404002
-.inst 0xfa020030,0xf9429c01,0xf9404402,0xfa020030,0xda0700e2,0x91000046,0xd2800007,0xf9431801
-.inst 0xf9431c02,0xaa020021,0xf9432002,0xaa020021,0xf9432402,0xaa020021,0xf9432802,0xaa020021
-.inst 0xd2800025,0xeb050030,0xda0700e2,0x8a060042,0xaa040042,0xf9439001,0x8a020021,0xf9039001
-.inst 0xd2800007,0xf9416001,0xf9416402,0xaa020021,0xf9416802,0xaa020021,0xf9416c02,0xaa020021
-.inst 0xf9417002,0xaa020021,0xeb0100f0,0xda0700e2,0xf9439001,0x8a020021,0xf9039001,0xf9439003
-.inst 0xa9405013,0xa9415815,0xa9426017,0xa9437819,0xd2800021,0x8a010060,0x910143ff,0xd2800001
-.inst 0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008,0xd2800009
-.inst 0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010,0xd2800011
-.inst 0x6f00e410,0x6f00e411,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f
-.inst 0x11000000,0xd10143ff,0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f,0x910143ff
+.inst 0x4e183ffe,0x4e083ff5
+.cfi_restore x21
+.cfi_escape 0x10, 22, 3, 134, 168, 123
+.cfi_escape 0x10, 23, 3, 134, 176, 123
+.cfi_escape 0x10, 24, 3, 134, 184, 123
+.cfi_escape 0x10, 25, 3, 134, 192, 123
+.inst 0x4e083fd6
+.cfi_restore x22
+.cfi_escape 0x10, 23, 3, 135, 232, 116
+.cfi_escape 0x10, 24, 3, 135, 240, 116
+.cfi_escape 0x10, 25, 3, 135, 248, 116
+.inst 0x4e183fd7
+.cfi_restore x23
+.cfi_escape 0x10, 24, 2, 112, 40
+.cfi_escape 0x10, 25, 2, 112, 48
+.inst 0x4e083f78
+.cfi_restore x24
+.inst 0x4e183f79
+.cfi_restore x25
+.inst 0xd2800007,0xf9434001,0xf9434402,0xaa020021,0xf9434802,0xaa020021,0xf9434c02,0xaa020021
+.inst 0xf9435002,0xaa020021,0xd2800025,0xeb050030,0xda0700e2,0x91000044,0xd2800007,0xf9428c01
+.inst 0xf9403402,0xeb020030,0xf9429001,0xf9403802,0xfa020030,0xf9429401,0xf9403c02,0xfa020030
+.inst 0xf9429801,0xf9404002,0xfa020030,0xf9429c01,0xf9404402,0xfa020030,0xda0700e2,0x91000046
+.inst 0xd2800007,0xf9431801,0xf9431c02,0xaa020021,0xf9432002,0xaa020021,0xf9432402,0xaa020021
+.inst 0xf9432802,0xaa020021,0xd2800025,0xeb050030,0xda0700e2,0x8a060042,0xaa040042,0xf9439001
+.inst 0x8a020021,0xf9039001,0xd2800007,0xf9416001,0xf9416402,0xaa020021,0xf9416802,0xaa020021
+.inst 0xf9416c02,0xaa020021,0xf9417002,0xaa020021,0xeb0100f0,0xda0700e2,0xf9439001,0x8a020021
+.inst 0xf9039001,0xf9439003,0xa9405013
+.cfi_restore x19
+.cfi_restore x20
+.inst 0xa9415815,0xa9426017,0xa9437819
+.cfi_restore x30
+.inst 0xd2800021,0x8a010060,0x910143ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
+.inst 0xd2800011,0x6f00e410,0x6f00e411,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f
+.inst 0xea01003f,0x11000000,0xd10143ff
+.cfi_def_cfa_offset 80
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0xad017d3f,0x3d80113f,0x910143ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_brainpoolp320r1_setup = sym super::ec_brainpoolp320r1::vg_brainpoolp320r1_setup::vg_brainpoolp320r1_setup,
         vg_brainpoolp320r1_check_point = sym super::ec_brainpoolp320r1_compressed::vg_brainpoolp320r1_check_point::vg_brainpoolp320r1_check_point,
@@ -263,10 +611,15 @@ bl {vg_sub5_mod}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ecdsa_brainpoolp320r1_sign(out: *mut [u8; 80], d: *const [u8; 40], digest: *const u8, digest_len: usize, scratch: *mut [u64; 1024], hmac: *const [usize; 6]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf94010a6,0xf94014a7,0xf81f0ffe,0xd10983ff,0x910003ef,0xf90069e0,0xf90065e1,0xf90061e2
-.inst 0xf9005de4,0xf9006de6,0xf90071e7,0xf9012de5,0x910003ef,0xd280000e,0xf900a1ee,0xf900a5ee
-.inst 0xf900a9ee,0xf900adee,0xf900b1ee,0xf900b5ee,0xf900b9ee,0xf900bdee,0xf900c1ee,0xf9406fed
-.inst 0xd2800509,0xeb0901aa,0x9a8d212d,0x9105a3ec,0xcb0d018c,0xf94063eb
+        r".cfi_startproc
+.inst 0xf94010a6,0xf94014a7,0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xd10983ff
+.cfi_def_cfa_offset 624
+.inst 0x910003ef,0xf90069e0,0xf90065e1,0xf90061e2,0xf9005de4,0xf9006de6,0xf90071e7,0xf9012de5
+.inst 0x910003ef,0xd280000e,0xf900a1ee,0xf900a5ee,0xf900a9ee,0xf900adee,0xf900b1ee,0xf900b5ee
+.inst 0xf900b9ee,0xf900bdee,0xf900c1ee,0xf9406fed,0xd2800509,0xeb0901aa,0x9a8d212d,0x9105a3ec
+.inst 0xcb0d018c,0xf94063eb
 20:
 .inst 0x3940016a,0x3900018a,0x9100056b,0x9100058c,0xd10005ad
 cbnz x13, 20b
@@ -288,19 +641,170 @@ cbnz x13, 20b
 .inst 0xf940114b,0xf900118b,0x9103e1ed,0x9100a18e,0xf94001ab,0xf90001cb,0xf94005ab,0xf90005cb
 .inst 0xf94009ab,0xf90009cb,0xf9400dab,0xf9000dcb,0xf94011ab,0xf90011cb,0xf9405fe0,0x91130000
 .inst 0xf9405fe1,0x91160021,0x910003e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400210
-.inst 0xd63f0200,0xf9405fe0,0x91130000,0xf94073e1,0x910103e2,0xf9406fe3,0xf9405fe4,0x91190084
-.inst 0xf9412ff0,0xf9400610,0xd63f0200,0xf9405fe0,0x91130000,0xf94073e1,0xf9406fe9,0x8b090021
-.inst 0xf9405fe2,0x91004042,0xd2800a23,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400610,0xd63f0200
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf94073e1,0x910103e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0
+.inst 0xf9400610
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf94073e1,0xf9406fe9,0x8b090021,0xf9405fe2,0x91004042,0xd2800a23
+.inst 0xf9405fe4,0x91190084,0xf9412ff0,0xf9400610
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9,0x8b090042,0x91014442
-.inst 0x910003e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10,0xd63f0200,0xf9405fe0,0x91130000
-.inst 0xf9405fe1,0x91160021,0x910003e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400210
-.inst 0xd63f0200,0xf9405fe9,0x9113012b,0x910d012c,0xd280300d
+.inst 0x910003e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0x910003e2,0xf9406fe3,0xf9405fe4,0x91190084
+.inst 0xf9412ff0,0xf9400210
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe9,0x9113012b,0x910d012c,0xd280300d
 21:
 .inst 0x3940016a,0x3900018a,0x9100056b,0x9100058c,0xd10005ad
 cbnz x13, 21b
 .inst 0xf9405fe0,0x91130000,0xf94073e1,0x910103e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0
-.inst 0xf9400610,0xd63f0200,0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9
-.inst 0x8b090042,0x91000042,0x910103e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10,0xd63f0200
+.inst 0xf9400610
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9,0x8b090042,0x91000042
+.inst 0x910103e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0xf9405fe9,0xf94067ea,0x910003ef,0xd280002b,0x3900412b,0x9100452c,0xf940014b,0xf900018b
 .inst 0xf940054b,0xf900058b,0xf940094b,0xf900098b,0xf9400d4b,0xf9000d8b,0xf940114b,0xf900118b
 .inst 0x9103e1ed,0x9100a18e,0xf94001ab,0xf90001cb,0xf94005ab,0xf90005cb,0xf94009ab,0xf90009cb
@@ -309,18 +813,147 @@ cbnz x13, 21b
 .inst 0x3940016a,0x3900018a,0x9100056b,0x9100058c,0xd10005ad
 cbnz x13, 22b
 .inst 0xf9405fe0,0x91130000,0xf94073e1,0x910103e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0
-.inst 0xf9400610,0xd63f0200,0xf9405fe0,0x91130000,0xf94073e1,0xf9406fe9,0x8b090021,0xf9405fe2
-.inst 0x91004042,0xd2800a23,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400610,0xd63f0200,0xf9405fe0
-.inst 0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9,0x8b090042,0x91014442,0x910003e3
-.inst 0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10,0xd63f0200,0xf9405fe0,0x91130000,0xf9405fe1
-.inst 0x91160021,0x910003e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400210,0xd63f0200
+.inst 0xf9400610
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf94073e1,0xf9406fe9,0x8b090021,0xf9405fe2,0x91004042,0xd2800a23
+.inst 0xf9405fe4,0x91190084,0xf9412ff0,0xf9400610
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9,0x8b090042,0x91014442
+.inst 0x910003e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0x910003e2,0xf9406fe3,0xf9405fe4,0x91190084
+.inst 0xf9412ff0,0xf9400210
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0xf9405fe9,0x9113012b,0x910d012c,0xd280300d
 23:
 .inst 0x3940016a,0x3900018a,0x9100056b,0x9100058c,0xd10005ad
 cbnz x13, 23b
 .inst 0xf9405fe0,0x91130000,0xf94073e1,0x910103e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0
-.inst 0xf9400610,0xd63f0200,0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9
-.inst 0x8b090042,0x91000042,0x910103e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10,0xd63f0200
+.inst 0xf9400610
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9,0x8b090042,0x91000042
+.inst 0x910103e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0xd2801009,0x910003ef,0xf90059e9
 24:
 .inst 0xd2800009,0x910003ef,0xf90041e9
@@ -330,8 +963,51 @@ cbnz x13, 23b
 .inst 0x3940016a,0x3900018a,0x9100056b,0x9100058c,0xd10005ad
 cbnz x13, 26b
 .inst 0xf9405fe0,0x91130000,0xf94073e1,0x910103e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0
-.inst 0xf9400610,0xd63f0200,0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9
-.inst 0x8b090042,0x91000042,0x910103e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10,0xd63f0200
+.inst 0xf9400610
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9,0x8b090042,0x91000042
+.inst 0x910103e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0x910103eb,0x910743ec,0xf94043e9,0x8b09018c,0xf9406fed
 27:
 .inst 0x3940016a,0x3900018a,0x9100056b,0x9100058c,0xd10005ad
@@ -347,30 +1023,193 @@ cbnz x12, 28f
 b 29f
 28:
 .inst 0xf9405fe9,0xf94067ea,0x910003ef,0xd280000b,0x3900412b,0xf9405fe0,0x91130000,0xf9405fe1
-.inst 0x91160021,0x910003e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400210,0xd63f0200
+.inst 0x91160021,0x910003e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400210
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0xf9405fe0,0x91130000,0xf94073e1,0x910103e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0
-.inst 0xf9400610,0xd63f0200,0xf9405fe0,0x91130000,0xf94073e1,0xf9406fe9,0x8b090021,0xf9405fe2
-.inst 0x91004042,0xd2800023,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400610,0xd63f0200,0xf9405fe0
-.inst 0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9,0x8b090042,0x91000442,0x910003e3
-.inst 0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10,0xd63f0200,0xf9405fe0,0x91130000,0xf9405fe1
-.inst 0x91160021,0x910003e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400210,0xd63f0200
+.inst 0xf9400610
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf94073e1,0xf9406fe9,0x8b090021,0xf9405fe2,0x91004042,0xd2800023
+.inst 0xf9405fe4,0x91190084,0xf9412ff0,0xf9400610
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9,0x8b090042,0x91000442
+.inst 0x910003e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0x910003e2,0xf9406fe3,0xf9405fe4,0x91190084
+.inst 0xf9412ff0,0xf9400210
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0xf9405fe9,0x9113012b,0x910d012c,0xd280300d
 210:
 .inst 0x3940016a,0x3900018a,0x9100056b,0x9100058c,0xd10005ad
 cbnz x13, 210b
 .inst 0xf9405fe0,0x91130000,0xf94073e1,0x910103e2,0xf9406fe3,0xf9405fe4,0x91190084,0xf9412ff0
-.inst 0xf9400610,0xd63f0200,0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9
-.inst 0x8b090042,0x91000042,0x910103e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10,0xd63f0200
+.inst 0xf9400610
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf9405fe0,0x91130000,0xf9405fe1,0x91160021,0xf94073e2,0xf9406fe9,0x8b090042,0x91000042
+.inst 0x910103e3,0xf9405fe4,0x91190084,0xf9412ff0,0xf9400a10
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.inst 0xd63f0200
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
 .inst 0xd280002c
 29:
 cbnz x12, 24b
-.inst 0x910983ff,0xf84107fe,0x910003c9
+.inst 0x910983ff
+.cfi_def_cfa_offset 16
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0x11000000,0xd10a03ff,0x6f00e41f,0x910003e9,0xd280014a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0x11000000,0xd10a03ff
+.cfi_def_cfa_offset 640
+.inst 0x6f00e41f,0x910003e9,0xd280014a
 211:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 211b
-.inst 0x910a03ff,0xd65f03c0
+.inst 0x910a03ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_ecdsa_brainpoolp320r1_sign_k = sym super::ecdsa_brainpoolp320r1::vg_ecdsa_brainpoolp320r1_sign_k::vg_ecdsa_brainpoolp320r1_sign_k,
         vg_clear_regs = sym super::argon2::vg_clear_regs::vg_clear_regs,

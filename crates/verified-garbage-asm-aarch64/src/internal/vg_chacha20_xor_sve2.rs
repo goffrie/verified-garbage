@@ -11,18 +11,37 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_chacha20_xor_sve2() {
     core::arch::naked_asm!(
-        r".inst 0xd346fc45,0xd10020a5,0xd37ffca5
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0xd346fc45,0xd10020a5,0xd37ffca5
 cbnz x5, 20f
-.inst 0xf9008074,0xf9008473,0xf900887a,0xf9008c7b,0x91000074,0x3d802068,0x3d802469,0x9100003b
+.inst 0xf9008074,0xf9008473,0xf900887a,0xf9008c7b,0x91000074
+.cfi_escape 0x10, 20, 3, 132, 128, 2
+.inst 0x3d802068,0x3d802469,0x9100003b
+.cfi_escape 0x10, 27, 3, 132, 152, 2
 .inst 0x91000081,0xf900907e
+.cfi_escape 0x10, 19, 3, 132, 136, 2
+.cfi_escape 0x10, 26, 3, 132, 144, 2
+.cfi_escape 0x10, 30, 3, 132, 160, 2
 21:
 bl {vg_chacha20_keystream8_sve2}
 bl {vg_chacha20_finish}
 .inst 0xb9403004,0x11002084,0xb9003004,0x91080021,0xd1080042,0xd346fc45,0xd10020a5,0xd37ffca5
 .inst 0x9108037b
 cbz x5, 21b
-.inst 0xf940907e,0x91000024,0x91000361,0x3dc02068,0x3dc02469,0xf9408074,0xf9408473,0xf940887a
+.inst 0xf940907e
+.cfi_restore x30
+.inst 0x91000024,0x91000361,0x3dc02068,0x3dc02469,0xf9408074
+.cfi_escape 0x10, 19, 3, 115, 136, 2
+.cfi_restore x20
+.cfi_escape 0x10, 26, 3, 115, 144, 2
+.cfi_escape 0x10, 27, 3, 115, 152, 2
+.inst 0xf9408473
+.cfi_restore x19
+.inst 0xf940887a
+.cfi_restore x26
 .inst 0xf9408c7b
+.cfi_restore x27
 20:
 .inst 0xd348fc45,0x91000086
 cbz x5, 22f
@@ -140,8 +159,18 @@ cbnz x4, 210b
 .inst 0x3dc00c3f,0x6e341fff,0x3d800cdf,0x3dc01c3f,0x6e351fff,0x3d801cdf,0xb9403004,0x11000884
 .inst 0xb9003004,0x91020021,0x910200c6,0xd1020042,0x910000c4
 28:
-.inst 0xf9008073,0xf9008474,0xf900887e,0xf9008c7b,0x91000033,0x91000054,0x9100009b,0x91000061
+.inst 0xf9008073,0xf9008474,0xf900887e,0xf9008c7b,0x91000033
+.cfi_escape 0x10, 19, 3, 115, 128, 2
+.inst 0x91000054
+.cfi_escape 0x10, 20, 3, 115, 136, 2
+.inst 0x9100009b
+.cfi_escape 0x10, 27, 3, 115, 152, 2
+.inst 0x91000061
 cbz x20, 211f
+.cfi_escape 0x10, 19, 3, 113, 128, 2
+.cfi_escape 0x10, 20, 3, 113, 136, 2
+.cfi_escape 0x10, 27, 3, 113, 152, 2
+.cfi_escape 0x10, 30, 3, 113, 144, 2
 212:
 bl {vg_chacha20_block}
 .inst 0xd346fe89,0x91000282
@@ -155,11 +184,28 @@ cbnz x2, 214b
 .inst 0xb9403003,0x11000463,0xb9003003
 cbnz x20, 212b
 211:
-.inst 0xf9408033,0xf9408434,0xf940883e,0xf9408c3b
+.inst 0xf9408033
+.cfi_restore x19
+.inst 0xf9408434
+.cfi_restore x20
+.inst 0xf940883e
+.cfi_restore x30
+.inst 0xf9408c3b
+.cfi_restore x27
 b 26f
 25:
-.inst 0xf9008073,0xf9008474,0xf900887e,0xf9008c7b,0x91000033,0x91000054,0x9100009b,0x91000061
+.inst 0xf9008073,0xf9008474,0xf900887e,0xf9008c7b,0x91000033
+.cfi_escape 0x10, 19, 3, 115, 128, 2
+.inst 0x91000054
+.cfi_escape 0x10, 20, 3, 115, 136, 2
+.inst 0x9100009b
+.cfi_escape 0x10, 27, 3, 115, 152, 2
+.inst 0x91000061
 cbz x20, 215f
+.cfi_escape 0x10, 19, 3, 113, 128, 2
+.cfi_escape 0x10, 20, 3, 113, 136, 2
+.cfi_escape 0x10, 27, 3, 113, 152, 2
+.cfi_escape 0x10, 30, 3, 113, 144, 2
 216:
 bl {vg_chacha20_block}
 .inst 0xd346fe89,0x91000282
@@ -173,9 +219,17 @@ cbnz x2, 218b
 .inst 0xb9403003,0x11000463,0xb9003003
 cbnz x20, 216b
 215:
-.inst 0xf9408033,0xf9408434,0xf940883e,0xf9408c3b
+.inst 0xf9408033
+.cfi_restore x19
+.inst 0xf9408434
+.cfi_restore x20
+.inst 0xf940883e
+.cfi_restore x30
+.inst 0xf9408c3b
+.cfi_restore x27
 26:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_chacha20_keystream8_sve2 = sym crate::chacha20::vg_chacha20_keystream8_sve2::vg_chacha20_keystream8_sve2,
         vg_chacha20_finish = sym crate::chacha20::vg_chacha20_finish::vg_chacha20_finish,

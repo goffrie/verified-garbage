@@ -5,7 +5,15 @@
 // gives.
 
 vg_rc2_cbc_init:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #576
+	.cfi_def_cfa_offset 576
 	add x6, sp, #0
 	sub x8, x1, #1
 	lsr x8, x8, #7
@@ -16,13 +24,17 @@ vg_rc2_cbc_init:
 	sub x8, x4, #8
 	cbnz x8, 24f
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 592
 	ldr x8, [x3, #0]
 	str x8, [x5, #128]
 	add x3, x5, #0
 	add x4, x6, #0
+	.cfi_offset x30, -592
 	bl {vg_rc2_expand_key}
 	movz x0, #0, lsl #0
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 576
+	.cfi_restore x30
 	b 25f
 24:
 	movz x0, #3, lsl #0
@@ -75,6 +87,7 @@ vg_rc2_cbc_init:
 	stp x17, x17, [x16, #32]
 	stp x17, x17, [x16, #48]
 	add sp, sp, #576
+	.cfi_def_cfa_offset 0
 	movz x3, #0, lsl #0
 	movz x8, #0, lsl #0
 	movi v0.2d, #0
@@ -82,9 +95,12 @@ vg_rc2_cbc_init:
 	movi v2.2d, #0
 	movi v3.2d, #0
 	sub sp, sp, #592
+	.cfi_def_cfa_offset 592
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
 	add sp, sp, #592
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

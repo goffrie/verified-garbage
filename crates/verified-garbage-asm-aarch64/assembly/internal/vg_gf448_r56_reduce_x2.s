@@ -5,6 +5,19 @@
 // gives.
 
 vg_gf448_r56_reduce_x2:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x7, #65535, lsl #0
 	movk x7, #65535, lsl #16
 	movk x7, #65535, lsl #32
@@ -170,4 +183,5 @@ vg_gf448_r56_reduce_x2:
 	str x5, [x3, #192]
 	str x4, [x3, #200]
 	ret
+	.cfi_endproc
 	.p2align 6

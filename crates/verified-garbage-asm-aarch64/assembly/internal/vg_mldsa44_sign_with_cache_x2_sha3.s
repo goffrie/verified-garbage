@@ -5,10 +5,15 @@
 // gives.
 
 vg_mldsa44_sign_with_cache_x2_sha3:
+	.cfi_startproc
 	str x21, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	str x22, [sp, #-16]!
+	.cfi_def_cfa_offset 32
 	add x21, x5, #0
+	.cfi_offset x21, -16
 	add x22, x6, #0
+	.cfi_offset x22, -32
 	str x23, [x4, #840]
 	str x24, [x4, #848]
 	str x25, [x4, #856]
@@ -17,11 +22,17 @@ vg_mldsa44_sign_with_cache_x2_sha3:
 	str x30, [x4, #880]
 	str x28, [x4, #888]
 	add x28, x4, #0
+	.cfi_escape 0x10, 28, 3, 140, 248, 6
 	add x25, x0, #0
+	.cfi_escape 0x10, 25, 3, 140, 216, 6
 	add x26, x1, #0
+	.cfi_escape 0x10, 26, 3, 140, 224, 6
 	add x27, x2, #0
+	.cfi_escape 0x10, 27, 3, 140, 232, 6
 	add x23, x3, #0
+	.cfi_escape 0x10, 23, 3, 140, 200, 6
 	movz x24, #1, lsl #0
+	.cfi_escape 0x10, 24, 3, 140, 208, 6
 	ldr x9, [x25, #0]
 	str x9, [x28, #920]
 	ldr x9, [x25, #8]
@@ -61,12 +72,22 @@ vg_mldsa44_sign_with_cache_x2_sha3:
 	movk x9, #1, lsl #16
 	movk x9, #2, lsl #32
 	movk x9, #0, lsl #48
+	.cfi_escape 0x10, 30, 3, 140, 240, 6
 	bl {vg_mldsa_seed_indices}
 	add x0, x28, #1408
 	movz x1, #38912, lsl #0
 	add x1, x28, x1
 	movz x2, #55296, lsl #0
 	add x2, x28, x2
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mldsa_rej_ntt_poly3_sha3}
 	and w24, w24, w0
 	movz x9, #3, lsl #0
@@ -1039,6 +1060,11 @@ vg_mldsa44_sign_with_cache_x2_sha3:
 	ldr x30, [x28, #880]
 	ldr x28, [x28, #888]
 	ldr x22, [sp], #16
+	.cfi_def_cfa_offset 16
+	.cfi_restore x22
 	ldr x21, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x21
 	ret
+	.cfi_endproc
 	.p2align 6

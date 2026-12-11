@@ -5,6 +5,18 @@
 // gives.
 
 vg_idea_inverse:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add x6, x5, #0
 	movz x7, #15, lsl #0
 20:
@@ -42,4 +54,5 @@ vg_idea_inverse:
 	cbnz x7, 20b
 	add x3, x6, #0
 	ret
+	.cfi_endproc
 	.p2align 6

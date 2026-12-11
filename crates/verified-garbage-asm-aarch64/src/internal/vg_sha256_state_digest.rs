@@ -11,8 +11,31 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha256_state_digest() {
     core::arch::naked_asm!(
-        r".inst 0x9100026a,0x910002ab,0x91000013,0x91000035,0x3dc00260,0x3dc00661,0x6e200800,0x6e200821
-.inst 0x3d8002a0,0x3d8006a1,0x91000153,0x91000175,0xd65f03c0
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x9100026a,0x910002ab,0x91000013
+.cfi_register x19, x10
+.inst 0x91000035
+.cfi_register x21, x11
+.inst 0x3dc00260,0x3dc00661,0x6e200800,0x6e200821,0x3d8002a0,0x3d8006a1,0x91000153
+.cfi_restore x19
+.inst 0x91000175
+.cfi_restore x21
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

@@ -5,6 +5,7 @@
 // gives.
 
 vg_rsa_public_precomputed_checked:
+	.cfi_startproc
 	movz x16, #65535, lsl #0
 	movk x16, #65535, lsl #16
 	movk x16, #3, lsl #32
@@ -204,8 +205,20 @@ vg_rsa_public_precomputed_checked:
 	add x16, x8, x16
 	str x9, [x16, #0]
 	mov v31.d[0], x30
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #160]
 	sub x3, x3, #3
 	cbz x3, 216f
@@ -226,8 +239,10 @@ vg_rsa_public_precomputed_checked:
 	b 221f
 220:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 221:
 	ldr x3, [x0, #200]
 	lsr x3, x3, #7
@@ -254,8 +269,10 @@ vg_rsa_public_precomputed_checked:
 	b 225f
 224:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_5}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 225:
 223:
 	ldr x3, [x0, #200]
@@ -299,8 +316,10 @@ vg_rsa_public_precomputed_checked:
 	b 232f
 231:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 232:
 	ldr x3, [x0, #200]
 	lsr x3, x3, #7
@@ -327,8 +346,10 @@ vg_rsa_public_precomputed_checked:
 	b 236f
 235:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_5}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 236:
 234:
 	ldr x3, [x0, #200]
@@ -363,8 +384,10 @@ vg_rsa_public_precomputed_checked:
 	str x3, [x0, #184]
 239:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #184]
 	sub x3, x3, #1
 	str x3, [x0, #184]
@@ -384,8 +407,10 @@ vg_rsa_public_precomputed_checked:
 	ldr x12, [x0, #48]
 	ldr x15, [x0, #56]
 	movz x7, #0, lsl #0
+	.cfi_undefined x30
 	bl {vg_mont_mul_words}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 241f
 240:
 	cbz x4, 242f
@@ -399,8 +424,10 @@ vg_rsa_public_precomputed_checked:
 	ldr x12, [x0, #48]
 	ldr x15, [x0, #56]
 	movz x7, #0, lsl #0
+	.cfi_undefined x30
 	bl {vg_mont_mul_words}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 243f
 242:
 	mov v30.d[1], x30
@@ -441,6 +468,7 @@ vg_rsa_public_precomputed_checked:
 	mov v26.d[0], x30
 	ldr x8, [x0, #72]
 	lsr x12, x12, #3
+	.cfi_undefined x30
 245:
 	ldr x17, [x0, #72]
 	sub x16, x8, x17
@@ -468,6 +496,7 @@ vg_rsa_public_precomputed_checked:
 	umov x27, v24.d[0]
 	umov x28, v25.d[0]
 	umov x30, v26.d[0]
+	.cfi_restore x30
 	ldr x8, [x0, #80]
 	add x8, x8, #16
 	ldr x9, [x0, #72]
@@ -487,6 +516,7 @@ vg_rsa_public_precomputed_checked:
 	str x27, [x16, #64]
 	str x28, [x16, #72]
 	str x30, [x16, #80]
+	.cfi_undefined x30
 	bl {vg_mont_redc8}
 	ldr x16, [x0, #112]
 	ldr x19, [x16, #0]
@@ -504,6 +534,7 @@ vg_rsa_public_precomputed_checked:
 	ldr x6, [x0, #80]
 	bl {vg_mont_finish4}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 243:
 241:
 	movz x3, #2, lsl #0
@@ -533,8 +564,10 @@ vg_rsa_public_precomputed_checked:
 	b 248f
 247:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 248:
 246:
 	ldr x8, [x0, #112]
@@ -579,6 +612,16 @@ vg_rsa_public_precomputed_checked:
 	movz x3, #1, lsl #0
 	and x0, x0, x3
 	b 27f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 26:
 	ldr x1, [x0, #128]
 	ldr x2, [x0, #144]
@@ -589,8 +632,28 @@ vg_rsa_public_precomputed_checked:
 	sub x2, x2, #1
 	cbnz x2, 256b
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 27:
 	b 22f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 21:
 	add x10, x0, #0
 	add x11, x1, #0
@@ -601,6 +664,17 @@ vg_rsa_public_precomputed_checked:
 	sub x11, x11, #1
 	cbnz x11, 257b
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 22:
 	ret
+	.cfi_endproc
 	.p2align 6

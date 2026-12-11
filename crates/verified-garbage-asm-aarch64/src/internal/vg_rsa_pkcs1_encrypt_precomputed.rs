@@ -11,9 +11,13 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_pkcs1_encrypt_precomputed() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xd110c3ff,0xf9422bea,0xf9422feb,0x910003e9,0xf900012a,0xf900052b,0xf9000920
-.inst 0xf9000d23,0xd280000a,0x3900a12a,0xd280004a,0x3900a52a,0xf94223eb,0xf94227ec,0x9100a92d
-.inst 0xd280000e,0xd280002f
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xd110c3ff
+.cfi_def_cfa_offset 1088
+.inst 0xf9422bea,0xf9422feb,0x910003e9,0xf900012a,0xf900052b,0xf9000920,0xf9000d23,0xd280000a
+.inst 0x3900a12a,0xd280004a,0x3900a52a,0xf94223eb,0xf94227ec,0x9100a92d,0xd280000e,0xd280002f
 20:
 .inst 0x3940016a,0x390001aa,0xeb0f0150,0xda0a0150,0xaa1001ce,0x9100056b,0x910005ad,0xd100058c
 cbnz x12, 20b
@@ -26,12 +30,29 @@ b 22f
 cbnz x7, 23b
 22:
 .inst 0x9100a3e6,0xaa030067,0xf94233e2,0xf94237e3
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_rsa_public_precomputed_checked}
 .inst 0xf94013ee,0x8aee0000,0xf9400beb,0xf9400fec,0x9100a3ed,0xd280000f
 24:
 .inst 0x3940016a,0x8aee014a,0x3900016a,0x390001af,0x9100056b,0x910005ad,0xd100058c
 cbnz x12, 24b
-.inst 0x9110c3ff,0xf84107fe,0xd65f03c0
+.inst 0x9110c3ff
+.cfi_def_cfa_offset 16
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_rsa_public_precomputed_checked = sym crate::rsa::vg_rsa_public_precomputed_checked::vg_rsa_public_precomputed_checked,
     )

@@ -5,15 +5,24 @@
 // gives.
 
 vg_chacha20_xor:
+	.cfi_startproc
+	.cfi_same_value x0
 	str x19, [x3, #256]
 	str x20, [x3, #264]
 	str x30, [x3, #272]
 	str x27, [x3, #280]
 	add x19, x1, #0
+	.cfi_escape 0x10, 19, 3, 115, 128, 2
 	add x20, x2, #0
+	.cfi_escape 0x10, 20, 3, 115, 136, 2
 	add x27, x4, #0
+	.cfi_escape 0x10, 27, 3, 115, 152, 2
 	add x1, x3, #0
 	cbz x20, 20f
+	.cfi_escape 0x10, 19, 3, 113, 128, 2
+	.cfi_escape 0x10, 20, 3, 113, 136, 2
+	.cfi_escape 0x10, 27, 3, 113, 152, 2
+	.cfi_escape 0x10, 30, 3, 113, 144, 2
 21:
 	bl {vg_chacha20_block}
 	lsr x9, x20, #6
@@ -39,8 +48,13 @@ vg_chacha20_xor:
 	cbnz x20, 21b
 20:
 	ldr x19, [x1, #256]
+	.cfi_restore x19
 	ldr x20, [x1, #264]
+	.cfi_restore x20
 	ldr x30, [x1, #272]
+	.cfi_restore x30
 	ldr x27, [x1, #280]
+	.cfi_restore x27
 	ret
+	.cfi_endproc
 	.p2align 6

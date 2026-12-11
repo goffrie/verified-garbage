@@ -5,6 +5,17 @@
 // gives.
 
 vg_p521_sqr58_add:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
 	add x10, x1, x1
 	add x11, x2, x2
 	add x12, x3, x3
@@ -12,11 +23,17 @@ vg_p521_sqr58_add:
 	add x14, x5, x5
 	add x15, x6, x6
 	add x19, x7, x7
+	.cfi_undefined x19
 	add x20, x8, x8
+	.cfi_undefined x20
 	add x21, x9, x9
+	.cfi_undefined x21
 	mul x22, x11, x21
+	.cfi_undefined x22
 	umulh x23, x11, x21
+	.cfi_undefined x23
 	mul x24, x12, x20
+	.cfi_undefined x24
 	umulh x17, x12, x20
 	adds x22, x22, x24
 	adc x23, x23, x17
@@ -38,8 +55,10 @@ vg_p521_sqr58_add:
 	adc x23, x23, x17
 	and x16, x22, x28
 	extr x25, x23, x22, #58
+	.cfi_undefined x25
 	str x16, [x27, #0]
 	lsr x26, x23, #58
+	.cfi_undefined x26
 	mul x22, x10, x2
 	umulh x23, x10, x2
 	mul x24, x12, x21
@@ -272,4 +291,5 @@ vg_p521_sqr58_add:
 	add x17, x17, x26
 	stp x16, x17, [x27, #0]
 	ret
+	.cfi_endproc
 	.p2align 6

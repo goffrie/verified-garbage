@@ -5,7 +5,9 @@
 // gives.
 
 vg_idea_cfb64_encrypt:
+	.cfi_startproc
 	sub sp, sp, #208
+	.cfi_def_cfa_offset 208
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #112]
@@ -19,8 +21,11 @@ vg_idea_cfb64_encrypt:
 	str x27, [x5, #176]
 	str x28, [x5, #184]
 	add x25, x1, #0
+	.cfi_offset x25, -48
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x0, #0]
 	str x6, [x5, #8]
 	ldr x6, [x0, #8]
@@ -56,8 +61,10 @@ vg_idea_cfb64_encrypt:
 	add x1, x5, #0
 	movz x15, #65535, lsl #0
 	dup v0.2d, x30
+	.cfi_undefined x30
 	bl {vg_idea_crypt}
 	umov x30, v0.d[0]
+	.cfi_restore x30
 	add x5, x2, #0
 	ldr x6, [x23, #0]
 	ldr x7, [x5, #0]
@@ -76,8 +83,11 @@ vg_idea_cfb64_encrypt:
 	ldr x21, [x5, #128]
 	ldr x22, [x5, #136]
 	ldr x23, [x5, #144]
+	.cfi_restore x23
 	ldr x24, [x5, #152]
+	.cfi_restore x24
 	ldr x25, [x5, #160]
+	.cfi_restore x25
 	ldr x26, [x5, #168]
 	ldr x27, [x5, #176]
 	ldr x28, [x5, #184]
@@ -97,6 +107,7 @@ vg_idea_cfb64_encrypt:
 	stp x17, x17, [x16, #176]
 	stp x17, x17, [x16, #192]
 	add sp, sp, #208
+	.cfi_def_cfa_offset 0
 	movz x3, #0, lsl #0
 	movz x4, #0, lsl #0
 	movz x6, #0, lsl #0
@@ -109,10 +120,13 @@ vg_idea_cfb64_encrypt:
 	movz x13, #0, lsl #0
 	movz x14, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_idea_cfb64_decrypt:
+	.cfi_startproc
 	sub sp, sp, #208
+	.cfi_def_cfa_offset 208
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #112]
@@ -126,8 +140,11 @@ vg_idea_cfb64_decrypt:
 	str x27, [x5, #176]
 	str x28, [x5, #184]
 	add x25, x1, #0
+	.cfi_offset x25, -48
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x0, #0]
 	str x6, [x5, #8]
 	ldr x6, [x0, #8]
@@ -163,8 +180,10 @@ vg_idea_cfb64_decrypt:
 	add x1, x5, #0
 	movz x15, #65535, lsl #0
 	dup v0.2d, x30
+	.cfi_undefined x30
 	bl {vg_idea_crypt}
 	umov x30, v0.d[0]
+	.cfi_restore x30
 	add x5, x2, #0
 	ldr x6, [x23, #0]
 	ldr x7, [x5, #0]
@@ -185,8 +204,11 @@ vg_idea_cfb64_decrypt:
 	ldr x21, [x5, #128]
 	ldr x22, [x5, #136]
 	ldr x23, [x5, #144]
+	.cfi_restore x23
 	ldr x24, [x5, #152]
+	.cfi_restore x24
 	ldr x25, [x5, #160]
+	.cfi_restore x25
 	ldr x26, [x5, #168]
 	ldr x27, [x5, #176]
 	ldr x28, [x5, #184]
@@ -206,6 +228,7 @@ vg_idea_cfb64_decrypt:
 	stp x17, x17, [x16, #176]
 	stp x17, x17, [x16, #192]
 	add sp, sp, #208
+	.cfi_def_cfa_offset 0
 	movz x3, #0, lsl #0
 	movz x4, #0, lsl #0
 	movz x6, #0, lsl #0
@@ -218,10 +241,13 @@ vg_idea_cfb64_decrypt:
 	movz x13, #0, lsl #0
 	movz x14, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_idea_cfb64_encrypt_final:
+	.cfi_startproc
 	sub sp, sp, #208
+	.cfi_def_cfa_offset 208
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #112]
@@ -235,8 +261,11 @@ vg_idea_cfb64_encrypt_final:
 	str x27, [x5, #176]
 	str x28, [x5, #184]
 	add x25, x1, #0
+	.cfi_offset x25, -48
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x0, #0]
 	str x6, [x5, #8]
 	ldr x6, [x0, #8]
@@ -272,8 +301,10 @@ vg_idea_cfb64_encrypt_final:
 	add x1, x5, #0
 	movz x15, #65535, lsl #0
 	dup v0.2d, x30
+	.cfi_undefined x30
 	bl {vg_idea_crypt}
 	umov x30, v0.d[0]
+	.cfi_restore x30
 	add x5, x2, #0
 	lsr x8, x24, #3
 	cbz x8, 22f
@@ -307,8 +338,11 @@ vg_idea_cfb64_encrypt_final:
 	ldr x21, [x5, #128]
 	ldr x22, [x5, #136]
 	ldr x23, [x5, #144]
+	.cfi_restore x23
 	ldr x24, [x5, #152]
+	.cfi_restore x24
 	ldr x25, [x5, #160]
+	.cfi_restore x25
 	ldr x26, [x5, #168]
 	ldr x27, [x5, #176]
 	ldr x28, [x5, #184]
@@ -328,6 +362,7 @@ vg_idea_cfb64_encrypt_final:
 	stp x17, x17, [x16, #176]
 	stp x17, x17, [x16, #192]
 	add sp, sp, #208
+	.cfi_def_cfa_offset 0
 	movz x3, #0, lsl #0
 	movz x4, #0, lsl #0
 	movz x6, #0, lsl #0
@@ -339,10 +374,13 @@ vg_idea_cfb64_encrypt_final:
 	movz x13, #0, lsl #0
 	movz x14, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_idea_cfb64_decrypt_final:
+	.cfi_startproc
 	sub sp, sp, #208
+	.cfi_def_cfa_offset 208
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #112]
@@ -356,8 +394,11 @@ vg_idea_cfb64_decrypt_final:
 	str x27, [x5, #176]
 	str x28, [x5, #184]
 	add x25, x1, #0
+	.cfi_offset x25, -48
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x0, #0]
 	str x6, [x5, #8]
 	ldr x6, [x0, #8]
@@ -393,8 +434,10 @@ vg_idea_cfb64_decrypt_final:
 	add x1, x5, #0
 	movz x15, #65535, lsl #0
 	dup v0.2d, x30
+	.cfi_undefined x30
 	bl {vg_idea_crypt}
 	umov x30, v0.d[0]
+	.cfi_restore x30
 	add x5, x2, #0
 	lsr x8, x24, #3
 	cbz x8, 22f
@@ -430,8 +473,11 @@ vg_idea_cfb64_decrypt_final:
 	ldr x21, [x5, #128]
 	ldr x22, [x5, #136]
 	ldr x23, [x5, #144]
+	.cfi_restore x23
 	ldr x24, [x5, #152]
+	.cfi_restore x24
 	ldr x25, [x5, #160]
+	.cfi_restore x25
 	ldr x26, [x5, #168]
 	ldr x27, [x5, #176]
 	ldr x28, [x5, #184]
@@ -451,6 +497,7 @@ vg_idea_cfb64_decrypt_final:
 	stp x17, x17, [x16, #176]
 	stp x17, x17, [x16, #192]
 	add sp, sp, #208
+	.cfi_def_cfa_offset 0
 	movz x3, #0, lsl #0
 	movz x4, #0, lsl #0
 	movz x6, #0, lsl #0
@@ -462,4 +509,5 @@ vg_idea_cfb64_decrypt_final:
 	movz x13, #0, lsl #0
 	movz x14, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,7 +5,13 @@
 // gives.
 
 vg_aes_gcm_stream_init_core:
+	.cfi_startproc
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x15
 	sub sp, sp, #2560
+	.cfi_def_cfa_offset 2560
 	add x4, sp, #0
 	stp x20, x21, [x4, #136]
 	stp x22, x23, [x4, #152]
@@ -14,12 +20,19 @@ vg_aes_gcm_stream_init_core:
 	stp x28, x30, [x4, #200]
 	str x19, [x4, #128]
 	add x19, x4, #0
+	.cfi_offset x19, -2432
 	add x20, x3, #0
+	.cfi_offset x20, -2424
 	add x21, x0, #0
+	.cfi_offset x21, -2416
 	add x23, x1, #0
+	.cfi_offset x23, -2400
 	add x24, x2, #0
+	.cfi_offset x24, -2392
 	add x26, x2, #0
+	.cfi_offset x26, -2376
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -2368
 	sub x9, x24, #12
 	cbz x9, 20f
 	movz x9, #0, lsl #0
@@ -34,7 +47,9 @@ vg_aes_gcm_stream_init_core:
 	add x23, x23, x9
 	movz x10, #15, lsl #0
 	and x25, x24, x10
+	.cfi_offset x25, -2384
 	umov x16, v8.d[0]
+	.cfi_offset x30, -2352
 	blr x16
 	add x12, x23, #0
 	movz x9, #0, lsl #0
@@ -110,6 +125,8 @@ vg_aes_gcm_stream_init_core:
 	umov x16, v8.d[0]
 	blr x16
 	b 21f
+	.cfi_restore x25
+	.cfi_restore x30
 20:
 	ldr w9, [x23, #0]
 	ldr w10, [x23, #4]
@@ -119,6 +136,8 @@ vg_aes_gcm_stream_init_core:
 	str w10, [x20, #4]
 	str w11, [x20, #8]
 	str w12, [x20, #12]
+	.cfi_offset x25, -2384
+	.cfi_offset x30, -2352
 21:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -135,11 +154,22 @@ vg_aes_gcm_stream_init_core:
 	str x9, [x20, #16]
 	str x9, [x20, #24]
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #2560
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

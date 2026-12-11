@@ -5,6 +5,7 @@
 // gives.
 
 vg_dsa_miller_rabin_round:
+	.cfi_startproc
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x3, #11, lsl #0
@@ -65,10 +66,22 @@ vg_dsa_miller_rabin_round:
 	add x17, x17, #8
 	sub x14, x14, #1
 	cbnz x14, 22b
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 23:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_5}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x16, #6, lsl #0
@@ -128,8 +141,10 @@ vg_dsa_miller_rabin_round:
 	str x6, [x0, #240]
 27:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x9, #0, lsl #0
@@ -158,8 +173,10 @@ vg_dsa_miller_rabin_round:
 	orr x4, x4, x15
 	str x4, [x0, #184]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x9, #0, lsl #0
@@ -188,8 +205,10 @@ vg_dsa_miller_rabin_round:
 	orr x4, x4, x15
 	str x4, [x0, #184]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x9, #0, lsl #0
@@ -218,8 +237,10 @@ vg_dsa_miller_rabin_round:
 	orr x4, x4, x15
 	str x4, [x0, #184]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x9, #0, lsl #0
@@ -270,8 +291,10 @@ vg_dsa_miller_rabin_round:
 	sub x14, x14, #1
 	cbnz x14, 212b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_5}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x9, #0, lsl #0
@@ -346,8 +369,10 @@ vg_dsa_miller_rabin_round:
 	ldr x3, [x0, #232]
 	cbnz x3, 26b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x9, #0, lsl #0
@@ -395,8 +420,10 @@ vg_dsa_miller_rabin_round:
 	orr x4, x4, x15
 	str x4, [x0, #184]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x9, #0, lsl #0
@@ -444,8 +471,10 @@ vg_dsa_miller_rabin_round:
 	orr x4, x4, x15
 	str x4, [x0, #184]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x9, #0, lsl #0
@@ -496,4 +525,5 @@ vg_dsa_miller_rabin_round:
 	movz x4, #1, lsl #0
 	and x0, x3, x4
 	ret
+	.cfi_endproc
 	.p2align 6

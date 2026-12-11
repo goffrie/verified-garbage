@@ -5,7 +5,23 @@
 // gives.
 
 vg_sm4_serial_prepare:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
 	movz x21, #37078, lsl #0
+	.cfi_undefined x21
 	movk x21, #65257, lsl #16
 	movk x21, #57804, lsl #32
 	movk x21, #46909, lsl #48
@@ -178,4 +194,5 @@ vg_sm4_serial_prepare:
 	sub x17, x17, #1
 	cbnz x17, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

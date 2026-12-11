@@ -5,6 +5,7 @@
 // gives.
 
 vg_ecdh_p256:
+	.cfi_startproc
 	add x4, x3, #0
 	add x6, x2, #0
 	add x3, x1, #0
@@ -14,6 +15,7 @@ vg_ecdh_p256:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	ldr x5, [x3, #24]
 	rev x5, x5
@@ -279,8 +281,11 @@ vg_ecdh_p256:
 	and x1, x1, x2
 	str x1, [x0, #1472]
 	mov v28.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p256_check_point}
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	movz x1, #16912, lsl #0
 	movk x1, #8456, lsl #16
 	movk x1, #4228, lsl #32
@@ -324,6 +329,7 @@ vg_ecdh_p256:
 	str x11, [x0, #1784]
 	str x12, [x0, #1792]
 	movz x19, #40, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -446,6 +452,15 @@ vg_ecdh_p256:
 	str x1, [x16, #144]
 	ldr x1, [x0, #5456]
 	str x1, [x16, #152]
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_escape 0x10, 26, 3, 112, 248, 60
+	.cfi_escape 0x10, 27, 3, 112, 128, 61
+	.cfi_escape 0x10, 28, 3, 112, 136, 61
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p256_dblu}
 	ldr x1, [x0, #896]
 	str x1, [x0, #608]
@@ -4120,9 +4135,13 @@ vg_ecdh_p256:
 	str x8, [x0, #592]
 	str x9, [x0, #600]
 	ldr x26, [x0, #7800]
+	.cfi_restore x26
 	ldr x27, [x0, #7808]
+	.cfi_restore x27
 	ldr x28, [x0, #7816]
+	.cfi_restore x28
 	ldr x30, [x0, #7824]
+	.cfi_restore x30
 	ldr x20, [x0, #7832]
 	ldr x1, [x0, #64]
 	str x1, [x0, #2568]
@@ -4154,13 +4173,17 @@ vg_ecdh_p256:
 	movz x1, #1, lsl #0
 	str x1, [x0, #2664]
 	mov v29.d[0], x30
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_inv4}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	add x14, x0, #512
 	add x15, x0, #992
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p256_mul4_mod_p}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1152]
 	str x13, [x0, #1160]
 	str x8, [x0, #1168]
@@ -4168,8 +4191,10 @@ vg_ecdh_p256:
 	mov v29.d[0], x30
 	add x14, x0, #1152
 	add x15, x0, #192
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p256_mul4_mod_p}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1184]
 	str x13, [x0, #1192]
 	str x8, [x0, #1200]
@@ -4234,9 +4259,16 @@ vg_ecdh_p256:
 	rev x1, x1
 	str x1, [x20, #0]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
+	.cfi_restore x21
+	.cfi_restore x22
 	ldp x23, x24, [x0, #32]
+	.cfi_restore x23
+	.cfi_restore x24
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x25
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	movz x1, #0, lsl #0
@@ -4283,4 +4315,5 @@ vg_ecdh_p256:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6

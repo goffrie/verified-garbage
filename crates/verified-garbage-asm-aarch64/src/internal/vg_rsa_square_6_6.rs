@@ -11,7 +11,9 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_square_6_6() {
     core::arch::naked_asm!(
-        r".inst 0x4e181fde,0xf940180c,0xd344fd83,0xd28000e4,0x8a040184
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0x4e181fde,0xf940180c,0xd344fd83,0xd28000e4,0x8a040184
 cbnz x3, 20f
 .inst 0xf940180c,0xd344fd83,0xd28000e4,0x8a040184
 cbnz x3, 22f
@@ -19,32 +21,40 @@ cbnz x3, 22f
 cbnz x3, 24f
 .inst 0xf9402808,0xf9403809,0xf940200a,0xf940380b,0xf9403805,0xf9402c06,0xf940180c,0xf9401c0f
 .inst 0xd2800007
+.cfi_undefined x30
 bl {vg_mont_mul_words}
 b 25f
+.cfi_restore x30
 24:
 .inst 0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007
+.cfi_undefined x30
 bl {vg_mont_square_wide}
 bl {vg_mont_square_redc}
 .inst 0xf9403805,0xf9402806
 bl {vg_mont_finish}
 25:
 b 23f
+.cfi_restore x30
 22:
 cbz x4, 26f
 .inst 0xf940180c,0xd343fd83
 cbnz x3, 28f
 .inst 0xf9402808,0xf9403809,0xf940200a,0xf940380b,0xf9403805,0xf9402c06,0xf940180c,0xf9401c0f
 .inst 0xd2800007
+.cfi_undefined x30
 bl {vg_mont_mul_words}
 b 29f
+.cfi_restore x30
 28:
 .inst 0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007
+.cfi_undefined x30
 bl {vg_mont_square_wide}
 bl {vg_mont_square_redc}
 .inst 0xf9403805,0xf9402806
 bl {vg_mont_finish}
 29:
 b 27f
+.cfi_restore x30
 26:
 .inst 0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007,0x91000110
 .inst 0x8b0c018e,0x910009ce
@@ -84,6 +94,17 @@ cbnz x6, 211b
 cbnz x14, 218b
 .inst 0xf9000205,0xf9403810,0xf9000213,0xf9000614,0xf9000a15,0xf9000e16,0xf9001217,0xf9001618
 .inst 0xf9001a19,0xf9001e1a,0xf900221b,0xf900261c,0xf9002a1e
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_mont_redc8}
 .inst 0xf9403810,0xf9400213,0xf9400614,0xf9400a15,0xf9400e16,0xf9401217,0xf9401618,0xf9401a19
 .inst 0xf9401e1a,0xf940221b,0xf940261c,0xf9402a1e,0xf9403805,0xf9402806
@@ -91,6 +112,17 @@ bl {vg_mont_finish}
 27:
 23:
 b 21f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_restore x30
 20:
 cbz x4, 219f
 .inst 0xf940180c,0xd344fd83,0xd28000e4,0x8a040184
@@ -99,32 +131,40 @@ cbnz x3, 221f
 cbnz x3, 223f
 .inst 0xf9402808,0xf9403809,0xf940200a,0xf940380b,0xf9403805,0xf9402c06,0xf940180c,0xf9401c0f
 .inst 0xd2800007
+.cfi_undefined x30
 bl {vg_mont_mul_words}
 b 224f
+.cfi_restore x30
 223:
 .inst 0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007
+.cfi_undefined x30
 bl {vg_mont_square_wide}
 bl {vg_mont_square_redc}
 .inst 0xf9403805,0xf9402806
 bl {vg_mont_finish}
 224:
 b 222f
+.cfi_restore x30
 221:
 cbz x4, 225f
 .inst 0xf940180c,0xd343fd83
 cbnz x3, 227f
 .inst 0xf9402808,0xf9403809,0xf940200a,0xf940380b,0xf9403805,0xf9402c06,0xf940180c,0xf9401c0f
 .inst 0xd2800007
+.cfi_undefined x30
 bl {vg_mont_mul_words}
 b 228f
+.cfi_restore x30
 227:
 .inst 0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007
+.cfi_undefined x30
 bl {vg_mont_square_wide}
 bl {vg_mont_square_redc}
 .inst 0xf9403805,0xf9402806
 bl {vg_mont_finish}
 228:
 b 226f
+.cfi_restore x30
 225:
 .inst 0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007,0x91000110
 .inst 0x8b0c018e,0x910009ce
@@ -164,6 +204,17 @@ cbnz x6, 230b
 cbnz x14, 237b
 .inst 0xf9000205,0xf9403810,0xf9000213,0xf9000614,0xf9000a15,0xf9000e16,0xf9001217,0xf9001618
 .inst 0xf9001a19,0xf9001e1a,0xf900221b,0xf900261c,0xf9002a1e
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_mont_redc8}
 .inst 0xf9403810,0xf9400213,0xf9400614,0xf9400a15,0xf9400e16,0xf9401217,0xf9401618,0xf9401a19
 .inst 0xf9401e1a,0xf940221b,0xf940261c,0xf9402a1e,0xf9403805,0xf9402806
@@ -171,6 +222,17 @@ bl {vg_mont_finish}
 226:
 222:
 b 220f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_restore x30
 219:
 .inst 0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007,0x91000110
 .inst 0x8b0c018e,0xd343fdce
@@ -180,6 +242,17 @@ b 220f
 cbnz x14, 238b
 .inst 0xf9000207,0xf9000607,0x4e081e70,0x4e081e91,0x4e081eb2,0x4e081ed3,0x4e081ef4,0x4e081f15
 .inst 0x4e081f36,0x4e081f57,0x4e081f78,0x4e081f99,0x4e081fda,0xf9403808,0xd343fd8c
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 239:
 .inst 0xf9403811,0xcb110110,0xd37ffa10,0xf940280d,0x910041ad,0x8b0d0210,0xf9400102,0xf9400503
 .inst 0xf9400904,0xf9400d05,0xf9401106,0xf9401509,0xf940190b,0xf9401d1b,0x9b027c6d,0xab0d00f4
@@ -257,9 +330,30 @@ cbnz x15, 242b
 .inst 0xba0701ad,0xf9002e0d,0xf940320d,0xba0701ad,0xf900320d,0xf940360d,0xba0701ad,0xf900360d
 .inst 0xf9403a0d,0xba0701ad,0xf9003a0d,0x91010108,0xd100058c
 cbnz x12, 239b
-.inst 0x4e083e13,0x4e083e34,0x4e083e55,0x4e083e76,0x4e083e97,0x4e083eb8,0x4e083ed9,0x4e083efa
-.inst 0x4e083f1b,0x4e083f3c,0x4e083f5e,0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c
-.inst 0xf9401c0f,0xd2800007,0x91000110,0x9100012b,0xd342fd8e,0xab0700e5
+.inst 0x4e083e13
+.cfi_restore x19
+.inst 0x4e083e34
+.cfi_restore x20
+.inst 0x4e083e55
+.cfi_restore x21
+.inst 0x4e083e76
+.cfi_restore x22
+.inst 0x4e083e97
+.cfi_restore x23
+.inst 0x4e083eb8
+.cfi_restore x24
+.inst 0x4e083ed9
+.cfi_restore x25
+.inst 0x4e083efa
+.cfi_restore x26
+.inst 0x4e083f1b
+.cfi_restore x27
+.inst 0x4e083f3c
+.cfi_restore x28
+.inst 0x4e083f5e
+.cfi_restore x30
+.inst 0xf9402808,0x91004108,0xf9403809,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007,0x91000110
+.inst 0x9100012b,0xd342fd8e,0xab0700e5
 243:
 .inst 0xf9400161,0x9b017c22,0x9bc17c21,0xf9400203,0xf9400604,0x93c3fc86,0x93c5fc63,0x91000085
 .inst 0xba020063,0xba0100c6,0xf9000203,0xf9000606,0xf9400561,0x9b017c22,0x9bc17c21,0xf9400a03
@@ -271,13 +365,27 @@ cbnz x12, 239b
 cbnz x14, 243b
 .inst 0xd37ffca5,0x9a0700a5,0xf9000205,0xf9403810,0xf9000213,0xf9000614,0xf9000a15,0xf9000e16
 .inst 0xf9001217,0xf9001618,0xf9001a19,0xf9001e1a,0xf900221b,0xf900261c,0xf9002a1e
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_mont_redc8}
 .inst 0xf9403810,0xf9400213,0xf9400614,0xf9400a15,0xf9400e16,0xf9401217,0xf9401618,0xf9401a19
 .inst 0xf9401e1a,0xf940221b,0xf940261c,0xf9402a1e,0xf9403805,0xf9402806
 bl {vg_mont_finish4}
 220:
 21:
-.inst 0x4e183fde,0xd65f03c0
+.inst 0x4e183fde
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mont_mul_words = sym crate::dsa::vg_mont_mul_words::vg_mont_mul_words,
         vg_mont_square_wide = sym crate::dsa::vg_mont_square_wide::vg_mont_square_wide,

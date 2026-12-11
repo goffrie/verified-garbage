@@ -5,6 +5,8 @@
 // gives.
 
 vg_brainpoolp320r1_verify_add:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v31.d[1], x30
 	mov v31.d[0], x21
 	mov v30.d[0], x22
@@ -12,8 +14,14 @@ vg_brainpoolp320r1_verify_add:
 	mov v27.d[0], x24
 	mov v27.d[1], x25
 	add x21, x0, #984
+	.cfi_undefined x21
 	add x22, x0, #624
+	.cfi_undefined x22
 	add x23, x0, #864
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x30
 	bl {vg_brainpoolp320r1_prod}
 	add x21, x0, #1024
 	add x22, x0, #664
@@ -172,11 +180,17 @@ vg_brainpoolp320r1_verify_add:
 	add x23, x0, #984
 	bl {vg_add5_mod}
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	umov x21, v31.d[0]
+	.cfi_restore x21
 	umov x22, v30.d[0]
+	.cfi_restore x22
 	umov x23, v30.d[1]
+	.cfi_restore x23
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	ldr x1, [x0, #744]
 	str x1, [x0, #624]
 	ldr x1, [x0, #752]
@@ -208,4 +222,5 @@ vg_brainpoolp320r1_verify_add:
 	ldr x1, [x0, #856]
 	str x1, [x0, #736]
 	ret
+	.cfi_endproc
 	.p2align 6

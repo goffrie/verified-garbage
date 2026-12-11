@@ -5,6 +5,14 @@
 // gives.
 
 vg_hmac_sha256_finalize_scratch_sha2:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x14
+	.cfi_same_value x15
 	str x19, [x4, #160]
 	str x20, [x4, #168]
 	str x21, [x4, #176]
@@ -13,12 +21,20 @@ vg_hmac_sha256_finalize_scratch_sha2:
 	str x30, [x4, #200]
 	str x23, [x4, #208]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 116, 160, 1
 	add x20, x1, #0
+	.cfi_escape 0x10, 20, 3, 116, 168, 1
 	add x21, x3, #0
+	.cfi_escape 0x10, 21, 3, 116, 176, 1
 	add x23, x4, #0
+	.cfi_escape 0x10, 23, 3, 135, 208, 1
 	add x1, x2, #0
 	add x2, x23, #216
 	add x3, x23, #0
+	.cfi_escape 0x10, 19, 3, 135, 160, 1
+	.cfi_escape 0x10, 20, 3, 135, 168, 1
+	.cfi_escape 0x10, 21, 3, 135, 176, 1
+	.cfi_escape 0x10, 30, 3, 135, 200, 1
 	bl {vg_sha256_finalize_scratch_sha2}
 	ldr w9, [x20, #0]
 	str w9, [x19, #0]
@@ -53,6 +69,7 @@ vg_hmac_sha256_finalize_scratch_sha2:
 	ldr w9, [x23, #244]
 	str w9, [x19, #60]
 	add x24, x21, #0
+	.cfi_escape 0x10, 24, 3, 135, 192, 1
 	add x21, x19, #32
 	add x20, x23, #0
 	movz x9, #128, lsl #0
@@ -64,6 +81,7 @@ vg_hmac_sha256_finalize_scratch_sha2:
 	str w9, [x21, #48]
 	str w9, [x21, #52]
 	movz x22, #96, lsl #0
+	.cfi_escape 0x10, 22, 3, 132, 184, 1
 	add x9, x22, x22
 	add x9, x9, x9
 	add x9, x9, x9
@@ -82,11 +100,20 @@ vg_hmac_sha256_finalize_scratch_sha2:
 	str q0, [x21, #0]
 	str q1, [x21, #16]
 	ldr x19, [x23, #160]
+	.cfi_restore x19
 	ldr x20, [x23, #168]
+	.cfi_restore x20
+	.cfi_escape 0x10, 22, 3, 135, 184, 1
 	ldr x21, [x23, #176]
+	.cfi_restore x21
 	ldr x22, [x23, #184]
+	.cfi_restore x22
 	ldr x24, [x23, #192]
+	.cfi_restore x24
 	ldr x30, [x23, #200]
+	.cfi_restore x30
 	ldr x23, [x23, #208]
+	.cfi_restore x23
 	ret
+	.cfi_endproc
 	.p2align 6

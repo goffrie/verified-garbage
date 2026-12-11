@@ -5,8 +5,11 @@
 // gives.
 
 vg_rsa_oaep_decrypt_precomputed:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #272
+	.cfi_def_cfa_offset 288
 	add x9, sp, #0
 	str x0, [x9, #152]
 	str x2, [x9, #216]
@@ -62,6 +65,17 @@ vg_rsa_oaep_decrypt_precomputed:
 	str x10, [x9, #96]
 	ldr x10, [sp, #432]
 	str x10, [x9, #104]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 	bl {vg_rsa_private_checked_precomputed}
 	add x9, sp, #0
 	ldr x10, [sp, #392]
@@ -483,12 +497,18 @@ vg_rsa_oaep_decrypt_precomputed:
 	and x0, x10, x12
 21:
 	add sp, sp, #272
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #3536
+	.cfi_def_cfa_offset 3536
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #55, lsl #0
@@ -502,12 +522,17 @@ vg_rsa_oaep_decrypt_precomputed:
 	cbnz x10, 214b
 	str q31, [x9, #0]
 	add sp, sp, #3536
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_rsa_oaep_encrypt_precomputed:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #272
+	.cfi_def_cfa_offset 288
 	add x9, sp, #0
 	str x0, [x9, #152]
 	str x2, [x9, #160]
@@ -576,6 +601,7 @@ vg_rsa_oaep_encrypt_precomputed:
 	add x0, x0, #3072
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #0]
+	.cfi_offset x30, -16
 	blr x16
 	ldr x0, [sp, #96]
 	add x0, x0, #3072
@@ -586,7 +612,27 @@ vg_rsa_oaep_encrypt_precomputed:
 	add x4, x4, #3520
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #96]
 	add x0, x0, #3072
 	ldr x1, [sp, #208]
@@ -596,7 +642,27 @@ vg_rsa_oaep_encrypt_precomputed:
 	add x3, x3, #3520
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x13, [sp, #88]
 	ldr x11, [sp, #96]
 	add x11, x11, #3328
@@ -668,7 +734,27 @@ vg_rsa_oaep_encrypt_precomputed:
 	add x4, x4, #3520
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x2, [sp, #96]
 	add x2, x2, #3456
 	ldr x10, [sp, #136]
@@ -687,7 +773,27 @@ vg_rsa_oaep_encrypt_precomputed:
 	add x4, x4, #3520
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #96]
 	add x0, x0, #3072
 	ldr x1, [sp, #112]
@@ -698,7 +804,27 @@ vg_rsa_oaep_encrypt_precomputed:
 	add x3, x3, #3520
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x11, [sp, #96]
 	add x11, x11, #3328
 	ldr x10, [sp, #144]
@@ -766,7 +892,27 @@ vg_rsa_oaep_encrypt_precomputed:
 	add x4, x4, #3520
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x2, [sp, #96]
 	add x2, x2, #3456
 	ldr x10, [sp, #136]
@@ -785,7 +931,27 @@ vg_rsa_oaep_encrypt_precomputed:
 	add x4, x4, #3520
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x0, [sp, #96]
 	add x0, x0, #3072
 	ldr x1, [sp, #112]
@@ -796,7 +962,27 @@ vg_rsa_oaep_encrypt_precomputed:
 	add x3, x3, #3520
 	ldr x16, [sp, #256]
 	ldr x16, [x16, #16]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	blr x16
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x11, [sp, #96]
 	add x11, x11, #3328
 	ldr x10, [sp, #144]
@@ -847,8 +1033,29 @@ vg_rsa_oaep_encrypt_precomputed:
 	ldr x7, [sp, #168]
 	ldr x2, [sp, #336]
 	ldr x3, [sp, #344]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_rsa_public_precomputed_checked}
 	b 23f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 22:
 	ldr x11, [sp, #152]
 	ldr x12, [sp, #168]
@@ -859,8 +1066,30 @@ vg_rsa_oaep_encrypt_precomputed:
 	sub x12, x12, #1
 	cbnz x12, 214b
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 23:
 	b 21f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 20:
 	ldr x11, [sp, #152]
 	ldr x12, [sp, #168]
@@ -871,14 +1100,31 @@ vg_rsa_oaep_encrypt_precomputed:
 	sub x12, x12, #1
 	cbnz x12, 215b
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 21:
 	add sp, sp, #272
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #304
+	.cfi_def_cfa_offset 304
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #4, lsl #0
@@ -894,5 +1140,7 @@ vg_rsa_oaep_encrypt_precomputed:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #304
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

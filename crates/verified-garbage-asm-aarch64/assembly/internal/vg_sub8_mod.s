@@ -5,6 +5,13 @@
 // gives.
 
 vg_sub8_mod:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
 	movz x7, #0, lsl #0
 	ldr x8, [x25, #0]
 	ldr x9, [x25, #8]
@@ -64,4 +71,5 @@ vg_sub8_mod:
 	str x14, [x23, #48]
 	str x15, [x23, #56]
 	ret
+	.cfi_endproc
 	.p2align 6

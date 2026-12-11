@@ -5,6 +5,13 @@
 // gives.
 
 vg_aes_cfb128_encrypt_aes_core:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x14
+	.cfi_same_value x15
 	str x19, [x5, #2064]
 	str x20, [x5, #2072]
 	str x21, [x5, #2080]
@@ -13,12 +20,19 @@ vg_aes_cfb128_encrypt_aes_core:
 	str x30, [x5, #2104]
 	str x24, [x5, #2112]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 117, 144, 16
 	add x20, x1, #0
+	.cfi_escape 0x10, 20, 3, 117, 152, 16
 	add x21, x2, #0
+	.cfi_escape 0x10, 21, 3, 117, 160, 16
 	add x22, x3, #0
+	.cfi_escape 0x10, 22, 3, 117, 168, 16
 	add x23, x4, #0
+	.cfi_escape 0x10, 23, 3, 117, 176, 16
 	add x24, x5, #0
+	.cfi_escape 0x10, 24, 3, 136, 192, 16
 	cbz x23, 20f
+	.cfi_escape 0x10, 30, 3, 136, 184, 16
 21:
 	add x0, x19, #0
 	add x1, x20, #0
@@ -43,11 +57,19 @@ vg_aes_cfb128_encrypt_aes_core:
 	cbnz x23, 21b
 20:
 	ldr x19, [x24, #2064]
+	.cfi_restore x19
 	ldr x20, [x24, #2072]
+	.cfi_restore x20
 	ldr x21, [x24, #2080]
+	.cfi_restore x21
 	ldr x22, [x24, #2088]
+	.cfi_restore x22
 	ldr x23, [x24, #2096]
+	.cfi_restore x23
 	ldr x30, [x24, #2104]
+	.cfi_restore x30
 	ldr x24, [x24, #2112]
+	.cfi_restore x24
 	ret
+	.cfi_endproc
 	.p2align 6

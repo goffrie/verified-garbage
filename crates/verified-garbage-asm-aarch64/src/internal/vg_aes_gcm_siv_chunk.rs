@@ -11,7 +11,12 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_gcm_siv_chunk() {
     core::arch::naked_asm!(
-        r".inst 0xd34aff8a
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.inst 0xd34aff8a
 cbz x10, 20f
 .inst 0xd280080a
 b 21f
@@ -23,8 +28,12 @@ b 21f
 .inst 0xf940016c,0xf940056d,0xdac00d8c,0xdac00dad,0xf90001cd,0xf90005cc,0x9100416b,0x910041ce
 .inst 0xd10005ef
 cbnz x15, 22b
-.inst 0xd37ced49,0x8b09037b,0xcb09039c,0x91010260,0x91014261,0x91178264,0x91078262,0x91000143
-.inst 0xd65f03c0
+.inst 0xd37ced49,0x8b09037b
+.cfi_undefined x27
+.inst 0xcb09039c
+.cfi_undefined x28
+.inst 0x91010260,0x91014261,0x91178264,0x91078262,0x91000143,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

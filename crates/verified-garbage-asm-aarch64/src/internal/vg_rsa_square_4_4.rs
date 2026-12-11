@@ -11,38 +11,48 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_square_4_4() {
     core::arch::naked_asm!(
-        r".inst 0x4e181fde,0xf940180c,0xd344fd83,0xd28000e4,0x8a040184
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0x4e181fde,0xf940180c,0xd344fd83,0xd28000e4,0x8a040184
 cbnz x3, 20f
 .inst 0xf940180c,0xd343fd83
 cbnz x3, 22f
 .inst 0xf9402808,0xf9403009,0xf940200a,0xf940300b,0xf9403005,0xf9402c06,0xf940180c,0xf9401c0f
 .inst 0xd2800007
+.cfi_undefined x30
 bl {vg_mont_mul_words}
 b 23f
+.cfi_restore x30
 22:
 .inst 0xf9402808,0x91004108,0xf9403009,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007
+.cfi_undefined x30
 bl {vg_mont_square_wide}
 bl {vg_mont_square_redc}
 .inst 0xf9403005,0xf9402806
 bl {vg_mont_finish}
 23:
 b 21f
+.cfi_restore x30
 20:
 cbz x4, 24f
 .inst 0xf940180c,0xd343fd83
 cbnz x3, 26f
 .inst 0xf9402808,0xf9403009,0xf940200a,0xf940300b,0xf9403005,0xf9402c06,0xf940180c,0xf9401c0f
 .inst 0xd2800007
+.cfi_undefined x30
 bl {vg_mont_mul_words}
 b 27f
+.cfi_restore x30
 26:
 .inst 0xf9402808,0x91004108,0xf9403009,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007
+.cfi_undefined x30
 bl {vg_mont_square_wide}
 bl {vg_mont_square_redc}
 .inst 0xf9403005,0xf9402806
 bl {vg_mont_finish}
 27:
 b 25f
+.cfi_restore x30
 24:
 .inst 0xf9402808,0x91004108,0xf9403009,0xf940200a,0xf940180c,0xf9401c0f,0xd2800007,0x91000110
 .inst 0x8b0c018e,0x910009ce
@@ -82,13 +92,27 @@ cbnz x6, 29b
 cbnz x14, 216b
 .inst 0xf9000205,0xf9403010,0xf9000213,0xf9000614,0xf9000a15,0xf9000e16,0xf9001217,0xf9001618
 .inst 0xf9001a19,0xf9001e1a,0xf900221b,0xf900261c,0xf9002a1e
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_mont_redc8}
 .inst 0xf9403010,0xf9400213,0xf9400614,0xf9400a15,0xf9400e16,0xf9401217,0xf9401618,0xf9401a19
 .inst 0xf9401e1a,0xf940221b,0xf940261c,0xf9402a1e,0xf9403005,0xf9402806
 bl {vg_mont_finish}
 25:
 21:
-.inst 0x4e183fde,0xd65f03c0
+.inst 0x4e183fde
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mont_mul_words = sym crate::dsa::vg_mont_mul_words::vg_mont_mul_words,
         vg_mont_square_wide = sym crate::dsa::vg_mont_square_wide::vg_mont_square_wide,

@@ -11,9 +11,23 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_md5_update_scratch() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xf9002093,0xf9002494,0xf9002895,0xf9002c96,0xf9003097,0xf9003498,0x91000013
-.inst 0x91000094,0x91000055,0x91000076,0xd28007e9,0x8a090037
+        r".cfi_startproc
+.cfi_same_value x8
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xf9002093,0xf9002494,0xf9002895,0xf9002c96,0xf9003097,0xf9003498,0x91000013
+.cfi_escape 0x10, 19, 3, 116, 192, 0
+.inst 0x91000094
+.cfi_escape 0x10, 20, 3, 132, 200, 0
+.inst 0x91000055
+.cfi_escape 0x10, 21, 3, 132, 208, 0
+.inst 0x91000076
+.cfi_escape 0x10, 22, 3, 132, 216, 0
+.inst 0xd28007e9,0x8a090037
+.cfi_escape 0x10, 23, 3, 132, 224, 0
 cbz x22, 20f
+.cfi_escape 0x10, 19, 3, 132, 192, 0
+.cfi_offset x30, -16
 21:
 .inst 0xd280000a
 cbz x23, 22f
@@ -88,7 +102,21 @@ bl {vg_md5_compress}
 226:
 cbnz x22, 21b
 20:
-.inst 0xf9402293,0xf9402a95,0xf9402e96,0xf9403297,0xf9403698,0xf9402694,0xf84107fe,0xd65f03c0
+.inst 0xf9402293
+.cfi_restore x19
+.inst 0xf9402a95
+.cfi_restore x21
+.inst 0xf9402e96
+.cfi_restore x22
+.inst 0xf9403297
+.cfi_restore x23
+.inst 0xf9403698,0xf9402694
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_md5_compress = sym crate::md5::vg_md5_compress::vg_md5_compress,
     )

@@ -5,6 +5,12 @@
 // gives.
 
 vg_cmac_aes_finalize:
+	.cfi_startproc
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub x9, x4, #16
 	cbz x9, 20f
 	movz x9, #0, lsl #0
@@ -57,12 +63,17 @@ vg_cmac_aes_finalize:
 	str x19, [x5, #16]
 	str x30, [x5, #24]
 	add x19, x5, #0
+	.cfi_escape 0x10, 19, 2, 131, 16
 	add x3, x2, #0
 	add x2, x5, #0
 	movz x4, #1, lsl #0
 	add x5, x5, #128
+	.cfi_escape 0x10, 30, 2, 131, 24
 	bl {vg_aes_ctr32}
 	ldr x30, [x19, #24]
+	.cfi_restore x30
 	ldr x19, [x19, #16]
+	.cfi_restore x19
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,11 @@
 // gives.
 
 vg_aes_xts_encrypt_aes:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x4
+	.cfi_same_value x5
 	add x11, x2, #0
 	add x2, x3, #0
 	add x3, x4, #0
@@ -504,4 +509,5 @@ vg_aes_xts_encrypt_aes:
 	str x14, [x11, #0]
 	str x15, [x11, #8]
 	ret
+	.cfi_endproc
 	.p2align 6

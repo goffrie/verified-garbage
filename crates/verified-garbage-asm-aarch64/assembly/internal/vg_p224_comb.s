@@ -5,6 +5,8 @@
 // gives.
 
 vg_p224_comb:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v29.d[1], x30
 	ldr x1, [x0, #288]
 	str x1, [x0, #1344]
@@ -61,6 +63,7 @@ vg_p224_comb:
 	movz x7, #0, lsl #0
 	str x7, [x0, #1760]
 	movz x19, #37, lsl #0
+	.cfi_undefined x19
 20:
 	sub x19, x19, #1
 	movz x16, #7, lsl #0
@@ -857,8 +860,10 @@ vg_p224_comb:
 	eor x1, x1, x2
 	str x1, [x0, #760]
 	mov v29.d[0], x30
+	.cfi_undefined x30
 	bl {vg_p224_proj_add}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #608]
 	str x1, [x0, #512]
 	ldr x1, [x0, #616]
@@ -886,4 +891,5 @@ vg_p224_comb:
 	cbnz x19, 20b
 	umov x30, v29.d[1]
 	ret
+	.cfi_endproc
 	.p2align 6

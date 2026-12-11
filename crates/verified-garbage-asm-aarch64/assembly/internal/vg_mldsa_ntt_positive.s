@@ -5,6 +5,14 @@
 // gives.
 
 vg_mldsa_ntt_positive:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x6
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	adrp x1, {VG_MLDSA_NTT_EXPANDED}
 	add x1, x1, {VG_MLDSA_NTT_EXPANDED}
 	movz w9, #57345, lsl #0
@@ -335,4 +343,5 @@ vg_mldsa_ntt_positive:
 	sub x10, x10, #1
 	cbnz x10, 21b
 	ret
+	.cfi_endproc
 	.p2align 6

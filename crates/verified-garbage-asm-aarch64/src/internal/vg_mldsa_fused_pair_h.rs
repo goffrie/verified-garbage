@@ -11,7 +11,13 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_fused_pair_h() {
     core::arch::naked_asm!(
-        r".inst 0x9100000d,0x9100002e,0x9100004f,0x91000070,0x910000c8,0x910000b1,0x91000080,0x3d820008
+        r".cfi_startproc
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.inst 0x9100000d,0x9100002e,0x9100004f,0x91000070,0x910000c8,0x910000b1,0x91000080,0x3d820008
 .inst 0x3d820409,0x3d82080a,0x3d820c0b,0x3d82100c,0x3d82140d,0x3d82180e,0x3d821c0f",
         concat!("adrp x1, ", vg_sym_page!("{VG_MLDSA_INV_PAIR}")),
         concat!("add x1, x1, ", vg_sym_pageoff!("{VG_MLDSA_INV_PAIR}")),
@@ -153,6 +159,7 @@ cbnz x12, 21b
 .inst 0xd3607c00,0x0e043dc9,0x0e0c3dca,0x0b0a0129,0x0e143dca,0x0b0a0129,0x0e1c3dca,0x0b0a0129
 .inst 0xaa090000,0x3dc1e048,0x3dc1e449,0x3dc1e84a,0x3dc1ec4b,0x3dc1f04c,0x3dc1f44d,0x3dc1f84e
 .inst 0x3dc1fc4f,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_MLDSA_INV_PAIR = sym crate::consts::VG_MLDSA_INV_PAIR,
     )

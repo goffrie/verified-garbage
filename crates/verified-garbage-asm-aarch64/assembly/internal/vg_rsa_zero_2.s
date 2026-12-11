@@ -5,6 +5,18 @@
 // gives.
 
 vg_rsa_zero_2:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x13
+	.cfi_same_value x15
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	add x8, x0, #256
@@ -19,4 +31,5 @@ vg_rsa_zero_2:
 	sub x14, x14, #1
 	cbnz x14, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

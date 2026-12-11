@@ -11,7 +11,21 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_neon_encrypt8() {
     core::arch::naked_asm!(
-        r".inst 0x4ea01c18,0x6f0c5480,0x6f0c4704,0x4ea11c38,0x6f0c54a1,0x6f0c4705,0x4ea21c58,0x6f0c54c2
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x7
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x4ea01c18,0x6f0c5480,0x6f0c4704,0x4ea11c38,0x6f0c54a1,0x6f0c4705,0x4ea21c58,0x6f0c54c2
 .inst 0x6f0c4706,0x4ea31c78,0x6f0c54e3,0x6f0c4707,0x52801986,0x4e010cda,0x6f0e0418,0x4f0a5459
 .inst 0x6eba1f20,0x6efa1f02,0x6f0e0438,0x4f0a5479,0x6eba1f21,0x6efa1f03,0x6f0e0498,0x4f0a54d9
 .inst 0x6eba1f24,0x6efa1f06,0x6f0e04b8,0x4f0a54f9,0x6eba1f25,0x6efa1f07,0x52801546,0x4e010cda
@@ -70,6 +84,7 @@ cbnz x9, 20b
 .inst 0x6eba1f35,0x6efa1f17,0x52801546,0x4e010cda,0x6f0f0618,0x4f095639,0x6eba1f30,0x6efa1f11
 .inst 0x6f0f0658,0x4f095679,0x6eba1f32,0x6efa1f13,0x6f0f0698,0x4f0956b9,0x6eba1f34,0x6efa1f15
 .inst 0x6f0f06d8,0x4f0956f9,0x6eba1f36,0x6efa1f17,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

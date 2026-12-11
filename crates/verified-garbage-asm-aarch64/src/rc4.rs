@@ -19,7 +19,13 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rc4_init(key: *const u8, key_len: usize, ctx: *mut [u8; 258]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd1000424,0xd348fc84
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x12
+.cfi_same_value x13
+.inst 0xd1000424,0xd348fc84
 cbnz x4, 20f
 .inst 0x4e083d0a,0x4e083d2b,0x4e083d4e,0x4e083d6f,0x4e083d90,0x4e083db1,0xd2802006,0xf2a06046
 .inst 0xf2c0a086,0xf2e0e0c6,0xd2812107,0xf2a16147,0xf2c1a187,0xf2e1e1c7,0x4e081cc8,0x4e181ce8
@@ -226,6 +232,7 @@ b 21f
 .inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
 .inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
 .inst 0x6f00e41f,0x4e181d28,0x4e181d29,0x4e181d2a,0x4e181d2b,0x4e181d2c,0x4e181d2d,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -245,7 +252,9 @@ b 21f
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rc4_apply(ctx: *mut [u8; 258], data: *mut u8, len: usize) {
     core::arch::naked_asm!(
-        r"cbz x2, 20f
+        r".cfi_startproc
+.cfi_same_value x0
+cbz x2, 20f
 .inst 0x4e083d0a,0x4e083d2b,0x4e083d4e,0x4e083d6f,0x4e083d90,0x4e083db1,0x4e083dc3,0x3944000c
 .inst 0x3944040d,0xd2801fe9,0x8b020184,0x91000586,0x8a0900c6,0xd28001e7,0x8a0700c5,0xcb0500c8
 .inst 0x91000106,0x8a0900c6,0x8b060007,0x3dc000f0,0x91004106,0x8a0900c6,0x8b060007,0x3dc000f1
@@ -521,6 +530,7 @@ cbnz x2, 21b
 .inst 0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419
 .inst 0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0x4e181c89,0x4e181c8a
 .inst 0x4e181c8b,0x4e181c8e,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

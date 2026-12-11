@@ -11,8 +11,20 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_chacha20_xor() {
     core::arch::naked_asm!(
-        r".inst 0xf9008073,0xf9008474,0xf900887e,0xf9008c7b,0x91000033,0x91000054,0x9100009b,0x91000061
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0xf9008073,0xf9008474,0xf900887e,0xf9008c7b,0x91000033
+.cfi_escape 0x10, 19, 3, 115, 128, 2
+.inst 0x91000054
+.cfi_escape 0x10, 20, 3, 115, 136, 2
+.inst 0x9100009b
+.cfi_escape 0x10, 27, 3, 115, 152, 2
+.inst 0x91000061
 cbz x20, 20f
+.cfi_escape 0x10, 19, 3, 113, 128, 2
+.cfi_escape 0x10, 20, 3, 113, 136, 2
+.cfi_escape 0x10, 27, 3, 113, 152, 2
+.cfi_escape 0x10, 30, 3, 113, 144, 2
 21:
 bl {vg_chacha20_block}
 .inst 0xd346fe89,0x91000282
@@ -26,7 +38,16 @@ cbnz x2, 23b
 .inst 0xb9403003,0x11000463,0xb9003003
 cbnz x20, 21b
 20:
-.inst 0xf9408033,0xf9408434,0xf940883e,0xf9408c3b,0xd65f03c0
+.inst 0xf9408033
+.cfi_restore x19
+.inst 0xf9408434
+.cfi_restore x20
+.inst 0xf940883e
+.cfi_restore x30
+.inst 0xf9408c3b
+.cfi_restore x27
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_chacha20_block = sym crate::chacha20::vg_chacha20_block::vg_chacha20_block,
     )

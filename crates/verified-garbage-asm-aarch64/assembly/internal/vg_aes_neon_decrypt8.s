@@ -5,6 +5,20 @@
 // gives.
 
 vg_aes_neon_decrypt8:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x7
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	mov v24.16b, v0.16b
 	sli v0.16b, v4.16b, #4
 	sri v4.16b, v24.16b, #4
@@ -480,4 +494,5 @@ vg_aes_neon_decrypt8:
 	bit v22.16b, v25.16b, v26.16b
 	bif v23.16b, v24.16b, v26.16b
 	ret
+	.cfi_endproc
 	.p2align 6

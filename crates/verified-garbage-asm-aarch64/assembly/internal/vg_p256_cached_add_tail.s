@@ -5,6 +5,8 @@
 // gives.
 
 vg_p256_cached_add_tail:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v29.d[0], x30
 	ldr x1, [x0, #896]
 	ldr x2, [x0, #904]
@@ -24,17 +26,25 @@ vg_p256_cached_add_tail:
 	mul x16, x1, x1
 	mul x17, x2, x2
 	umulh x20, x5, x8
+	.cfi_undefined x20
 	mul x21, x5, x8
+	.cfi_undefined x21
 	umulh x22, x2, x2
+	.cfi_undefined x22
 	adds x6, x4, x6
 	mul x23, x5, x5
+	.cfi_undefined x23
 	umulh x24, x5, x5
+	.cfi_undefined x24
 	adcs x9, x9, x7
 	mul x25, x8, x8
+	.cfi_undefined x25
 	adcs x13, x11, x13
 	umulh x26, x8, x8
+	.cfi_undefined x26
 	adcs x21, x21, x12
 	movz x27, #0, lsl #0
+	.cfi_undefined x27
 	adc x20, x20, x27
 	adds x10, x9, x10
 	adcs x14, x13, x14
@@ -43,8 +53,10 @@ vg_p256_cached_add_tail:
 	adds x3, x3, x3
 	adcs x6, x6, x6
 	lsl x28, x16, #32
+	.cfi_undefined x28
 	adcs x10, x10, x10
 	sub x30, x16, x28
+	.cfi_undefined x30
 	adcs x14, x14, x14
 	adcs x21, x21, x21
 	adcs x20, x20, x20
@@ -951,5 +963,7 @@ vg_p256_cached_add_tail:
 	str x4, [x0, #696]
 	str x17, [x0, #672]
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

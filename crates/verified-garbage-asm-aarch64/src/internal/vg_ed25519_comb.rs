@@ -11,7 +11,9 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ed25519_comb() {
     core::arch::naked_asm!(
-        r".inst 0xd289a284,0xf2a1cf04,0xf2c64fe4,0xf2e4a444,0xd282a3a5,0xf2b61ae5,0xf2db4945,0xf2e19b85
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0xd289a284,0xf2a1cf04,0xf2c64fe4,0xf2e4a444,0xd282a3a5,0xf2b61ae5,0xf2db4945,0xf2e19b85
 .inst 0xd29b7786,0xf2b1a326,0xf2c09b86,0xf2ebf3c6,0xd2836287,0xf2a68b47,0xf2deacc7,0xf2e148e7
 .inst 0xa9041404,0xa9051c06,0xd29edd84,0xf2a37e04,0xf2d6b4e4,0xf2f4a704,0xd28b2765,0xf2ab6525
 .inst 0xf2d71605,0xf2e2e6e5,0xd2993f26,0xf2b36526,0xf2cb32e6,0xf2e62d86,0xd2804fc7,0xf2a6b0e7
@@ -22,6 +24,12 @@ pub(crate) unsafe extern "C" fn vg_ed25519_comb() {
         concat!("adrp x1, ", vg_sym_page!("{VG_ED25519_COMB}")),
         concat!("add x1, x1, ", vg_sym_pageoff!("{VG_ED25519_COMB}")),
         r".inst 0x52800013
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
 20:
 .inst 0x8b130008,0x394c0108,0xd1002108,0xd37ffd09,0xcb090149,0xca090108,0xcb090108,0x52800024
 .inst 0x52800005,0x52800006,0x52800007,0x5280002c,0x5280000d,0x5280000e,0x5280000f,0x52800015
@@ -146,6 +154,7 @@ pub(crate) unsafe extern "C" fn vg_ed25519_comb() {
 .inst 0xba0800c6,0x9a0a00e7,0xa90a1404,0xa90b1c06,0x91000673,0xd1010268
 cbnz x8, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_ED25519_COMB = sym crate::consts::VG_ED25519_COMB,
     )

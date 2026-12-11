@@ -5,11 +5,13 @@
 // gives.
 
 vg_ecdsa_p256_sign_k:
+	.cfi_startproc
 	stp x19, x20, [x4, #0]
 	stp x21, x22, [x4, #16]
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	ldr x5, [x3, #24]
 	rev x5, x5
@@ -222,6 +224,7 @@ vg_ecdsa_p256_sign_k:
 	movn x1, #0, lsl #48
 	str x1, [x0, #1472]
 	movz x19, #32, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -253,6 +256,9 @@ vg_ecdsa_p256_sign_k:
 	and x2, x2, x5
 	strb w2, [x17, #1511]
 	cbnz x19, 20b
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p256_comb}
 	ldr x1, [x0, #64]
 	str x1, [x0, #2568]
@@ -591,10 +597,15 @@ vg_ecdsa_p256_sign_k:
 	rev x1, x1
 	str x1, [x20, #32]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
+	.cfi_restore x21
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x30
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	ret
+	.cfi_endproc
 	.p2align 6

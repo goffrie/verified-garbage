@@ -5,6 +5,15 @@
 // gives.
 
 vg_rsa_mul_rows:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x12
+	.cfi_same_value x15
 20:
 	ldr x1, [x11, #0]
 	add x11, x11, #8
@@ -36,4 +45,5 @@ vg_rsa_mul_rows:
 	sub x13, x13, #1
 	cbnz x13, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

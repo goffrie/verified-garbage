@@ -11,7 +11,16 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_mul_rows() {
     core::arch::naked_asm!(
-        r"20:
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x12
+.cfi_same_value x15
+20:
 .inst 0xf9400161,0x9100216b,0x91000110,0x91000131,0x9100018e,0xab0700e2
 21:
 .inst 0xf9400223,0x9b037c24,0x9bc37c23,0xba020084,0x9a070062,0xf9400203,0xab030084,0xf9000204
@@ -21,6 +30,7 @@ cbnz x14, 21b
 .inst 0xd10005ad
 cbnz x13, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

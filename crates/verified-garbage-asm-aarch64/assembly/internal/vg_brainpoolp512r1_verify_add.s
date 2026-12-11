@@ -5,13 +5,21 @@
 // gives.
 
 vg_brainpoolp512r1_verify_add:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v31.d[1], x30
 	mov v31.d[0], x23
 	mov v30.d[0], x25
 	mov v30.d[1], x24
 	add x23, x0, #1536
+	.cfi_undefined x23
 	add x25, x0, #960
+	.cfi_undefined x25
 	add x24, x0, #1344
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x24
+	.cfi_undefined x30
 	bl {vg_brainpoolp512r1_prod}
 	add x23, x0, #1600
 	add x25, x0, #1024
@@ -170,9 +178,13 @@ vg_brainpoolp512r1_verify_add:
 	add x24, x0, #1536
 	bl {vg_add8_mod}
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	umov x23, v31.d[0]
+	.cfi_restore x23
 	umov x25, v30.d[0]
+	.cfi_restore x25
 	umov x24, v30.d[1]
+	.cfi_restore x24
 	ldr x1, [x0, #1152]
 	str x1, [x0, #960]
 	ldr x1, [x0, #1160]
@@ -222,4 +234,5 @@ vg_brainpoolp512r1_verify_add:
 	ldr x1, [x0, #1336]
 	str x1, [x0, #1144]
 	ret
+	.cfi_endproc
 	.p2align 6

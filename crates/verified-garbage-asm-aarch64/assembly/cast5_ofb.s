@@ -5,7 +5,11 @@
 // gives.
 
 vg_cast5_ofb:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	add x5, sp, #0
 	add x5, x5, #0
 	str x19, [x5, #8]
@@ -19,17 +23,24 @@ vg_cast5_ofb:
 	str x27, [x5, #72]
 	str x28, [x5, #80]
 	add x25, x2, #0
+	.cfi_offset x25, -56
 	add x23, x3, #0
+	.cfi_offset x23, -72
 	add x24, x4, #0
+	.cfi_offset x24, -64
 	ldr x6, [x25, #0]
 	str x6, [x5, #0]
 	cbz x24, 20f
+	.cfi_offset x22, -80
+	.cfi_offset x26, -48
 21:
 	add x22, x5, #0
 	add x2, x5, #0
 	add x26, x30, #0
+	.cfi_register x30, x26
 	bl {vg_cast5_encrypt_block}
 	add x30, x26, #0
+	.cfi_restore x30
 	add x5, x22, #0
 	ldr x6, [x23, #0]
 	ldr x7, [x5, #0]
@@ -45,10 +56,15 @@ vg_cast5_ofb:
 	ldr x20, [x5, #16]
 	ldr x21, [x5, #24]
 	ldr x22, [x5, #32]
+	.cfi_restore x22
 	ldr x23, [x5, #40]
+	.cfi_restore x23
 	ldr x24, [x5, #48]
+	.cfi_restore x24
 	ldr x25, [x5, #56]
+	.cfi_restore x25
 	ldr x26, [x5, #64]
+	.cfi_restore x26
 	ldr x27, [x5, #72]
 	ldr x28, [x5, #80]
 	movz x17, #0, lsl #0
@@ -61,6 +77,7 @@ vg_cast5_ofb:
 	stp x17, x17, [x16, #80]
 	str x17, [sp, #96]
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	movz x4, #0, lsl #0
 	movz x6, #0, lsl #0
 	movz x7, #0, lsl #0
@@ -80,6 +97,7 @@ vg_cast5_ofb:
 	movi v19.2d, #0
 	tst x4, x4
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	movi v31.2d, #0
 	add x9, sp, #0
 	stp q31, q31, [x9, #0]
@@ -87,11 +105,17 @@ vg_cast5_ofb:
 	stp q31, q31, [x9, #64]
 	str q31, [x9, #96]
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_cast5_ofb_final:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	add x5, sp, #0
 	add x5, x5, #0
 	str x19, [x5, #8]
@@ -105,17 +129,24 @@ vg_cast5_ofb_final:
 	str x27, [x5, #72]
 	str x28, [x5, #80]
 	add x25, x2, #0
+	.cfi_offset x25, -56
 	add x23, x3, #0
+	.cfi_offset x23, -72
 	add x24, x4, #0
+	.cfi_offset x24, -64
 	ldr x6, [x25, #0]
 	str x6, [x5, #0]
 	cbz x24, 20f
+	.cfi_offset x22, -80
+	.cfi_offset x26, -48
 21:
 	add x22, x5, #0
 	add x2, x5, #0
 	add x26, x30, #0
+	.cfi_register x30, x26
 	bl {vg_cast5_encrypt_block}
 	add x30, x26, #0
+	.cfi_restore x30
 	add x5, x22, #0
 	lsr x8, x24, #3
 	cbz x8, 22f
@@ -146,10 +177,15 @@ vg_cast5_ofb_final:
 	ldr x20, [x5, #16]
 	ldr x21, [x5, #24]
 	ldr x22, [x5, #32]
+	.cfi_restore x22
 	ldr x23, [x5, #40]
+	.cfi_restore x23
 	ldr x24, [x5, #48]
+	.cfi_restore x24
 	ldr x25, [x5, #56]
+	.cfi_restore x25
 	ldr x26, [x5, #64]
+	.cfi_restore x26
 	ldr x27, [x5, #72]
 	ldr x28, [x5, #80]
 	movz x17, #0, lsl #0
@@ -162,6 +198,7 @@ vg_cast5_ofb_final:
 	stp x17, x17, [x16, #80]
 	str x17, [sp, #96]
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	movz x4, #0, lsl #0
 	movz x6, #0, lsl #0
 	movz x7, #0, lsl #0
@@ -181,6 +218,7 @@ vg_cast5_ofb_final:
 	movi v19.2d, #0
 	tst x4, x4
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	movi v31.2d, #0
 	add x9, sp, #0
 	stp q31, q31, [x9, #0]
@@ -188,5 +226,7 @@ vg_cast5_ofb_final:
 	stp q31, q31, [x9, #64]
 	str q31, [x9, #96]
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

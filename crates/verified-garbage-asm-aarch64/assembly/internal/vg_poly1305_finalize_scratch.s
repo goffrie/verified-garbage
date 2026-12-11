@@ -5,6 +5,8 @@
 // gives.
 
 vg_poly1305_finalize_scratch:
+	.cfi_startproc
+	.cfi_same_value x0
 	add x3, x2, #0
 	movz x2, #15, lsl #0
 	and x2, x1, x2
@@ -102,4 +104,5 @@ vg_poly1305_finalize_scratch:
 	str x4, [x3, #0]
 	str x5, [x3, #8]
 	ret
+	.cfi_endproc
 	.p2align 6

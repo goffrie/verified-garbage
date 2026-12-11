@@ -11,7 +11,16 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_gf25519_r64_sqrn() {
     core::arch::naked_asm!(
-        r".inst 0x5280000a
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.inst 0x5280000a
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
 20:
 .inst 0x9b0d7d85,0x9b0e7d86,0x9b0f7d87,0x9bcd7d82,0x9bce7d88,0x9bcf7d89,0xab0200c6,0xba0800e7
 .inst 0x9a0a0135,0x9b0e7da2,0x9b0f7da8,0x9bce7da9,0x9bcf7db0,0xab0200e7,0xba0802b5,0x9a0a0216
@@ -25,6 +34,7 @@ pub(crate) unsafe extern "C" fn vg_gf25519_r64_sqrn() {
 .inst 0x910000ef,0xd1000673
 cbnz x19, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

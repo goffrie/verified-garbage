@@ -11,11 +11,27 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_private_checked_precomputed() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xd13283ff,0x910003ef,0xf90029e0,0xf9002de2,0xf90031e3,0xf90035e4,0xf90039e5
-.inst 0xf9003de6,0xf94663e8,0xf90001e8,0xf94667e8,0xf90005e8,0xf9466be8,0xf90009e8,0xf9466fe8
-.inst 0xf9000de8,0xf94673e8,0xf90011e8,0xf94677e8,0xf90015e8,0xf9467be8,0xf90019e8,0xf9467fe8
-.inst 0xf9001de8,0xf94683e8,0xf90021e8,0xf94687e8,0xf90025e8,0x910283e0,0x91000061,0x910000c4
-.inst 0x91000065,0xf9465be6,0xf9465fe7
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xd13283ff
+.cfi_def_cfa_offset 3248
+.inst 0x910003ef,0xf90029e0,0xf9002de2,0xf90031e3,0xf90035e4,0xf90039e5,0xf9003de6,0xf94663e8
+.inst 0xf90001e8,0xf94667e8,0xf90005e8,0xf9466be8,0xf90009e8,0xf9466fe8,0xf9000de8,0xf94673e8
+.inst 0xf90011e8,0xf94677e8,0xf90015e8,0xf9467be8,0xf90019e8,0xf9467fe8,0xf9001de8,0xf94683e8
+.inst 0xf90021e8,0xf94687e8,0xf90025e8,0x910283e0,0x91000061,0x910000c4,0x91000065,0xf9465be6
+.inst 0xf9465fe7
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_rsa_private_crt_precomputed}
 .inst 0x910003ef,0xf90041e0,0x911283e0,0xf94033e1,0x91001c21,0xd343fc21,0x8b010021,0xf9402fe2
 .inst 0xf94033e3,0xf94683e4,0xf94687e5,0x91000011,0xf9468bf0,0x9100002c,0x9100018e
@@ -36,7 +52,13 @@ cbnz x13, 21b
 22:
 .inst 0x394001c8,0x8a0c0108,0x39000168,0x390001ca,0x9100056b,0x910005ce,0xd10005ef
 cbnz x15, 22b
-.inst 0x910001a0,0x913283ff,0xf84107fe,0xd65f03c0
+.inst 0x910001a0,0x913283ff
+.cfi_def_cfa_offset 16
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_rsa_private_crt_precomputed = sym crate::rsa::vg_rsa_private_crt_precomputed::vg_rsa_private_crt_precomputed,
         vg_rsa_public_precomputed_checked = sym crate::rsa::vg_rsa_public_precomputed_checked::vg_rsa_public_precomputed_checked,

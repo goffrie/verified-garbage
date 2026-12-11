@@ -5,6 +5,14 @@
 // gives.
 
 vg_prime_table_write:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x4
+	.cfi_same_value x9
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x14
 	add x2, x9, #0
 	add x15, x30, #0
 	movz x7, #15, lsl #0
@@ -24,6 +32,7 @@ vg_prime_table_write:
 	movk x3, #4112, lsl #16
 	movk x3, #8704, lsl #32
 	movk x3, #8465, lsl #48
+	.cfi_register x30, x15
 	bl {vg_prime_table_words}
 	movz x3, #4384, lsl #0
 	movk x3, #24594, lsl #16
@@ -358,5 +367,7 @@ vg_prime_table_write:
 	movk x3, #25638, lsl #48
 	bl {vg_prime_table_words}
 	add x30, x15, #0
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

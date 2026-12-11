@@ -5,6 +5,16 @@
 // gives.
 
 vg_mldsa_usehint_pack:
+	.cfi_startproc
+	.cfi_same_value x2
+	.cfi_same_value x5
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add x4, x1, #0
 	add x1, x0, #0
 	add x0, x2, #0
@@ -227,4 +237,5 @@ vg_mldsa_usehint_pack:
 	cbnz x11, 23b
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

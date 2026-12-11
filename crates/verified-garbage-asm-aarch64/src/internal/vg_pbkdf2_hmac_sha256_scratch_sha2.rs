@@ -11,13 +11,28 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_pbkdf2_hmac_sha256_scratch_sha2() {
     core::arch::naked_asm!(
-        r".inst 0x9100008a,0x910000e4,0xf901a093,0xf901a494,0xf901a895,0xf901ac96,0xf901b098,0xf901b49e
-.inst 0xf901b897,0x91000097,0xf901bee5,0x51000549,0xf901c2e9,0xf901c6e6,0x91000013,0x91000034
-.inst 0x91000055,0x91000076,0xd346fe89
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.inst 0x9100008a,0x910000e4,0xf901a093,0xf901a494,0xf901a895,0xf901ac96,0xf901b098,0xf901b49e
+.inst 0xf901b897,0x91000097
+.cfi_escape 0x10, 23, 3, 135, 240, 6
+.inst 0xf901bee5,0x51000549,0xf901c2e9,0xf901c6e6,0x91000013
+.cfi_escape 0x10, 19, 3, 135, 192, 6
+.inst 0x91000034
+.cfi_escape 0x10, 20, 3, 135, 200, 6
+.inst 0x91000055
+.cfi_escape 0x10, 21, 3, 135, 208, 6
+.inst 0x91000076
+.cfi_escape 0x10, 22, 3, 135, 216, 6
+.inst 0xd346fe89
 cbz x9, 20f
 .inst 0xd1010289
 cbz x9, 22f
 .inst 0x9112c2e0
+.cfi_escape 0x10, 30, 3, 135, 232, 6
 bl {vg_sha256_init}
 .inst 0x9112c2e0,0xd2800001,0x91000262,0x91000283,0x910002e4
 bl {vg_sha256_update_scratch_sha2}
@@ -25,12 +40,16 @@ bl {vg_sha256_update_scratch_sha2}
 bl {vg_sha256_finalize_scratch_sha2}
 .inst 0x911542e2,0xd2800403
 b 23f
+.cfi_restore x30
 22:
 .inst 0x91000262,0x91000283
+.cfi_escape 0x10, 30, 3, 135, 232, 6
 23:
 b 21f
+.cfi_restore x30
 20:
 .inst 0x91000262,0x91000283
+.cfi_escape 0x10, 30, 3, 135, 232, 6
 21:
 .inst 0x910e42e0,0x910fc2e1,0x910002e4
 bl {vg_hmac_sha256_init_scratch_sha2}
@@ -40,6 +59,7 @@ bl {vg_hmac_sha256_init_scratch_sha2}
 bl {vg_sha256_update_scratch_sha2}
 .inst 0x910002d4,0xf941bef6,0xf941c6f5,0xd2800033
 cbz x21, 24f
+.cfi_escape 0x10, 24, 3, 135, 224, 6
 25:
 .inst 0x911142ec,0x9112c2ed,0xa9402989,0xa90029a9,0xa9412989,0xa90129a9,0xa9422989,0xa90229a9
 .inst 0xa9432989,0xa90329a9,0xa9442989,0xa90429a9,0xa9452989,0xa90529a9,0x5ac00a69,0xb90572e9
@@ -61,7 +81,22 @@ cbnz x11, 27b
 .inst 0x8b1802d6,0x91000673,0xcb1802b5
 cbnz x21, 25b
 24:
-.inst 0xf941a2f3,0xf941a6f4,0xf941aaf5,0xf941aef6,0xf941b2f8,0xf941b6fe,0xf941baf7,0xd65f03c0
+.inst 0xf941a2f3
+.cfi_restore x19
+.inst 0xf941a6f4
+.cfi_restore x20
+.inst 0xf941aaf5
+.cfi_restore x21
+.inst 0xf941aef6
+.cfi_restore x22
+.inst 0xf941b2f8
+.cfi_restore x24
+.inst 0xf941b6fe
+.cfi_restore x30
+.inst 0xf941baf7
+.cfi_restore x23
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_init = sym crate::sha256::vg_sha256_init,
         vg_sha256_update_scratch_sha2 = sym crate::sha256::vg_sha256_update_scratch_sha2::vg_sha256_update_scratch_sha2,

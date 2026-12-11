@@ -11,8 +11,33 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_camellia_f() {
     core::arch::naked_asm!(
-        r".inst 0xd280001c,0xd100079c,0xca0701ae,0xca09016f,0xca0e0110,0xca060191,0xca0f00d3,0xca070154
-.inst 0xca100155,0xca0f0196,0xca110117,0xca110218,0xca0c01b9,0xca1101ba,0xca1c035a,0xca09019b
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.inst 0xd280001c
+.cfi_undefined x28
+.inst 0xd100079c,0xca0701ae,0xca09016f,0xca0e0110,0xca060191,0xca0f00d3
+.cfi_undefined x19
+.inst 0xca070154
+.cfi_undefined x20
+.inst 0xca100155
+.cfi_undefined x21
+.inst 0xca0f0196
+.cfi_undefined x22
+.inst 0xca110117
+.cfi_undefined x23
+.inst 0xca110218
+.cfi_undefined x24
+.inst 0xca0c01b9
+.cfi_undefined x25
+.inst 0xca1101ba
+.cfi_undefined x26
+.inst 0xca1c035a,0xca09019b
+.cfi_undefined x27
 .inst 0xf90000ba,0xca07017a,0xf90004ad,0xca06016d,0xca10016b,0xca110151,0xca19014a,0xca060129
 .inst 0xca1c0129,0xca130106,0xca140108,0xca1c0108,0xca1600f9,0xca1c0339,0xf90008b9,0xca1301d9
 .inst 0xca1601ce,0xca1401f6,0xf9000cb9,0xca1501f9,0xca1801ef,0xf90010af,0xca13020f,0xca1c01ef
@@ -56,6 +81,7 @@ pub(crate) unsafe extern "C" fn vg_camellia_f() {
 .inst 0x8a1802b5,0xca15018c,0x93cca195,0x8a1702b5,0xca15018c,0x93cd21b5,0x8a1702b5,0xca1501ad
 .inst 0x93cda1b5,0x8a1702b5,0xca1501ad,0x93cde1b5,0x8a1802b5,0xca1501ad,0x93cd21b5,0x8a1802b5
 .inst 0xca1501ad,0x93cda1b5,0x8a1702b5,0xca1501ad,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

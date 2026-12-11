@@ -11,10 +11,14 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_dsa_trial() {
     core::arch::naked_asm!(
-        r".inst 0xf940180c,0xf940700b,0xd2800169,0x9b0b0129,0x91040129,0x910003c4
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0xf940180c,0xf940700b,0xd2800169,0x9b0b0129,0x91040129,0x910003c4
+.cfi_register x30, x4
 bl {vg_prime_table_write}
-.inst 0x9100009e,0xd2801003,0xd2802004,0xd2800225,0xeb050186,0x9a83208a,0xd2800001,0xd2800007
-.inst 0xd10004e8
+.inst 0x9100009e
+.cfi_restore x30
+.inst 0xd2801003,0xd2802004,0xd2800225,0xeb050186,0x9a83208a,0xd2800001,0xd2800007,0xd10004e8
 20:
 .inst 0xf9400131,0x91002129,0x91000223,0xd29fffe4,0x8a040063,0x91000064,0x9b047c65,0xd2800046
 .inst 0xcb0500c5,0x9b057c84,0x9b047c65,0xd2800046,0xcb0500c5,0x9b057c84,0x9b047c65,0xd2800046
@@ -56,6 +60,7 @@ cbnz x14, 24b
 .inst 0xd100054a,0xca080023,0x8a03014a
 cbnz x10, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_prime_table_write = sym crate::dsa::vg_prime_table_write::vg_prime_table_write,
     )

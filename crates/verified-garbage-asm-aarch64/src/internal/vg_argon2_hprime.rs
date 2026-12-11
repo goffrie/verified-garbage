@@ -11,12 +11,23 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_argon2_hprime() {
     core::arch::naked_asm!(
-        r".inst 0xf901a493,0xf901a894,0xf901ac95,0xf901b096,0xf901b497,0xf901bc9e,0xf901b898,0x91000098
-.inst 0x91000014,0x91000035,0x91000056,0x91000077,0xb9034303,0x910002e1,0xd1010429,0xd37ffd29
+        r".cfi_startproc
+.inst 0xf901a493,0xf901a894,0xf901ac95,0xf901b096,0xf901b497,0xf901bc9e,0xf901b898,0x91000098
+.cfi_escape 0x10, 24, 3, 136, 240, 6
+.inst 0x91000014
+.cfi_escape 0x10, 20, 3, 136, 208, 6
+.inst 0x91000035
+.cfi_escape 0x10, 21, 3, 136, 216, 6
+.inst 0x91000056
+.cfi_escape 0x10, 22, 3, 136, 224, 6
+.inst 0x91000077
+.cfi_escape 0x10, 23, 3, 136, 232, 6
+.inst 0xb9034303,0x910002e1,0xd1010429,0xd37ffd29
 cbnz x9, 20f
 .inst 0xd2800801
 20:
 .inst 0x91000300,0x91000302,0x910d0042,0xd2800003
+.cfi_escape 0x10, 30, 3, 136, 248, 6
 bl {vg_blake2b_init}
 .inst 0xd2800001,0x91000302,0x910d0042,0xd2800083,0x91000300,0x91000304,0x91030084
 bl {vg_blake2b_update_scratch}
@@ -57,7 +68,20 @@ bl {vg_blake2b_finalize_scratch}
 26:
 .inst 0x39400043,0x390002c3,0x91000442,0x910006d6,0xd1000508
 cbnz x8, 26b
-.inst 0xf941a713,0xf941ab14,0xf941af15,0xf941b316,0xf941b717,0xf941bf1e,0xf941bb18,0xd65f03c0
+.inst 0xf941a713,0xf941ab14
+.cfi_restore x20
+.inst 0xf941af15
+.cfi_restore x21
+.inst 0xf941b316
+.cfi_restore x22
+.inst 0xf941b717
+.cfi_restore x23
+.inst 0xf941bf1e
+.cfi_restore x30
+.inst 0xf941bb18
+.cfi_restore x24
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_blake2b_init = sym crate::blake2b::vg_blake2b_init,
         vg_blake2b_update_scratch = sym crate::blake2b::vg_blake2b_update_scratch::vg_blake2b_update_scratch,

@@ -5,7 +5,9 @@
 // gives.
 
 vg_rsa_prime_search:
+	.cfi_startproc
 	sub sp, sp, #160
+	.cfi_def_cfa_offset 160
 	add x14, sp, #0
 	ldr x8, [x14, #160]
 	ldr x9, [x14, #168]
@@ -14,6 +16,7 @@ vg_rsa_prime_search:
 	ldr x12, [x11, #0]
 	str x19, [x14, #32]
 	add x19, x14, #0
+	.cfi_offset x19, -128
 	str x0, [x19, #40]
 	str x1, [x19, #48]
 	str x2, [x19, #56]
@@ -35,10 +38,22 @@ vg_rsa_prime_search:
 	str x13, [x19, #24]
 	str x13, [x19, #128]
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 176
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -176
 20:
 	ldr x9, [x19, #0]
 	cbz x9, 21f
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 208
 	ldr x0, [x19, #40]
 	ldr x1, [x19, #48]
 	ldr x2, [x19, #56]
@@ -56,6 +71,7 @@ vg_rsa_prime_search:
 	str x12, [x11, #16]
 	bl {vg_rsa_keygen_candidate}
 	add sp, sp, #32
+	.cfi_def_cfa_offset 176
 	add w9, w0, #0
 	ldr x11, [x19, #56]
 	ldr x10, [x11, #0]
@@ -163,6 +179,8 @@ vg_rsa_prime_search:
 	sub x9, x9, #4
 	cbz x9, 20b
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 160
+	.cfi_restore x30
 	ldr x8, [x19, #144]
 	ldr x9, [x19, #0]
 	ldr x10, [x19, #8]
@@ -178,5 +196,8 @@ vg_rsa_prime_search:
 	str x12, [x8, #24]
 	str x14, [x13, #0]
 	add sp, sp, #160
+	.cfi_def_cfa_offset 0
+	.cfi_undefined x19
 	ret
+	.cfi_endproc
 	.p2align 6

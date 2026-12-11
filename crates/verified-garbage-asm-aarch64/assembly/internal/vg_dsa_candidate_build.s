@@ -5,6 +5,9 @@
 // gives.
 
 vg_dsa_candidate_build:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x10
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	add x8, x0, #256
@@ -295,4 +298,5 @@ vg_dsa_candidate_build:
 	sub x9, x9, #1
 	cbnz x9, 218b
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,15 @@
 // gives.
 
 vg_cast5_expand_key:
+	.cfi_startproc
+	.cfi_same_value x3
+	.cfi_same_value x5
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
 	movz x9, #0, lsl #0
 	str x9, [x3, #16]
 	str x9, [x3, #24]
@@ -22,6 +31,7 @@ vg_cast5_expand_key:
 	dup v2.16b, w6
 	movz x6, #128, lsl #0
 	dup v3.16b, w6
+	.cfi_register x30, x15
 21:
 	ldrb w10, [x3, #29]
 	mov v16.b[4], w10
@@ -504,6 +514,7 @@ vg_cast5_expand_key:
 	sub x1, x1, #1
 	cbnz x1, 21b
 	add x30, x15, #0
+	.cfi_restore x30
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x4, #0, lsl #0
@@ -539,9 +550,12 @@ vg_cast5_expand_key:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_cast5_ecb_encrypt:
+	.cfi_startproc
+	.cfi_same_value x0
 	add x16, x1, #0
 	add x1, x2, #0
 	add x2, x3, #0
@@ -565,8 +579,10 @@ vg_cast5_ecb_encrypt:
 	add x10, x30, #0
 	add x14, x16, #0
 	movz x7, #0, lsl #0
+	.cfi_register x30, x10
 	bl {vg_cast5_batch}
 	add x30, x10, #0
+	.cfi_restore x30
 	add x1, x1, #128
 	sub x2, x2, #16
 	lsr x8, x2, #4
@@ -587,8 +603,10 @@ vg_cast5_ecb_encrypt:
 	add x10, x30, #0
 	add x14, x16, #0
 	movz x7, #0, lsl #0
+	.cfi_register x30, x10
 	bl {vg_cast5_batch}
 	add x30, x10, #0
+	.cfi_restore x30
 	add x11, x3, #0
 	add x12, x1, #0
 	add x13, x2, #0
@@ -641,9 +659,12 @@ vg_cast5_ecb_encrypt:
 	mov v14.d[1], x6
 	mov v15.d[1], x6
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_cast5_ecb_decrypt:
+	.cfi_startproc
+	.cfi_same_value x0
 	add x16, x1, #0
 	add x1, x2, #0
 	add x2, x3, #0
@@ -667,8 +688,10 @@ vg_cast5_ecb_decrypt:
 	add x10, x30, #0
 	add x14, x16, #0
 	movz x7, #1, lsl #0
+	.cfi_register x30, x10
 	bl {vg_cast5_batch}
 	add x30, x10, #0
+	.cfi_restore x30
 	add x1, x1, #128
 	sub x2, x2, #16
 	lsr x8, x2, #4
@@ -689,8 +712,10 @@ vg_cast5_ecb_decrypt:
 	add x10, x30, #0
 	add x14, x16, #0
 	movz x7, #1, lsl #0
+	.cfi_register x30, x10
 	bl {vg_cast5_batch}
 	add x30, x10, #0
+	.cfi_restore x30
 	add x11, x3, #0
 	add x12, x1, #0
 	add x13, x2, #0
@@ -743,4 +768,5 @@ vg_cast5_ecb_decrypt:
 	mov v14.d[1], x6
 	mov v15.d[1], x6
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,7 @@
 // gives.
 
 vg_ed25519_verify_equation:
+	.cfi_startproc
 	add x8, x2, #0
 	add x2, x3, #0
 	str x19, [x2, #0]
@@ -25,9 +26,13 @@ vg_ed25519_verify_equation:
 	ldr x6, [x2, #16]
 	ldr x7, [x2, #24]
 	add x21, x4, #0
+	.cfi_escape 0x10, 21, 2, 112, 16
 	add x22, x5, #0
+	.cfi_escape 0x10, 22, 2, 112, 24
 	add x23, x6, #0
+	.cfi_escape 0x10, 23, 2, 112, 32
 	add x24, x7, #0
+	.cfi_escape 0x10, 24, 2, 112, 40
 	movz x3, #54253, lsl #0
 	movk x3, #23797, lsl #16
 	movk x3, #25370, lsl #32
@@ -50,7 +55,9 @@ vg_ed25519_verify_equation:
 	b 21f
 20:
 	movz w19, #1, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	str x19, [x0, #7680]
+	.cfi_escape 0x10, 20, 2, 112, 8
 22:
 	ldr x19, [x0, #7680]
 	lsl x2, x19, #3
@@ -111,6 +118,7 @@ vg_ed25519_verify_equation:
 	ldp x14, x15, [x0, #112]
 	ldp x3, x11, [x0, #96]
 	ldp x20, x24, [x0, #112]
+	.cfi_undefined x30
 	bl {vg_gf25519_r64_mul}
 	stp x4, x5, [x0, #224]
 	stp x6, x7, [x0, #240]
@@ -209,15 +217,19 @@ vg_ed25519_verify_equation:
 	stp x4, x5, [x0, #128]
 	stp x6, x7, [x0, #144]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_gf25519_r64_pow250}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
 	ldr x12, [x0, #544]
 	ldr x13, [x0, #552]
 	ldr x14, [x0, #560]
 	ldr x15, [x0, #568]
 	movz w19, #2, lsl #0
+	.cfi_undefined x30
 	bl {vg_gf25519_r64_sqrn}
 	ldp x3, x11, [x0, #128]
 	ldp x20, x24, [x0, #144]
@@ -227,6 +239,7 @@ vg_ed25519_verify_equation:
 	str x6, [x0, #560]
 	str x7, [x0, #568]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
 	movz x4, #0, lsl #48
 	movz x5, #0, lsl #48
@@ -263,6 +276,7 @@ vg_ed25519_verify_equation:
 	ldp x14, x15, [x0, #368]
 	ldp x3, x11, [x0, #256]
 	ldp x20, x24, [x0, #272]
+	.cfi_undefined x30
 	bl {vg_gf25519_r64_mul}
 	stp x4, x5, [x0, #64]
 	stp x6, x7, [x0, #80]
@@ -290,6 +304,7 @@ vg_ed25519_verify_equation:
 	stp x4, x5, [x0, #416]
 	stp x6, x7, [x0, #432]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	movz w10, #0, lsl #0
 	movz w11, #38, lsl #0
 	ldr x4, [x0, #416]
@@ -453,10 +468,12 @@ vg_ed25519_verify_equation:
 	ldr x15, [x0, #664]
 	ldp x3, x11, [x0, #64]
 	ldp x20, x24, [x0, #80]
+	.cfi_undefined x30
 	bl {vg_gf25519_r64_mul}
 	stp x4, x5, [x0, #64]
 	stp x6, x7, [x0, #80]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	movz w8, #0, lsl #0
 27:
 25:
@@ -592,10 +609,12 @@ vg_ed25519_verify_equation:
 	ldp x14, x15, [x0, #112]
 	ldp x3, x11, [x0, #64]
 	ldp x20, x24, [x0, #80]
+	.cfi_undefined x30
 	bl {vg_gf25519_r64_mul}
 	stp x4, x5, [x0, #160]
 	stp x6, x7, [x0, #176]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	movz w8, #1, lsl #0
 213:
 29:
@@ -785,6 +804,7 @@ vg_ed25519_verify_equation:
 	ldr x15, [x0, #600]
 	ldp x3, x11, [x0, #128]
 	ldp x20, x24, [x0, #144]
+	.cfi_undefined x30
 	bl {vg_gf25519_r64_mul}
 	stp x4, x5, [x0, #128]
 	stp x6, x7, [x0, #144]
@@ -812,6 +832,7 @@ vg_ed25519_verify_equation:
 	stp x4, x5, [x0, #160]
 	stp x6, x7, [x0, #176]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	lsl x8, x19, #7
 	add x8, x8, x0
 	movz x3, #5376, lsl #0
@@ -885,6 +906,7 @@ vg_ed25519_verify_equation:
 	movz w19, #1, lsl #0
 219:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_ed25519_add_cached}
 	ldr x12, [x0, #544]
 	ldr x13, [x0, #552]
@@ -896,6 +918,7 @@ vg_ed25519_verify_equation:
 	stp x4, x5, [x0, #160]
 	stp x6, x7, [x0, #176]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
 	ldp x4, x5, [x0, #64]
 	ldp x6, x7, [x0, #80]
@@ -998,6 +1021,7 @@ vg_ed25519_verify_equation:
 	ldr x15, [x0, #600]
 	ldp x3, x11, [x0, #128]
 	ldp x20, x24, [x0, #144]
+	.cfi_undefined x30
 	bl {vg_gf25519_r64_mul}
 	stp x4, x5, [x0, #128]
 	stp x6, x7, [x0, #144]
@@ -1025,6 +1049,7 @@ vg_ed25519_verify_equation:
 	stp x4, x5, [x0, #160]
 	stp x6, x7, [x0, #176]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	lsl x8, x19, #7
 	add x8, x8, x0
 	movz x3, #5376, lsl #0
@@ -1946,10 +1971,12 @@ vg_ed25519_verify_equation:
 	ldr x15, [x0, #536]
 	ldp x3, x11, [x0, #416]
 	ldp x20, x24, [x0, #432]
+	.cfi_undefined x30
 	bl {vg_gf25519_r64_mul}
 	stp x4, x5, [x0, #160]
 	stp x6, x7, [x0, #176]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x8, [x0, #56]
 	add x8, x0, x8
 	ldrb w19, [x8, #768]
@@ -1981,6 +2008,7 @@ vg_ed25519_verify_equation:
 	stp x4, x5, [x0, #288]
 	stp x6, x7, [x0, #304]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_ed25519_add_cached}
 	ldr x12, [x0, #544]
 	ldr x13, [x0, #552]
@@ -1992,6 +2020,7 @@ vg_ed25519_verify_equation:
 	stp x4, x5, [x0, #160]
 	stp x6, x7, [x0, #176]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 227:
 	ldr x8, [x0, #56]
 	add x8, x0, x8
@@ -2024,8 +2053,10 @@ vg_ed25519_verify_equation:
 	stp x4, x5, [x0, #288]
 	stp x6, x7, [x0, #304]
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_ed25519_add_cached}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 229:
 	ldr x19, [x0, #56]
 	cbnz x19, 224b
@@ -2114,6 +2145,7 @@ vg_ed25519_verify_equation:
 	ldp x14, x15, [x0, #272]
 	ldp x3, x11, [x0, #64]
 	ldp x20, x24, [x0, #80]
+	.cfi_undefined x30
 	bl {vg_gf25519_r64_mul}
 	stp x4, x5, [x0, #320]
 	stp x6, x7, [x0, #336]
@@ -2139,6 +2171,7 @@ vg_ed25519_verify_equation:
 	stp x4, x5, [x0, #416]
 	stp x6, x7, [x0, #432]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	movz w10, #0, lsl #0
 	movz w11, #38, lsl #0
 	ldr x4, [x0, #320]
@@ -2286,11 +2319,24 @@ vg_ed25519_verify_equation:
 21:
 	add x2, x0, #0
 	add x0, x8, #0
+	.cfi_escape 0x10, 19, 2, 114, 0
+	.cfi_escape 0x10, 20, 2, 114, 8
+	.cfi_escape 0x10, 21, 2, 114, 16
+	.cfi_escape 0x10, 22, 2, 114, 24
+	.cfi_escape 0x10, 23, 2, 114, 32
+	.cfi_escape 0x10, 24, 2, 114, 40
 	ldr x19, [x2, #0]
+	.cfi_restore x19
 	ldr x20, [x2, #8]
+	.cfi_restore x20
 	ldr x21, [x2, #16]
+	.cfi_restore x21
 	ldr x22, [x2, #24]
+	.cfi_restore x22
 	ldr x23, [x2, #32]
+	.cfi_restore x23
 	ldr x24, [x2, #40]
+	.cfi_restore x24
 	ret
+	.cfi_endproc
 	.p2align 6

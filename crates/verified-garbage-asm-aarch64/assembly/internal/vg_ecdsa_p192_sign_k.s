@@ -5,11 +5,13 @@
 // gives.
 
 vg_ecdsa_p192_sign_k:
+	.cfi_startproc
 	stp x19, x20, [x4, #0]
 	stp x21, x22, [x4, #16]
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	ldr x5, [x3, #16]
 	rev x5, x5
@@ -190,6 +192,7 @@ vg_ecdsa_p192_sign_k:
 	movn x1, #0, lsl #48
 	str x1, [x0, #1472]
 	movz x19, #32, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -255,8 +258,11 @@ vg_ecdsa_p192_sign_k:
 	movz x1, #0, lsl #48
 	str x1, [x0, #472]
 	mov v29.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p192_mul}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #64]
 	str x1, [x0, #2568]
 	ldr x1, [x0, #72]
@@ -284,13 +290,17 @@ vg_ecdsa_p192_sign_k:
 	movz x1, #1, lsl #0
 	str x1, [x0, #2664]
 	mov v29.d[0], x30
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_inv4}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	add x14, x0, #512
 	add x15, x0, #992
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p192_mul4_mod_p}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1152]
 	str x13, [x0, #1160]
 	str x8, [x0, #1168]
@@ -298,8 +308,10 @@ vg_ecdsa_p192_sign_k:
 	mov v29.d[0], x30
 	add x14, x0, #1152
 	add x15, x0, #192
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p192_mul4_mod_p}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1184]
 	str x13, [x0, #1192]
 	str x8, [x0, #1200]
@@ -338,8 +350,10 @@ vg_ecdsa_p192_sign_k:
 	mov v29.d[0], x30
 	add x14, x0, #1056
 	add x15, x0, #384
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p192_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1248]
 	str x13, [x0, #1256]
 	str x8, [x0, #1264]
@@ -454,13 +468,17 @@ vg_ecdsa_p192_sign_k:
 	movk x1, #34854, lsl #48
 	str x1, [x0, #2664]
 	mov v29.d[0], x30
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_inv4}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v29.d[0], x30
 	add x14, x0, #1216
 	add x15, x0, #384
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p192_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1280]
 	str x13, [x0, #1288]
 	str x8, [x0, #1296]
@@ -468,8 +486,10 @@ vg_ecdsa_p192_sign_k:
 	mov v29.d[0], x30
 	add x14, x0, #1088
 	add x15, x0, #384
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p192_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1312]
 	str x13, [x0, #1320]
 	str x8, [x0, #1328]
@@ -477,8 +497,10 @@ vg_ecdsa_p192_sign_k:
 	mov v29.d[0], x30
 	add x14, x0, #1120
 	add x15, x0, #384
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p192_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1344]
 	str x13, [x0, #1352]
 	str x8, [x0, #1360]
@@ -486,8 +508,10 @@ vg_ecdsa_p192_sign_k:
 	mov v29.d[0], x30
 	add x14, x0, #1280
 	add x15, x0, #1312
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p192_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1376]
 	str x13, [x0, #1384]
 	str x8, [x0, #1392]
@@ -526,8 +550,10 @@ vg_ecdsa_p192_sign_k:
 	mov v29.d[0], x30
 	add x14, x0, #992
 	add x15, x0, #1376
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p192_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1408]
 	str x13, [x0, #1416]
 	str x8, [x0, #1424]
@@ -535,8 +561,10 @@ vg_ecdsa_p192_sign_k:
 	mov v29.d[0], x30
 	add x14, x0, #1408
 	add x15, x0, #192
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p192_mul4_mod_n}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	str x12, [x0, #1440]
 	str x13, [x0, #1448]
 	str x8, [x0, #1456]
@@ -584,10 +612,13 @@ vg_ecdsa_p192_sign_k:
 	ldr x1, [x0, #1464]
 	and x1, x1, x3
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	ret
+	.cfi_endproc
 	.p2align 6

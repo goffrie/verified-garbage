@@ -11,7 +11,19 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_idea_inverse() {
     core::arch::naked_asm!(
-        r".inst 0x910000a6,0xd28001e7
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x910000a6,0xd28001e7
 20:
 .inst 0xd10004cb,0x8a0f016b,0x9100056b,0xd10004cc,0x8a0f018c,0x9100058c,0x9b0c7d6b,0x8a0f016c
 .inst 0xd350fd6b,0xcb0b018c,0xd37ffd8b,0x8b0b018c,0xd370bd6b,0x8b0b018c,0x8a0f0186,0xd10004cb
@@ -19,6 +31,7 @@ pub(crate) unsafe extern "C" fn vg_idea_inverse() {
 .inst 0xcb0b018c,0xd37ffd8b,0x8b0b018c,0xd370bd6b,0x8b0b018c,0x8a0f0186,0xd10004e7
 cbnz x7, 20b
 .inst 0x910000c3,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

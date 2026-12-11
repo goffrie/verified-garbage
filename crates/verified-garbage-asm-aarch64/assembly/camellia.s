@@ -5,7 +5,11 @@
 // gives.
 
 vg_camellia_expand_key:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x2
 	sub sp, sp, #160
+	.cfi_def_cfa_offset 160
 	add x3, sp, #0
 	add x5, x3, #0
 	add x3, x1, #0
@@ -20,10 +24,12 @@ vg_camellia_expand_key:
 	str x27, [x5, #64]
 	str x28, [x5, #72]
 	ldr x21, [x0, #0]
+	.cfi_offset x21, -144
 	str x21, [x5, #80]
 	ldr x21, [x0, #8]
 	str x21, [x5, #88]
 	sub x22, x3, #16
+	.cfi_offset x22, -136
 	cbz x22, 20f
 	ldr x21, [x0, #16]
 	str x21, [x5, #96]
@@ -34,15 +40,18 @@ vg_camellia_expand_key:
 	b 23f
 22:
 	movz x24, #0, lsl #0
+	.cfi_offset x24, -120
 	sub x24, x24, #1
 	eor x21, x21, x24
 	str x21, [x5, #104]
 23:
 	b 21f
+	.cfi_restore x24
 20:
 	movz x21, #0, lsl #0
 	str x21, [x5, #96]
 	str x21, [x5, #104]
+	.cfi_offset x24, -120
 21:
 	sub x21, x3, #16
 	movz x6, #33392, lsl #0
@@ -848,9 +857,12 @@ vg_camellia_expand_key:
 	ldr x19, [x5, #0]
 	ldr x20, [x5, #8]
 	ldr x21, [x5, #16]
+	.cfi_restore x21
 	ldr x22, [x5, #24]
+	.cfi_restore x22
 	ldr x23, [x5, #32]
 	ldr x24, [x5, #40]
+	.cfi_restore x24
 	ldr x25, [x5, #48]
 	ldr x26, [x5, #56]
 	ldr x27, [x5, #64]
@@ -868,6 +880,7 @@ vg_camellia_expand_key:
 	stp x17, x17, [x16, #128]
 	stp x17, x17, [x16, #144]
 	add sp, sp, #160
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x7, #0, lsl #0
 	movz x8, #0, lsl #0
@@ -881,10 +894,13 @@ vg_camellia_expand_key:
 	movi v2.2d, #0
 	movi v3.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_camellia_ecb_encrypt:
+	.cfi_startproc
 	sub sp, sp, #3344
+	.cfi_def_cfa_offset 3344
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #3248]
@@ -898,7 +914,9 @@ vg_camellia_ecb_encrypt:
 	str x27, [x5, #3312]
 	str x28, [x5, #3320]
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	dup v28.2d, x30
 	dup v27.2d, x5
 	dup v29.2d, x23
@@ -907,9 +925,12 @@ vg_camellia_ecb_encrypt:
 	movz x2, #0, lsl #0
 	add x3, x5, #0
 	movz x4, #406, lsl #0
+	.cfi_undefined x30
 	bl {vg_camellia_prepare_keys}
+	.cfi_register x30, x3
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	umov x4, v26.d[0]
@@ -943,9 +964,11 @@ vg_camellia_ecb_encrypt:
 	add x0, x4, #0
 	add x1, x5, #0
 	movz x2, #406, lsl #0
+	.cfi_register x30, x3
 	bl {vg_camellia_crypt_prepared}
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	umov x4, v26.d[0]
@@ -978,17 +1001,23 @@ vg_camellia_ecb_encrypt:
 	ldr x21, [x5, #3264]
 	ldr x22, [x5, #3272]
 	ldr x23, [x5, #3280]
+	.cfi_restore x23
 	ldr x24, [x5, #3288]
+	.cfi_restore x24
 	ldr x25, [x5, #3296]
 	ldr x26, [x5, #3304]
 	ldr x27, [x5, #3312]
 	ldr x28, [x5, #3320]
 	add sp, sp, #3344
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #3344
+	.cfi_def_cfa_offset 3344
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #52, lsl #0
@@ -1002,11 +1031,15 @@ vg_camellia_ecb_encrypt:
 	cbnz x10, 28b
 	str q31, [x9, #0]
 	add sp, sp, #3344
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_camellia_ecb_decrypt:
+	.cfi_startproc
 	sub sp, sp, #3344
+	.cfi_def_cfa_offset 3344
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #3248]
@@ -1020,7 +1053,9 @@ vg_camellia_ecb_decrypt:
 	str x27, [x5, #3312]
 	str x28, [x5, #3320]
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	dup v28.2d, x30
 	dup v27.2d, x5
 	dup v29.2d, x23
@@ -1029,9 +1064,12 @@ vg_camellia_ecb_decrypt:
 	movz x2, #1, lsl #0
 	add x3, x5, #0
 	movz x4, #406, lsl #0
+	.cfi_undefined x30
 	bl {vg_camellia_prepare_keys}
+	.cfi_register x30, x3
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	umov x4, v26.d[0]
@@ -1065,9 +1103,11 @@ vg_camellia_ecb_decrypt:
 	add x0, x4, #0
 	add x1, x5, #0
 	movz x2, #406, lsl #0
+	.cfi_register x30, x3
 	bl {vg_camellia_crypt_prepared}
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	umov x4, v26.d[0]
@@ -1100,17 +1140,23 @@ vg_camellia_ecb_decrypt:
 	ldr x21, [x5, #3264]
 	ldr x22, [x5, #3272]
 	ldr x23, [x5, #3280]
+	.cfi_restore x23
 	ldr x24, [x5, #3288]
+	.cfi_restore x24
 	ldr x25, [x5, #3296]
 	ldr x26, [x5, #3304]
 	ldr x27, [x5, #3312]
 	ldr x28, [x5, #3320]
 	add sp, sp, #3344
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #3344
+	.cfi_def_cfa_offset 3344
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #52, lsl #0
@@ -1124,5 +1170,7 @@ vg_camellia_ecb_decrypt:
 	cbnz x10, 28b
 	str q31, [x9, #0]
 	add sp, sp, #3344
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

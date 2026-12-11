@@ -5,7 +5,14 @@
 // gives.
 
 vg_p521_comb_point:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add x27, x0, #1440
+	.cfi_undefined x27
 	ldp x1, x2, [x27, #0]
 	ldp x3, x4, [x27, #16]
 	ldp x5, x6, [x27, #32]
@@ -77,6 +84,7 @@ vg_p521_comb_point:
 	mov v29.d[1], x16
 	mov v29.d[0], x30
 	umov x30, v29.d[1]
+	.cfi_undefined x30
 	movz x17, #7, lsl #0
 20:
 	cmeq v18.2d, v19.2d, v24.2d
@@ -263,6 +271,7 @@ vg_p521_comb_point:
 	sub x17, x17, #1
 	cbnz x17, 20b
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	add x16, x0, #936
 	str q0, [x16, #0]
 	str q1, [x16, #16]
@@ -349,8 +358,10 @@ vg_p521_comb_point:
 	ldp x7, x8, [x27, #48]
 	ldr x9, [x27, #64]
 	movn x22, #7, lsl #0
+	.cfi_undefined x22
 	movk x22, #4095, lsl #48
 	movn x23, #3, lsl #0
+	.cfi_undefined x23
 	movk x23, #4095, lsl #48
 	movz x17, #8, lsl #0
 	subs x16, x10, x17
@@ -379,4 +390,5 @@ vg_p521_comb_point:
 	stp x7, x8, [x27, #48]
 	str x9, [x27, #64]
 	ret
+	.cfi_endproc
 	.p2align 6

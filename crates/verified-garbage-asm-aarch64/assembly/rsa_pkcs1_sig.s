@@ -5,17 +5,21 @@
 // gives.
 
 vg_rsa_pkcs1_sign_precomputed:
+	.cfi_startproc
 	sub sp, sp, #1152
+	.cfi_def_cfa_offset 1152
 	add x16, sp, #0
 	str x19, [x16, #112]
 	str x30, [x16, #120]
 	add x19, x3, #0
+	.cfi_offset x19, -1040
 	add x8, sp, #128
 	add x9, x3, #0
 	add w10, w6, #0
 	add x6, x0, #0
 	add x11, x7, #0
 	ldr x12, [sp, #1152]
+	.cfi_offset x30, -1032
 	bl {vg_rsa_pkcs1_encode}
 	cbz x0, 20f
 	add x16, sp, #0
@@ -50,6 +54,15 @@ vg_rsa_pkcs1_sign_precomputed:
 	add x0, x6, #0
 	add x6, x8, #0
 	add x7, x19, #0
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 	bl {vg_rsa_private_checked_precomputed}
 	add x14, sp, #128
 	add x13, x19, #0
@@ -60,6 +73,15 @@ vg_rsa_pkcs1_sign_precomputed:
 	sub x13, x13, #1
 	cbnz x13, 22b
 	b 21f
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 20:
 	add x14, x6, #0
 	add x13, x19, #0
@@ -70,17 +92,33 @@ vg_rsa_pkcs1_sign_precomputed:
 	sub x13, x13, #1
 	cbnz x13, 23b
 	movz x0, #0, lsl #0
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 21:
 	add x16, sp, #0
 	ldr x19, [x16, #112]
+	.cfi_restore x19
 	ldr x30, [x16, #120]
+	.cfi_restore x30
 	add sp, sp, #1152
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #320
+	.cfi_def_cfa_offset 320
 	sub sp, sp, #4080
+	.cfi_def_cfa_offset 4400
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #68, lsl #0
@@ -96,15 +134,20 @@ vg_rsa_pkcs1_sign_precomputed:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #4080
+	.cfi_def_cfa_offset 320
 	add sp, sp, #320
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_rsa_pkcs1_verify_precomputed:
+	.cfi_startproc
 	ldr x8, [sp, #0]
 	sub x8, x8, x1
 	cbnz x8, 20f
 	sub sp, sp, #2128
+	.cfi_def_cfa_offset 2128
 	add x16, sp, #0
 	str x19, [x16, #16]
 	str x20, [x16, #24]
@@ -112,9 +155,13 @@ vg_rsa_pkcs1_verify_precomputed:
 	str x22, [x16, #40]
 	str x30, [x16, #48]
 	add x19, x1, #0
+	.cfi_offset x19, -2112
 	add w20, w4, #0
+	.cfi_offset x20, -2104
 	add x21, x5, #0
+	.cfi_offset x21, -2096
 	add x22, x6, #0
+	.cfi_offset x22, -2088
 	ldr x8, [sp, #2136]
 	str x8, [x16, #0]
 	ldr x8, [sp, #2144]
@@ -128,6 +175,13 @@ vg_rsa_pkcs1_verify_precomputed:
 	add x0, sp, #80
 	ldr x2, [sp, #2152]
 	ldr x3, [sp, #2160]
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -2080
 	bl {vg_rsa_public_precomputed_checked}
 	add x16, sp, #0
 	str x0, [x16, #56]
@@ -162,20 +216,41 @@ vg_rsa_pkcs1_verify_precomputed:
 	and w0, w0, w8
 	add x16, sp, #0
 	ldr x19, [x16, #16]
+	.cfi_restore x19
 	ldr x20, [x16, #24]
+	.cfi_restore x20
 	ldr x21, [x16, #32]
+	.cfi_restore x21
 	ldr x22, [x16, #40]
+	.cfi_restore x22
 	ldr x30, [x16, #48]
+	.cfi_restore x30
 	add sp, sp, #2128
+	.cfi_def_cfa_offset 0
 	b 21f
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 20:
 	movz x0, #0, lsl #0
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 21:
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #2144
+	.cfi_def_cfa_offset 2144
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #33, lsl #0
@@ -190,14 +265,18 @@ vg_rsa_pkcs1_verify_precomputed:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #2144
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_rsa_pkcs1_recover_precomputed:
+	.cfi_startproc
 	ldr x8, [sp, #0]
 	sub x8, x8, x3
 	cbnz x8, 20f
 	sub sp, sp, #2128
+	.cfi_def_cfa_offset 2128
 	add x16, sp, #0
 	str x19, [x16, #16]
 	str x20, [x16, #24]
@@ -205,9 +284,13 @@ vg_rsa_pkcs1_recover_precomputed:
 	str x22, [x16, #40]
 	str x30, [x16, #48]
 	add x19, x0, #0
+	.cfi_offset x19, -2112
 	add x20, x1, #0
+	.cfi_offset x20, -2104
 	add x21, x3, #0
+	.cfi_offset x21, -2096
 	add w22, w6, #0
+	.cfi_offset x22, -2088
 	ldr x8, [sp, #2136]
 	str x8, [x16, #0]
 	ldr x8, [sp, #2144]
@@ -218,6 +301,13 @@ vg_rsa_pkcs1_recover_precomputed:
 	add x0, sp, #80
 	ldr x2, [sp, #2152]
 	ldr x3, [sp, #2160]
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -2080
 	bl {vg_rsa_public_precomputed_checked}
 	add x16, sp, #0
 	str x0, [x16, #56]
@@ -291,12 +381,24 @@ vg_rsa_pkcs1_recover_precomputed:
 23:
 	add x16, sp, #0
 	ldr x19, [x16, #16]
+	.cfi_restore x19
 	ldr x20, [x16, #24]
+	.cfi_restore x20
 	ldr x21, [x16, #32]
+	.cfi_restore x21
 	ldr x22, [x16, #40]
+	.cfi_restore x22
 	ldr x30, [x16, #48]
+	.cfi_restore x30
 	add sp, sp, #2128
+	.cfi_def_cfa_offset 0
 	b 21f
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 20:
 	add x14, x0, #0
 	add x13, x1, #0
@@ -307,12 +409,21 @@ vg_rsa_pkcs1_recover_precomputed:
 	sub x13, x13, #1
 	cbnz x13, 28b
 	movz x0, #0, lsl #0
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 21:
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #2144
+	.cfi_def_cfa_offset 2144
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #33, lsl #0
@@ -327,5 +438,7 @@ vg_rsa_pkcs1_recover_precomputed:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #2144
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

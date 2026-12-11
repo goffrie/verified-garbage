@@ -5,7 +5,16 @@
 // gives.
 
 vg_sha512_finalize_scratch_sha512:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x14
+	.cfi_same_value x15
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	str x19, [x3, #640]
 	str x20, [x3, #648]
 	str x21, [x3, #656]
@@ -13,17 +22,24 @@ vg_sha512_finalize_scratch_sha512:
 	str x23, [x3, #672]
 	str x24, [x3, #680]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 115, 128, 5
 	add x20, x3, #0
+	.cfi_escape 0x10, 20, 3, 132, 136, 5
 	add x21, x2, #0
+	.cfi_escape 0x10, 21, 3, 132, 144, 5
 	add x22, x1, #0
+	.cfi_escape 0x10, 22, 3, 132, 152, 5
 	movz x9, #127, lsl #0
 	and x23, x22, x9
+	.cfi_escape 0x10, 23, 3, 132, 160, 5
 	movz x9, #128, lsl #0
 	add x12, x19, x23
 	strb w9, [x12, #64]
 	add x23, x23, #1
 	add x24, x23, #15
+	.cfi_escape 0x10, 24, 3, 132, 168, 5
 	lsr x24, x24, #7
+	.cfi_offset x30, -16
 20:
 	movz x11, #128, lsl #0
 	cbz x24, 21f
@@ -96,11 +112,20 @@ vg_sha512_finalize_scratch_sha512:
 	rev x9, x9
 	str x9, [x21, #56]
 	ldr x19, [x20, #640]
+	.cfi_restore x19
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
+	.cfi_restore x24
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

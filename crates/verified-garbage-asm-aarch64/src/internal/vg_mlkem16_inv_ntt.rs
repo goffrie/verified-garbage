@@ -11,6 +11,22 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem16_inv_ntt() {
     core::arch::naked_asm!(
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15",
         concat!("adrp x2, ", vg_sym_page!("{VG_MLKEM16_INTT_ZETAS}")),
         concat!("add x2, x2, ", vg_sym_pageoff!("{VG_MLKEM16_INTT_ZETAS}")),
         r".inst 0x3dc00040,0x3dc00441,0x3dc00842,0x3dc00c43,0x3dc01046,0x3dc00010,0x3dc00411,0x4e911a12
@@ -140,6 +156,7 @@ pub(crate) unsafe extern "C" fn vg_mlkem16_inv_ntt() {
 .inst 0x4f1504c6,0x6f4040d7,0x4f1107e6,0x4e271cc6,0x4e6687ff,0x3d800410,0x3d800c11,0x3d801412
 .inst 0x3d801c13,0x3d802414,0x3d802c15,0x3d803416,0x3d803c17,0x3d804418,0x3d804c19,0x3d80541a
 .inst 0x3d805c1b,0x3d80641c,0x3d806c1d,0x3d80741e,0x3d807c1f,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_MLKEM16_INTT_ZETAS = sym crate::consts::VG_MLKEM16_INTT_ZETAS,
     )

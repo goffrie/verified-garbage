@@ -5,6 +5,8 @@
 // gives.
 
 vg_p384_mul_mod_p:
+	.cfi_startproc
+	.cfi_same_value x0
 	add w1, w1, #0
 	add w2, w2, #0
 	add w3, w3, #0
@@ -17,7 +19,9 @@ vg_p384_mul_mod_p:
 	mov v19.d[0], x27
 	mov v19.d[1], x28
 	add x28, x0, x1
+	.cfi_undefined x28
 	add x27, x0, x2
+	.cfi_undefined x27
 	add x3, x0, x3
 	movz x7, #0, lsl #0
 	ldr x8, [x3, #0]
@@ -25,11 +29,15 @@ vg_p384_mul_mod_p:
 	ldr x10, [x3, #16]
 	ldr x16, [x3, #24]
 	ldr x24, [x3, #32]
+	.cfi_undefined x24
 	ldr x25, [x3, #40]
+	.cfi_undefined x25
 	ldr x1, [x27, #0]
 	mul x17, x1, x8
 	mul x22, x1, x9
+	.cfi_undefined x22
 	mul x23, x1, x10
+	.cfi_undefined x23
 	mul x11, x1, x16
 	mul x12, x1, x24
 	mul x13, x1, x25
@@ -85,6 +93,7 @@ vg_p384_mul_mod_p:
 	mul x2, x1, x25
 	adcs x15, x15, x2
 	adc x21, x7, x7
+	.cfi_undefined x21
 	umulh x2, x1, x8
 	adds x11, x11, x2
 	umulh x2, x1, x9
@@ -252,6 +261,7 @@ vg_p384_mul_mod_p:
 	adcs x12, x12, x6
 	adc x13, x7, x7
 	sub x26, x7, #1
+	.cfi_undefined x26
 	lsr x23, x26, #32
 	lsl x24, x26, #32
 	sub x25, x26, #1
@@ -275,12 +285,21 @@ vg_p384_mul_mod_p:
 	str x11, [x28, #32]
 	str x12, [x28, #40]
 	umov x21, v16.d[0]
+	.cfi_restore x21
 	umov x22, v16.d[1]
+	.cfi_restore x22
 	umov x23, v17.d[0]
+	.cfi_restore x23
 	umov x24, v17.d[1]
+	.cfi_restore x24
 	umov x25, v18.d[0]
+	.cfi_restore x25
 	umov x26, v18.d[1]
+	.cfi_restore x26
 	umov x27, v19.d[0]
+	.cfi_restore x27
 	umov x28, v19.d[1]
+	.cfi_restore x28
 	ret
+	.cfi_endproc
 	.p2align 6

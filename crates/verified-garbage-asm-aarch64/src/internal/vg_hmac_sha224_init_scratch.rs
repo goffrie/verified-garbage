@@ -11,17 +11,94 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_hmac_sha224_init_scratch() {
     core::arch::naked_asm!(
-        r".inst 0xf9005093,0xf9005494,0xf9005895,0xf9005c96,0xf9006098,0xf900649e,0xf9006897,0x91000013
-.inst 0x91000094,0x91000035,0x91000056,0x91000097,0x91000078,0x91000260
+        r".cfi_startproc
+.inst 0xf9005093,0xf9005494,0xf9005895,0xf9005c96,0xf9006098,0xf900649e,0xf9006897,0x91000013
+.cfi_escape 0x10, 19, 3, 116, 160, 1
+.inst 0x91000094
+.cfi_escape 0x10, 20, 3, 132, 168, 1
+.inst 0x91000035
+.cfi_escape 0x10, 21, 3, 132, 176, 1
+.inst 0x91000056
+.cfi_escape 0x10, 22, 3, 132, 184, 1
+.inst 0x91000097
+.cfi_escape 0x10, 23, 3, 132, 208, 1
+.inst 0x91000078
+.cfi_escape 0x10, 24, 3, 132, 192, 1
+.inst 0x91000260
+.cfi_escape 0x10, 30, 3, 132, 200, 1
 bl {vg_sha224_init}
 .inst 0x910002a0
 bl {vg_sha224_init}
 bl {vg_hmac_keys_32_64}
 .inst 0x91000260,0xd2800022,0x91000283
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_sha256_compress}
+.cfi_escape 0x10, 19, 3, 132, 160, 1
+.cfi_escape 0x10, 20, 3, 132, 168, 1
+.cfi_escape 0x10, 21, 3, 132, 176, 1
+.cfi_escape 0x10, 22, 3, 132, 184, 1
+.cfi_escape 0x10, 23, 3, 132, 208, 1
+.cfi_escape 0x10, 24, 3, 132, 192, 1
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_escape 0x10, 30, 3, 132, 200, 1
 .inst 0x910002b3,0x910082a1,0x91000260,0xd2800022,0x91000283
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_sha256_compress}
-.inst 0xf94052f3,0xf94056f4,0xf9405af5,0xf9405ef6,0xf94062f8,0xf94066fe,0xf9406af7,0xd65f03c0
+.cfi_escape 0x10, 19, 3, 132, 160, 1
+.cfi_escape 0x10, 20, 3, 132, 168, 1
+.cfi_escape 0x10, 21, 3, 132, 176, 1
+.cfi_escape 0x10, 22, 3, 132, 184, 1
+.cfi_escape 0x10, 23, 3, 132, 208, 1
+.cfi_escape 0x10, 24, 3, 132, 192, 1
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_escape 0x10, 30, 3, 132, 200, 1
+.inst 0xf94052f3
+.cfi_restore x19
+.inst 0xf94056f4
+.cfi_restore x20
+.cfi_escape 0x10, 21, 3, 135, 176, 1
+.cfi_escape 0x10, 22, 3, 135, 184, 1
+.cfi_escape 0x10, 23, 3, 135, 208, 1
+.cfi_escape 0x10, 24, 3, 135, 192, 1
+.cfi_escape 0x10, 30, 3, 135, 200, 1
+.inst 0xf9405af5
+.cfi_restore x21
+.inst 0xf9405ef6
+.cfi_restore x22
+.inst 0xf94062f8
+.cfi_restore x24
+.inst 0xf94066fe
+.cfi_restore x30
+.inst 0xf9406af7
+.cfi_restore x23
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha224_init = sym crate::sha256::vg_sha224_init,
         vg_hmac_keys_32_64 = sym crate::ecdsa_brainpoolp224r1::vg_hmac_keys_32_64::vg_hmac_keys_32_64,

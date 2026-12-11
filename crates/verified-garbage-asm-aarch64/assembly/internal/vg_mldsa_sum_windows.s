@@ -5,6 +5,15 @@
 // gives.
 
 vg_mldsa_sum_windows:
+	.cfi_startproc
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	dup v24.4s, w5
 	movi v25.2d, #0
 	movz x10, #4, lsl #0
@@ -114,4 +123,5 @@ vg_mldsa_sum_windows:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

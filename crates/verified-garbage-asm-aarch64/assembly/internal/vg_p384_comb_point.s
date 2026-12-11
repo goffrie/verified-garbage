@@ -5,9 +5,17 @@
 // gives.
 
 vg_p384_comb_point:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x7
 	add x26, x0, #672
+	.cfi_undefined x26
 	ldp x17, x22, [x26, #0]
+	.cfi_undefined x22
 	ldp x23, x11, [x26, #16]
+	.cfi_undefined x23
 	ldp x12, x13, [x26, #32]
 	ldr x6, [x0, #720]
 	movz x2, #255, lsl #0
@@ -22,6 +30,7 @@ vg_p384_comb_point:
 	lsr x6, x6, #7
 	str x6, [x0, #720]
 	add x28, x0, #672
+	.cfi_undefined x28
 	stp x17, x22, [x28, #0]
 	stp x23, x11, [x28, #16]
 	stp x12, x13, [x28, #32]
@@ -272,9 +281,11 @@ vg_p384_comb_point:
 	ldp x23, x11, [x26, #16]
 	ldp x12, x13, [x26, #32]
 	movn x24, #0, lsl #0
+	.cfi_undefined x24
 	lsr x14, x24, #32
 	lsl x15, x24, #32
 	add x21, x24, x24
+	.cfi_undefined x21
 	subs x1, x14, x17
 	sbcs x2, x15, x22
 	sbcs x8, x21, x23
@@ -282,6 +293,7 @@ vg_p384_comb_point:
 	sbcs x10, x24, x12
 	sbcs x16, x24, x13
 	movz x20, #1, lsl #0
+	.cfi_undefined x20
 	subs x3, x3, x20
 	csel x17, x1, x17, hs
 	csel x22, x2, x22, hs
@@ -294,4 +306,5 @@ vg_p384_comb_point:
 	stp x23, x11, [x28, #16]
 	stp x12, x13, [x28, #32]
 	ret
+	.cfi_endproc
 	.p2align 6

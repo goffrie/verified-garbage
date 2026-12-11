@@ -11,7 +11,11 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ffdh_sieve() {
     core::arch::naked_asm!(
-        r"20:
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x7
+.cfi_same_value x8
+20:
 .inst 0xf9400131,0x91002129,0x91000223,0xd29fffe4,0x8a040063,0x91000064,0x9b047c65,0xd2800046
 .inst 0xcb0500c5,0x9b057c84,0x9b047c65,0xd2800046,0xcb0500c5,0x9b057c84,0x9b047c65,0xd2800046
 .inst 0xcb0500c5,0x9b057c84,0x9b047c65,0xd2800046,0xcb0500c5,0x9b057c84,0x9b047c65,0xd2800046
@@ -52,6 +56,7 @@ cbnz x14, 24b
 .inst 0xd100054a,0xca080023,0x8a03014a
 cbnz x10, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

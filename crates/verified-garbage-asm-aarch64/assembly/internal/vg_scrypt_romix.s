@@ -5,6 +5,7 @@
 // gives.
 
 vg_scrypt_romix:
+	.cfi_startproc
 	str x19, [x4, #128]
 	str x20, [x4, #136]
 	str x22, [x4, #144]
@@ -13,9 +14,13 @@ vg_scrypt_romix:
 	str x30, [x4, #168]
 	str x21, [x4, #176]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 116, 128, 1
 	add x20, x2, #0
+	.cfi_escape 0x10, 20, 3, 116, 136, 1
 	add x21, x4, #0
+	.cfi_escape 0x10, 21, 3, 133, 176, 1
 	lsl x22, x1, #7
+	.cfi_escape 0x10, 22, 3, 133, 144, 1
 	add x9, x1, #0
 	movz x10, #1, lsl #0
 	add x11, x3, x3
@@ -27,7 +32,12 @@ vg_scrypt_romix:
 	lsr x10, x10, #1
 	str x10, [x21, #184]
 	add x23, x10, #0
+	.cfi_escape 0x10, 23, 3, 133, 152, 1
 	add x24, x20, #0
+	.cfi_escape 0x10, 19, 3, 133, 128, 1
+	.cfi_escape 0x10, 20, 3, 133, 136, 1
+	.cfi_escape 0x10, 24, 3, 133, 160, 1
+	.cfi_escape 0x10, 30, 3, 133, 168, 1
 21:
 	add x9, x19, #0
 	add x10, x24, #0
@@ -96,11 +106,19 @@ vg_scrypt_romix:
 	sub x23, x23, #1
 	cbnz x23, 23b
 	ldr x19, [x21, #128]
+	.cfi_restore x19
 	ldr x20, [x21, #136]
+	.cfi_restore x20
 	ldr x22, [x21, #144]
+	.cfi_restore x22
 	ldr x23, [x21, #152]
+	.cfi_restore x23
 	ldr x24, [x21, #160]
+	.cfi_restore x24
 	ldr x30, [x21, #168]
+	.cfi_restore x30
 	ldr x21, [x21, #176]
+	.cfi_restore x21
 	ret
+	.cfi_endproc
 	.p2align 6

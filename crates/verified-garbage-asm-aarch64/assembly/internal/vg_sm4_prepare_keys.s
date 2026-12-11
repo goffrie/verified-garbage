@@ -5,6 +5,10 @@
 // gives.
 
 vg_sm4_prepare_keys:
+	.cfi_startproc
+	.cfi_same_value x2
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add x5, x2, #0
 	str x19, [x5, #3072]
 	str x20, [x5, #3080]
@@ -17,6 +21,7 @@ vg_sm4_prepare_keys:
 	str x27, [x5, #3136]
 	str x28, [x5, #3144]
 	movz x21, #255, lsl #0
+	.cfi_escape 0x10, 21, 3, 114, 144, 24
 	movk x21, #255, lsl #16
 	movk x21, #255, lsl #32
 	movk x21, #255, lsl #48
@@ -41,6 +46,8 @@ vg_sm4_prepare_keys:
 	movz x1, #64, lsl #0
 21:
 	movz x3, #32, lsl #0
+	.cfi_escape 0x10, 22, 3, 114, 152, 24
+	.cfi_escape 0x10, 23, 3, 114, 160, 24
 22:
 	ldr w6, [x0, #0]
 	movz x22, #255, lsl #0
@@ -113,12 +120,16 @@ vg_sm4_prepare_keys:
 	ldr x19, [x5, #3072]
 	ldr x20, [x5, #3080]
 	ldr x21, [x5, #3088]
+	.cfi_restore x21
 	ldr x22, [x5, #3096]
+	.cfi_restore x22
 	ldr x23, [x5, #3104]
+	.cfi_restore x23
 	ldr x24, [x5, #3112]
 	ldr x25, [x5, #3120]
 	ldr x26, [x5, #3128]
 	ldr x27, [x5, #3136]
 	ldr x28, [x5, #3144]
 	ret
+	.cfi_endproc
 	.p2align 6

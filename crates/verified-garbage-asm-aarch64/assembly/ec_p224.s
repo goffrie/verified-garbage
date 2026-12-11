@@ -5,6 +5,7 @@
 // gives.
 
 vg_ec_p224_public_key:
+	.cfi_startproc
 	add x4, x2, #0
 	add x3, x1, #0
 	add x2, x1, #0
@@ -13,6 +14,7 @@ vg_ec_p224_public_key:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	add x17, x3, #20
 	ldr x5, [x17, #0]
@@ -221,6 +223,7 @@ vg_ec_p224_public_key:
 	movn x1, #0, lsl #48
 	str x1, [x0, #1472]
 	movz x19, #32, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -252,6 +255,8 @@ vg_ec_p224_public_key:
 	and x2, x2, x5
 	strb w2, [x17, #1511]
 	cbnz x19, 20b
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_comb}
 	ldr x1, [x0, #64]
 	str x1, [x0, #2568]
@@ -413,9 +418,12 @@ vg_ec_p224_public_key:
 	strb w2, [x6, #30]
 	strb w1, [x6, #31]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x30
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	movz x1, #0, lsl #0
@@ -462,4 +470,5 @@ vg_ec_p224_public_key:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6

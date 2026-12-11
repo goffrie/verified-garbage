@@ -5,8 +5,11 @@
 // gives.
 
 vg_p256_verify_inv_batch:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v31.d[0], x30
 	sub x19, x19, #1
+	.cfi_undefined x19
 	movz x11, #1, lsl #0
 	movz x12, #0, lsl #0
 	ldr x2, [x0, #2272]
@@ -951,18 +954,28 @@ vg_p256_verify_inv_batch:
 	sub x3, x16, x3
 	ldr x17, [x0, #2320]
 	umulh x20, x5, x17
+	.cfi_undefined x20
 	mul x21, x5, x17
+	.cfi_undefined x21
 	umulh x22, x4, x14
+	.cfi_undefined x22
 	ldr x23, [x0, #2328]
+	.cfi_undefined x23
 	mul x24, x5, x23
+	.cfi_undefined x24
 	ldr x25, [x0, #2288]
+	.cfi_undefined x25
 	mul x26, x4, x25
+	.cfi_undefined x26
 	umulh x27, x5, x23
+	.cfi_undefined x27
 	adds x15, x15, x12
 	umulh x28, x4, x25
+	.cfi_undefined x28
 	adc x22, x22, x16
 	adds x26, x26, x22
 	ldr x30, [x0, #2296]
+	.cfi_undefined x30
 	mul x12, x4, x30
 	adc x28, x28, x16
 	adds x12, x12, x28
@@ -1347,5 +1360,7 @@ vg_p256_verify_inv_batch:
 	str x25, [x0, #2400]
 	str x10, [x0, #2408]
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

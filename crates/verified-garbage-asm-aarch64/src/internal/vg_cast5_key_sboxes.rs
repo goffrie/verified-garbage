@@ -11,6 +11,22 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_cast5_key_sboxes() {
     core::arch::naked_asm!(
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15",
         concat!("adrp x9, ", vg_sym_page!("{VG_CAST5_PLANES}")),
         concat!("add x9, x9, ", vg_sym_pageoff!("{VG_CAST5_PLANES}")),
         r".inst 0x6e221e18,0x6e231e19,0x6e231f1a,0x3dc4013c,0x3dc4053d,0x3dc4093e,0x3dc40d3f,0x4e106394
@@ -61,6 +77,7 @@ pub(crate) unsafe extern "C" fn vg_cast5_key_sboxes() {
 .inst 0x3dc7e93e,0x3dc7ed3f,0x4e197397,0x3dc7f13c,0x3dc7f53d,0x3dc7f93e,0x3dc7fd3f,0x4e1a7397
 .inst 0x4e163a80,0x4e167a81,0x4e173ab4,0x4e177ab6,0x4e143815,0x4e147817,0x4e163820,0x4e167821
 .inst 0x6e351c84,0x6e371ca5,0x6e1c26e7,0x6e1c0406,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_CAST5_PLANES = sym crate::consts::VG_CAST5_PLANES,
     )

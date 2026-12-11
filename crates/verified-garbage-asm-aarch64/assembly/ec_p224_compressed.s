@@ -5,6 +5,9 @@
 // gives.
 
 vg_ec_p224_compress_public_key:
+	.cfi_startproc
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add x4, x2, #0
 	add x6, x1, #0
 	add x3, x1, #1
@@ -15,6 +18,7 @@ vg_ec_p224_compress_public_key:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	add x17, x3, #20
 	ldr x5, [x17, #0]
@@ -280,8 +284,11 @@ vg_ec_p224_compress_public_key:
 	and x1, x1, x2
 	str x1, [x0, #1472]
 	mov v28.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_check_point}
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #1472]
 	ldr x1, [x0, #1216]
 	movz x2, #1, lsl #0
@@ -314,6 +321,7 @@ vg_ec_p224_compress_public_key:
 	strb w2, [x20, #3]
 	strb w1, [x20, #4]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
@@ -338,9 +346,11 @@ vg_ec_p224_compress_public_key:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_ec_p224_decompress_public_key:
+	.cfi_startproc
 	add x4, x2, #0
 	add x6, x1, #0
 	add x3, x1, #1
@@ -351,6 +361,7 @@ vg_ec_p224_decompress_public_key:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	add x17, x3, #20
 	ldr x5, [x17, #0]
@@ -629,8 +640,17 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1312, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1152]
 	ldr x1, [x0, #1000]
@@ -650,8 +670,16 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1152, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1376]
 	ldr x1, [x0, #1000]
@@ -671,8 +699,16 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1152, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1408]
 	ldr x1, [x0, #1000]
@@ -692,8 +728,16 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1152, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1376]
 	ldr x1, [x0, #1000]
@@ -775,8 +819,16 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #127, lsl #0
 	movz x2, #992, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #960]
 	ldr x1, [x0, #1000]
@@ -804,8 +856,16 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #2, lsl #0
 	movz x2, #512, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #512]
 	ldr x1, [x0, #1000]
@@ -817,8 +877,16 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #3, lsl #0
 	movz x2, #512, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #512]
 	ldr x1, [x0, #1000]
@@ -830,8 +898,16 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #5, lsl #0
 	movz x2, #512, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #512]
 	ldr x1, [x0, #1000]
@@ -843,8 +919,16 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #9, lsl #0
 	movz x2, #512, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #512]
 	ldr x1, [x0, #1000]
@@ -856,8 +940,16 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #17, lsl #0
 	movz x2, #512, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #512]
 	ldr x1, [x0, #1000]
@@ -869,8 +961,16 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #33, lsl #0
 	movz x2, #512, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #512]
 	ldr x1, [x0, #1000]
@@ -882,8 +982,16 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #65, lsl #0
 	movz x2, #512, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x19
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #800]
 	ldr x1, [x0, #1000]
@@ -919,6 +1027,7 @@ vg_ec_p224_decompress_public_key:
 	movk x1, #41755, lsl #16
 	str x1, [x0, #856]
 	movz x19, #95, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 20:
 	mov v27.d[0], x19
 	ldr x1, [x0, #800]
@@ -1211,6 +1320,7 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	add x14, x0, #992
 	add x15, x0, #928
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_mul4_mod_p}
 	str x12, [x0, #992]
 	str x13, [x0, #1000]
@@ -1238,14 +1348,21 @@ vg_ec_p224_decompress_public_key:
 	str x8, [x0, #848]
 	str x9, [x0, #856]
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	umov x19, v27.d[0]
 	sub x19, x19, #1
 	cbnz x19, 20b
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #192, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1216]
 	ldr x1, [x0, #1000]
@@ -1326,8 +1443,14 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1312, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1184]
 	ldr x1, [x0, #1000]
@@ -1347,8 +1470,14 @@ vg_ec_p224_decompress_public_key:
 	mov v29.d[0], x30
 	movz x1, #1, lsl #0
 	movz x2, #1184, lsl #0
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p224_sqr_mul_mod_p}
+	.cfi_restore x21
+	.cfi_restore x22
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #992]
 	str x1, [x0, #1376]
 	ldr x1, [x0, #1000]
@@ -1465,6 +1594,8 @@ vg_ec_p224_decompress_public_key:
 	strb w2, [x6, #30]
 	strb w1, [x6, #31]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
@@ -1494,4 +1625,5 @@ vg_ec_p224_decompress_public_key:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6

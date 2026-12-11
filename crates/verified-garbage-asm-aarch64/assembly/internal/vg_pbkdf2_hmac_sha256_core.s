@@ -5,7 +5,12 @@
 // gives.
 
 vg_pbkdf2_hmac_sha256_core:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x8
 	sub sp, sp, #1600
+	.cfi_def_cfa_offset 1600
 	add x7, sp, #0
 	add x10, x4, #0
 	add x4, x7, #0
@@ -17,19 +22,25 @@ vg_pbkdf2_hmac_sha256_core:
 	str x30, [x4, #872]
 	str x23, [x4, #880]
 	add x23, x4, #0
+	.cfi_offset x23, -720
 	str x5, [x23, #888]
 	sub w9, w10, #1
 	str x9, [x23, #896]
 	str x6, [x23, #904]
 	add x19, x0, #0
+	.cfi_offset x19, -768
 	add x20, x1, #0
+	.cfi_offset x20, -760
 	add x21, x2, #0
+	.cfi_offset x21, -752
 	add x22, x3, #0
+	.cfi_offset x22, -744
 	lsr x9, x20, #6
 	cbz x9, 20f
 	sub x9, x20, #64
 	cbz x9, 22f
 	add x0, x23, #1200
+	.cfi_offset x30, -728
 	bl {vg_sha256_init}
 	add x0, x23, #1200
 	movz x1, #0, lsl #0
@@ -47,14 +58,18 @@ vg_pbkdf2_hmac_sha256_core:
 	add x2, x23, #1360
 	movz x3, #32, lsl #0
 	b 23f
+	.cfi_restore x30
 22:
 	add x2, x19, #0
 	add x3, x20, #0
+	.cfi_offset x30, -728
 23:
 	b 21f
+	.cfi_restore x30
 20:
 	add x2, x19, #0
 	add x3, x20, #0
+	.cfi_offset x30, -728
 21:
 	add x0, x23, #912
 	add x1, x23, #1008
@@ -87,6 +102,7 @@ vg_pbkdf2_hmac_sha256_core:
 	ldr x21, [x23, #904]
 	movz x19, #1, lsl #0
 	cbz x21, 24f
+	.cfi_offset x24, -736
 25:
 	add x12, x23, #1104
 	add x13, x23, #1200
@@ -151,12 +167,21 @@ vg_pbkdf2_hmac_sha256_core:
 	cbnz x21, 25b
 24:
 	ldr x19, [x23, #832]
+	.cfi_restore x19
 	ldr x20, [x23, #840]
+	.cfi_restore x20
 	ldr x21, [x23, #848]
+	.cfi_restore x21
 	ldr x22, [x23, #856]
+	.cfi_restore x22
 	ldr x24, [x23, #864]
+	.cfi_restore x24
 	ldr x30, [x23, #872]
+	.cfi_restore x30
 	ldr x23, [x23, #880]
+	.cfi_restore x23
 	add sp, sp, #1600
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

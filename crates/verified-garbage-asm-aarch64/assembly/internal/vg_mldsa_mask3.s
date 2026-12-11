@@ -5,16 +5,22 @@
 // gives.
 
 vg_mldsa_mask3:
+	.cfi_startproc
 	str x19, [x3, #736]
 	str x20, [x3, #744]
 	str x21, [x3, #752]
 	str x22, [x3, #760]
 	str x23, [x3, #768]
 	add x19, x3, #0
+	.cfi_escape 0x10, 19, 3, 131, 224, 5
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 3, 131, 232, 5
 	add x21, x1, #0
+	.cfi_escape 0x10, 21, 3, 131, 240, 5
 	add x22, x2, #0
+	.cfi_escape 0x10, 22, 3, 131, 248, 5
 	add x23, x4, #0
+	.cfi_escape 0x10, 23, 3, 131, 128, 6
 	movz x6, #0, lsl #0
 	str x6, [x19, #0]
 	str x6, [x19, #8]
@@ -201,8 +207,31 @@ vg_mldsa_mask3:
 	str x30, [x2, #128]
 	add x0, x19, #0
 	add x1, x19, #400
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_f1600_x3}
+	.cfi_escape 0x10, 19, 3, 131, 224, 5
+	.cfi_escape 0x10, 20, 3, 131, 232, 5
+	.cfi_escape 0x10, 21, 3, 131, 240, 5
+	.cfi_escape 0x10, 22, 3, 131, 248, 5
+	.cfi_escape 0x10, 23, 3, 131, 128, 6
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_escape 0x10, 30, 3, 131, 216, 5
 	ldr x30, [x19, #728]
+	.cfi_restore x30
 	add x3, x22, #680
 	add x4, x22, #1360
 	add x5, x19, #400
@@ -264,9 +293,15 @@ vg_mldsa_mask3:
 	sub x23, x23, #1
 	cbnz x23, 20b
 	ldr x20, [x19, #744]
+	.cfi_restore x20
 	ldr x21, [x19, #752]
+	.cfi_restore x21
 	ldr x22, [x19, #760]
+	.cfi_restore x22
 	ldr x23, [x19, #768]
+	.cfi_restore x23
 	ldr x19, [x19, #736]
+	.cfi_restore x19
 	ret
+	.cfi_endproc
 	.p2align 6

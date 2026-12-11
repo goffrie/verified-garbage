@@ -5,6 +5,18 @@
 // gives.
 
 vg_prime_table_words:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x4
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x14
+	.cfi_same_value x15
 	and x6, x3, x7
 	lsr x3, x3, #4
 	add x6, x6, x8
@@ -43,4 +55,5 @@ vg_prime_table_words:
 	add x5, x5, x13
 	add x2, x2, #32
 	ret
+	.cfi_endproc
 	.p2align 6

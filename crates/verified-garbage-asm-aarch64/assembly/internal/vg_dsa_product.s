@@ -5,6 +5,8 @@
 // gives.
 
 vg_dsa_product:
+	.cfi_startproc
+	.cfi_same_value x0
 	ldr x12, [x0, #48]
 	movz x9, #1, lsl #0
 	movz x13, #0, lsl #0
@@ -36,25 +38,51 @@ vg_dsa_product:
 	lsr x3, x3, #63
 	cbz x3, 23f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 24f
 23:
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_start}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x13, #6, lsl #0
 	str x13, [x0, #208]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 25:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_4_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x13, [x0, #208]
 	sub x13, x13, #1
 	str x13, [x0, #208]
 	cbnz x13, 25b
 24:
 	b 22f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 21:
 	ldr x12, [x0, #48]
 	movz x9, #1, lsl #0
@@ -128,6 +156,16 @@ vg_dsa_product:
 	sub x13, x13, #1
 	str x13, [x0, #208]
 	cbnz x13, 27b
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 22:
 	ldr x8, [x0, #72]
 	ldr x12, [x0, #48]
@@ -192,16 +230,25 @@ vg_dsa_product:
 218:
 	cbnz x2, 216b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_1_1_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_5_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_5_1}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

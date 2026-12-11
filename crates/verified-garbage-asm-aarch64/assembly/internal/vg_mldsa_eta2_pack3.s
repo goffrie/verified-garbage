@@ -5,6 +5,19 @@
 // gives.
 
 vg_mldsa_eta2_pack3:
+	.cfi_startproc
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	adrp x2, {VG_MLDSA_ETA2_PACK}
 	add x2, x2, {VG_MLDSA_ETA2_PACK}
 	ldr q16, [x2, #0]
@@ -30,4 +43,5 @@ vg_mldsa_eta2_pack3:
 	sub x3, x3, #1
 	cbnz x3, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,10 @@
 // gives.
 
 vg_add5_mod:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x7, #0, lsl #0
 	ldr x8, [x22, #0]
 	ldr x9, [x22, #8]
@@ -44,4 +48,5 @@ vg_add5_mod:
 	str x11, [x21, #24]
 	str x12, [x21, #32]
 	ret
+	.cfi_endproc
 	.p2align 6

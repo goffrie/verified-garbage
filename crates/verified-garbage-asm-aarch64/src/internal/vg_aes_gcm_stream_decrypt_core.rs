@@ -11,9 +11,25 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_gcm_stream_decrypt_core() {
     core::arch::naked_asm!(
-        r".inst 0xd12803ff,0x910003e7,0xa908d4f4,0xa909dcf6,0xa90ae4f8,0xa90becfa,0xa90cf8fc,0xf90040f3
-.inst 0x910000f3,0x91000054,0x91000015,0x91000036,0x910000da,0x9100009b,0x910000bc,0xd28001e9
-.inst 0x8a090079
+        r".cfi_startproc
+.inst 0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x910003e7,0xa908d4f4,0xa909dcf6,0xa90ae4f8,0xa90becfa,0xa90cf8fc,0xf90040f3,0x910000f3
+.cfi_offset x19, -2432
+.inst 0x91000054
+.cfi_offset x20, -2424
+.inst 0x91000015
+.cfi_offset x21, -2416
+.inst 0x91000036
+.cfi_offset x22, -2408
+.inst 0x910000da
+.cfi_offset x26, -2376
+.inst 0x9100009b
+.cfi_offset x27, -2368
+.inst 0x910000bc
+.cfi_offset x28, -2360
+.inst 0xd28001e9,0x8a090079
+.cfi_offset x25, -2384
 cbz x26, 20f
 cbz x27, 22f
 .inst 0xd2800019
@@ -54,8 +70,12 @@ b 213f
 212:
 .inst 0xd2800003
 213:
-.inst 0x9103c2a0,0x91004281,0x91080264,0x91018262,0x4e083d10,0xd63f0200,0xd28001e9,0x8a090379
-.inst 0x91000397,0x91000358
+.inst 0x9103c2a0,0x91004281,0x91080264,0x91018262,0x4e083d10
+.cfi_offset x30, -2352
+.inst 0xd63f0200,0xd28001e9,0x8a090379,0x91000397
+.cfi_offset x23, -2400
+.inst 0x91000358
+.cfi_offset x24, -2392
 cbz x26, 214f
 .inst 0xd2800209,0xcb190129,0xd344ff0a
 cbnz x10, 215f
@@ -172,7 +192,27 @@ b 244f
 cbnz x13, 250b
 244:
 242:
-.inst 0xa948d674,0xa949de76,0xa94ae678,0xa94bee7a,0xa94cfa7c,0xf9404273,0x912803ff,0xd65f03c0
+.inst 0xa948d674
+.cfi_restore x20
+.cfi_restore x21
+.inst 0xa949de76
+.cfi_restore x22
+.cfi_restore x23
+.inst 0xa94ae678
+.cfi_restore x24
+.cfi_restore x25
+.inst 0xa94bee7a
+.cfi_restore x26
+.cfi_restore x27
+.inst 0xa94cfa7c
+.cfi_restore x28
+.cfi_restore x30
+.inst 0xf9404273
+.cfi_restore x19
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

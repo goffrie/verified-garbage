@@ -11,7 +11,11 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_rej_ntt_parse() {
     core::arch::naked_asm!(
-        r".inst 0xd2802006,0xf2bfe046,0xf2c08066,0xf2ffe0a6,0xd280e0c7,0xf2bfe107,0xf2c14127,0xf2ffe167
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x8
+.cfi_same_value x9
+.inst 0xd2802006,0xf2bfe046,0xf2c08066,0xf2ffe0a6,0xd280e0c7,0xf2bfe107,0xf2c14127,0xf2ffe167
 .inst 0x4e080cc3,0x4e181ce3,0xd29fffea,0xf2a00fea,0x4e040d44,0x4e040d25,0xd280002c,0xf2c0002c
 .inst 0xd2800091,0xd2800000,0xd2800211,0xeb110090,0x9a8020b0,0xeb110210,0x9a802230
 cbz x16, 20f
@@ -70,6 +74,7 @@ cbz x16, 28f
 cbnz x16, 29b
 28:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

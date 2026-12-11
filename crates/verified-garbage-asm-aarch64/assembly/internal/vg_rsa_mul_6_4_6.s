@@ -5,6 +5,8 @@
 // gives.
 
 vg_rsa_mul_6_4_6:
+	.cfi_startproc
+	.cfi_same_value x0
 	ldr x12, [x0, #48]
 	lsr x3, x12, #4
 	movz x4, #7, lsl #0
@@ -20,8 +22,10 @@ vg_rsa_mul_6_4_6:
 	ldr x12, [x0, #48]
 	ldr x15, [x0, #56]
 	movz x7, #0, lsl #0
+	.cfi_undefined x30
 	bl {vg_mont_mul_words}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 21f
 20:
 	cbz x4, 22f
@@ -35,8 +39,10 @@ vg_rsa_mul_6_4_6:
 	ldr x12, [x0, #48]
 	ldr x15, [x0, #56]
 	movz x7, #0, lsl #0
+	.cfi_undefined x30
 	bl {vg_mont_mul_words}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 23f
 22:
 	mov v30.d[1], x30
@@ -77,6 +83,17 @@ vg_rsa_mul_6_4_6:
 	mov v26.d[0], x30
 	ldr x8, [x0, #96]
 	lsr x12, x12, #3
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 25:
 	ldr x17, [x0, #96]
 	sub x16, x8, x17
@@ -94,16 +111,27 @@ vg_rsa_mul_6_4_6:
 	sub x12, x12, #1
 	cbnz x12, 25b
 	umov x19, v16.d[0]
+	.cfi_restore x19
 	umov x20, v17.d[0]
+	.cfi_restore x20
 	umov x21, v18.d[0]
+	.cfi_restore x21
 	umov x22, v19.d[0]
+	.cfi_restore x22
 	umov x23, v20.d[0]
+	.cfi_restore x23
 	umov x24, v21.d[0]
+	.cfi_restore x24
 	umov x25, v22.d[0]
+	.cfi_restore x25
 	umov x26, v23.d[0]
+	.cfi_restore x26
 	umov x27, v24.d[0]
+	.cfi_restore x27
 	umov x28, v25.d[0]
+	.cfi_restore x28
 	umov x30, v26.d[0]
+	.cfi_restore x30
 	ldr x8, [x0, #80]
 	add x8, x8, #16
 	ldr x9, [x0, #96]
@@ -123,6 +151,17 @@ vg_rsa_mul_6_4_6:
 	str x27, [x16, #64]
 	str x28, [x16, #72]
 	str x30, [x16, #80]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_mont_redc8}
 	ldr x16, [x0, #112]
 	ldr x19, [x16, #0]
@@ -140,7 +179,9 @@ vg_rsa_mul_6_4_6:
 	ldr x6, [x0, #80]
 	bl {vg_mont_finish4}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 23:
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

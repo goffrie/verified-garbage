@@ -5,6 +5,9 @@
 // gives.
 
 vg_gf25519_r64_pow250:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
 	mov v16.d[0], x19
 	mov v16.d[1], x20
 	mov v17.d[0], x21
@@ -15,6 +18,13 @@ vg_gf25519_r64_pow250:
 	ldp x12, x13, [x0, #128]
 	ldp x14, x15, [x0, #144]
 	movz w19, #1, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x30
 	bl {vg_gf25519_r64_sqrn}
 	str x4, [x0, #512]
 	str x5, [x0, #520]
@@ -167,11 +177,19 @@ vg_gf25519_r64_pow250:
 	str x6, [x0, #560]
 	str x7, [x0, #568]
 	umov x19, v16.d[0]
+	.cfi_restore x19
 	umov x20, v16.d[1]
+	.cfi_restore x20
 	umov x21, v17.d[0]
+	.cfi_restore x21
 	umov x22, v17.d[1]
+	.cfi_restore x22
 	umov x23, v18.d[0]
+	.cfi_restore x23
 	umov x24, v18.d[1]
+	.cfi_restore x24
 	umov x30, v0.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

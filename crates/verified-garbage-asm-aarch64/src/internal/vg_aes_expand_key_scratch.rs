@@ -11,6 +11,13 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_expand_key_scratch() {
     core::arch::naked_asm!(
+        r".cfi_startproc
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15",
         concat!("adrp x6, ", vg_sym_page!("{VG_AES_SBOX}")),
         concat!("add x6, x6, ", vg_sym_pageoff!("{VG_AES_SBOX}")),
         r".inst 0x3dc000d0,0x3dc004d1,0x3dc008d2,0x3dc00cd3,0x3dc010d4,0x3dc014d5,0x3dc018d6,0x3dc01cd7
@@ -47,6 +54,7 @@ b 27f
 cbnz x4, 21b
 .inst 0xf940c0b3,0xf940c4b4,0xf940c8b5,0xf940ccb6,0xf940d0b7,0xf940d4b8,0xf940d8b9,0xf940dcba
 .inst 0xf940e0bb,0xf940e4bc,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_AES_SBOX = sym crate::consts::VG_AES_SBOX,
     )

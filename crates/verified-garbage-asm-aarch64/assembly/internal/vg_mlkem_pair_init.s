@@ -5,6 +5,20 @@
 // gives.
 
 vg_mlkem_pair_init:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movi v0.2d, #0
 	str q0, [x19, #0]
 	str q0, [x19, #16]
@@ -52,7 +66,11 @@ vg_mlkem_pair_init:
 	dup v0.2d, x6
 	str q0, [x19, #320]
 	add x20, x19, #400
+	.cfi_undefined x20
 	add x21, x19, #904
+	.cfi_undefined x21
 	movz x22, #3, lsl #0
+	.cfi_undefined x22
 	ret
+	.cfi_endproc
 	.p2align 6

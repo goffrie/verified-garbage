@@ -11,6 +11,12 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_montgomery_inv_ntt() {
     core::arch::naked_asm!(
+        r".cfi_startproc
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15",
         concat!("adrp x1, ", vg_sym_page!("{VG_MLDSA_INV_FOLDED}")),
         concat!("add x1, x1, ", vg_sym_pageoff!("{VG_MLDSA_INV_FOLDED}")),
         r".inst 0x529c0029,0x72a00fe9,0x4e040d3f,0x91000023,0x91080024,0x910c0025,0x910e0026,0x910f0027
@@ -65,6 +71,7 @@ cbnz x11, 20b
 .inst 0x91004042,0xd100058c
 cbnz x12, 21b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_MLDSA_INV_FOLDED = sym crate::consts::VG_MLDSA_INV_FOLDED,
     )

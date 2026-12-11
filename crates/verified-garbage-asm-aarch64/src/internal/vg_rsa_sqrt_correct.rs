@@ -11,7 +11,14 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_sqrt_correct() {
     core::arch::naked_asm!(
-        r".inst 0xcb0900ef,0x8a0f0024,0xd1000425,0x8a0f00a5,0xf9400103,0xab040063,0x9a0700ed,0xab050063
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.inst 0xcb0900ef,0x8a0f0024,0xd1000425,0x8a0f00a5,0xf9400103,0xab040063,0x9a0700ed,0xab050063
 .inst 0x9a0701ad,0xf9000103,0x91002110,0xf9406806,0xd341fd83,0xcb060063,0xd37df063,0x8b030171
 .inst 0xd2800002,0x910004ce
 20:
@@ -20,6 +27,7 @@ pub(crate) unsafe extern "C" fn vg_rsa_sqrt_correct() {
 cbnz x14, 20b
 .inst 0xf9400203,0xab0d0063,0xf9000203,0x9a0700e4,0xcb090021,0xd2800025,0xca050084,0x8a040129
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

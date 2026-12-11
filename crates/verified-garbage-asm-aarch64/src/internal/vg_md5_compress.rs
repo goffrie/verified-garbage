@@ -11,7 +11,14 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_md5_compress() {
     core::arch::naked_asm!(
-        r"cbz x2, 20f
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x3
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+cbz x2, 20f
 21:
 .inst 0xb9400004,0xb9400405,0xb9400806,0xb9400c07,0x529fffee,0x72bfffee,0xb940002d,0x0b0d0084
 .inst 0x52948f0d,0x72baed4d,0x0b0d0084,0x4a0700cc,0x0a05018c,0x4a07018c,0x0b0c0084,0x13846484
@@ -107,6 +114,7 @@ pub(crate) unsafe extern "C" fn vg_md5_compress() {
 cbnz x2, 21b
 20:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

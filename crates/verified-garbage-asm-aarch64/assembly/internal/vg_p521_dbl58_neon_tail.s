@@ -5,8 +5,11 @@
 // gives.
 
 vg_p521_dbl58_neon_tail:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v31.d[0], x30
 	add x27, x0, #360
+	.cfi_undefined x27
 	ldp x1, x2, [x27, #0]
 	ldp x3, x4, [x27, #16]
 	ldp x5, x6, [x27, #32]
@@ -22,8 +25,10 @@ vg_p521_dbl58_neon_tail:
 	lsl x8, x8, #1
 	lsl x9, x9, #1
 	movn x22, #15, lsl #0
+	.cfi_undefined x22
 	movk x22, #8191, lsl #48
 	movn x23, #7, lsl #0
+	.cfi_undefined x23
 	movk x23, #8191, lsl #48
 	sub x16, x22, x1
 	str x16, [x0, #864]
@@ -68,6 +73,13 @@ vg_p521_dbl58_neon_tail:
 	lsl x16, x9, #1
 	add x9, x9, x16
 	add x27, x0, #288
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x30
 	bl {vg_p521_sqr58_add}
 	add x27, x0, #720
 	ldp x1, x2, [x27, #0]
@@ -170,5 +182,7 @@ vg_p521_dbl58_neon_tail:
 	add x27, x0, #360
 	bl {vg_p521_mul58_add}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

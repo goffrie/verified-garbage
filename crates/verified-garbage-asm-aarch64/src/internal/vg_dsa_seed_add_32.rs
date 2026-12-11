@@ -11,7 +11,22 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_dsa_seed_add_32() {
     core::arch::naked_asm!(
-        r".inst 0x39407c23,0x8b030000,0x39007c40,0xd348fc00,0x39407823,0x8b030000,0x39007840,0xd348fc00
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x39407c23,0x8b030000,0x39007c40,0xd348fc00,0x39407823,0x8b030000,0x39007840,0xd348fc00
 .inst 0x39407423,0x8b030000,0x39007440,0xd348fc00,0x39407023,0x8b030000,0x39007040,0xd348fc00
 .inst 0x39406c23,0x8b030000,0x39006c40,0xd348fc00,0x39406823,0x8b030000,0x39006840,0xd348fc00
 .inst 0x39406423,0x8b030000,0x39006440,0xd348fc00,0x39406023,0x8b030000,0x39006040,0xd348fc00
@@ -28,6 +43,7 @@ pub(crate) unsafe extern "C" fn vg_dsa_seed_add_32() {
 .inst 0x39400c23,0x8b030000,0x39000c40,0xd348fc00,0x39400823,0x8b030000,0x39000840,0xd348fc00
 .inst 0x39400423,0x8b030000,0x39000440,0xd348fc00,0x39400023,0x8b030000,0x39000040,0xd348fc00
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

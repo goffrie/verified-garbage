@@ -5,6 +5,20 @@
 // gives.
 
 vg_idea_expand_key:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr x9, [x0, #0]
 	ror x9, x9, #8
 	movz x10, #255, lsl #0
@@ -404,14 +418,24 @@ vg_idea_expand_key:
 	movz x9, #0, lsl #0
 	movz x11, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_idea_invert_key:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x13
 	movz x15, #65535, lsl #0
 	ldr w5, [x0, #96]
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	add x9, x3, #0
 	ldr w4, [x0, #96]
 	lsr x4, x4, #16
@@ -429,8 +453,10 @@ vg_idea_invert_key:
 	ldr w5, [x0, #100]
 	lsr x5, x5, #16
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #48
 	orr x9, x9, x3
 	str x9, [x1, #0]
@@ -444,8 +470,10 @@ vg_idea_invert_key:
 	orr x9, x9, x3
 	ldr w5, [x0, #84]
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #32
 	orr x9, x9, x3
 	ldr w4, [x0, #88]
@@ -464,8 +492,10 @@ vg_idea_invert_key:
 	ldr w5, [x0, #88]
 	lsr x5, x5, #16
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #16
 	orr x9, x9, x3
 	ldr w3, [x0, #80]
@@ -480,8 +510,10 @@ vg_idea_invert_key:
 	str x9, [x1, #16]
 	ldr w5, [x0, #72]
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	add x9, x3, #0
 	ldr w4, [x0, #76]
 	movz x3, #0, lsl #0
@@ -499,8 +531,10 @@ vg_idea_invert_key:
 	ldr w5, [x0, #76]
 	lsr x5, x5, #16
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #48
 	orr x9, x9, x3
 	str x9, [x1, #24]
@@ -514,8 +548,10 @@ vg_idea_invert_key:
 	orr x9, x9, x3
 	ldr w5, [x0, #60]
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #32
 	orr x9, x9, x3
 	ldr w4, [x0, #64]
@@ -534,8 +570,10 @@ vg_idea_invert_key:
 	ldr w5, [x0, #64]
 	lsr x5, x5, #16
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #16
 	orr x9, x9, x3
 	ldr w3, [x0, #56]
@@ -550,8 +588,10 @@ vg_idea_invert_key:
 	str x9, [x1, #40]
 	ldr w5, [x0, #48]
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	add x9, x3, #0
 	ldr w4, [x0, #52]
 	movz x3, #0, lsl #0
@@ -569,8 +609,10 @@ vg_idea_invert_key:
 	ldr w5, [x0, #52]
 	lsr x5, x5, #16
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #48
 	orr x9, x9, x3
 	str x9, [x1, #48]
@@ -584,8 +626,10 @@ vg_idea_invert_key:
 	orr x9, x9, x3
 	ldr w5, [x0, #36]
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #32
 	orr x9, x9, x3
 	ldr w4, [x0, #40]
@@ -604,8 +648,10 @@ vg_idea_invert_key:
 	ldr w5, [x0, #40]
 	lsr x5, x5, #16
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #16
 	orr x9, x9, x3
 	ldr w3, [x0, #32]
@@ -620,8 +666,10 @@ vg_idea_invert_key:
 	str x9, [x1, #64]
 	ldr w5, [x0, #24]
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	add x9, x3, #0
 	ldr w4, [x0, #28]
 	movz x3, #0, lsl #0
@@ -639,8 +687,10 @@ vg_idea_invert_key:
 	ldr w5, [x0, #28]
 	lsr x5, x5, #16
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #48
 	orr x9, x9, x3
 	str x9, [x1, #72]
@@ -654,8 +704,10 @@ vg_idea_invert_key:
 	orr x9, x9, x3
 	ldr w5, [x0, #12]
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #32
 	orr x9, x9, x3
 	ldr w4, [x0, #16]
@@ -674,8 +726,10 @@ vg_idea_invert_key:
 	ldr w5, [x0, #16]
 	lsr x5, x5, #16
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #16
 	orr x9, x9, x3
 	ldr w3, [x0, #8]
@@ -690,8 +744,10 @@ vg_idea_invert_key:
 	str x9, [x1, #88]
 	ldr w5, [x0, #0]
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	add x9, x3, #0
 	ldr w4, [x0, #0]
 	lsr x4, x4, #16
@@ -709,8 +765,10 @@ vg_idea_invert_key:
 	ldr w5, [x0, #4]
 	lsr x5, x5, #16
 	add x14, x30, #0
+	.cfi_register x30, x14
 	bl {vg_idea_inverse}
 	add x30, x14, #0
+	.cfi_restore x30
 	lsl x3, x3, #48
 	orr x9, x9, x3
 	str x9, [x1, #96]
@@ -722,15 +780,19 @@ vg_idea_invert_key:
 	movz x11, #0, lsl #0
 	movz x12, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_idea_ecb:
+	.cfi_startproc
 	cbz x2, 20f
 	movz x15, #65535, lsl #0
 21:
 	dup v0.2d, x30
+	.cfi_undefined x30
 	bl {vg_idea_crypt}
 	umov x30, v0.d[0]
+	.cfi_restore x30
 	add x1, x1, #8
 	sub x2, x2, #1
 	cbnz x2, 21b
@@ -748,4 +810,5 @@ vg_idea_ecb:
 	movz x13, #0, lsl #0
 	movz x14, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6

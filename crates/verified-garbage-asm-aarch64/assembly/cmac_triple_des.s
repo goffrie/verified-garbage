@@ -5,7 +5,9 @@
 // gives.
 
 vg_cmac_triple_des_stream_init:
+	.cfi_startproc
 	sub sp, sp, #640
+	.cfi_def_cfa_offset 640
 	add x3, sp, #0
 	movz x9, #0, lsl #0
 	str x9, [x0, #400]
@@ -15,19 +17,34 @@ vg_cmac_triple_des_stream_init:
 	add x2, x9, #0
 	add x15, x3, #0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_triple_des_expand_key}
 	add x30, x9, #0
+	.cfi_restore x30
 	add x14, x2, #0
 	add x2, x2, #384
 	movz x5, #0, lsl #0
 	add x9, x30, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_register x30, x9
 	bl {vg_triple_des_prep}
 	add x30, x9, #0
+	.cfi_restore x30
 	add x10, x15, #0
 	movz x13, #8, lsl #0
 	dup v7.2d, x30
+	.cfi_undefined x30
 	bl {vg_triple_des_crypt}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x19, [x15, #384]
 	ldr x20, [x15, #392]
 	ldr x21, [x15, #400]
@@ -56,11 +73,15 @@ vg_cmac_triple_des_stream_init:
 	rev x6, x5
 	str x6, [x2, #8]
 	add sp, sp, #640
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #640
+	.cfi_def_cfa_offset 640
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #10, lsl #0
@@ -73,11 +94,15 @@ vg_cmac_triple_des_stream_init:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	add sp, sp, #640
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_cmac_triple_des_absorb:
+	.cfi_startproc
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	add x4, sp, #0
 	str x19, [x4, #640]
 	str x20, [x4, #648]
@@ -85,9 +110,13 @@ vg_cmac_triple_des_absorb:
 	str x22, [x4, #664]
 	str x23, [x4, #672]
 	add x19, x0, #0
+	.cfi_offset x19, -48
 	add x21, x2, #0
+	.cfi_offset x21, -32
 	add x22, x3, #0
+	.cfi_offset x22, -24
 	add x23, x4, #0
+	.cfi_offset x23, -16
 	cbz x1, 20f
 	sub x9, x1, #1
 	movz x10, #7, lsl #0
@@ -138,8 +167,15 @@ vg_cmac_triple_des_absorb:
 	add x15, x4, #0
 	cbz x3, 28f
 	add x9, x30, #0
+	.cfi_offset x20, -40
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_register x30, x9
 	bl {vg_triple_des_prep}
 	add x30, x9, #0
+	.cfi_restore x30
 29:
 	ldr x5, [x1, #0]
 	ldr x6, [x2, #0]
@@ -148,8 +184,10 @@ vg_cmac_triple_des_absorb:
 	add x10, x15, #0
 	movz x13, #8, lsl #0
 	dup v7.2d, x30
+	.cfi_undefined x30
 	bl {vg_triple_des_crypt}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	rev x5, x5
 	str x5, [x1, #0]
 	add x2, x2, #8
@@ -181,8 +219,10 @@ vg_cmac_triple_des_absorb:
 	add x15, x4, #0
 	cbz x3, 211f
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_triple_des_prep}
 	add x30, x9, #0
+	.cfi_restore x30
 212:
 	ldr x5, [x1, #0]
 	ldr x6, [x2, #0]
@@ -191,8 +231,10 @@ vg_cmac_triple_des_absorb:
 	add x10, x15, #0
 	movz x13, #8, lsl #0
 	dup v7.2d, x30
+	.cfi_undefined x30
 	bl {vg_triple_des_crypt}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	rev x5, x5
 	str x5, [x1, #0]
 	add x2, x2, #8
@@ -228,11 +270,20 @@ vg_cmac_triple_des_absorb:
 	ldr x22, [x23, #664]
 	ldr x23, [x23, #672]
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #688
+	.cfi_def_cfa_offset 688
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #10, lsl #0
@@ -248,11 +299,15 @@ vg_cmac_triple_des_absorb:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #688
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_cmac_triple_des_finish:
+	.cfi_startproc
 	sub sp, sp, #640
+	.cfi_def_cfa_offset 640
 	add x3, sp, #0
 	ldr x9, [x0, #400]
 	str x9, [x2, #0]
@@ -299,13 +354,26 @@ vg_cmac_triple_des_finish:
 	eor x5, x5, x6
 	rev x5, x5
 	add x9, x30, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_register x30, x9
 	bl {vg_triple_des_prep}
 	add x30, x9, #0
+	.cfi_restore x30
 	add x10, x15, #0
 	movz x13, #8, lsl #0
 	dup v7.2d, x30
+	.cfi_undefined x30
 	bl {vg_triple_des_crypt}
 	umov x30, v7.d[0]
+	.cfi_restore x30
 	ldr x19, [x15, #384]
 	ldr x20, [x15, #392]
 	ldr x21, [x15, #400]
@@ -318,11 +386,15 @@ vg_cmac_triple_des_finish:
 	rev x5, x5
 	str x5, [x1, #0]
 	add sp, sp, #640
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #640
+	.cfi_def_cfa_offset 640
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #10, lsl #0
@@ -335,5 +407,7 @@ vg_cmac_triple_des_finish:
 	sub x10, x10, #1
 	cbnz x10, 25b
 	add sp, sp, #640
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,10 @@
 // gives.
 
 vg_idea_crypt:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x15
 	ldrb w3, [x1, #0]
 	lsl x3, x3, #8
 	ldrb w7, [x1, #1]
@@ -160,4 +164,5 @@ vg_idea_crypt:
 	strb w14, [x1, #6]
 	sub x0, x0, #96
 	ret
+	.cfi_endproc
 	.p2align 6

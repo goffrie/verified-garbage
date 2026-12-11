@@ -5,6 +5,7 @@
 // gives.
 
 vg_ffdh_parameter_candidate_sieved:
+	.cfi_startproc
 	str x0, [x7, #128]
 	str x1, [x7, #144]
 	str x1, [x7, #168]
@@ -227,8 +228,10 @@ vg_ffdh_parameter_candidate_sieved:
 	movz x7, #0, lsl #0
 	sub x8, x7, #1
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_ffdh_sieve}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	ldr x5, [x0, #32]
 	orr x5, x5, x1
 	str x5, [x0, #32]
@@ -292,8 +295,10 @@ vg_ffdh_parameter_candidate_sieved:
 	madd x9, x9, x11, x0
 	add x9, x9, #256
 	add x4, x30, #0
+	.cfi_register x30, x4
 	bl {vg_prime_table_write}
 	add x30, x4, #0
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x9, #11, lsl #0
@@ -308,8 +313,10 @@ vg_ffdh_parameter_candidate_sieved:
 	movz x7, #0, lsl #0
 	sub x8, x7, #1
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_ffdh_sieve}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	ldr x5, [x0, #32]
 	orr x5, x5, x1
 	str x5, [x0, #32]
@@ -385,8 +392,10 @@ vg_ffdh_parameter_candidate_sieved:
 	movz x7, #0, lsl #0
 	sub x8, x7, #1
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_ffdh_sieve}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	ldr x5, [x0, #32]
 	orr x5, x5, x1
 	str x5, [x0, #32]
@@ -551,27 +560,45 @@ vg_ffdh_parameter_candidate_sieved:
 	lsr x3, x3, #63
 	cbz x3, 230f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 231f
 230:
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_start}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x13, #6, lsl #0
 	str x13, [x0, #208]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 232:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_4_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x13, [x0, #208]
 	sub x13, x13, #1
 	str x13, [x0, #208]
 	cbnz x13, 232b
 231:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x11, [x0, #224]
 	movz x16, #6, lsl #0
@@ -765,6 +792,7 @@ vg_ffdh_parameter_candidate_sieved:
 	str x6, [x17, #0]
 	movz x3, #0, lsl #0
 	str x3, [x0, #24]
+	.cfi_undefined x30
 240:
 	ldr x3, [x0, #200]
 	ldr x4, [x0, #216]
@@ -2051,11 +2079,34 @@ vg_ffdh_parameter_candidate_sieved:
 212:
 210:
 	b 22f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
+	.cfi_restore x30
 21:
 	movz x3, #0, lsl #0
 	ldr x2, [x0, #136]
 	str x3, [x2, #0]
 	movz x0, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 22:
 	ret
+	.cfi_endproc
 	.p2align 6

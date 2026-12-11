@@ -5,7 +5,13 @@
 // gives.
 
 vg_blowfish_cfb64_encrypt:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
 	sub sp, sp, #224
+	.cfi_def_cfa_offset 224
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #128]
@@ -19,11 +25,15 @@ vg_blowfish_cfb64_encrypt:
 	str x27, [x5, #192]
 	str x28, [x5, #200]
 	add x25, x1, #0
+	.cfi_offset x25, -48
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x25, #0]
 	str x6, [x5, #0]
 	cbz x24, 20f
+	.cfi_offset x27, -32
 21:
 	umov x8, v8.d[0]
 	umov x9, v9.d[0]
@@ -42,8 +52,10 @@ vg_blowfish_cfb64_encrypt:
 	add x5, x0, #0
 	movz x7, #4, lsl #0
 	dup v27.2d, x30
+	.cfi_undefined x30
 	bl {vg_blowfish_batch}
 	umov x30, v27.d[0]
+	.cfi_restore x30
 	dup v8.2d, x8
 	dup v9.2d, x9
 	dup v10.2d, x10
@@ -70,10 +82,14 @@ vg_blowfish_cfb64_encrypt:
 	ldr x21, [x5, #144]
 	ldr x22, [x5, #152]
 	ldr x23, [x5, #160]
+	.cfi_restore x23
 	ldr x24, [x5, #168]
+	.cfi_restore x24
 	ldr x25, [x5, #176]
+	.cfi_restore x25
 	ldr x26, [x5, #184]
 	ldr x27, [x5, #192]
+	.cfi_restore x27
 	ldr x28, [x5, #200]
 	movz x17, #0, lsl #0
 	add x16, sp, #0
@@ -92,6 +108,7 @@ vg_blowfish_cfb64_encrypt:
 	stp x17, x17, [x16, #192]
 	stp x17, x17, [x16, #208]
 	add sp, sp, #224
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x7, #0, lsl #0
 	movi v0.2d, #0
@@ -116,10 +133,17 @@ vg_blowfish_cfb64_encrypt:
 	movi v30.2d, #0
 	movi v31.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_blowfish_cfb64_decrypt:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
 	sub sp, sp, #224
+	.cfi_def_cfa_offset 224
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #128]
@@ -133,11 +157,15 @@ vg_blowfish_cfb64_decrypt:
 	str x27, [x5, #192]
 	str x28, [x5, #200]
 	add x25, x1, #0
+	.cfi_offset x25, -48
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x25, #0]
 	str x6, [x5, #0]
 	cbz x24, 20f
+	.cfi_offset x27, -32
 21:
 	umov x8, v8.d[0]
 	umov x9, v9.d[0]
@@ -156,8 +184,10 @@ vg_blowfish_cfb64_decrypt:
 	add x5, x0, #0
 	movz x7, #4, lsl #0
 	dup v27.2d, x30
+	.cfi_undefined x30
 	bl {vg_blowfish_batch}
 	umov x30, v27.d[0]
+	.cfi_restore x30
 	dup v8.2d, x8
 	dup v9.2d, x9
 	dup v10.2d, x10
@@ -186,10 +216,14 @@ vg_blowfish_cfb64_decrypt:
 	ldr x21, [x5, #144]
 	ldr x22, [x5, #152]
 	ldr x23, [x5, #160]
+	.cfi_restore x23
 	ldr x24, [x5, #168]
+	.cfi_restore x24
 	ldr x25, [x5, #176]
+	.cfi_restore x25
 	ldr x26, [x5, #184]
 	ldr x27, [x5, #192]
+	.cfi_restore x27
 	ldr x28, [x5, #200]
 	movz x17, #0, lsl #0
 	add x16, sp, #0
@@ -208,6 +242,7 @@ vg_blowfish_cfb64_decrypt:
 	stp x17, x17, [x16, #192]
 	stp x17, x17, [x16, #208]
 	add sp, sp, #224
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x7, #0, lsl #0
 	movi v0.2d, #0
@@ -232,10 +267,17 @@ vg_blowfish_cfb64_decrypt:
 	movi v30.2d, #0
 	movi v31.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_blowfish_cfb64_encrypt_final:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
 	sub sp, sp, #224
+	.cfi_def_cfa_offset 224
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #128]
@@ -249,11 +291,15 @@ vg_blowfish_cfb64_encrypt_final:
 	str x27, [x5, #192]
 	str x28, [x5, #200]
 	add x25, x1, #0
+	.cfi_offset x25, -48
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x25, #0]
 	str x6, [x5, #0]
 	cbz x24, 20f
+	.cfi_offset x27, -32
 21:
 	umov x8, v8.d[0]
 	umov x9, v9.d[0]
@@ -272,8 +318,10 @@ vg_blowfish_cfb64_encrypt_final:
 	add x5, x0, #0
 	movz x7, #4, lsl #0
 	dup v27.2d, x30
+	.cfi_undefined x30
 	bl {vg_blowfish_batch}
 	umov x30, v27.d[0]
+	.cfi_restore x30
 	dup v8.2d, x8
 	dup v9.2d, x9
 	dup v10.2d, x10
@@ -315,10 +363,14 @@ vg_blowfish_cfb64_encrypt_final:
 	ldr x21, [x5, #144]
 	ldr x22, [x5, #152]
 	ldr x23, [x5, #160]
+	.cfi_restore x23
 	ldr x24, [x5, #168]
+	.cfi_restore x24
 	ldr x25, [x5, #176]
+	.cfi_restore x25
 	ldr x26, [x5, #184]
 	ldr x27, [x5, #192]
+	.cfi_restore x27
 	ldr x28, [x5, #200]
 	movz x17, #0, lsl #0
 	add x16, sp, #0
@@ -337,6 +389,7 @@ vg_blowfish_cfb64_encrypt_final:
 	stp x17, x17, [x16, #192]
 	stp x17, x17, [x16, #208]
 	add sp, sp, #224
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x7, #0, lsl #0
 	movi v0.2d, #0
@@ -361,10 +414,17 @@ vg_blowfish_cfb64_encrypt_final:
 	movi v30.2d, #0
 	movi v31.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_blowfish_cfb64_decrypt_final:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
 	sub sp, sp, #224
+	.cfi_def_cfa_offset 224
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #128]
@@ -378,11 +438,15 @@ vg_blowfish_cfb64_decrypt_final:
 	str x27, [x5, #192]
 	str x28, [x5, #200]
 	add x25, x1, #0
+	.cfi_offset x25, -48
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	ldr x6, [x25, #0]
 	str x6, [x5, #0]
 	cbz x24, 20f
+	.cfi_offset x27, -32
 21:
 	umov x8, v8.d[0]
 	umov x9, v9.d[0]
@@ -401,8 +465,10 @@ vg_blowfish_cfb64_decrypt_final:
 	add x5, x0, #0
 	movz x7, #4, lsl #0
 	dup v27.2d, x30
+	.cfi_undefined x30
 	bl {vg_blowfish_batch}
 	umov x30, v27.d[0]
+	.cfi_restore x30
 	dup v8.2d, x8
 	dup v9.2d, x9
 	dup v10.2d, x10
@@ -446,10 +512,14 @@ vg_blowfish_cfb64_decrypt_final:
 	ldr x21, [x5, #144]
 	ldr x22, [x5, #152]
 	ldr x23, [x5, #160]
+	.cfi_restore x23
 	ldr x24, [x5, #168]
+	.cfi_restore x24
 	ldr x25, [x5, #176]
+	.cfi_restore x25
 	ldr x26, [x5, #184]
 	ldr x27, [x5, #192]
+	.cfi_restore x27
 	ldr x28, [x5, #200]
 	movz x17, #0, lsl #0
 	add x16, sp, #0
@@ -468,6 +538,7 @@ vg_blowfish_cfb64_decrypt_final:
 	stp x17, x17, [x16, #192]
 	stp x17, x17, [x16, #208]
 	add sp, sp, #224
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x7, #0, lsl #0
 	movi v0.2d, #0
@@ -492,4 +563,5 @@ vg_blowfish_cfb64_decrypt_final:
 	movi v30.2d, #0
 	movi v31.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,11 +5,18 @@
 // gives.
 
 vg_p192_sqr_mul_mod_p:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x14
+	.cfi_same_value x15
 	mov v16.d[0], x19
 	mov v16.d[1], x21
 	mov v17.d[0], x22
 	add x19, x1, #0
+	.cfi_undefined x19
 	sub x21, x2, #992
+	.cfi_undefined x21
+	.cfi_undefined x22
 20:
 	sub x1, x19, #2
 	lsr x1, x1, #63
@@ -170,7 +177,11 @@ vg_p192_sqr_mul_mod_p:
 	sub x19, x19, #1
 	cbnz x19, 20b
 	umov x19, v16.d[0]
+	.cfi_restore x19
 	umov x21, v16.d[1]
+	.cfi_restore x21
 	umov x22, v17.d[0]
+	.cfi_restore x22
 	ret
+	.cfi_endproc
 	.p2align 6

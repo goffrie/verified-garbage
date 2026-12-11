@@ -5,6 +5,14 @@
 // gives.
 
 vg_rc2_encrypt_block:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	str x19, [x2, #0]
 	str x20, [x2, #8]
 	str x21, [x2, #16]
@@ -12,18 +20,22 @@ vg_rc2_encrypt_block:
 	movz x9, #65535, lsl #0
 	ldr x8, [x1, #0]
 	add x19, x8, #0
+	.cfi_escape 0x10, 19, 2, 114, 0
 	lsr x19, x19, #0
 	lsl x19, x19, #48
 	lsr x19, x19, #48
 	add x20, x8, #0
+	.cfi_escape 0x10, 20, 2, 114, 8
 	lsr x20, x20, #16
 	lsl x20, x20, #48
 	lsr x20, x20, #48
 	add x21, x8, #0
+	.cfi_escape 0x10, 21, 2, 114, 16
 	lsr x21, x21, #32
 	lsl x21, x21, #48
 	lsr x21, x21, #48
 	add x22, x8, #0
+	.cfi_escape 0x10, 22, 2, 114, 24
 	lsr x22, x22, #48
 	lsl x22, x22, #48
 	lsr x22, x22, #48
@@ -210,8 +222,13 @@ vg_rc2_encrypt_block:
 	orr x8, x8, x3
 	str x8, [x1, #0]
 	ldr x19, [x2, #0]
+	.cfi_restore x19
 	ldr x20, [x2, #8]
+	.cfi_restore x20
 	ldr x21, [x2, #16]
+	.cfi_restore x21
 	ldr x22, [x2, #24]
+	.cfi_restore x22
 	ret
+	.cfi_endproc
 	.p2align 6

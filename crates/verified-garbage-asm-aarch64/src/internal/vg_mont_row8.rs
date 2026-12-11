@@ -11,7 +11,23 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mont_row8() {
     core::arch::naked_asm!(
-        r".inst 0x4e181fdd,0x910001b0,0x91000031
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x12
+.inst 0x4e181fdd,0x910001b0,0x91000031
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 20:
 .inst 0xf9400213,0xf9400614,0xf9400a15,0xf9400e16,0xf9401217,0xf9401618,0xf9401a19,0xf9401e1a
 .inst 0xf9400622,0xf9400a23,0xf9400e24,0xf9401225,0xf9401626,0xf9401a29,0xf9401e2b,0xab0700e1
@@ -59,7 +75,10 @@ pub(crate) unsafe extern "C" fn vg_mont_row8() {
 .inst 0xf9401e0d,0xba0d035a,0x9a0700ea,0xf9000213,0xf9000614,0xf9000a15,0xf9000e16,0xf9001217
 .inst 0xf9001618,0xf9001a19,0xf9001e1a,0x91010231,0xd10005ef
 cbnz x15, 20b
-.inst 0x4e183fbe,0xd65f03c0
+.inst 0x4e183fbe
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

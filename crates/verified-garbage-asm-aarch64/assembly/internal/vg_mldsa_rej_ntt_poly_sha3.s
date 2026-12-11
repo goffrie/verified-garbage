@@ -5,13 +5,18 @@
 // gives.
 
 vg_mldsa_rej_ntt_poly_sha3:
+	.cfi_startproc
+	.cfi_same_value x12
 	str x25, [x2, #2016]
 	str x26, [x2, #2024]
 	str x27, [x2, #2032]
 	str x30, [x2, #2040]
 	add x25, x2, #0
+	.cfi_escape 0x10, 25, 3, 137, 224, 15
 	add x26, x1, #0
+	.cfi_escape 0x10, 26, 3, 137, 232, 15
 	movz x27, #0, lsl #0
+	.cfi_escape 0x10, 27, 3, 137, 240, 15
 	add x3, x0, #0
 	movz x4, #34, lsl #0
 	movz x9, #0, lsl #0
@@ -32,6 +37,7 @@ vg_mldsa_rej_ntt_poly_sha3:
 	movz x1, #168, lsl #0
 	movz x2, #0, lsl #0
 	add x5, x25, #200
+	.cfi_escape 0x10, 30, 3, 137, 248, 15
 	bl {vg_keccak_absorb_scratch_sha3}
 	add x2, x0, #0
 	add x0, x25, #0
@@ -84,8 +90,13 @@ vg_mldsa_rej_ntt_poly_sha3:
 	sub x0, x4, #1
 	lsr x0, x0, #63
 	ldr x30, [x25, #2040]
+	.cfi_restore x30
 	ldr x26, [x25, #2024]
+	.cfi_restore x26
 	ldr x27, [x25, #2032]
+	.cfi_restore x27
 	ldr x25, [x25, #2016]
+	.cfi_restore x25
 	ret
+	.cfi_endproc
 	.p2align 6

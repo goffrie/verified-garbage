@@ -11,7 +11,17 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_gcm_seal_batches_aes_sha3() {
     core::arch::naked_asm!(
-        r".inst 0xb9403e8a,0x5ac0094a,0xd2f8400c,0x4e080d91,0x3dc00690,0x4e200a10,0x910002e9,0xd347ff4b
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.inst 0xb9403e8a,0x5ac0094a,0xd2f8400c,0x4e080d91,0x3dc00690,0x4e200a10,0x910002e9,0xd347ff4b
 .inst 0xd1002acd,0xd10032ce
 cbz x13, 20f
 cbz x14, 22f
@@ -293,6 +303,7 @@ cbnz x11, 29b
 .inst 0xce1b6a94,0x0ef1e29a,0x6e124252,0x6e1a435a,0xce146a50,0x910201ef,0x91020129
 21:
 .inst 0x4e200a10,0x3d800690,0x5ac0094c,0xb9003e8c,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

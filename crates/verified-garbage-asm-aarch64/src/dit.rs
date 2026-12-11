@@ -19,13 +19,30 @@ pub const VG_DIT_ENTER_FEATURES: verified_garbage_cpu::Features = verified_garba
 #[unsafe(naked)]
 pub unsafe extern "C" fn vg_dit_enter() -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd53b42a0,0xd358fc00
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd53b42a0,0xd358fc00
 cbz x0, 20f
 b 21f
 20:
 .inst 0xd503415f
 21:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -46,13 +63,30 @@ pub const VG_DIT_ENTER_DSB_FEATURES: verified_garbage_cpu::Features = verified_g
 #[unsafe(naked)]
 pub unsafe extern "C" fn vg_dit_enter_dsb() -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd53b42a0,0xd358fc00
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd53b42a0,0xd358fc00
 cbz x0, 20f
 b 21f
 20:
 .inst 0xd503415f,0xd5033f9f,0xd5033fdf
 21:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -73,13 +107,30 @@ pub const VG_DIT_ENTER_SB_FEATURES: verified_garbage_cpu::Features = verified_ga
 #[unsafe(naked)]
 pub unsafe extern "C" fn vg_dit_enter_sb() -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd53b42a0,0xd358fc00
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd53b42a0,0xd358fc00
 cbz x0, 20f
 b 21f
 20:
 .inst 0xd503415f,0xd50330ff
 21:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -100,7 +151,25 @@ pub const VG_DIT_CLEAR_FEATURES: verified_garbage_cpu::Features = verified_garba
 #[unsafe(naked)]
 pub unsafe extern "C" fn vg_dit_clear() {
     core::arch::naked_asm!(
-        r".inst 0xd503405f,0xd65f03c0
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd503405f,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

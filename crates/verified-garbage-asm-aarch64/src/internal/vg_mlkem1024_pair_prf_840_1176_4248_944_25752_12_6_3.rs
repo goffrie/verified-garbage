@@ -11,13 +11,35 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem1024_pair_prf_840_1176_4248_944_25752_12_6_3() {
     core::arch::naked_asm!(
-        r".inst 0x91126382,0xf9038453,0xf9038854,0xf9038c55,0xf9039056,0xf9039457,0xf903985e,0x91000053
+        r".cfi_startproc
+.inst 0x91126382,0xf9038453,0xf9038854,0xf9038c55,0xf9039056,0xf9039457,0xf903985e,0x91000053
+.cfi_escape 0x10, 19, 3, 131, 136, 14
 .inst 0x910d2388,0xd2806009,0xd280602a,0xf903427e
+.cfi_escape 0x10, 20, 3, 131, 144, 14
+.cfi_escape 0x10, 21, 3, 131, 152, 14
+.cfi_escape 0x10, 22, 3, 131, 160, 14
+.cfi_escape 0x10, 30, 3, 131, 128, 13
 bl {vg_mlkem_pair_init}
-.inst 0xf943427e,0x910ec381,0xd283e0c2,0xf903427e
+.inst 0xf943427e
+.cfi_restore x30
+.inst 0x910ec381,0xd283e0c2,0xf903427e
+.cfi_escape 0x10, 30, 3, 131, 128, 13
 bl {vg_mlkem_prf_block}
-.inst 0xf943427e,0x91180262,0xf900405e,0x91000260,0x91000381,0xf94007f0,0xd63f0200,0xf943427e
-.inst 0xf903427e
+.inst 0xf943427e
+.cfi_restore x30
+.inst 0x91180262,0xf900405e,0x91000260,0x91000381,0xf94007f0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
+.inst 0xd63f0200,0xf943427e,0xf903427e
 bl {vg_mlkem_squeeze_pair}
 .inst 0xf943427e,0xd28d1102,0x8b020382,0xf903427e
 bl {vg_mlkem_prf_out}
@@ -45,6 +67,7 @@ b 21f
 bl {vg_mlkem_extra_pair_w16}
 21:
 .inst 0xf9439a7e,0xf9439677,0xf9439276,0xf9438e75,0xf9438a74,0xf9438673,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mlkem_pair_init = sym crate::mlkem1024::vg_mlkem_pair_init::vg_mlkem_pair_init,
         vg_mlkem_prf_block = sym crate::mlkem1024::vg_mlkem_prf_block::vg_mlkem_prf_block,

@@ -5,7 +5,10 @@
 // gives.
 
 vg_scrypt_blockmix:
+	.cfi_startproc
+	.cfi_same_value x0
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	str x19, [x4, #64]
 	str x20, [x4, #72]
 	str x21, [x4, #80]
@@ -13,17 +16,26 @@ vg_scrypt_blockmix:
 	str x24, [x4, #96]
 	str x22, [x4, #104]
 	add x23, x1, #0
+	.cfi_escape 0x10, 23, 3, 116, 216, 0
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 116, 192, 0
 	add x20, x2, #0
+	.cfi_escape 0x10, 20, 3, 116, 200, 0
 	add x22, x4, #0
+	.cfi_escape 0x10, 22, 3, 134, 232, 0
 	lsl x9, x1, #6
 	add x21, x2, x9
+	.cfi_escape 0x10, 21, 3, 134, 208, 0
 	lsl x9, x1, #7
 	add x24, x0, x9
+	.cfi_escape 0x10, 24, 3, 134, 224, 0
 	sub x24, x24, #64
 	ldr w2, [x24, #0]
 	ldr w3, [x24, #4]
 	ldr w4, [x24, #8]
+	.cfi_escape 0x10, 19, 3, 134, 192, 0
+	.cfi_escape 0x10, 20, 3, 134, 200, 0
+	.cfi_escape 0x10, 23, 3, 134, 216, 0
 	ldr w5, [x24, #12]
 	ldr w6, [x24, #16]
 	ldr w7, [x24, #20]
@@ -1006,11 +1018,19 @@ vg_scrypt_blockmix:
 	sub x23, x23, #1
 	cbnz x23, 20b
 	ldr x19, [x22, #64]
+	.cfi_restore x19
 	ldr x20, [x22, #72]
+	.cfi_restore x20
 	ldr x21, [x22, #80]
+	.cfi_restore x21
 	ldr x23, [x22, #88]
+	.cfi_restore x23
 	ldr x24, [x22, #96]
+	.cfi_restore x24
 	ldr x22, [x22, #104]
+	.cfi_restore x22
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

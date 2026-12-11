@@ -5,15 +5,27 @@
 // gives.
 
 vg_mlkem1024_enc_rest_dk_9:
+	.cfi_startproc
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	str x30, [x28, #30440]
 	str x24, [x28, #30448]
 	str x19, [x28, #30456]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 4, 140, 248, 237, 1
 	add x24, x1, #0
+	.cfi_escape 0x10, 24, 4, 140, 240, 237, 1
 	movz x0, #25752, lsl #0
 	add x0, x28, x0
 	movz x1, #20632, lsl #0
 	add x1, x28, x1
+	.cfi_escape 0x10, 30, 4, 140, 232, 237, 1
 	bl {vg_mlkem16_cbd2}
 	movz x0, #20632, lsl #0
 	add x0, x28, x0
@@ -1151,7 +1163,11 @@ vg_mlkem1024_enc_rest_dk_9:
 	movz x3, #160, lsl #0
 	bl {vg_mlkem1024_compress_encode}
 	ldr x30, [x28, #30440]
+	.cfi_restore x30
 	ldr x24, [x28, #30448]
+	.cfi_restore x24
 	ldr x19, [x28, #30456]
+	.cfi_restore x19
 	ret
+	.cfi_endproc
 	.p2align 6

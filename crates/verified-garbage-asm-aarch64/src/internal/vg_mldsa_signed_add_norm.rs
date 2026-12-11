@@ -11,7 +11,20 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_signed_add_norm() {
     core::arch::naked_asm!(
-        r".inst 0x529c0029,0x72a00fe9,0x4e040d30,0x52800009,0x72a00809,0x4e040d39,0x4e040c58,0x6f00e41f
+        r".cfi_startproc
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x529c0029,0x72a00fe9,0x4e040d30,0x52800009,0x72a00809,0x4e040d39,0x4e040c58,0x6f00e41f
 .inst 0x52800029,0x72a00009,0x4e040d3b,0x6ebb871b,0x4ebb8718,0xd280020a
 20:
 .inst 0x3dc00000,0x3dc00021,0x4ea18400,0x4eb98406,0x4f2904c6,0x6eb094c0,0x3d800000,0x4ebb8402
@@ -23,6 +36,7 @@ pub(crate) unsafe extern "C" fn vg_mldsa_signed_add_norm() {
 cbnz x10, 20b
 .inst 0x0e043fe0,0x0e0c3fe9,0x2a090000,0x0e143fe9,0x2a090000,0x0e1c3fe9,0x2a090000,0x11000400
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

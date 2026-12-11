@@ -11,7 +11,8 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_keygen_candidate() {
     core::arch::naked_asm!(
-        r".inst 0xf94007e8,0xf9004100,0xf9004901,0xf9004502,0xf9004d03,0xf9005104,0xf9005505,0xf9005d06
+        r".cfi_startproc
+.inst 0xf94007e8,0xf9004100,0xf9004901,0xf9004502,0xf9004d03,0xf9005104,0xf9005505,0xf9005d06
 .inst 0xf9006107,0xf94003e9,0xf9006509,0x91000100,0xf9404001,0xf9404802,0xd2800003
 20:
 .inst 0x39000023,0x91000421,0xd1000442
@@ -83,9 +84,11 @@ cbnz x14, 216b
 27:
 cbnz x15, 217f
 .inst 0xf940180c,0xf940700b,0xd2800169,0x9b0b0129,0x91040129,0x910003c4
+.cfi_register x30, x4
 bl {vg_prime_table_write}
-.inst 0x9100009e,0xd2801003,0xd2802004,0xd2800225,0xeb050186,0x9a83208a,0xd2800001,0xd2800007
-.inst 0xd10004e8
+.inst 0x9100009e
+.cfi_restore x30
+.inst 0xd2801003,0xd2802004,0xd2800225,0xeb050186,0x9a83208a,0xd2800001,0xd2800007,0xd10004e8
 219:
 .inst 0xf9400131,0x91002129,0x91000223,0xd29fffe4,0x8a040063,0x91000064,0x9b047c65,0xd2800046
 .inst 0xcb0500c5,0x9b057c84,0x9b047c65,0xd2800046,0xcb0500c5,0x9b057c84,0x9b047c65,0xd2800046
@@ -172,23 +175,44 @@ cbnz x14, 235b
 .inst 0xf94001a3,0xd37ffc63
 cbz x3, 236f
 .inst 0x4e181fde
+.cfi_undefined x30
 bl {vg_mont_r2}
 .inst 0x4e183fde
+.cfi_restore x30
 b 237f
 236:
 .inst 0x4e181fde
+.cfi_undefined x30
 bl {vg_mont_r2_start}
-.inst 0x4e183fde,0xd28000cd,0xf900680d
+.inst 0x4e183fde
+.cfi_restore x30
+.inst 0xd28000cd,0xf900680d
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
 238:
 .inst 0x4e081fdf
+.cfi_undefined x30
 bl {vg_rsa_square_4_4}
-.inst 0x4e083ffe,0xf940680d,0xd10005ad,0xf900680d
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0xf940680d,0xd10005ad,0xf900680d
 cbnz x13, 238b
 237:
 .inst 0x4e081fdf
+.cfi_undefined x30
 bl {vg_rsa_mul_6_4_7}
-.inst 0x4e083ffe,0xf940180c,0xf940700b,0xd28000d0,0x9b0b0210,0x91040210,0xd2800131,0x9b0b0231
-.inst 0x91040231,0x9100018e
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0xf940180c,0xf940700b,0xd28000d0,0x9b0b0210,0x91040210,0xd2800131,0x9b0b0231,0x91040231
+.inst 0x9100018e
 239:
 .inst 0xf9400203,0xf9000223,0x91002210,0x91002231,0xd10005ce
 cbnz x14, 239b
@@ -235,6 +259,7 @@ cbnz x14, 244b
 cbnz x14, 245b
 .inst 0xd341fca6,0xca0500c6,0x8a0f00c6,0xca0500c6,0xf9000226,0xd2800023,0xf9005003,0xd2800003
 .inst 0xf9005403
+.cfi_undefined x30
 246:
 .inst 0xf9406403,0xf9406c04,0xcb040063,0xf9404804,0xeb040063,0xd2800007,0xd2800024,0x9a872085
 cbz x5, 247f
@@ -315,22 +340,111 @@ b 259f
 .inst 0xd2800003,0xf9404402,0xf9000043,0xd2800000
 259:
 b 234f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_restore x30
 233:
 .inst 0xf9406c03,0xf9404402,0xf9000043,0xd2800060
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 234:
 b 225f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_restore x30
 224:
 .inst 0xf9406c03,0xf9404402,0xf9000043,0xd2800060
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 225:
 b 218f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_restore x30
 217:
 .inst 0xf9406c03,0xf9404402,0xf9000043,0xd2800040
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 218:
 b 22f
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_restore x30
 21:
 .inst 0xd2800003,0xf9404402,0xf9000043,0xd2800000
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 22:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_prime_table_write = sym crate::dsa::vg_prime_table_write::vg_prime_table_write,
         vg_mont_r2 = sym crate::dsa::vg_mont_r2::vg_mont_r2,

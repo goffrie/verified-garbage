@@ -5,6 +5,8 @@
 // gives.
 
 vg_brainpoolp512r1_check_point:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v24.d[0], x21
 	mov v24.d[1], x22
 	mov v25.d[0], x23
@@ -73,8 +75,14 @@ vg_brainpoolp512r1_check_point:
 	mov v30.d[0], x25
 	mov v30.d[1], x24
 	add x23, x0, #2240
+	.cfi_undefined x23
 	add x25, x0, #2176
+	.cfi_undefined x25
 	add x24, x0, #2560
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x24
+	.cfi_undefined x30
 	bl {vg_brainpoolp512r1_prod}
 	add x23, x0, #2304
 	add x25, x0, #2368
@@ -109,9 +117,13 @@ vg_brainpoolp512r1_check_point:
 	add x24, x0, #2752
 	bl {vg_sub8_mod}
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	umov x23, v31.d[0]
+	.cfi_restore x23
 	umov x25, v30.d[0]
+	.cfi_restore x25
 	umov x24, v30.d[1]
+	.cfi_restore x24
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #2688]
 	ldr x2, [x0, #2696]
@@ -232,9 +244,12 @@ vg_brainpoolp512r1_check_point:
 	eor x1, x1, x2
 	str x1, [x0, #2872]
 	umov x21, v24.d[0]
+	.cfi_restore x21
 	umov x22, v24.d[1]
+	.cfi_restore x22
 	umov x23, v25.d[0]
 	umov x24, v25.d[1]
 	umov x25, v26.d[0]
 	ret
+	.cfi_endproc
 	.p2align 6

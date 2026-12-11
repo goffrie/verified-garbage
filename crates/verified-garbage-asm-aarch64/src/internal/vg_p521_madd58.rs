@@ -11,7 +11,20 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_p521_madd58() {
     core::arch::naked_asm!(
-        r".inst 0x4e081fdf,0x9106c01b,0xa9400b61,0xa9411363,0xa9421b65,0xa9432367,0xf9402369,0x9107e01b
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0x4e081fdf,0x9106c01b
+.cfi_undefined x27
+.inst 0xa9400b61,0xa9411363,0xa9421b65,0xa9432367,0xf9402369,0x9107e01b
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x30
 bl {vg_p521_sqr58}
 .inst 0x9107e01b,0xa9402f6a,0xa941376c,0xa9423f6e,0xa9435373,0xf9402375,0x9106c01b,0xa9400b61
 .inst 0xa9411363,0xa9421b65,0xa9432367,0xf9402369,0x9109001b
@@ -75,7 +88,10 @@ bl {vg_p521_mul58}
 .inst 0x8b1700a5,0xcb1000a5,0xf940c810,0x8b1700c6,0xcb1000c6,0xf940cc10,0x8b1700e7,0xcb1000e7
 .inst 0xf940d010,0x8b170108,0xcb100108,0xf940d410,0x8b170129,0xcb100129,0x9105a01b
 bl {vg_p521_mul58_add}
-.inst 0x4e083ffe,0xd65f03c0
+.inst 0x4e083ffe
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_p521_sqr58 = sym crate::ec_p521::vg_p521_sqr58::vg_p521_sqr58,
         vg_p521_mul58 = sym crate::ec_p521::vg_p521_mul58::vg_p521_mul58,

@@ -5,6 +5,8 @@
 // gives.
 
 vg_camellia_crypt_prepared:
+	.cfi_startproc
+	.cfi_same_value x3
 	add x5, x1, #0
 	str x19, [x5, #2944]
 	str x20, [x5, #2952]
@@ -17,6 +19,7 @@ vg_camellia_crypt_prepared:
 	str x27, [x5, #3008]
 	str x28, [x5, #3016]
 	sub x21, x0, #18
+	.cfi_escape 0x10, 21, 3, 113, 144, 23
 	cbz x21, 20f
 	add x4, x5, #0
 	add x4, x4, #2816
@@ -28,6 +31,7 @@ vg_camellia_crypt_prepared:
 	add x2, x30, #0
 	add x1, x5, #0
 	add x1, x1, #768
+	.cfi_escape 0x10, 21, 3, 113, 144, 17
 	ldr x6, [x5, #3032]
 	ldr x7, [x5, #3048]
 	ldr x8, [x5, #3064]
@@ -36,6 +40,9 @@ vg_camellia_crypt_prepared:
 	ldr x11, [x5, #3112]
 	ldr x12, [x5, #3128]
 	ldr x13, [x5, #3144]
+	.cfi_escape 0x10, 19, 3, 113, 128, 17
+	.cfi_escape 0x10, 20, 3, 113, 136, 17
+	.cfi_register x30, x2
 	bl {vg_camellia_to_bs}
 	str x6, [x5, #576]
 	str x7, [x5, #584]
@@ -80,6 +87,7 @@ vg_camellia_crypt_prepared:
 	str x13, [x5, #568]
 	ldr x21, [x5, #576]
 	ldr x24, [x1, #64]
+	.cfi_escape 0x10, 24, 3, 113, 168, 17
 	eor x21, x21, x24
 	str x21, [x5, #576]
 	ldr x21, [x5, #584]
@@ -111,6 +119,16 @@ vg_camellia_crypt_prepared:
 	eor x21, x21, x24
 	str x21, [x5, #632]
 	add x1, x1, #128
+	.cfi_escape 0x10, 19, 3, 117, 128, 23
+	.cfi_escape 0x10, 20, 3, 117, 136, 23
+	.cfi_escape 0x10, 21, 3, 117, 144, 23
+	.cfi_escape 0x10, 22, 3, 117, 152, 23
+	.cfi_escape 0x10, 23, 3, 117, 160, 23
+	.cfi_escape 0x10, 24, 3, 117, 168, 23
+	.cfi_escape 0x10, 25, 3, 117, 176, 23
+	.cfi_escape 0x10, 26, 3, 117, 184, 23
+	.cfi_escape 0x10, 27, 3, 117, 192, 23
+	.cfi_escape 0x10, 28, 3, 117, 200, 23
 22:
 	add x0, x1, #384
 23:
@@ -516,15 +534,27 @@ vg_camellia_crypt_prepared:
 	str x12, [x5, #3120]
 	str x13, [x5, #3136]
 	add x30, x2, #0
+	.cfi_restore x30
 	ldr x19, [x5, #2944]
+	.cfi_restore x19
 	ldr x20, [x5, #2952]
+	.cfi_restore x20
 	ldr x21, [x5, #2960]
+	.cfi_restore x21
 	ldr x22, [x5, #2968]
+	.cfi_restore x22
 	ldr x23, [x5, #2976]
+	.cfi_restore x23
 	ldr x24, [x5, #2984]
+	.cfi_restore x24
 	ldr x25, [x5, #2992]
+	.cfi_restore x25
 	ldr x26, [x5, #3000]
+	.cfi_restore x26
 	ldr x27, [x5, #3008]
+	.cfi_restore x27
 	ldr x28, [x5, #3016]
+	.cfi_restore x28
 	ret
+	.cfi_endproc
 	.p2align 6

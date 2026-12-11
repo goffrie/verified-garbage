@@ -5,9 +5,13 @@
 // gives.
 
 vg_brainpoolp320r1_prod:
+	.cfi_startproc
+	.cfi_same_value x0
 	ldr x15, [x0, #64]
 	ldr x24, [x0, #72]
+	.cfi_undefined x24
 	ldr x25, [x0, #80]
+	.cfi_undefined x25
 	movz x7, #0, lsl #0
 	ldr x4, [x23, #0]
 	ldr x5, [x23, #8]
@@ -306,4 +310,5 @@ vg_brainpoolp320r1_prod:
 	str x9, [x21, #24]
 	str x10, [x21, #32]
 	ret
+	.cfi_endproc
 	.p2align 6

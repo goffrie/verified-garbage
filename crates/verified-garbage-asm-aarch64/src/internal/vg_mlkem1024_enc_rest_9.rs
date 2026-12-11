@@ -11,8 +11,21 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem1024_enc_rest_9() {
     core::arch::naked_asm!(
-        r".inst 0xf93b779e,0xf93b7b98,0xf93b7f93,0x91000013,0x91000038,0xd28c9300,0x8b000380,0xd28a1301
-.inst 0x8b010381
+        r".cfi_startproc
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf93b779e,0xf93b7b98,0xf93b7f93,0x91000013
+.cfi_escape 0x10, 19, 4, 140, 248, 237, 1
+.inst 0x91000038
+.cfi_escape 0x10, 24, 4, 140, 240, 237, 1
+.inst 0xd28c9300,0x8b000380,0xd28a1301,0x8b010381
+.cfi_escape 0x10, 30, 4, 140, 232, 237, 1
 bl {vg_mlkem16_cbd2}
 .inst 0xd28a1300,0x8b000380
 bl {vg_mlkem16_ntt}
@@ -249,7 +262,14 @@ bl {vg_mlkem_decode_decompress}
 bl {vg_mlkem_add}
 .inst 0xd28d1300,0x8b000380,0xd28000a1,0x91160302,0xd2801403
 bl {vg_mlkem1024_compress_encode}
-.inst 0xf97b779e,0xf97b7b98,0xf97b7f93,0xd65f03c0
+.inst 0xf97b779e
+.cfi_restore x30
+.inst 0xf97b7b98
+.cfi_restore x24
+.inst 0xf97b7f93
+.cfi_restore x19
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mlkem16_cbd2 = sym crate::mlkem1024::vg_mlkem16_cbd2::vg_mlkem16_cbd2,
         vg_mlkem16_ntt = sym crate::mlkem1024::vg_mlkem16_ntt::vg_mlkem16_ntt,

@@ -5,6 +5,8 @@
 // gives.
 
 vg_p256_cached_add_head:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v29.d[0], x30
 	ldr x1, [x0, #576]
 	ldr x2, [x0, #584]
@@ -25,18 +27,28 @@ vg_p256_cached_add_head:
 	umulh x16, x1, x11
 	mul x17, x2, x11
 	umulh x20, x2, x7
+	.cfi_undefined x20
 	adcs x12, x12, x9
 	umulh x21, x2, x11
+	.cfi_undefined x21
 	umulh x22, x7, x11
+	.cfi_undefined x22
 	mul x23, x7, x11
+	.cfi_undefined x23
 	sub x24, x6, x14
+	.cfi_undefined x24
 	umulh x25, x7, x7
+	.cfi_undefined x25
 	mul x26, x7, x7
+	.cfi_undefined x26
 	adcs x17, x16, x17
 	umulh x27, x11, x11
+	.cfi_undefined x27
 	mul x28, x11, x11
+	.cfi_undefined x28
 	adcs x23, x23, x21
 	movz x30, #0, lsl #0
+	.cfi_undefined x30
 	adc x22, x22, x30
 	adds x13, x12, x13
 	adcs x20, x17, x20
@@ -715,5 +727,7 @@ vg_p256_cached_add_head:
 	str x13, [x0, #976]
 	str x15, [x0, #984]
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

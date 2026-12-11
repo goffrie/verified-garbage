@@ -5,6 +5,7 @@
 // gives.
 
 vg_ed448_r56_comb_base:
+	.cfi_startproc
 	add x3, x0, #0
 	movz x12, #65535, lsl #0
 	movk x12, #4095, lsl #16
@@ -27,6 +28,7 @@ vg_ed448_r56_comb_base:
 	str x19, [x3, #3920]
 	str x30, [x3, #3928]
 	add x19, x1, #0
+	.cfi_escape 0x10, 19, 3, 112, 208, 30
 	sub x9, x19, #56
 	cbnz x9, 20f
 	movz x4, #38435, lsl #0
@@ -256,6 +258,16 @@ vg_ed448_r56_comb_base:
 	str x4, [x3, #816]
 	ldr x4, [x3, #760]
 	str x4, [x3, #824]
+	.cfi_escape 0x10, 19, 3, 115, 208, 30
+	.cfi_escape 0x10, 21, 3, 115, 216, 29
+	.cfi_escape 0x10, 22, 3, 115, 232, 29
+	.cfi_escape 0x10, 23, 3, 115, 248, 29
+	.cfi_escape 0x10, 24, 3, 115, 136, 30
+	.cfi_escape 0x10, 25, 3, 115, 152, 30
+	.cfi_escape 0x10, 26, 3, 115, 168, 30
+	.cfi_escape 0x10, 27, 3, 115, 184, 30
+	.cfi_escape 0x10, 28, 3, 115, 200, 30
+	.cfi_escape 0x10, 30, 3, 115, 216, 30
 22:
 	sub x19, x19, #1
 	lsl x8, x19, #3
@@ -1170,6 +1182,16 @@ vg_ed448_r56_comb_base:
 	str x5, [x3, #1400]
 	bl {vg_ed448_r56_add_affine}
 	add x3, x3, #64
+	.cfi_escape 0x10, 19, 3, 115, 144, 30
+	.cfi_escape 0x10, 21, 3, 115, 152, 29
+	.cfi_escape 0x10, 22, 3, 115, 168, 29
+	.cfi_escape 0x10, 23, 3, 115, 184, 29
+	.cfi_escape 0x10, 24, 3, 115, 200, 29
+	.cfi_escape 0x10, 25, 3, 115, 216, 29
+	.cfi_escape 0x10, 26, 3, 115, 232, 29
+	.cfi_escape 0x10, 27, 3, 115, 248, 29
+	.cfi_escape 0x10, 28, 3, 115, 136, 30
+	.cfi_escape 0x10, 30, 3, 115, 152, 30
 	movz x0, #65534, lsl #0
 	movk x0, #65535, lsl #16
 	movk x0, #65535, lsl #32
@@ -1288,6 +1310,16 @@ vg_ed448_r56_comb_base:
 	str x5, [x3, #1400]
 	bl {vg_ed448_r56_add_affine}
 	sub x3, x3, #64
+	.cfi_escape 0x10, 19, 3, 115, 208, 30
+	.cfi_escape 0x10, 21, 3, 115, 216, 29
+	.cfi_escape 0x10, 22, 3, 115, 232, 29
+	.cfi_escape 0x10, 23, 3, 115, 248, 29
+	.cfi_escape 0x10, 24, 3, 115, 136, 30
+	.cfi_escape 0x10, 25, 3, 115, 152, 30
+	.cfi_escape 0x10, 26, 3, 115, 168, 30
+	.cfi_escape 0x10, 27, 3, 115, 184, 30
+	.cfi_escape 0x10, 28, 3, 115, 200, 30
+	.cfi_escape 0x10, 30, 3, 115, 216, 30
 	cbnz x19, 22b
 	ldr x4, [x3, #512]
 	str x4, [x3, #64]
@@ -1346,14 +1378,25 @@ vg_ed448_r56_comb_base:
 	ldr q14, [x3, #3888]
 	ldr q15, [x3, #3904]
 	umov x21, v8.d[1]
+	.cfi_restore x21
 	umov x22, v9.d[1]
+	.cfi_restore x22
 	umov x23, v10.d[1]
+	.cfi_restore x23
 	umov x24, v11.d[1]
+	.cfi_restore x24
 	umov x25, v12.d[1]
+	.cfi_restore x25
 	umov x26, v13.d[1]
+	.cfi_restore x26
 	umov x27, v14.d[1]
+	.cfi_restore x27
 	umov x28, v15.d[1]
+	.cfi_restore x28
 	ldr x19, [x3, #3920]
+	.cfi_restore x19
 	ldr x30, [x3, #3928]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

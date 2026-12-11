@@ -5,6 +5,16 @@
 // gives.
 
 vg_pbkdf2_hmac_sha384_iterate_core:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add w2, w2, #0
 	str x19, [x4, #640]
 	str x20, [x4, #648]
@@ -14,10 +24,15 @@ vg_pbkdf2_hmac_sha384_iterate_core:
 	str x24, [x4, #680]
 	str x30, [x4, #688]
 	add x19, x4, #696
+	.cfi_escape 0x10, 19, 2, 131, 72
 	add x20, x4, #0
+	.cfi_escape 0x10, 20, 2, 131, 80
 	add x21, x4, #760
+	.cfi_escape 0x10, 21, 2, 131, 88
 	add x23, x3, #0
+	.cfi_escape 0x10, 23, 2, 131, 104
 	add x24, x2, #0
+	.cfi_escape 0x10, 24, 2, 131, 112
 	ldp x9, x10, [x1, #0]
 	stp x9, x10, [x21, #0]
 	ldp x9, x10, [x1, #16]
@@ -43,6 +58,7 @@ vg_pbkdf2_hmac_sha384_iterate_core:
 	str w9, [x21, #104]
 	str w9, [x21, #108]
 	movz x22, #176, lsl #0
+	.cfi_escape 0x10, 22, 2, 131, 96
 	lsr x9, x22, #61
 	rev x9, x9
 	str x9, [x19, #176]
@@ -53,6 +69,7 @@ vg_pbkdf2_hmac_sha384_iterate_core:
 	str x9, [x19, #184]
 	add x22, x0, #0
 	cbz x24, 20f
+	.cfi_escape 0x10, 30, 2, 131, 120
 21:
 	ldp x9, x10, [x22, #0]
 	stp x9, x10, [x19, #0]
@@ -170,11 +187,24 @@ vg_pbkdf2_hmac_sha384_iterate_core:
 	cbnz x24, 21b
 20:
 	ldr x30, [x20, #688]
+	.cfi_restore x30
 	ldr x19, [x20, #640]
+	.cfi_restore x19
+	.cfi_escape 0x10, 20, 3, 132, 136, 5
+	.cfi_escape 0x10, 21, 3, 132, 144, 5
+	.cfi_escape 0x10, 22, 3, 132, 152, 5
+	.cfi_escape 0x10, 23, 3, 132, 160, 5
+	.cfi_escape 0x10, 24, 3, 132, 168, 5
 	ldr x21, [x20, #656]
+	.cfi_restore x21
 	ldr x22, [x20, #664]
+	.cfi_restore x22
 	ldr x23, [x20, #672]
+	.cfi_restore x23
 	ldr x24, [x20, #680]
+	.cfi_restore x24
 	ldr x20, [x20, #648]
+	.cfi_restore x20
 	ret
+	.cfi_endproc
 	.p2align 6

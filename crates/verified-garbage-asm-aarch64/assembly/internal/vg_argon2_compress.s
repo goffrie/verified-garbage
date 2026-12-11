@@ -5,6 +5,8 @@
 // gives.
 
 vg_argon2_compress:
+	.cfi_startproc
+	.cfi_same_value x3
 	ldr q0, [x0, #0]
 	ldr q1, [x1, #0]
 	eor v0.16b, v0.16b, v1.16b
@@ -3912,4 +3914,5 @@ vg_argon2_compress:
 	eor v0.16b, v0.16b, v1.16b
 	str q0, [x2, #1008]
 	ret
+	.cfi_endproc
 	.p2align 6

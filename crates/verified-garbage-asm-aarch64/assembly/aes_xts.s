@@ -5,6 +5,7 @@
 // gives.
 
 vg_aes_xts_encrypt_unit_aes:
+	.cfi_startproc
 	str x19, [x6, #2208]
 	str x20, [x6, #2216]
 	str x21, [x6, #2224]
@@ -13,10 +14,15 @@ vg_aes_xts_encrypt_unit_aes:
 	str x30, [x6, #2248]
 	str x24, [x6, #2256]
 	add x24, x6, #0
+	.cfi_escape 0x10, 24, 3, 136, 208, 17
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 136, 160, 17
 	add x20, x2, #0
+	.cfi_escape 0x10, 20, 3, 136, 168, 17
 	add x23, x4, #0
+	.cfi_escape 0x10, 23, 3, 136, 192, 17
 	add x22, x5, #0
+	.cfi_escape 0x10, 22, 3, 136, 184, 17
 	ldr x9, [x3, #0]
 	str x9, [x24, #2176]
 	ldr x9, [x3, #8]
@@ -30,6 +36,7 @@ vg_aes_xts_encrypt_unit_aes:
 	add x3, x24, #2176
 	movz x4, #1, lsl #0
 	add x5, x24, #0
+	.cfi_escape 0x10, 30, 3, 136, 200, 17
 	bl {vg_aes_xts_encrypt_aes}
 	add x0, x19, #0
 	add x1, x20, #0
@@ -62,12 +69,18 @@ vg_aes_xts_encrypt_unit_aes:
 	bl {vg_aes_xts_encrypt_aes}
 20:
 	ldr x19, [x24, #2208]
+	.cfi_restore x19
 	ldr x20, [x24, #2216]
+	.cfi_restore x20
 	ldr x21, [x24, #2224]
 	ldr x22, [x24, #2232]
+	.cfi_restore x22
 	ldr x23, [x24, #2240]
+	.cfi_restore x23
 	ldr x30, [x24, #2248]
+	.cfi_restore x30
 	ldr x24, [x24, #2256]
+	.cfi_restore x24
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -112,9 +125,11 @@ vg_aes_xts_encrypt_unit_aes:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_xts_decrypt_unit_aes:
+	.cfi_startproc
 	str x19, [x6, #2208]
 	str x20, [x6, #2216]
 	str x21, [x6, #2224]
@@ -123,10 +138,15 @@ vg_aes_xts_decrypt_unit_aes:
 	str x30, [x6, #2248]
 	str x24, [x6, #2256]
 	add x24, x6, #0
+	.cfi_escape 0x10, 24, 3, 136, 208, 17
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 136, 160, 17
 	add x20, x2, #0
+	.cfi_escape 0x10, 20, 3, 136, 168, 17
 	add x23, x4, #0
+	.cfi_escape 0x10, 23, 3, 136, 192, 17
 	add x22, x5, #0
+	.cfi_escape 0x10, 22, 3, 136, 184, 17
 	ldr x9, [x3, #0]
 	str x9, [x24, #2176]
 	ldr x9, [x3, #8]
@@ -140,6 +160,7 @@ vg_aes_xts_decrypt_unit_aes:
 	add x3, x24, #2176
 	movz x4, #1, lsl #0
 	add x5, x24, #0
+	.cfi_escape 0x10, 30, 3, 136, 200, 17
 	bl {vg_aes_xts_encrypt_aes}
 	lsr x9, x22, #4
 	lsl x9, x9, #4
@@ -154,6 +175,7 @@ vg_aes_xts_decrypt_unit_aes:
 	sub x4, x4, #1
 	bl {vg_aes_xts_decrypt_aes}
 	add x21, x24, #2192
+	.cfi_escape 0x10, 21, 2, 133, 32
 	ldr x9, [x24, #2176]
 	str x9, [x24, #2192]
 	ldr x9, [x24, #2184]
@@ -201,6 +223,7 @@ vg_aes_xts_decrypt_unit_aes:
 	add x5, x24, #0
 	bl {vg_aes_xts_decrypt_aes}
 	b 21f
+	.cfi_restore x21
 20:
 	add x0, x19, #0
 	add x1, x20, #0
@@ -209,14 +232,22 @@ vg_aes_xts_decrypt_unit_aes:
 	lsr x4, x22, #4
 	add x5, x24, #0
 	bl {vg_aes_xts_decrypt_aes}
+	.cfi_escape 0x10, 21, 3, 136, 176, 17
 21:
 	ldr x19, [x24, #2208]
+	.cfi_restore x19
 	ldr x20, [x24, #2216]
+	.cfi_restore x20
 	ldr x21, [x24, #2224]
+	.cfi_restore x21
 	ldr x22, [x24, #2232]
+	.cfi_restore x22
 	ldr x23, [x24, #2240]
+	.cfi_restore x23
 	ldr x30, [x24, #2248]
+	.cfi_restore x30
 	ldr x24, [x24, #2256]
+	.cfi_restore x24
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -261,9 +292,11 @@ vg_aes_xts_decrypt_unit_aes:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_xts_encrypt_unit_neon:
+	.cfi_startproc
 	str x19, [x6, #2208]
 	str x20, [x6, #2216]
 	str x21, [x6, #2224]
@@ -272,10 +305,15 @@ vg_aes_xts_encrypt_unit_neon:
 	str x30, [x6, #2248]
 	str x24, [x6, #2256]
 	add x24, x6, #0
+	.cfi_escape 0x10, 24, 3, 136, 208, 17
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 136, 160, 17
 	add x20, x2, #0
+	.cfi_escape 0x10, 20, 3, 136, 168, 17
 	add x23, x4, #0
+	.cfi_escape 0x10, 23, 3, 136, 192, 17
 	add x22, x5, #0
+	.cfi_escape 0x10, 22, 3, 136, 184, 17
 	ldr x9, [x3, #0]
 	str x9, [x24, #2176]
 	ldr x9, [x3, #8]
@@ -289,6 +327,7 @@ vg_aes_xts_encrypt_unit_neon:
 	add x3, x24, #2176
 	movz x4, #1, lsl #0
 	add x5, x24, #0
+	.cfi_escape 0x10, 30, 3, 136, 200, 17
 	bl {vg_aes_xts_encrypt_neon}
 	add x0, x19, #0
 	add x1, x20, #0
@@ -321,12 +360,18 @@ vg_aes_xts_encrypt_unit_neon:
 	bl {vg_aes_xts_encrypt_neon}
 20:
 	ldr x19, [x24, #2208]
+	.cfi_restore x19
 	ldr x20, [x24, #2216]
+	.cfi_restore x20
 	ldr x21, [x24, #2224]
 	ldr x22, [x24, #2232]
+	.cfi_restore x22
 	ldr x23, [x24, #2240]
+	.cfi_restore x23
 	ldr x30, [x24, #2248]
+	.cfi_restore x30
 	ldr x24, [x24, #2256]
+	.cfi_restore x24
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -371,9 +416,11 @@ vg_aes_xts_encrypt_unit_neon:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_xts_decrypt_unit_neon:
+	.cfi_startproc
 	str x19, [x6, #2208]
 	str x20, [x6, #2216]
 	str x21, [x6, #2224]
@@ -382,10 +429,15 @@ vg_aes_xts_decrypt_unit_neon:
 	str x30, [x6, #2248]
 	str x24, [x6, #2256]
 	add x24, x6, #0
+	.cfi_escape 0x10, 24, 3, 136, 208, 17
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 136, 160, 17
 	add x20, x2, #0
+	.cfi_escape 0x10, 20, 3, 136, 168, 17
 	add x23, x4, #0
+	.cfi_escape 0x10, 23, 3, 136, 192, 17
 	add x22, x5, #0
+	.cfi_escape 0x10, 22, 3, 136, 184, 17
 	ldr x9, [x3, #0]
 	str x9, [x24, #2176]
 	ldr x9, [x3, #8]
@@ -399,6 +451,7 @@ vg_aes_xts_decrypt_unit_neon:
 	add x3, x24, #2176
 	movz x4, #1, lsl #0
 	add x5, x24, #0
+	.cfi_escape 0x10, 30, 3, 136, 200, 17
 	bl {vg_aes_xts_encrypt_neon}
 	lsr x9, x22, #4
 	lsl x9, x9, #4
@@ -413,6 +466,7 @@ vg_aes_xts_decrypt_unit_neon:
 	sub x4, x4, #1
 	bl {vg_aes_xts_decrypt_neon}
 	add x21, x24, #2192
+	.cfi_escape 0x10, 21, 2, 133, 32
 	ldr x9, [x24, #2176]
 	str x9, [x24, #2192]
 	ldr x9, [x24, #2184]
@@ -460,6 +514,7 @@ vg_aes_xts_decrypt_unit_neon:
 	add x5, x24, #0
 	bl {vg_aes_xts_decrypt_neon}
 	b 21f
+	.cfi_restore x21
 20:
 	add x0, x19, #0
 	add x1, x20, #0
@@ -468,14 +523,22 @@ vg_aes_xts_decrypt_unit_neon:
 	lsr x4, x22, #4
 	add x5, x24, #0
 	bl {vg_aes_xts_decrypt_neon}
+	.cfi_escape 0x10, 21, 3, 136, 176, 17
 21:
 	ldr x19, [x24, #2208]
+	.cfi_restore x19
 	ldr x20, [x24, #2216]
+	.cfi_restore x20
 	ldr x21, [x24, #2224]
+	.cfi_restore x21
 	ldr x22, [x24, #2232]
+	.cfi_restore x22
 	ldr x23, [x24, #2240]
+	.cfi_restore x23
 	ldr x30, [x24, #2248]
+	.cfi_restore x30
 	ldr x24, [x24, #2256]
+	.cfi_restore x24
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -520,9 +583,13 @@ vg_aes_xts_decrypt_unit_neon:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_xts_encrypt_unit:
+	.cfi_startproc
+	.cfi_same_value x7
+	.cfi_same_value x8
 	str x19, [x6, #2208]
 	str x20, [x6, #2216]
 	str x21, [x6, #2224]
@@ -531,10 +598,15 @@ vg_aes_xts_encrypt_unit:
 	str x30, [x6, #2248]
 	str x24, [x6, #2256]
 	add x24, x6, #0
+	.cfi_escape 0x10, 24, 3, 136, 208, 17
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 136, 160, 17
 	add x20, x2, #0
+	.cfi_escape 0x10, 20, 3, 136, 168, 17
 	add x23, x4, #0
+	.cfi_escape 0x10, 23, 3, 136, 192, 17
 	add x22, x5, #0
+	.cfi_escape 0x10, 22, 3, 136, 184, 17
 	ldr x9, [x3, #0]
 	str x9, [x24, #2176]
 	ldr x9, [x3, #8]
@@ -548,6 +620,7 @@ vg_aes_xts_encrypt_unit:
 	add x3, x24, #2176
 	movz x4, #1, lsl #0
 	add x5, x24, #0
+	.cfi_escape 0x10, 30, 3, 136, 200, 17
 	bl {vg_aes_xts_encrypt}
 	add x0, x19, #0
 	add x1, x20, #0
@@ -580,12 +653,18 @@ vg_aes_xts_encrypt_unit:
 	bl {vg_aes_xts_encrypt}
 20:
 	ldr x19, [x24, #2208]
+	.cfi_restore x19
 	ldr x20, [x24, #2216]
+	.cfi_restore x20
 	ldr x21, [x24, #2224]
 	ldr x22, [x24, #2232]
+	.cfi_restore x22
 	ldr x23, [x24, #2240]
+	.cfi_restore x23
 	ldr x30, [x24, #2248]
+	.cfi_restore x30
 	ldr x24, [x24, #2256]
+	.cfi_restore x24
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -627,9 +706,13 @@ vg_aes_xts_encrypt_unit:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_xts_decrypt_unit:
+	.cfi_startproc
+	.cfi_same_value x7
+	.cfi_same_value x8
 	str x19, [x6, #2208]
 	str x20, [x6, #2216]
 	str x21, [x6, #2224]
@@ -638,10 +721,15 @@ vg_aes_xts_decrypt_unit:
 	str x30, [x6, #2248]
 	str x24, [x6, #2256]
 	add x24, x6, #0
+	.cfi_escape 0x10, 24, 3, 136, 208, 17
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 136, 160, 17
 	add x20, x2, #0
+	.cfi_escape 0x10, 20, 3, 136, 168, 17
 	add x23, x4, #0
+	.cfi_escape 0x10, 23, 3, 136, 192, 17
 	add x22, x5, #0
+	.cfi_escape 0x10, 22, 3, 136, 184, 17
 	ldr x9, [x3, #0]
 	str x9, [x24, #2176]
 	ldr x9, [x3, #8]
@@ -655,6 +743,7 @@ vg_aes_xts_decrypt_unit:
 	add x3, x24, #2176
 	movz x4, #1, lsl #0
 	add x5, x24, #0
+	.cfi_escape 0x10, 30, 3, 136, 200, 17
 	bl {vg_aes_xts_encrypt}
 	lsr x9, x22, #4
 	lsl x9, x9, #4
@@ -669,6 +758,7 @@ vg_aes_xts_decrypt_unit:
 	sub x4, x4, #1
 	bl {vg_aes_xts_decrypt}
 	add x21, x24, #2192
+	.cfi_escape 0x10, 21, 2, 133, 32
 	ldr x9, [x24, #2176]
 	str x9, [x24, #2192]
 	ldr x9, [x24, #2184]
@@ -716,6 +806,7 @@ vg_aes_xts_decrypt_unit:
 	add x5, x24, #0
 	bl {vg_aes_xts_decrypt}
 	b 21f
+	.cfi_restore x21
 20:
 	add x0, x19, #0
 	add x1, x20, #0
@@ -724,14 +815,22 @@ vg_aes_xts_decrypt_unit:
 	lsr x4, x22, #4
 	add x5, x24, #0
 	bl {vg_aes_xts_decrypt}
+	.cfi_escape 0x10, 21, 3, 136, 176, 17
 21:
 	ldr x19, [x24, #2208]
+	.cfi_restore x19
 	ldr x20, [x24, #2216]
+	.cfi_restore x20
 	ldr x21, [x24, #2224]
+	.cfi_restore x21
 	ldr x22, [x24, #2232]
+	.cfi_restore x22
 	ldr x23, [x24, #2240]
+	.cfi_restore x23
 	ldr x30, [x24, #2248]
+	.cfi_restore x30
 	ldr x24, [x24, #2256]
+	.cfi_restore x24
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -774,4 +873,5 @@ vg_aes_xts_decrypt_unit:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6

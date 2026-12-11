@@ -5,6 +5,13 @@
 // gives.
 
 vg_sm4_serial_crypt:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
 	ldr q16, [x5, #0]
 	ldr q17, [x5, #16]
 	ldr q18, [x5, #32]
@@ -140,4 +147,5 @@ vg_sm4_serial_crypt:
 	rev w6, w6
 	str w6, [x5, #780]
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,14 @@
 // gives.
 
 vg_triple_des_crypt:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x8
+	.cfi_same_value x15
 	movz x7, #16, lsl #0
 	movk x7, #4, lsl #48
 	and x11, x5, x7
@@ -669,4 +677,5 @@ vg_triple_des_crypt:
 	and x6, x6, x7
 	eor x5, x5, x6
 	ret
+	.cfi_endproc
 	.p2align 6

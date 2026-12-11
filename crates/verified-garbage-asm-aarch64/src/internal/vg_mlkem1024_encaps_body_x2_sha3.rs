@@ -11,7 +11,10 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem1024_encaps_body_x2_sha3() {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf9000bfe,0x4e083d10,0xf9000ff0",
+        r".cfi_startproc
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf9000bfe,0x4e083d10,0xf9000ff0",
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_f1600}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_f1600}")),
         r".inst 0x4e081e08",
@@ -21,8 +24,24 @@ pub(crate) unsafe extern "C" fn vg_mlkem1024_encaps_body_x2_sha3() {
         concat!("adrp x16, ", vg_sym_page!("{vg_keccak_f1600_x3_sha3}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{vg_keccak_f1600_x3_sha3}")),
         r".inst 0xf90007f0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_mlkem1024_encaps_core}
-.inst 0xf9400ff0,0x4e081e08,0xf9400bfe,0x910083ff,0xd65f03c0
+.inst 0xf9400ff0,0x4e081e08,0xf9400bfe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_mlkem1024_encaps_core = sym crate::mlkem1024::vg_mlkem1024_encaps_core::vg_mlkem1024_encaps_core,
         vg_keccak_f1600 = sym crate::ed448::vg_keccak_f1600::vg_keccak_f1600,

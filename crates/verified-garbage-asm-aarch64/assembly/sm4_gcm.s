@@ -5,7 +5,9 @@
 // gives.
 
 vg_sm4_gcm_seal_ctr32_sm4_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
@@ -13,14 +15,20 @@ vg_sm4_gcm_seal_ctr32_sm4_ghash_aes:
 	adrp x16, {vg_sm4_ctr32_sm4}
 	add x16, x16, {vg_sm4_ctr32_sm4}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_seal_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1040
+	.cfi_def_cfa_offset 1040
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -34,11 +42,15 @@ vg_sm4_gcm_seal_ctr32_sm4_ghash_aes:
 	cbnz x10, 20b
 	str q31, [x9, #0]
 	add sp, sp, #1040
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_open_ctr32_sm4_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	add x16, sp, #0
 	ldr x17, [sp, #32]
 	str x17, [x16, #0]
@@ -48,11 +60,14 @@ vg_sm4_gcm_open_ctr32_sm4_ghash_aes:
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
 	mov v8.d[0], x16
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_open_core_ctr32_sm4}
 	ldr x16, [sp, #24]
 	mov v8.d[0], x16
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -98,6 +113,7 @@ vg_sm4_gcm_open_ctr32_sm4_ghash_aes:
 	mov v8.d[1], x1
 	add w0, w0, #0
 	sub sp, sp, #1040
+	.cfi_def_cfa_offset 1040
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -111,11 +127,15 @@ vg_sm4_gcm_open_ctr32_sm4_ghash_aes:
 	cbnz x10, 20b
 	str q31, [x9, #0]
 	add sp, sp, #1040
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_encrypt_ctr32_sm4_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
@@ -123,14 +143,20 @@ vg_sm4_gcm_stream_encrypt_ctr32_sm4_ghash_aes:
 	adrp x16, {vg_sm4_ctr32_sm4}
 	add x16, x16, {vg_sm4_ctr32_sm4}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_encrypt_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -143,11 +169,15 @@ vg_sm4_gcm_stream_encrypt_ctr32_sm4_ghash_aes:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_decrypt_ctr32_sm4_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
@@ -155,14 +185,20 @@ vg_sm4_gcm_stream_decrypt_ctr32_sm4_ghash_aes:
 	adrp x16, {vg_sm4_ctr32_sm4}
 	add x16, x16, {vg_sm4_ctr32_sm4}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_decrypt_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -175,11 +211,15 @@ vg_sm4_gcm_stream_decrypt_ctr32_sm4_ghash_aes:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_finish_ctr32_sm4_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
@@ -187,14 +227,20 @@ vg_sm4_gcm_stream_finish_ctr32_sm4_ghash_aes:
 	adrp x16, {vg_sm4_ctr32_sm4}
 	add x16, x16, {vg_sm4_ctr32_sm4}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_finish_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -207,11 +253,15 @@ vg_sm4_gcm_stream_finish_ctr32_sm4_ghash_aes:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_verify_ctr32_sm4_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
@@ -219,14 +269,20 @@ vg_sm4_gcm_stream_verify_ctr32_sm4_ghash_aes:
 	adrp x16, {vg_sm4_ctr32_sm4}
 	add x16, x16, {vg_sm4_ctr32_sm4}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_verify_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -239,11 +295,15 @@ vg_sm4_gcm_stream_verify_ctr32_sm4_ghash_aes:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_init_ctr32_sm4:
+	.cfi_startproc
 	sub sp, sp, #768
+	.cfi_def_cfa_offset 768
 	add x2, sp, #0
 	stp x20, x21, [x2, #136]
 	stp x22, x23, [x2, #152]
@@ -252,7 +312,10 @@ vg_sm4_gcm_init_ctr32_sm4:
 	stp x28, x30, [x2, #200]
 	str x19, [x2, #128]
 	add x19, x2, #0
+	.cfi_offset x19, -640
 	add x21, x1, #0
+	.cfi_offset x21, -624
+	.cfi_offset x30, -560
 	bl {vg_sm4_expand_key_sm4}
 	movz x9, #0, lsl #0
 	str x9, [x21, #240]
@@ -265,12 +328,16 @@ vg_sm4_gcm_init_ctr32_sm4:
 	movz x3, #1, lsl #0
 	bl {vg_sm4_ctr32_sm4}
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
 	ldp x24, x25, [x19, #168]
 	ldp x26, x27, [x19, #184]
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #768
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -315,6 +382,7 @@ vg_sm4_gcm_init_ctr32_sm4:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #992
+	.cfi_def_cfa_offset 992
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #15, lsl #0
@@ -329,11 +397,15 @@ vg_sm4_gcm_init_ctr32_sm4:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #992
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_seal_ctr32_sm4:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
@@ -341,14 +413,20 @@ vg_sm4_gcm_seal_ctr32_sm4:
 	adrp x16, {vg_sm4_ctr32_sm4}
 	add x16, x16, {vg_sm4_ctr32_sm4}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_seal_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1040
+	.cfi_def_cfa_offset 1040
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -362,11 +440,15 @@ vg_sm4_gcm_seal_ctr32_sm4:
 	cbnz x10, 20b
 	str q31, [x9, #0]
 	add sp, sp, #1040
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_open_ctr32_sm4:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	add x16, sp, #0
 	ldr x17, [sp, #32]
 	str x17, [x16, #0]
@@ -376,11 +458,14 @@ vg_sm4_gcm_open_ctr32_sm4:
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
 	mov v8.d[0], x16
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_open_core_ctr32_sm4}
 	ldr x16, [sp, #24]
 	mov v8.d[0], x16
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -426,6 +511,7 @@ vg_sm4_gcm_open_ctr32_sm4:
 	mov v8.d[1], x1
 	add w0, w0, #0
 	sub sp, sp, #1040
+	.cfi_def_cfa_offset 1040
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -439,11 +525,15 @@ vg_sm4_gcm_open_ctr32_sm4:
 	cbnz x10, 20b
 	str q31, [x9, #0]
 	add sp, sp, #1040
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_encrypt_ctr32_sm4:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
@@ -451,14 +541,20 @@ vg_sm4_gcm_stream_encrypt_ctr32_sm4:
 	adrp x16, {vg_sm4_ctr32_sm4}
 	add x16, x16, {vg_sm4_ctr32_sm4}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_encrypt_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -471,11 +567,15 @@ vg_sm4_gcm_stream_encrypt_ctr32_sm4:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_decrypt_ctr32_sm4:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
@@ -483,14 +583,20 @@ vg_sm4_gcm_stream_decrypt_ctr32_sm4:
 	adrp x16, {vg_sm4_ctr32_sm4}
 	add x16, x16, {vg_sm4_ctr32_sm4}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_decrypt_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -503,11 +609,15 @@ vg_sm4_gcm_stream_decrypt_ctr32_sm4:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_finish_ctr32_sm4:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
@@ -515,14 +625,20 @@ vg_sm4_gcm_stream_finish_ctr32_sm4:
 	adrp x16, {vg_sm4_ctr32_sm4}
 	add x16, x16, {vg_sm4_ctr32_sm4}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_finish_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -535,11 +651,15 @@ vg_sm4_gcm_stream_finish_ctr32_sm4:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_verify_ctr32_sm4:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
@@ -547,14 +667,20 @@ vg_sm4_gcm_stream_verify_ctr32_sm4:
 	adrp x16, {vg_sm4_ctr32_sm4}
 	add x16, x16, {vg_sm4_ctr32_sm4}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_verify_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #1024
+	.cfi_def_cfa_offset 1024
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #16, lsl #0
@@ -567,11 +693,15 @@ vg_sm4_gcm_stream_verify_ctr32_sm4:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	add sp, sp, #1024
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_seal_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
@@ -579,14 +709,20 @@ vg_sm4_gcm_seal_ghash_aes:
 	adrp x16, {vg_sm4_ctr32}
 	add x16, x16, {vg_sm4_ctr32}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_seal_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #4080
+	.cfi_def_cfa_offset 4080
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -602,11 +738,15 @@ vg_sm4_gcm_seal_ghash_aes:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #4080
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_open_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	add x16, sp, #0
 	ldr x17, [sp, #32]
 	str x17, [x16, #0]
@@ -616,11 +756,14 @@ vg_sm4_gcm_open_ghash_aes:
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
 	mov v8.d[0], x16
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_open_core}
 	ldr x16, [sp, #24]
 	mov v8.d[0], x16
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -666,6 +809,7 @@ vg_sm4_gcm_open_ghash_aes:
 	mov v8.d[1], x1
 	add w0, w0, #0
 	sub sp, sp, #4080
+	.cfi_def_cfa_offset 4080
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -681,11 +825,15 @@ vg_sm4_gcm_open_ghash_aes:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #4080
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_encrypt_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
@@ -693,14 +841,20 @@ vg_sm4_gcm_stream_encrypt_ghash_aes:
 	adrp x16, {vg_sm4_ctr32}
 	add x16, x16, {vg_sm4_ctr32}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_encrypt_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #4064
+	.cfi_def_cfa_offset 4064
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -715,11 +869,15 @@ vg_sm4_gcm_stream_encrypt_ghash_aes:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #4064
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_decrypt_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
@@ -727,14 +885,20 @@ vg_sm4_gcm_stream_decrypt_ghash_aes:
 	adrp x16, {vg_sm4_ctr32}
 	add x16, x16, {vg_sm4_ctr32}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_decrypt_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #4064
+	.cfi_def_cfa_offset 4064
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -749,11 +913,15 @@ vg_sm4_gcm_stream_decrypt_ghash_aes:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #4064
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_finish_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
@@ -761,14 +929,20 @@ vg_sm4_gcm_stream_finish_ghash_aes:
 	adrp x16, {vg_sm4_ctr32}
 	add x16, x16, {vg_sm4_ctr32}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_finish_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #4064
+	.cfi_def_cfa_offset 4064
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -783,11 +957,15 @@ vg_sm4_gcm_stream_finish_ghash_aes:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #4064
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_verify_ghash_aes:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_aes}
 	add x16, x16, {vg_ghash_aes}
@@ -795,14 +973,20 @@ vg_sm4_gcm_stream_verify_ghash_aes:
 	adrp x16, {vg_sm4_ctr32}
 	add x16, x16, {vg_sm4_ctr32}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_verify_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #4064
+	.cfi_def_cfa_offset 4064
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -817,11 +1001,15 @@ vg_sm4_gcm_stream_verify_ghash_aes:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #4064
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_init_aes:
+	.cfi_startproc
 	sub sp, sp, #2560
+	.cfi_def_cfa_offset 2560
 	add x4, sp, #0
 	stp x20, x21, [x4, #136]
 	stp x22, x23, [x4, #152]
@@ -830,12 +1018,19 @@ vg_sm4_gcm_stream_init_aes:
 	stp x28, x30, [x4, #200]
 	str x19, [x4, #128]
 	add x19, x4, #0
+	.cfi_offset x19, -2432
 	add x20, x3, #0
+	.cfi_offset x20, -2424
 	add x21, x0, #0
+	.cfi_offset x21, -2416
 	add x23, x1, #0
+	.cfi_offset x23, -2400
 	add x24, x2, #0
+	.cfi_offset x24, -2392
 	add x26, x2, #0
+	.cfi_offset x26, -2376
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -2368
 	sub x9, x24, #12
 	cbz x9, 20f
 	movz x9, #0, lsl #0
@@ -850,6 +1045,8 @@ vg_sm4_gcm_stream_init_aes:
 	add x23, x23, x9
 	movz x10, #15, lsl #0
 	and x25, x24, x10
+	.cfi_offset x25, -2384
+	.cfi_offset x30, -2352
 	bl {vg_ghash_aes}
 	add x12, x23, #0
 	movz x9, #0, lsl #0
@@ -923,6 +1120,8 @@ vg_sm4_gcm_stream_init_aes:
 	add x2, x19, #96
 	bl {vg_ghash_aes}
 	b 21f
+	.cfi_restore x25
+	.cfi_restore x30
 20:
 	ldr w9, [x23, #0]
 	ldr w10, [x23, #4]
@@ -932,6 +1131,8 @@ vg_sm4_gcm_stream_init_aes:
 	str w10, [x20, #4]
 	str w11, [x20, #8]
 	str w12, [x20, #12]
+	.cfi_offset x25, -2384
+	.cfi_offset x30, -2352
 21:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -948,12 +1149,22 @@ vg_sm4_gcm_stream_init_aes:
 	str x9, [x20, #16]
 	str x9, [x20, #24]
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #2560
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -998,6 +1209,7 @@ vg_sm4_gcm_stream_init_aes:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #2560
+	.cfi_def_cfa_offset 2560
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #40, lsl #0
@@ -1010,11 +1222,15 @@ vg_sm4_gcm_stream_init_aes:
 	sub x10, x10, #1
 	cbnz x10, 213b
 	add sp, sp, #2560
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_aad_aes:
+	.cfi_startproc
 	sub sp, sp, #2560
+	.cfi_def_cfa_offset 2560
 	add x5, sp, #0
 	stp x20, x21, [x5, #136]
 	stp x22, x23, [x5, #152]
@@ -1023,12 +1239,18 @@ vg_sm4_gcm_stream_aad_aes:
 	stp x28, x30, [x5, #200]
 	str x19, [x5, #128]
 	add x19, x5, #0
+	.cfi_offset x19, -2432
 	add x20, x1, #0
+	.cfi_offset x20, -2424
 	add x21, x0, #0
+	.cfi_offset x21, -2416
 	add x23, x3, #0
+	.cfi_offset x23, -2400
 	add x24, x4, #0
+	.cfi_offset x24, -2392
 	movz x9, #15, lsl #0
 	and x25, x2, x9
+	.cfi_offset x25, -2384
 	movz x9, #16, lsl #0
 	sub x9, x9, x25
 	lsr x10, x24, #4
@@ -1072,6 +1294,7 @@ vg_sm4_gcm_stream_aad_aes:
 	add x1, x20, #16
 	add x4, x19, #512
 	add x2, x20, #32
+	.cfi_offset x30, -2352
 	bl {vg_ghash_aes}
 	lsr x3, x24, #4
 	add x2, x23, #0
@@ -1128,12 +1351,20 @@ vg_sm4_gcm_stream_aad_aes:
 210:
 28:
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #2560
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1178,6 +1409,7 @@ vg_sm4_gcm_stream_aad_aes:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #2560
+	.cfi_def_cfa_offset 2560
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #40, lsl #0
@@ -1190,11 +1422,15 @@ vg_sm4_gcm_stream_aad_aes:
 	sub x10, x10, #1
 	cbnz x10, 217b
 	add sp, sp, #2560
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_init:
+	.cfi_startproc
 	sub sp, sp, #768
+	.cfi_def_cfa_offset 768
 	add x2, sp, #0
 	stp x20, x21, [x2, #136]
 	stp x22, x23, [x2, #152]
@@ -1203,7 +1439,10 @@ vg_sm4_gcm_init:
 	stp x28, x30, [x2, #200]
 	str x19, [x2, #128]
 	add x19, x2, #0
+	.cfi_offset x19, -640
 	add x21, x1, #0
+	.cfi_offset x21, -624
+	.cfi_offset x30, -560
 	bl {vg_sm4_expand_key_core}
 	movz x9, #0, lsl #0
 	str x9, [x21, #240]
@@ -1216,12 +1455,16 @@ vg_sm4_gcm_init:
 	movz x3, #1, lsl #0
 	bl {vg_sm4_ctr32}
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
 	ldp x24, x25, [x19, #168]
 	ldp x26, x27, [x19, #184]
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #768
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1266,6 +1509,7 @@ vg_sm4_gcm_init:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #4032
+	.cfi_def_cfa_offset 4032
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -1278,11 +1522,15 @@ vg_sm4_gcm_init:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	add sp, sp, #4032
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_seal:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
@@ -1290,14 +1538,20 @@ vg_sm4_gcm_seal:
 	adrp x16, {vg_sm4_ctr32}
 	add x16, x16, {vg_sm4_ctr32}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_seal_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #4080
+	.cfi_def_cfa_offset 4080
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -1313,11 +1567,15 @@ vg_sm4_gcm_seal:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #4080
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_open:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	add x16, sp, #0
 	ldr x17, [sp, #32]
 	str x17, [x16, #0]
@@ -1327,11 +1585,14 @@ vg_sm4_gcm_open:
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
 	mov v8.d[0], x16
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_open_core}
 	ldr x16, [sp, #24]
 	mov v8.d[0], x16
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1377,6 +1638,7 @@ vg_sm4_gcm_open:
 	mov v8.d[1], x1
 	add w0, w0, #0
 	sub sp, sp, #4080
+	.cfi_def_cfa_offset 4080
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -1392,11 +1654,15 @@ vg_sm4_gcm_open:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #4080
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_encrypt:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
@@ -1404,14 +1670,20 @@ vg_sm4_gcm_stream_encrypt:
 	adrp x16, {vg_sm4_ctr32}
 	add x16, x16, {vg_sm4_ctr32}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_encrypt_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #4064
+	.cfi_def_cfa_offset 4064
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -1426,11 +1698,15 @@ vg_sm4_gcm_stream_encrypt:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #4064
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_decrypt:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
@@ -1438,14 +1714,20 @@ vg_sm4_gcm_stream_decrypt:
 	adrp x16, {vg_sm4_ctr32}
 	add x16, x16, {vg_sm4_ctr32}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_decrypt_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #4064
+	.cfi_def_cfa_offset 4064
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -1460,11 +1742,15 @@ vg_sm4_gcm_stream_decrypt:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #4064
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_finish:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
@@ -1472,14 +1758,20 @@ vg_sm4_gcm_stream_finish:
 	adrp x16, {vg_sm4_ctr32}
 	add x16, x16, {vg_sm4_ctr32}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_finish_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #4064
+	.cfi_def_cfa_offset 4064
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -1494,11 +1786,15 @@ vg_sm4_gcm_stream_finish:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #4064
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_verify:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	adrp x16, {vg_ghash_neon}
 	add x16, x16, {vg_ghash_neon}
@@ -1506,14 +1802,20 @@ vg_sm4_gcm_stream_verify:
 	adrp x16, {vg_sm4_ctr32}
 	add x16, x16, {vg_sm4_ctr32}
 	str x16, [sp, #8]
+	.cfi_offset x30, -16
 	bl {vg_sm4_gcm_stream_verify_core}
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #4064
+	.cfi_def_cfa_offset 4064
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #63, lsl #0
@@ -1528,11 +1830,15 @@ vg_sm4_gcm_stream_verify:
 	str q31, [x9, #0]
 	str q31, [x9, #16]
 	add sp, sp, #4064
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_init:
+	.cfi_startproc
 	sub sp, sp, #2560
+	.cfi_def_cfa_offset 2560
 	add x4, sp, #0
 	stp x20, x21, [x4, #136]
 	stp x22, x23, [x4, #152]
@@ -1541,12 +1847,19 @@ vg_sm4_gcm_stream_init:
 	stp x28, x30, [x4, #200]
 	str x19, [x4, #128]
 	add x19, x4, #0
+	.cfi_offset x19, -2432
 	add x20, x3, #0
+	.cfi_offset x20, -2424
 	add x21, x0, #0
+	.cfi_offset x21, -2416
 	add x23, x1, #0
+	.cfi_offset x23, -2400
 	add x24, x2, #0
+	.cfi_offset x24, -2392
 	add x26, x2, #0
+	.cfi_offset x26, -2376
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -2368
 	sub x9, x24, #12
 	cbz x9, 20f
 	movz x9, #0, lsl #0
@@ -1561,6 +1874,8 @@ vg_sm4_gcm_stream_init:
 	add x23, x23, x9
 	movz x10, #15, lsl #0
 	and x25, x24, x10
+	.cfi_offset x25, -2384
+	.cfi_offset x30, -2352
 	bl {vg_ghash_neon}
 	add x12, x23, #0
 	movz x9, #0, lsl #0
@@ -1634,6 +1949,8 @@ vg_sm4_gcm_stream_init:
 	add x2, x19, #96
 	bl {vg_ghash_neon}
 	b 21f
+	.cfi_restore x25
+	.cfi_restore x30
 20:
 	ldr w9, [x23, #0]
 	ldr w10, [x23, #4]
@@ -1643,6 +1960,8 @@ vg_sm4_gcm_stream_init:
 	str w10, [x20, #4]
 	str w11, [x20, #8]
 	str w12, [x20, #12]
+	.cfi_offset x25, -2384
+	.cfi_offset x30, -2352
 21:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -1659,12 +1978,22 @@ vg_sm4_gcm_stream_init:
 	str x9, [x20, #16]
 	str x9, [x20, #24]
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #2560
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1709,6 +2038,7 @@ vg_sm4_gcm_stream_init:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #2560
+	.cfi_def_cfa_offset 2560
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #40, lsl #0
@@ -1721,11 +2051,15 @@ vg_sm4_gcm_stream_init:
 	sub x10, x10, #1
 	cbnz x10, 213b
 	add sp, sp, #2560
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_gcm_stream_aad:
+	.cfi_startproc
 	sub sp, sp, #2560
+	.cfi_def_cfa_offset 2560
 	add x5, sp, #0
 	stp x20, x21, [x5, #136]
 	stp x22, x23, [x5, #152]
@@ -1734,12 +2068,18 @@ vg_sm4_gcm_stream_aad:
 	stp x28, x30, [x5, #200]
 	str x19, [x5, #128]
 	add x19, x5, #0
+	.cfi_offset x19, -2432
 	add x20, x1, #0
+	.cfi_offset x20, -2424
 	add x21, x0, #0
+	.cfi_offset x21, -2416
 	add x23, x3, #0
+	.cfi_offset x23, -2400
 	add x24, x4, #0
+	.cfi_offset x24, -2392
 	movz x9, #15, lsl #0
 	and x25, x2, x9
+	.cfi_offset x25, -2384
 	movz x9, #16, lsl #0
 	sub x9, x9, x25
 	lsr x10, x24, #4
@@ -1783,6 +2123,7 @@ vg_sm4_gcm_stream_aad:
 	add x1, x20, #16
 	add x4, x19, #512
 	add x2, x20, #32
+	.cfi_offset x30, -2352
 	bl {vg_ghash_neon}
 	lsr x3, x24, #4
 	add x2, x23, #0
@@ -1839,12 +2180,20 @@ vg_sm4_gcm_stream_aad:
 210:
 28:
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #2560
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -1889,6 +2238,7 @@ vg_sm4_gcm_stream_aad:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #2560
+	.cfi_def_cfa_offset 2560
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #40, lsl #0
@@ -1901,5 +2251,7 @@ vg_sm4_gcm_stream_aad:
 	sub x10, x10, #1
 	cbnz x10, 217b
 	add sp, sp, #2560
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

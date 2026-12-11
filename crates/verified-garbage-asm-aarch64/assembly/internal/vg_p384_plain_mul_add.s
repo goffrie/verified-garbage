@@ -5,14 +5,20 @@
 // gives.
 
 vg_p384_plain_mul_add:
+	.cfi_startproc
+	.cfi_same_value x0
 	movz x7, #0, lsl #0
 	ldp x8, x9, [x27, #0]
 	ldp x10, x16, [x27, #16]
 	ldp x24, x25, [x27, #32]
+	.cfi_undefined x24
+	.cfi_undefined x25
 	ldr x1, [x26, #0]
 	mul x17, x1, x8
 	mul x22, x1, x9
+	.cfi_undefined x22
 	mul x23, x1, x10
+	.cfi_undefined x23
 	mul x11, x1, x16
 	mul x12, x1, x24
 	mul x13, x1, x25
@@ -68,6 +74,7 @@ vg_p384_plain_mul_add:
 	mul x2, x1, x25
 	adcs x15, x15, x2
 	adc x21, x7, x7
+	.cfi_undefined x21
 	umulh x2, x1, x8
 	adds x11, x11, x2
 	umulh x2, x1, x9
@@ -177,6 +184,7 @@ vg_p384_plain_mul_add:
 	adcs x5, x5, x10
 	adcs x6, x6, x16
 	adc x20, x7, x7
+	.cfi_undefined x20
 	extr x24, x20, x6, #32
 	extr x16, x6, x5, #32
 	extr x10, x5, x4, #32
@@ -256,4 +264,5 @@ vg_p384_plain_mul_add:
 	stp x23, x11, [x28, #16]
 	stp x12, x13, [x28, #32]
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -11,23 +11,43 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_pbkdf2_hmac_sha384_core() {
     core::arch::naked_asm!(
-        r".inst 0xd13543ff,0x910003e7,0x9100008a,0x910000e4,0xf903a893,0xf903ac94,0xf903b095,0xf903b496
-.inst 0xf903b898,0xf903bc9e,0xf903c097,0x91000097,0xf903c6e5,0x51000549,0xf903cae9,0xf903cee6
-.inst 0x91000013,0x91000034,0x91000055,0x91000076,0xd347fe89
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x8
+.inst 0xd13543ff
+.cfi_def_cfa_offset 3408
+.inst 0x910003e7,0x9100008a,0x910000e4,0xf903a893,0xf903ac94,0xf903b095,0xf903b496,0xf903b898
+.inst 0xf903bc9e,0xf903c097,0x91000097
+.cfi_offset x23, -1488
+.inst 0xf903c6e5,0x51000549,0xf903cae9,0xf903cee6,0x91000013
+.cfi_offset x19, -1536
+.inst 0x91000034
+.cfi_offset x20, -1528
+.inst 0x91000055
+.cfi_offset x21, -1520
+.inst 0x91000076
+.cfi_offset x22, -1512
+.inst 0xd347fe89
 cbz x9, 20f
 .inst 0xd1020289
 cbz x9, 22f
 .inst 0x912782e0
+.cfi_offset x30, -1496
 bl {vg_sha384_init}
 .inst 0x912782e0,0xd2800001,0x91000262,0x91000283,0x910002e4,0xf946abf0,0xd63f0200,0x912782e0
 .inst 0x91000281,0x912c02e2,0x910002e3,0xf946aff0,0xd63f0200,0x912c02e2,0xd2800603
 b 23f
+.cfi_restore x30
 22:
 .inst 0x91000262,0x91000283
+.cfi_offset x30, -1496
 23:
 b 21f
+.cfi_restore x30
 20:
 .inst 0x91000262,0x91000283
+.cfi_offset x30, -1496
 21:
 .inst 0x911e82e0,0x912182e1,0x910002e4,0xf946b3f0,0xd63f0200,0x911e82ec,0x912482ed,0xa9402989
 .inst 0xa90029a9,0xa9412989,0xa90129a9,0xa9422989,0xa90229a9,0xa9432989,0xa90329a9,0xa9442989
@@ -36,6 +56,7 @@ b 21f
 .inst 0xd2801001,0x910002a2,0x910002c3,0x910002e4,0xf946abf0,0xd63f0200,0x910002d4,0xf943c6f6
 .inst 0xf943cef5,0xd2800033
 cbz x21, 24f
+.cfi_offset x24, -1504
 25:
 .inst 0x912482ec,0x912782ed,0xa9402989,0xa90029a9,0xa9412989,0xa90129a9,0xa9422989,0xa90229a9
 .inst 0xa9432989,0xa90329a9,0xa9442989,0xa90429a9,0xa9452989,0xa90529a9,0xa9462989,0xa90629a9
@@ -56,8 +77,24 @@ cbnz x11, 27b
 .inst 0x8b1802d6,0x91000673,0xcb1802b5
 cbnz x21, 25b
 24:
-.inst 0xf943aaf3,0xf943aef4,0xf943b2f5,0xf943b6f6,0xf943baf8,0xf943befe,0xf943c2f7,0x913543ff
+.inst 0xf943aaf3
+.cfi_restore x19
+.inst 0xf943aef4
+.cfi_restore x20
+.inst 0xf943b2f5
+.cfi_restore x21
+.inst 0xf943b6f6
+.cfi_restore x22
+.inst 0xf943baf8
+.cfi_restore x24
+.inst 0xf943befe
+.cfi_restore x30
+.inst 0xf943c2f7
+.cfi_restore x23
+.inst 0x913543ff
+.cfi_def_cfa_offset 0
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha384_init = sym crate::sha512::vg_sha384_init,
         vg_pbkdf2_hmac_sha384_iterate_core = sym crate::pbkdf2_sha384::vg_pbkdf2_hmac_sha384_iterate_core::vg_pbkdf2_hmac_sha384_iterate_core,

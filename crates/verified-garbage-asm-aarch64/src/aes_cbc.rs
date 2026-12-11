@@ -31,7 +31,15 @@ pub const VG_AES_CBC_DECRYPT_AES_SHA3_SCRATCH_WRITTEN: usize = 0;
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_cbc_decrypt_aes_sha3(schedule: *const [u8; 240], rounds: usize, iv: *mut [u8; 16], data: *mut [u8; 16], n: usize, scratch: *mut [u64; 272]) {
     core::arch::naked_asm!(
-        r".inst 0xd1002829,0xd100302a
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x5
+.cfi_same_value x8
+.cfi_same_value x12
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd1002829,0xd100302a
 cbz x9, 20f
 cbz x10, 22f
 .inst 0x9100004b,0x91000062,0x91000083,0x910000a4,0x3dc0017f,0x3dc00010,0x3dc00411,0x3dc00812
@@ -178,6 +186,7 @@ cbnz x3, 215b
 .inst 0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e410
 .inst 0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418
 .inst 0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -210,7 +219,15 @@ pub const VG_AES_CBC_DECRYPT_AES_SCRATCH_WRITTEN: usize = 0;
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_cbc_decrypt_aes(schedule: *const [u8; 240], rounds: usize, iv: *mut [u8; 16], data: *mut [u8; 16], n: usize, scratch: *mut [u64; 272]) {
     core::arch::naked_asm!(
-        r".inst 0xd1002829,0xd100302a
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x5
+.cfi_same_value x8
+.cfi_same_value x12
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd1002829,0xd100302a
 cbz x9, 20f
 cbz x10, 22f
 .inst 0x9100004b,0x91000062,0x91000083,0x910000a4,0x3dc0017f,0x3dc00010,0x3dc00411,0x3dc00812
@@ -359,6 +376,7 @@ cbnz x3, 215b
 .inst 0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e410
 .inst 0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418
 .inst 0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -391,7 +409,13 @@ pub const VG_AES_CBC_ENCRYPT_AES_SCRATCH_WRITTEN: usize = 0;
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_cbc_encrypt_aes(schedule: *const [u8; 240], rounds: usize, iv: *mut [u8; 16], data: *mut [u8; 16], n: usize, scratch: *mut [u64; 272]) {
     core::arch::naked_asm!(
-        r".inst 0xd1002829,0xd100302a
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x5
+.cfi_same_value x8
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd1002829,0xd100302a
 cbz x9, 20f
 cbz x10, 22f
 .inst 0x9100004b,0x91000062,0x91000083,0x910000a4,0x3dc0017f,0x3dc00010,0x3dc00411,0x3dc00812
@@ -461,6 +485,7 @@ cbnz x3, 211b
 .inst 0xd280000c,0xd280000d,0x6f00e400,0x6f00e401,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412
 .inst 0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a
 .inst 0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -484,16 +509,32 @@ cbnz x3, 211b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_cbc_encrypt_neon(schedule: *const [u8; 240], rounds: usize, iv: *mut [u8; 16], data: *mut [u8; 16], n: usize, scratch: *mut [u64; 272]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf90003fe,0xf90007e5
+        r".cfi_startproc
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf90003fe,0xf90007e5
+.cfi_offset x30, -32
 bl {vg_aes_cbc_encrypt_unwiped_neon}
 .inst 0xf9000be0,0xf94007e0,0xd2811001
 bl {vg_zeroize}
-.inst 0xf9400be0,0xf94003fe,0x910083ff,0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005
-.inst 0xd2800006,0xd2800007,0xd2800008,0xd2800009,0xd280000a,0xd280000b,0xd2800010,0xd2800011
-.inst 0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407
-.inst 0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417
-.inst 0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f
-.inst 0xea01003f,0xd2800000,0xd10083ff,0x6f00e41f,0x910003e9,0xad007d3f,0x910083ff,0xd65f03c0
+.inst 0xf9400be0,0xf94003fe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
+.inst 0xd2800009,0xd280000a,0xd280000b,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402
+.inst 0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412
+.inst 0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a
+.inst 0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_aes_cbc_encrypt_unwiped_neon = sym super::aes_cbc::vg_aes_cbc_encrypt_unwiped_neon::vg_aes_cbc_encrypt_unwiped_neon,
         vg_zeroize = sym super::zeroize::vg_zeroize,
@@ -519,16 +560,34 @@ bl {vg_zeroize}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_cbc_decrypt_neon(schedule: *const [u8; 240], rounds: usize, iv: *mut [u8; 16], data: *mut [u8; 16], n: usize, scratch: *mut [u64; 272]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf90003fe,0xf90007e5
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x10
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf90003fe,0xf90007e5
+.cfi_offset x30, -32
 bl {vg_aes_cbc_decrypt_unwiped_neon}
 .inst 0xf9000be0,0xf94007e0,0xd2811001
 bl {vg_zeroize}
-.inst 0xf9400be0,0xf94003fe,0x910083ff,0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800006
-.inst 0xd2800007,0xd2800008,0xd2800009,0xd280000b,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401
-.inst 0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411
-.inst 0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419
-.inst 0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000
-.inst 0xd10083ff,0x6f00e41f,0x910003e9,0xad007d3f,0x910083ff,0xd65f03c0
+.inst 0xf9400be0,0xf94003fe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800006,0xd2800007,0xd2800008,0xd2800009
+.inst 0xd280000b,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404
+.inst 0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414
+.inst 0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c
+.inst 0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_aes_cbc_decrypt_unwiped_neon = sym super::aes_cbc::vg_aes_cbc_decrypt_unwiped_neon::vg_aes_cbc_decrypt_unwiped_neon,
         vg_zeroize = sym super::zeroize::vg_zeroize,
@@ -554,16 +613,36 @@ bl {vg_zeroize}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_cbc_encrypt(schedule: *const [u8; 240], rounds: usize, iv: *mut [u8; 16], data: *mut [u8; 16], n: usize, scratch: *mut [u64; 272]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf90003fe,0xf90007e5
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf90003fe,0xf90007e5
+.cfi_offset x30, -32
 bl {vg_aes_cbc_encrypt_unwiped}
 .inst 0xf9000be0,0xf94007e0,0xd2811001
 bl {vg_zeroize}
-.inst 0xf9400be0,0xf94003fe,0x910083ff,0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800006
-.inst 0xd2800009,0xd280000a,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403
-.inst 0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414
-.inst 0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c
-.inst 0x6f00e41d,0x6f00e41e,0x6f00e41f,0xea01003f,0xd2800000,0xd10083ff,0x6f00e41f,0x910003e9
-.inst 0xad007d3f,0x910083ff,0xd65f03c0
+.inst 0xf9400be0,0xf94003fe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800006,0xd2800009,0xd280000a,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417
+.inst 0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e,0x6f00e41f
+.inst 0xea01003f,0xd2800000,0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_aes_cbc_encrypt_unwiped = sym super::aes_cbc::vg_aes_cbc_encrypt_unwiped::vg_aes_cbc_encrypt_unwiped,
         vg_zeroize = sym super::zeroize::vg_zeroize,
@@ -589,16 +668,36 @@ bl {vg_zeroize}
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_cbc_decrypt(schedule: *const [u8; 240], rounds: usize, iv: *mut [u8; 16], data: *mut [u8; 16], n: usize, scratch: *mut [u64; 272]) {
     core::arch::naked_asm!(
-        r".inst 0xd10083ff,0xf90003fe,0xf90007e5
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0xf90003fe,0xf90007e5
+.cfi_offset x30, -32
 bl {vg_aes_cbc_decrypt_unwiped}
 .inst 0xf9000be0,0xf94007e0,0xd2811001
 bl {vg_zeroize}
-.inst 0xf9400be0,0xf94003fe,0x910083ff,0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800006
-.inst 0xd2800009,0xd280000a,0xd2800010,0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403
-.inst 0x6f00e404,0x6f00e405,0x6f00e406,0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413
-.inst 0x6f00e414,0x6f00e415,0x6f00e416,0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b
-.inst 0x6f00e41c,0x6f00e41d,0x6f00e41e,0xea01003f,0xd2800000,0xd10083ff,0x6f00e41f,0x910003e9
-.inst 0xad007d3f,0x910083ff,0xd65f03c0
+.inst 0xf9400be0,0xf94003fe
+.cfi_restore x30
+.inst 0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800006,0xd2800009,0xd280000a,0xd2800010
+.inst 0xd2800011,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0x6f00e404,0x6f00e405,0x6f00e406
+.inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
+.inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
+.inst 0xea01003f,0xd2800000,0xd10083ff
+.cfi_def_cfa_offset 32
+.inst 0x6f00e41f,0x910003e9,0xad007d3f,0x910083ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_aes_cbc_decrypt_unwiped = sym super::aes_cbc::vg_aes_cbc_decrypt_unwiped::vg_aes_cbc_decrypt_unwiped,
         vg_zeroize = sym super::zeroize::vg_zeroize,

@@ -5,6 +5,9 @@
 // gives.
 
 vg_chacha20_block:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
 	ldr w2, [x0, #0]
 	ldr w3, [x0, #4]
 	ldr w4, [x0, #8]
@@ -1032,4 +1035,5 @@ vg_chacha20_block:
 	add w2, w3, w2
 	str w2, [x1, #0]
 	ret
+	.cfi_endproc
 	.p2align 6

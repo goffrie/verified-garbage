@@ -11,10 +11,38 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_keccak_pad_scratch() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0x8b020009,0x3940012a,0xca03014a,0x3900012a,0x8b010009,0xd1000529,0x3940012a
-.inst 0xd280100b,0xca0b014a,0x3900012a,0x91000081
+        r".cfi_startproc
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0x8b020009,0x3940012a,0xca03014a,0x3900012a,0x8b010009,0xd1000529,0x3940012a,0xd280100b
+.inst 0xca0b014a,0x3900012a,0x91000081
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_offset x30, -16
 bl {vg_keccak_f1600}
-.inst 0xf84107fe,0xd65f03c0
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_keccak_f1600 = sym crate::ed448::vg_keccak_f1600::vg_keccak_f1600,
     )

@@ -11,9 +11,15 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_commit_tail() {
     core::arch::naked_asm!(
-        r".inst 0x3d800068,0x3d800469,0x3d80086a,0x3d800c6b,0x3d80106c,0x3d80146d,0x3d80186e,0x3d801c6f
-.inst 0xf9004073,0xf9004474,0xf9004875,0xf9004c7e,0x91000073,0x910000d4,0x91000055,0x910000eb
-.inst 0xd10024ee,0x9110026f",
+        r".cfi_startproc
+.inst 0x3d800068,0x3d800469,0x3d80086a,0x3d800c6b,0x3d80106c,0x3d80146d,0x3d80186e,0x3d801c6f
+.inst 0xf9004073,0xf9004474,0xf9004875,0xf9004c7e,0x91000073
+.cfi_escape 0x10, 19, 3, 131, 128, 1
+.inst 0x910000d4
+.cfi_escape 0x10, 20, 3, 131, 136, 1
+.inst 0x91000055
+.cfi_escape 0x10, 21, 3, 131, 144, 1
+.inst 0x910000eb,0xd10024ee,0x9110026f",
         concat!("adrp x16, ", vg_sym_page!("{VG_KECCAK_RC_PAIRS}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{VG_KECCAK_RC_PAIRS}")),
         r".inst 0x3dc0021f,0x3d8001ff,0x3dc0061f,0x3d8005ff,0x3dc00a1f,0x3d8009ff,0x3dc00e1f,0x3d800dff
@@ -167,7 +173,16 @@ b 211f
 cbnz x11, 222b
 211:
 .inst 0x91000263,0x3dc00068,0x3dc00469,0x3dc0086a,0x3dc00c6b,0x3dc0106c,0x3dc0146d,0x3dc0186e
-.inst 0x3dc01c6f,0xf9404073,0xf9404474,0xf9404875,0xf9404c7e,0xd65f03c0
+.inst 0x3dc01c6f,0xf9404073
+.cfi_restore x19
+.cfi_escape 0x10, 20, 3, 115, 136, 1
+.cfi_escape 0x10, 21, 3, 115, 144, 1
+.inst 0xf9404474
+.cfi_restore x20
+.inst 0xf9404875
+.cfi_restore x21
+.inst 0xf9404c7e,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_KECCAK_RC_PAIRS = sym crate::consts::VG_KECCAK_RC_PAIRS,
     )

@@ -5,6 +5,7 @@
 // gives.
 
 vg_mldsa_rej_ntt_poly3_sha3:
+	.cfi_startproc
 	str x19, [x2, #7968]
 	str x20, [x2, #7976]
 	str x21, [x2, #7984]
@@ -32,8 +33,11 @@ vg_mldsa_rej_ntt_poly3_sha3:
 	umov x8, v15.d[0]
 	str x8, [x2, #8104]
 	add x19, x2, #0
+	.cfi_escape 0x10, 19, 3, 131, 160, 62
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 3, 131, 168, 62
 	add x21, x1, #0
+	.cfi_escape 0x10, 21, 3, 131, 176, 62
 	movi v0.2d, #0
 	str q0, [x19, #0]
 	str q0, [x19, #16]
@@ -148,7 +152,19 @@ vg_mldsa_rej_ntt_poly3_sha3:
 	str x4, [x19, #7912]
 	str x4, [x19, #7920]
 	add x24, x19, #840
+	.cfi_escape 0x10, 24, 3, 131, 200, 62
 	movz x28, #5, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 20:
 	add x2, x19, #3872
 	str x30, [x2, #128]
@@ -451,4 +467,5 @@ vg_mldsa_rej_ntt_poly3_sha3:
 	ldr x28, [x19, #8040]
 	ldr x19, [x19, #7968]
 	ret
+	.cfi_endproc
 	.p2align 6

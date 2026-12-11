@@ -5,6 +5,14 @@
 // gives.
 
 vg_mldsa_small_table4:
+	.cfi_startproc
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x2, #65535, lsl #0
 	movk x2, #65535, lsl #32
 	movz x3, #255, lsl #0
@@ -42,4 +50,5 @@ vg_mldsa_small_table4:
 	sub x6, x6, #1
 	cbnz x6, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

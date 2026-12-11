@@ -5,6 +5,19 @@
 // gives.
 
 vg_ghash_with_powers_aes:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x4
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr q16, [x5, #16]
 	ext v24.16b, v16.16b, v16.16b, #8
 	ldr q17, [x5, #0]
@@ -383,4 +396,5 @@ vg_ghash_with_powers_aes:
 	rev64 v0.16b, v0.16b
 	str q0, [x1, #0]
 	ret
+	.cfi_endproc
 	.p2align 6

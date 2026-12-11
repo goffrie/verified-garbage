@@ -5,6 +5,19 @@
 // gives.
 
 vg_mlkem768_check_ek:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x9, #256, lsl #0
 	movk x9, #65282, lsl #16
 	movk x9, #1027, lsl #32
@@ -50,12 +63,26 @@ vg_mlkem768_check_ek:
 	movi v19.2d, #0
 	movi v20.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_encaps_x2_sha3_keccak_sha3:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x4, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_encaps_body_x2_sha3_keccak_sha3}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -63,12 +90,17 @@ vg_mlkem768_encaps_x2_sha3_keccak_sha3:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs_hi}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -84,13 +116,28 @@ vg_mlkem768_encaps_x2_sha3_keccak_sha3:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_encaps_h_x2_sha3_keccak_sha3:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x5, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_encaps_h_body_x2_sha3_keccak_sha3}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -98,12 +145,17 @@ vg_mlkem768_encaps_h_x2_sha3_keccak_sha3:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs_hi}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -119,13 +171,28 @@ vg_mlkem768_encaps_h_x2_sha3_keccak_sha3:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_keygen_matrix_x2_sha3_keccak_sha3:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x3, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_keygen_matrix_body_x2_sha3_keccak_sha3}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -133,12 +200,17 @@ vg_mlkem768_keygen_matrix_x2_sha3_keccak_sha3:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs_hi}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -154,13 +226,28 @@ vg_mlkem768_keygen_matrix_x2_sha3_keccak_sha3:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_decaps_matrix_x2_sha3_keccak_sha3:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x3, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_decaps_matrix_body_x2_sha3_keccak_sha3}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -168,12 +255,17 @@ vg_mlkem768_decaps_matrix_x2_sha3_keccak_sha3:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs_hi}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -189,13 +281,28 @@ vg_mlkem768_decaps_matrix_x2_sha3_keccak_sha3:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_encaps_x2_sha3:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x4, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_encaps_body_x2_sha3}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -203,12 +310,17 @@ vg_mlkem768_encaps_x2_sha3:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs_hi}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -224,13 +336,28 @@ vg_mlkem768_encaps_x2_sha3:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_encaps_h_x2_sha3:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x5, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_encaps_h_body_x2_sha3}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -238,12 +365,17 @@ vg_mlkem768_encaps_h_x2_sha3:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs_hi}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -259,13 +391,28 @@ vg_mlkem768_encaps_h_x2_sha3:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_keygen_matrix_x2_sha3:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x3, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_keygen_matrix_body_x2_sha3}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -273,12 +420,17 @@ vg_mlkem768_keygen_matrix_x2_sha3:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs_hi}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -294,13 +446,28 @@ vg_mlkem768_keygen_matrix_x2_sha3:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_decaps_matrix_x2_sha3:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x3, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_decaps_matrix_body_x2_sha3}
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
@@ -308,12 +475,17 @@ vg_mlkem768_decaps_matrix_x2_sha3:
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs_hi}
 	add x30, x9, #0
+	.cfi_restore x30
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -329,27 +501,57 @@ vg_mlkem768_decaps_matrix_x2_sha3:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_encaps:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x4, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_encaps_body}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
 	movz x1, #32768, lsl #0
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	mov v8.d[1], v31.d[0]
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -365,27 +567,57 @@ vg_mlkem768_encaps:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_encaps_h:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x5, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_encaps_h_body}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
 	movz x1, #32768, lsl #0
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	mov v8.d[1], v31.d[0]
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -401,27 +633,57 @@ vg_mlkem768_encaps_h:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_keygen_matrix:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x3, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_keygen_matrix_body}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
 	movz x1, #32768, lsl #0
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	mov v8.d[1], v31.d[0]
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -437,27 +699,57 @@ vg_mlkem768_keygen_matrix:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_mlkem768_decaps_matrix:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #0]
 	str x3, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -32
 	bl {vg_mlkem768_decaps_matrix_body}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	str x0, [sp, #16]
 	ldr x0, [sp, #8]
 	movz x1, #32768, lsl #0
 	bl {vg_zeroize}
 	ldr x0, [sp, #16]
 	ldr x30, [sp, #0]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	mov v8.d[1], v31.d[0]
 	add w0, w0, #0
 	sub sp, sp, #192
+	.cfi_def_cfa_offset 192
 	movi v31.2d, #0
 	add x9, sp, #0
 	str q31, [x9, #0]
@@ -473,5 +765,7 @@ vg_mlkem768_decaps_matrix:
 	str q31, [x9, #160]
 	str q31, [x9, #176]
 	add sp, sp, #192
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

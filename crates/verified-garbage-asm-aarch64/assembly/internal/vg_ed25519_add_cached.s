@@ -5,6 +5,9 @@
 // gives.
 
 vg_ed25519_add_cached:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
 	movz w10, #0, lsl #0
 	movz w11, #38, lsl #0
 	ldr x4, [x0, #96]
@@ -46,6 +49,7 @@ vg_ed25519_add_cached:
 	adcs x6, x6, x8
 	adcs x7, x7, x9
 	adc x21, x16, x10
+	.cfi_undefined x21
 	ldr x3, [x0, #328]
 	mul x2, x3, x12
 	mul x8, x3, x13
@@ -56,6 +60,7 @@ vg_ed25519_add_cached:
 	adcs x7, x7, x9
 	adcs x21, x21, x16
 	adc x22, x10, x10
+	.cfi_undefined x22
 	umulh x2, x3, x12
 	umulh x8, x3, x13
 	umulh x9, x3, x14
@@ -74,6 +79,7 @@ vg_ed25519_add_cached:
 	adcs x21, x21, x9
 	adcs x22, x22, x16
 	adc x23, x10, x10
+	.cfi_undefined x23
 	umulh x2, x3, x12
 	umulh x8, x3, x13
 	umulh x9, x3, x14
@@ -92,6 +98,7 @@ vg_ed25519_add_cached:
 	adcs x22, x22, x9
 	adcs x23, x23, x16
 	adc x24, x10, x10
+	.cfi_undefined x24
 	umulh x2, x3, x12
 	umulh x8, x3, x13
 	umulh x9, x3, x14
@@ -110,6 +117,7 @@ vg_ed25519_add_cached:
 	mul x16, x11, x24
 	adcs x7, x7, x16
 	adc x20, x10, x10
+	.cfi_undefined x20
 	umulh x2, x11, x21
 	umulh x8, x11, x22
 	umulh x9, x11, x23
@@ -827,4 +835,5 @@ vg_ed25519_add_cached:
 	stp x4, x5, [x0, #128]
 	stp x6, x7, [x0, #144]
 	ret
+	.cfi_endproc
 	.p2align 6

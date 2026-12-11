@@ -5,7 +5,9 @@
 // gives.
 
 vg_camellia_ctr_core:
+	.cfi_startproc
 	sub sp, sp, #3344
+	.cfi_def_cfa_offset 3344
 	add x5, sp, #0
 	add x5, x5, #0
 	str x19, [x5, #3248]
@@ -32,7 +34,9 @@ vg_camellia_ctr_core:
 	str x7, [x2, #8]
 	str x6, [x2, #0]
 	add x23, x3, #0
+	.cfi_offset x23, -64
 	add x24, x4, #0
+	.cfi_offset x24, -56
 	dup v28.2d, x30
 	dup v27.2d, x5
 	dup v29.2d, x23
@@ -41,9 +45,12 @@ vg_camellia_ctr_core:
 	movz x2, #0, lsl #0
 	add x3, x5, #0
 	movz x4, #406, lsl #0
+	.cfi_undefined x30
 	bl {vg_camellia_prepare_keys}
+	.cfi_register x30, x3
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	umov x4, v26.d[0]
@@ -111,9 +118,11 @@ vg_camellia_ctr_core:
 	add x0, x4, #0
 	add x1, x5, #0
 	movz x2, #406, lsl #0
+	.cfi_register x30, x3
 	bl {vg_camellia_crypt_prepared}
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	umov x4, v26.d[0]
@@ -150,11 +159,15 @@ vg_camellia_ctr_core:
 	ldr x21, [x5, #3264]
 	ldr x22, [x5, #3272]
 	ldr x23, [x5, #3280]
+	.cfi_restore x23
 	ldr x24, [x5, #3288]
+	.cfi_restore x24
 	ldr x25, [x5, #3296]
 	ldr x26, [x5, #3304]
 	ldr x27, [x5, #3312]
 	ldr x28, [x5, #3320]
 	add sp, sp, #3344
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,8 @@
 // gives.
 
 vg_dsa_public_power:
+	.cfi_startproc
+	.cfi_same_value x0
 	ldr x12, [x0, #48]
 	movz x9, #1, lsl #0
 	movz x13, #0, lsl #0
@@ -36,25 +38,51 @@ vg_dsa_public_power:
 	lsr x3, x3, #63
 	cbz x3, 23f
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	b 24f
 23:
 	mov v30.d[1], x30
+	.cfi_undefined x30
 	bl {vg_mont_r2_start}
 	umov x30, v30.d[1]
+	.cfi_restore x30
 	movz x13, #6, lsl #0
 	str x13, [x0, #208]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 25:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_4_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x13, [x0, #208]
 	sub x13, x13, #1
 	str x13, [x0, #208]
 	cbnz x13, 25b
 24:
 	b 22f
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 21:
 	ldr x12, [x0, #48]
 	movz x9, #1, lsl #0
@@ -128,6 +156,16 @@ vg_dsa_public_power:
 	sub x13, x13, #1
 	str x13, [x0, #208]
 	cbnz x13, 27b
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
 22:
 	ldr x8, [x0, #72]
 	ldr x12, [x0, #48]
@@ -161,11 +199,15 @@ vg_dsa_public_power:
 214:
 	cbnz x2, 212b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_4_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_1_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x12, [x0, #48]
 	ldr x16, [x0, #104]
 	ldr x17, [x0, #96]
@@ -234,8 +276,10 @@ vg_dsa_public_power:
 	str x3, [x0, #160]
 219:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_5_5_4}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #208]
 	ldr x4, [x0, #48]
 	add x4, x4, #2
@@ -267,17 +311,25 @@ vg_dsa_public_power:
 	str x3, [x0, #160]
 222:
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_square_6_6}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ldr x3, [x0, #168]
 	lsl x4, x3, #4
 	str x4, [x0, #168]
@@ -304,8 +356,10 @@ vg_dsa_public_power:
 	sub x14, x14, #1
 	cbnz x14, 224b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_5}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 223:
 	ldr x3, [x0, #160]
 	sub x3, x3, #1
@@ -318,7 +372,10 @@ vg_dsa_public_power:
 	sub x3, x4, x3
 	cbnz x3, 221b
 	mov v31.d[0], x30
+	.cfi_undefined x30
 	bl {vg_rsa_mul_6_6_7}
 	umov x30, v31.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

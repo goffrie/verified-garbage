@@ -5,6 +5,8 @@
 // gives.
 
 vg_p521_dbl58_neon:
+	.cfi_startproc
+	.cfi_same_value x0
 	str q8, [x0, #1744]
 	str q9, [x0, #1760]
 	str q10, [x0, #1776]
@@ -101,11 +103,15 @@ vg_p521_dbl58_neon:
 	and v8.16b, v8.16b, v31.16b
 	uzp1 v8.4s, v8.4s, v17.4s
 	add x27, x0, #432
+	.cfi_undefined x27
 	ldp x10, x11, [x27, #0]
 	ldp x12, x13, [x27, #16]
 	ldp x14, x15, [x27, #32]
 	ldp x19, x20, [x27, #48]
+	.cfi_undefined x19
+	.cfi_undefined x20
 	ldr x21, [x27, #64]
+	.cfi_undefined x21
 	add x27, x0, #360
 	ldp x1, x2, [x27, #0]
 	ldp x3, x4, [x27, #16]
@@ -122,8 +128,10 @@ vg_p521_dbl58_neon:
 	lsl x8, x8, #1
 	lsl x9, x9, #1
 	mul x25, x1, x10
+	.cfi_undefined x25
 	shl v27.4s, v0.4s, #1
 	umulh x26, x1, x10
+	.cfi_undefined x26
 	str q27, [x0, #1296]
 	stp x25, x26, [x0, #0]
 	shl v28.4s, v0.4s, #2
@@ -275,12 +283,15 @@ vg_p521_dbl58_neon:
 	umlal2 v25.2d, v27.4s, v11.4s
 	stp x25, x26, [x0, #272]
 	ldp x22, x23, [x0, #0]
+	.cfi_undefined x22
+	.cfi_undefined x23
 	umlal2 v26.2d, v27.4s, v2.4s
 	add x16, x2, x9
 	ldr q27, [x0, #1456]
 	add x17, x11, x21
 	umlal v18.2d, v27.2s, v8.2s
 	mul x24, x16, x17
+	.cfi_undefined x24
 	umlal v19.2d, v27.2s, v9.2s
 	umulh x17, x16, x17
 	umlal2 v18.2d, v27.4s, v7.4s
@@ -2047,4 +2058,5 @@ vg_p521_dbl58_neon:
 	ldr q14, [x0, #1840]
 	ldr q15, [x0, #1856]
 	ret
+	.cfi_endproc
 	.p2align 6

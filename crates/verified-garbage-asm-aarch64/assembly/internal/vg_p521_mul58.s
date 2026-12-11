@@ -5,8 +5,27 @@
 // gives.
 
 vg_p521_mul58:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	mul x25, x1, x10
+	.cfi_undefined x25
 	umulh x26, x1, x10
+	.cfi_undefined x26
 	stp x25, x26, [x0, #0]
 	mul x16, x2, x11
 	umulh x17, x2, x11
@@ -87,9 +106,12 @@ vg_p521_mul58:
 	sbc x26, x26, x17
 	stp x25, x26, [x0, #272]
 	ldp x22, x23, [x0, #0]
+	.cfi_undefined x22
+	.cfi_undefined x23
 	add x16, x2, x9
 	add x17, x11, x21
 	mul x24, x16, x17
+	.cfi_undefined x24
 	umulh x17, x16, x17
 	adds x22, x22, x24
 	adc x23, x23, x17
@@ -424,4 +446,5 @@ vg_p521_mul58:
 	add x17, x17, x26
 	stp x16, x17, [x27, #0]
 	ret
+	.cfi_endproc
 	.p2align 6

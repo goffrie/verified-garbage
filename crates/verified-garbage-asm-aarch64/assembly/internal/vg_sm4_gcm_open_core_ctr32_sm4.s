@@ -5,7 +5,9 @@
 // gives.
 
 vg_sm4_gcm_open_core_ctr32_sm4:
+	.cfi_startproc
 	sub sp, sp, #784
+	.cfi_def_cfa_offset 784
 	add x16, sp, #0
 	ldr x17, [sp, #784]
 	str x17, [x16, #0]
@@ -19,19 +21,27 @@ vg_sm4_gcm_open_core_ctr32_sm4:
 	stp x28, x30, [x9, #200]
 	str x19, [x9, #128]
 	add x19, x9, #0
+	.cfi_offset x19, -640
 	add x20, x19, #16
+	.cfi_offset x20, -632
 	add x21, x0, #0
+	.cfi_offset x21, -624
 	str x3, [x19, #216]
 	str x4, [x19, #224]
 	str x5, [x19, #232]
 	str x6, [x19, #240]
 	add x23, x1, #0
+	.cfi_offset x23, -608
 	add x24, x2, #0
+	.cfi_offset x24, -600
 	add x26, x2, #0
+	.cfi_offset x26, -584
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -576
 	ldr x10, [sp, #0]
 	str x10, [x19, #248]
 	add x28, x10, #0
+	.cfi_offset x28, -568
 	add x12, x7, #0
 	sub x10, x28, #4
 	movz x9, #13, lsl #0
@@ -72,7 +82,9 @@ vg_sm4_gcm_open_core_ctr32_sm4:
 	add x23, x23, x9
 	movz x10, #15, lsl #0
 	and x25, x24, x10
+	.cfi_offset x25, -592
 	umov x16, v8.d[0]
+	.cfi_offset x30, -560
 	blr x16
 	add x12, x23, #0
 	movz x9, #0, lsl #0
@@ -148,6 +160,8 @@ vg_sm4_gcm_open_core_ctr32_sm4:
 	umov x16, v8.d[0]
 	blr x16
 	b 27f
+	.cfi_restore x25
+	.cfi_restore x30
 26:
 	ldr w9, [x23, #0]
 	ldr w10, [x23, #4]
@@ -157,6 +171,8 @@ vg_sm4_gcm_open_core_ctr32_sm4:
 	str w10, [x20, #4]
 	str w11, [x20, #8]
 	str w12, [x20, #12]
+	.cfi_offset x25, -592
+	.cfi_offset x30, -560
 27:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -642,15 +658,31 @@ vg_sm4_gcm_open_core_ctr32_sm4:
 279:
 	add x0, x27, #0
 	b 21f
+	.cfi_restore x25
+	.cfi_restore x30
 20:
 	movz x0, #0, lsl #0
+	.cfi_offset x25, -592
+	.cfi_offset x30, -560
 21:
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #784
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

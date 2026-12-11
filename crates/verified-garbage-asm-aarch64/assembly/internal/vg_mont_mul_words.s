@@ -5,6 +5,14 @@
 // gives.
 
 vg_mont_mul_words:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x12
+	.cfi_same_value x15
 	add x16, x8, #0
 	add x14, x12, #2
 20:
@@ -104,4 +112,5 @@ vg_mont_mul_words:
 	sub x14, x14, #1
 	cbnz x14, 25b
 	ret
+	.cfi_endproc
 	.p2align 6

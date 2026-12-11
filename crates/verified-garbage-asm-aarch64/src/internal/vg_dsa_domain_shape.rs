@@ -11,7 +11,15 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_dsa_domain_shape() {
     core::arch::naked_asm!(
-        r".inst 0xf9408001,0xf940a409,0xd2800008,0xd280000a
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x5
+.cfi_same_value x7
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf9408001,0xf940a409,0xd2800008,0xd280000a
 20:
 .inst 0x39400023
 cbz x8, 21f
@@ -66,6 +74,7 @@ b 211f
 .inst 0xf9408401,0xf940a809,0xd1000529,0x8b090021,0x39400022,0x8a020063,0xd2800022,0x8a020063
 .inst 0xd2800002,0xcb030043,0xf940b404,0x8a040063,0xf900b403,0xf940ac03,0xf940b002,0xeb030044
 .inst 0x9a822063,0xf900b003,0xf940b403,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

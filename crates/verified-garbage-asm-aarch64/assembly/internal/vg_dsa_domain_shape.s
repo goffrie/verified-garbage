@@ -5,6 +5,14 @@
 // gives.
 
 vg_dsa_domain_shape:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x5
+	.cfi_same_value x7
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr x1, [x0, #256]
 	ldr x9, [x0, #328]
 	movz x8, #0, lsl #0
@@ -134,4 +142,5 @@ vg_dsa_domain_shape:
 	str x3, [x0, #352]
 	ldr x3, [x0, #360]
 	ret
+	.cfi_endproc
 	.p2align 6

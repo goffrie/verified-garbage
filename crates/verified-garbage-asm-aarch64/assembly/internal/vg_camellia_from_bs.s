@@ -5,6 +5,13 @@
 // gives.
 
 vg_camellia_from_bs:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
 	movz x14, #0, lsl #0
 	movk x14, #65535, lsl #16
 	movz x15, #65280, lsl #0
@@ -14,14 +21,17 @@ vg_camellia_from_bs:
 	movk x17, #21845, lsl #32
 	movk x17, #21845, lsl #48
 	movz x19, #13107, lsl #0
+	.cfi_undefined x19
 	movk x19, #13107, lsl #16
 	movk x19, #13107, lsl #32
 	movk x19, #13107, lsl #48
 	movz x20, #3855, lsl #0
+	.cfi_undefined x20
 	movk x20, #3855, lsl #16
 	movk x20, #3855, lsl #32
 	movk x20, #3855, lsl #48
 	eor x21, x10, x6, ror #4
+	.cfi_undefined x21
 	and x21, x21, x20
 	eor x10, x10, x21
 	eor x6, x6, x21, ror #60
@@ -134,4 +144,5 @@ vg_camellia_from_bs:
 	eor x13, x13, x21
 	eor x13, x13, x21, ror #48
 	ret
+	.cfi_endproc
 	.p2align 6

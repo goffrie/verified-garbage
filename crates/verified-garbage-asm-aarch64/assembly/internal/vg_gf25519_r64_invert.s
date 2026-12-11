@@ -5,6 +5,9 @@
 // gives.
 
 vg_gf25519_r64_invert:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
 	movz x2, #65517, lsl #0
 	movk x2, #65535, lsl #16
 	movk x2, #65535, lsl #32
@@ -84,7 +87,9 @@ vg_gf25519_r64_invert:
 	stp x2, x3, [x0, #224]
 	stp x8, x9, [x0, #240]
 	movz x20, #0, lsl #0
+	.cfi_undefined x20
 	movz x19, #10, lsl #0
+	.cfi_undefined x19
 20:
 	sub x19, x19, #1
 	ldr x2, [x0, #192]
@@ -1191,4 +1196,5 @@ vg_gf25519_r64_invert:
 	str x8, [x0, #560]
 	str x9, [x0, #568]
 	ret
+	.cfi_endproc
 	.p2align 6

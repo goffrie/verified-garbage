@@ -5,6 +5,9 @@
 // gives.
 
 vg_poly1305_blocks:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x3
 	movz x16, #65535, lsl #0
 	movk x16, #4095, lsl #16
 	movk x16, #65532, lsl #32
@@ -87,4 +90,5 @@ vg_poly1305_blocks:
 	str x5, [x0, #8]
 	str x6, [x0, #16]
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,10 @@
 // gives.
 
 vg_p224_check_point:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1120]
 	ldr x2, [x0, #64]
@@ -1437,4 +1441,5 @@ vg_p224_check_point:
 	eor x1, x1, x2
 	str x1, [x0, #1464]
 	ret
+	.cfi_endproc
 	.p2align 6

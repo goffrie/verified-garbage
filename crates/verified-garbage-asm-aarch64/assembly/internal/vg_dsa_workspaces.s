@@ -5,6 +5,11 @@
 // gives.
 
 vg_dsa_workspaces:
+	.cfi_startproc
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x13
 	movz x12, #48, lsl #0
 	str x12, [x0, #48]
 	movz x3, #0, lsl #0
@@ -207,4 +212,5 @@ vg_dsa_workspaces:
 	str x15, [x0, #56]
 	ldr x0, [x0, #128]
 	ret
+	.cfi_endproc
 	.p2align 6

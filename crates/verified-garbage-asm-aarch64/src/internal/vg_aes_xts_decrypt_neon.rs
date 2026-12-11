@@ -11,8 +11,20 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_xts_decrypt_neon() {
     core::arch::naked_asm!(
-        r".inst 0xf90408b3,0xf9040cb4,0xf90410b5,0xf90414b6,0xf90418b7,0xf9041cbe,0xf90420b8,0x91000013
-.inst 0x91000034,0x91000055,0x91000076,0x91000097,0x910000b8
+        r".cfi_startproc
+.cfi_same_value x13
+.inst 0xf90408b3,0xf9040cb4,0xf90410b5,0xf90414b6,0xf90418b7,0xf9041cbe,0xf90420b8,0x91000013
+.cfi_escape 0x10, 19, 3, 117, 144, 16
+.inst 0x91000034
+.cfi_escape 0x10, 20, 3, 117, 152, 16
+.inst 0x91000055
+.cfi_escape 0x10, 21, 3, 117, 160, 16
+.inst 0x91000076
+.cfi_escape 0x10, 22, 3, 117, 168, 16
+.inst 0x91000097
+.cfi_escape 0x10, 23, 3, 117, 176, 16
+.inst 0x910000b8
+.cfi_escape 0x10, 24, 3, 136, 192, 16
 cbz x23, 20f
 .inst 0xf94002a9,0xf9040309,0xf94006a9,0xf9040709,0x910002ce,0x910002ef
 21:
@@ -22,6 +34,12 @@ cbz x23, 20f
 cbnz x23, 21b
 .inst 0x910001d6,0x910001f7,0xf9440309,0xf90002a9,0xf9440709,0xf90006a9,0x91000260,0x91000281
 .inst 0x910002c2,0x910002e3,0x91000304
+.cfi_escape 0x10, 19, 3, 136, 144, 16
+.cfi_escape 0x10, 20, 3, 136, 152, 16
+.cfi_escape 0x10, 21, 3, 136, 160, 16
+.cfi_escape 0x10, 22, 3, 136, 168, 16
+.cfi_escape 0x10, 23, 3, 136, 176, 16
+.cfi_escape 0x10, 30, 3, 136, 184, 16
 bl {vg_aes_decrypt_blocks_neon}
 22:
 .inst 0xf94002c9,0xf94002aa,0xca0a0129,0xf90002c9,0xf94006c9,0xf94006aa,0xca0a0129,0xf90006c9
@@ -29,7 +47,22 @@ bl {vg_aes_decrypt_blocks_neon}
 .inst 0xf90002a9,0xf90006aa,0x910042d6,0xd10006f7
 cbnz x23, 22b
 20:
-.inst 0xf9440b13,0xf9440f14,0xf9441315,0xf9441716,0xf9441b17,0xf9441f1e,0xf9442318,0xd65f03c0
+.inst 0xf9440b13
+.cfi_restore x19
+.inst 0xf9440f14
+.cfi_restore x20
+.inst 0xf9441315
+.cfi_restore x21
+.inst 0xf9441716
+.cfi_restore x22
+.inst 0xf9441b17
+.cfi_restore x23
+.inst 0xf9441f1e
+.cfi_restore x30
+.inst 0xf9442318
+.cfi_restore x24
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_aes_decrypt_blocks_neon = sym crate::aes::vg_aes_decrypt_blocks_neon::vg_aes_decrypt_blocks_neon,
     )

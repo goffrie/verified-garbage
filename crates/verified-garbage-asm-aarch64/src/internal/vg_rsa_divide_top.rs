@@ -11,7 +11,13 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_divide_top() {
     core::arch::naked_asm!(
-        r".inst 0xcb0c01ae,0x910005ce,0xf900680e,0xd37df1c3,0x8b030110,0xd1002208,0x91000171,0xd100058c
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x9
+.cfi_same_value x11
+.inst 0xcb0c01ae,0x910005ce,0xf900680e,0xd37df1c3,0x8b030110,0xd1002208,0x91000171,0xd100058c
 .inst 0x9100018e
 20:
 .inst 0xf9400203,0xf9000223,0x91002210,0x91002231,0xd10005ce
@@ -52,6 +58,7 @@ cbnz x14, 25b
 .inst 0xf900680d
 cbnz x13, 23b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

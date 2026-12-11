@@ -5,6 +5,16 @@
 // gives.
 
 vg_aes_gcm_open_batches_aes_sha3:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
 	ldr w10, [x20, #60]
 	rev w10, w10
 	movz x12, #49664, lsl #48
@@ -1060,4 +1070,5 @@ vg_aes_gcm_open_batches_aes_sha3:
 	rev w12, w10
 	str w12, [x20, #60]
 	ret
+	.cfi_endproc
 	.p2align 6

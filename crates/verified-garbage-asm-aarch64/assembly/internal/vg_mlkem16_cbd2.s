@@ -5,6 +5,19 @@
 // gives.
 
 vg_mlkem16_cbd2:
+	.cfi_startproc
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x9, #255, lsl #0
 	movk x9, #256, lsl #16
 	movk x9, #2, lsl #32
@@ -52,4 +65,5 @@ vg_mlkem16_cbd2:
 	sub x10, x10, #1
 	cbnz x10, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

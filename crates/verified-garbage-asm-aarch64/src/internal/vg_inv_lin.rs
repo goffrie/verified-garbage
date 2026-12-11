@@ -11,13 +11,22 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_inv_lin() {
     core::arch::naked_asm!(
-        r".inst 0xd37ffc8a,0xcb0a018a,0xd37ffcab,0xcb0b018b,0xd280000d
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x12
+.inst 0xd37ffc8a,0xcb0a018a,0xd37ffcab,0xcb0b018b,0xd280000d
 20:
 .inst 0xf940004e,0xf940006f,0x9b0e7c90,0x9bce7c91,0x8a0a01ce,0xcb0e0231,0x9b0f7cae,0xab0e0210
 .inst 0x9bcf7cae,0x8a0b01ef,0xcb0f01ce,0x9a0e0231,0xd37ffdae,0xcb0e0231,0xab0d0210,0x9a0c022d
 .inst 0xf9000110,0x91002042,0x91002063,0x91002108,0xd1000529
 cbnz x9, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

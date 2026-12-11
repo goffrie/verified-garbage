@@ -5,6 +5,8 @@
 // gives.
 
 vg_chacha20_xor_neon:
+	.cfi_startproc
+	.cfi_same_value x0
 	lsr x5, x2, #6
 	sub x5, x5, #8
 	lsr x5, x5, #63
@@ -14,11 +16,16 @@ vg_chacha20_xor_neon:
 	str x26, [x3, #272]
 	str x27, [x3, #280]
 	add x20, x3, #0
+	.cfi_escape 0x10, 20, 3, 132, 128, 2
 	str q8, [x3, #128]
 	str q9, [x3, #144]
 	add x27, x1, #0
+	.cfi_escape 0x10, 27, 3, 132, 152, 2
 	add x1, x4, #0
 	str x30, [x3, #288]
+	.cfi_escape 0x10, 19, 3, 132, 136, 2
+	.cfi_escape 0x10, 26, 3, 132, 144, 2
+	.cfi_escape 0x10, 30, 3, 132, 160, 2
 21:
 	bl {vg_chacha20_keystream8}
 	bl {vg_chacha20_finish}
@@ -33,14 +40,22 @@ vg_chacha20_xor_neon:
 	add x27, x27, #512
 	cbz x5, 21b
 	ldr x30, [x3, #288]
+	.cfi_restore x30
 	add x4, x1, #0
 	add x1, x27, #0
 	ldr q8, [x3, #128]
 	ldr q9, [x3, #144]
 	ldr x20, [x3, #256]
+	.cfi_escape 0x10, 19, 3, 115, 136, 2
+	.cfi_restore x20
+	.cfi_escape 0x10, 26, 3, 115, 144, 2
+	.cfi_escape 0x10, 27, 3, 115, 152, 2
 	ldr x19, [x3, #264]
+	.cfi_restore x19
 	ldr x26, [x3, #272]
+	.cfi_restore x26
 	ldr x27, [x3, #280]
+	.cfi_restore x27
 20:
 	lsr x5, x2, #8
 	add x6, x4, #0
@@ -943,10 +958,17 @@ vg_chacha20_xor_neon:
 	str x30, [x3, #272]
 	str x27, [x3, #280]
 	add x19, x1, #0
+	.cfi_escape 0x10, 19, 3, 115, 128, 2
 	add x20, x2, #0
+	.cfi_escape 0x10, 20, 3, 115, 136, 2
 	add x27, x4, #0
+	.cfi_escape 0x10, 27, 3, 115, 152, 2
 	add x1, x3, #0
 	cbz x20, 211f
+	.cfi_escape 0x10, 19, 3, 113, 128, 2
+	.cfi_escape 0x10, 20, 3, 113, 136, 2
+	.cfi_escape 0x10, 27, 3, 113, 152, 2
+	.cfi_escape 0x10, 30, 3, 113, 144, 2
 212:
 	bl {vg_chacha20_block}
 	lsr x9, x20, #6
@@ -972,9 +994,13 @@ vg_chacha20_xor_neon:
 	cbnz x20, 212b
 211:
 	ldr x19, [x1, #256]
+	.cfi_restore x19
 	ldr x20, [x1, #264]
+	.cfi_restore x20
 	ldr x30, [x1, #272]
+	.cfi_restore x30
 	ldr x27, [x1, #280]
+	.cfi_restore x27
 	b 26f
 25:
 	str x19, [x3, #256]
@@ -982,10 +1008,17 @@ vg_chacha20_xor_neon:
 	str x30, [x3, #272]
 	str x27, [x3, #280]
 	add x19, x1, #0
+	.cfi_escape 0x10, 19, 3, 115, 128, 2
 	add x20, x2, #0
+	.cfi_escape 0x10, 20, 3, 115, 136, 2
 	add x27, x4, #0
+	.cfi_escape 0x10, 27, 3, 115, 152, 2
 	add x1, x3, #0
 	cbz x20, 215f
+	.cfi_escape 0x10, 19, 3, 113, 128, 2
+	.cfi_escape 0x10, 20, 3, 113, 136, 2
+	.cfi_escape 0x10, 27, 3, 113, 152, 2
+	.cfi_escape 0x10, 30, 3, 113, 144, 2
 216:
 	bl {vg_chacha20_block}
 	lsr x9, x20, #6
@@ -1011,9 +1044,14 @@ vg_chacha20_xor_neon:
 	cbnz x20, 216b
 215:
 	ldr x19, [x1, #256]
+	.cfi_restore x19
 	ldr x20, [x1, #264]
+	.cfi_restore x20
 	ldr x30, [x1, #272]
+	.cfi_restore x30
 	ldr x27, [x1, #280]
+	.cfi_restore x27
 26:
 	ret
+	.cfi_endproc
 	.p2align 6

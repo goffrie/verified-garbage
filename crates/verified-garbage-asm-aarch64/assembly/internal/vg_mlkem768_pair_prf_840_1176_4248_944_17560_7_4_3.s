@@ -5,6 +5,7 @@
 // gives.
 
 vg_mlkem768_pair_prf_840_1176_4248_944_17560_7_4_3:
+	.cfi_startproc
 	add x2, x28, #1176
 	str x19, [x2, #1800]
 	str x20, [x2, #1808]
@@ -13,22 +14,41 @@ vg_mlkem768_pair_prf_840_1176_4248_944_17560_7_4_3:
 	str x23, [x2, #1832]
 	str x30, [x2, #1840]
 	add x19, x2, #0
+	.cfi_escape 0x10, 19, 3, 131, 136, 14
 	add x8, x28, #840
 	movz x9, #513, lsl #0
 	movz x10, #514, lsl #0
 	str x30, [x19, #1664]
+	.cfi_escape 0x10, 20, 3, 131, 144, 14
+	.cfi_escape 0x10, 21, 3, 131, 152, 14
+	.cfi_escape 0x10, 22, 3, 131, 160, 14
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	bl {vg_mlkem_pair_init}
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	add x1, x28, #944
 	movz x2, #7940, lsl #0
 	str x30, [x19, #1664]
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	bl {vg_mlkem_prf_block}
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	add x2, x19, #1536
 	str x30, [x2, #128]
 	add x0, x19, #0
 	add x1, x28, #0
 	ldr x16, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	blr x16
 	ldr x30, [x19, #1664]
 	str x30, [x19, #1664]
@@ -101,4 +121,5 @@ vg_mlkem768_pair_prf_840_1176_4248_944_17560_7_4_3:
 	ldr x20, [x19, #1808]
 	ldr x19, [x19, #1800]
 	ret
+	.cfi_endproc
 	.p2align 6

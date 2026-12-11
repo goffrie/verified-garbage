@@ -5,6 +5,8 @@
 // gives.
 
 vg_seed_serial_crypt:
+	.cfi_startproc
+	.cfi_same_value x5
 	movz x6, #34217, lsl #0
 	movk x6, #54230, lsl #16
 	movk x6, #7508, lsl #32
@@ -419,4 +421,5 @@ vg_seed_serial_crypt:
 	rev w1, w1
 	str w1, [x5, #988]
 	ret
+	.cfi_endproc
 	.p2align 6

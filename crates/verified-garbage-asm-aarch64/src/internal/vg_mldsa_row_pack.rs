@@ -11,6 +11,17 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_row_pack() {
     core::arch::naked_asm!(
+        r".cfi_startproc
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15",
         concat!("adrp x9, ", vg_sym_page!("{VG_MLDSA_ROW_PACK}")),
         concat!("add x9, x9, ", vg_sym_pageoff!("{VG_MLDSA_ROW_PACK}")),
         r".inst 0x3dc00130,0x3dc00531,0x3dc00932,0x3dc00d33,0x3dc01134,0x3dc01535,0x3dc01936,0xd280020a
@@ -26,6 +37,7 @@ pub(crate) unsafe extern "C" fn vg_mldsa_row_pack() {
 .inst 0x3d800061,0x91004063,0x91010000,0x91010021,0xd100054a
 cbnz x10, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_MLDSA_ROW_PACK = sym crate::consts::VG_MLDSA_ROW_PACK,
     )

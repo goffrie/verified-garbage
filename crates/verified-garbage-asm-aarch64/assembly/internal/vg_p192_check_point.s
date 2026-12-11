@@ -5,6 +5,8 @@
 // gives.
 
 vg_p192_check_point:
+	.cfi_startproc
+	.cfi_same_value x0
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1120]
 	ldr x2, [x0, #64]
@@ -42,6 +44,7 @@ vg_p192_check_point:
 	mov v29.d[0], x30
 	add x14, x0, #1120
 	add x15, x0, #1312
+	.cfi_undefined x30
 	bl {vg_p192_mul4_mod_p}
 	str x12, [x0, #1152]
 	str x13, [x0, #1160]
@@ -175,6 +178,7 @@ vg_p192_check_point:
 	str x10, [x0, #1392]
 	str x11, [x0, #1400]
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1376]
 	ldr x2, [x0, #1384]
@@ -239,4 +243,5 @@ vg_p192_check_point:
 	eor x1, x1, x2
 	str x1, [x0, #1464]
 	ret
+	.cfi_endproc
 	.p2align 6

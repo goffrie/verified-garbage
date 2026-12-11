@@ -5,7 +5,21 @@
 // gives.
 
 vg_sm4_cbc_encrypt_chained_sm4:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #112
+	.cfi_def_cfa_offset 112
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #16]
@@ -19,6 +33,7 @@ vg_sm4_cbc_encrypt_chained_sm4:
 	str x27, [x5, #80]
 	str x28, [x5, #88]
 	add x19, x1, #0
+	.cfi_offset x19, -96
 	cbz x3, 20f
 	ldr x6, [x2, #0]
 	ldr x7, [x1, #0]
@@ -30,7 +45,9 @@ vg_sm4_cbc_encrypt_chained_sm4:
 	str x6, [x2, #8]
 20:
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	cbz x24, 21f
 22:
 	ldr x6, [x23, #0]
@@ -81,11 +98,14 @@ vg_sm4_cbc_encrypt_chained_sm4:
 	str x6, [x19, #8]
 21:
 	ldr x19, [x5, #16]
+	.cfi_restore x19
 	ldr x20, [x5, #24]
 	ldr x21, [x5, #32]
 	ldr x22, [x5, #40]
 	ldr x23, [x5, #48]
+	.cfi_restore x23
 	ldr x24, [x5, #56]
+	.cfi_restore x24
 	ldr x25, [x5, #64]
 	ldr x26, [x5, #72]
 	ldr x27, [x5, #80]
@@ -100,6 +120,7 @@ vg_sm4_cbc_encrypt_chained_sm4:
 	stp x17, x17, [x16, #80]
 	stp x17, x17, [x16, #96]
 	add sp, sp, #112
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x7, #0, lsl #0
 	movi v0.2d, #0
@@ -112,10 +133,13 @@ vg_sm4_cbc_encrypt_chained_sm4:
 	movi v22.2d, #0
 	movi v23.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_cbc_encrypt_chained:
+	.cfi_startproc
 	sub sp, sp, #3264
+	.cfi_def_cfa_offset 3264
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #3168]
@@ -129,6 +153,7 @@ vg_sm4_cbc_encrypt_chained:
 	str x27, [x5, #3232]
 	str x28, [x5, #3240]
 	add x19, x1, #0
+	.cfi_offset x19, -96
 	cbz x3, 20f
 	ldr x6, [x2, #0]
 	ldr x7, [x1, #0]
@@ -140,10 +165,16 @@ vg_sm4_cbc_encrypt_chained:
 	str x6, [x2, #8]
 20:
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	add x20, x30, #0
+	.cfi_offset x20, -88
+	.cfi_offset x21, -80
+	.cfi_register x30, x20
 	bl {vg_sm4_serial_prepare}
 	add x30, x20, #0
+	.cfi_restore x30
 	cbz x24, 21f
 22:
 	ldr x6, [x23, #0]
@@ -153,8 +184,10 @@ vg_sm4_cbc_encrypt_chained:
 	add x14, x5, #256
 	movz x21, #4, lsl #0
 	add x20, x30, #0
+	.cfi_register x30, x20
 	bl {vg_sm4_serial_crypt}
 	add x30, x20, #0
+	.cfi_restore x30
 	ldr x6, [x5, #768]
 	str x6, [x23, #0]
 	ldr x6, [x5, #776]
@@ -178,21 +211,30 @@ vg_sm4_cbc_encrypt_chained:
 	str x6, [x19, #8]
 21:
 	ldr x19, [x5, #3168]
+	.cfi_restore x19
 	ldr x20, [x5, #3176]
+	.cfi_restore x20
 	ldr x21, [x5, #3184]
+	.cfi_restore x21
 	ldr x22, [x5, #3192]
 	ldr x23, [x5, #3200]
+	.cfi_restore x23
 	ldr x24, [x5, #3208]
+	.cfi_restore x24
 	ldr x25, [x5, #3216]
 	ldr x26, [x5, #3224]
 	ldr x27, [x5, #3232]
 	ldr x28, [x5, #3240]
 	add sp, sp, #3264
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #3264
+	.cfi_def_cfa_offset 3264
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #51, lsl #0
@@ -205,11 +247,22 @@ vg_sm4_cbc_encrypt_chained:
 	sub x10, x10, #1
 	cbnz x10, 24b
 	add sp, sp, #3264
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_cbc_decrypt_chained_sm4:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
 	sub sp, sp, #224
+	.cfi_def_cfa_offset 224
 	add x4, sp, #0
 	add x5, x4, #0
 	str x19, [x5, #128]
@@ -236,7 +289,9 @@ vg_sm4_cbc_decrypt_chained_sm4:
 	str x6, [x1, #8]
 20:
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	cbz x24, 21f
 22:
 	lsr x13, x24, #3
@@ -428,7 +483,9 @@ vg_sm4_cbc_decrypt_chained_sm4:
 	ldr x21, [x5, #144]
 	ldr x22, [x5, #152]
 	ldr x23, [x5, #160]
+	.cfi_restore x23
 	ldr x24, [x5, #168]
+	.cfi_restore x24
 	ldr x25, [x5, #176]
 	ldr x26, [x5, #184]
 	ldr x27, [x5, #192]
@@ -450,6 +507,7 @@ vg_sm4_cbc_decrypt_chained_sm4:
 	stp x17, x17, [x16, #192]
 	stp x17, x17, [x16, #208]
 	add sp, sp, #224
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x8, #0, lsl #0
 	movz x9, #0, lsl #0
@@ -470,10 +528,13 @@ vg_sm4_cbc_decrypt_chained_sm4:
 	movi v22.2d, #0
 	movi v23.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_sm4_cbc_decrypt_chained:
+	.cfi_startproc
 	sub sp, sp, #3264
+	.cfi_def_cfa_offset 3264
 	add x4, sp, #0
 	add x13, x3, #1
 	lsr x13, x13, #3
@@ -503,7 +564,9 @@ vg_sm4_cbc_decrypt_chained:
 	str x6, [x1, #8]
 22:
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	dup v28.2d, x30
 	dup v27.2d, x5
 	dup v29.2d, x23
@@ -511,9 +574,11 @@ vg_sm4_cbc_decrypt_chained:
 	movz x1, #1, lsl #0
 	add x2, x5, #0
 	movz x3, #396, lsl #0
+	.cfi_undefined x30
 	bl {vg_sm4_prepare_keys}
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	cbz x24, 23f
@@ -544,9 +609,12 @@ vg_sm4_cbc_decrypt_chained:
 	dup v30.2d, x24
 	add x0, x5, #0
 	movz x1, #396, lsl #0
+	.cfi_undefined x30
 	bl {vg_sm4_crypt_prepared}
+	.cfi_register x30, x1
 	umov x5, v27.d[0]
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	umov x23, v29.d[0]
 	umov x24, v30.d[0]
 	lsr x13, x24, #4
@@ -590,7 +658,9 @@ vg_sm4_cbc_decrypt_chained:
 	ldr x21, [x5, #3184]
 	ldr x22, [x5, #3192]
 	ldr x23, [x5, #3200]
+	.cfi_restore x23
 	ldr x24, [x5, #3208]
+	.cfi_restore x24
 	ldr x25, [x5, #3216]
 	ldr x26, [x5, #3224]
 	ldr x27, [x5, #3232]
@@ -622,10 +692,16 @@ vg_sm4_cbc_decrypt_chained:
 	str x6, [x1, #8]
 211:
 	add x23, x2, #0
+	.cfi_offset x23, -64
 	add x24, x3, #0
+	.cfi_offset x24, -56
 	add x20, x30, #0
+	.cfi_offset x20, -88
+	.cfi_offset x21, -80
+	.cfi_register x30, x20
 	bl {vg_sm4_serial_prepare}
 	add x30, x20, #0
+	.cfi_restore x30
 	cbz x24, 212f
 213:
 	lsr x13, x24, #0
@@ -652,8 +728,10 @@ vg_sm4_cbc_decrypt_chained:
 	movz x21, #0, lsl #0
 	sub x21, x21, #4
 	add x20, x30, #0
+	.cfi_register x30, x20
 	bl {vg_sm4_serial_crypt}
 	add x30, x20, #0
+	.cfi_restore x30
 	lsr x13, x24, #0
 	cbnz x13, 217f
 	add x16, x24, #0
@@ -692,21 +770,29 @@ vg_sm4_cbc_decrypt_chained:
 212:
 	ldr x19, [x5, #3168]
 	ldr x20, [x5, #3176]
+	.cfi_restore x20
 	ldr x21, [x5, #3184]
+	.cfi_restore x21
 	ldr x22, [x5, #3192]
 	ldr x23, [x5, #3200]
+	.cfi_restore x23
 	ldr x24, [x5, #3208]
+	.cfi_restore x24
 	ldr x25, [x5, #3216]
 	ldr x26, [x5, #3224]
 	ldr x27, [x5, #3232]
 	ldr x28, [x5, #3240]
 21:
 	add sp, sp, #3264
+	.cfi_def_cfa_offset 0
 	add x9, x30, #0
+	.cfi_register x30, x9
 	bl {vg_clear_regs}
 	add x30, x9, #0
+	.cfi_restore x30
 	movz x0, #0, lsl #0
 	sub sp, sp, #3264
+	.cfi_def_cfa_offset 3264
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #51, lsl #0
@@ -719,5 +805,7 @@ vg_sm4_cbc_decrypt_chained:
 	sub x10, x10, #1
 	cbnz x10, 220b
 	add sp, sp, #3264
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

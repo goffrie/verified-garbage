@@ -5,6 +5,11 @@
 // gives.
 
 vg_aes_decrypt_blocks_neon:
+	.cfi_startproc
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub x6, x3, #1
 	lsr x6, x6, #2
 	cbz x6, 20f
@@ -182,8 +187,10 @@ vg_aes_decrypt_blocks_neon:
 28:
 26:
 	add x11, x30, #0
+	.cfi_register x30, x11
 	bl {vg_aes_neon_decrypt8}
 	add x30, x11, #0
+	.cfi_restore x30
 	str q16, [x3, #0]
 	sub x6, x4, #1
 	cbnz x6, 219f
@@ -370,4 +377,5 @@ vg_aes_decrypt_blocks_neon:
 	cbnz x3, 235b
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

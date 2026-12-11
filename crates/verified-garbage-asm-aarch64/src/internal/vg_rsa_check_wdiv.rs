@@ -11,7 +11,9 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_check_wdiv() {
     core::arch::naked_asm!(
-        r".inst 0xf940180c,0xf940700b,0xd28000a8,0x9b0b0108,0x91040108,0xd2800007,0x91000110,0x9100098e
+        r".cfi_startproc
+.cfi_same_value x0
+.inst 0xf940180c,0xf940700b,0xd28000a8,0x9b0b0108,0x91040108,0xd2800007,0x91000110,0x9100098e
 20:
 .inst 0xf9000207,0x91002210,0xd10005ce
 cbnz x14, 20b
@@ -55,6 +57,7 @@ cbnz x14, 26b
 .inst 0xf9400203,0x9a070063,0xf9000203,0xd1000508
 cbnz x8, 24b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

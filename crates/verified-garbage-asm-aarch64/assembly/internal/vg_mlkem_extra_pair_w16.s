@@ -5,15 +5,20 @@
 // gives.
 
 vg_mlkem_extra_pair_w16:
+	.cfi_startproc
 	add x20, x19, #400
+	.cfi_undefined x20
 	add x21, x19, #904
+	.cfi_undefined x21
 	add x1, x19, #768
 	add x1, x1, #768
 	str x30, [x1, #128]
 	add x0, x19, #0
 	ldr x16, [sp, #0]
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	blr x16
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	ldr x6, [x19, #0]
 	ldr x7, [x19, #8]
 	str x6, [x20, #0]
@@ -134,7 +139,9 @@ vg_mlkem_extra_pair_w16:
 	add x20, x19, #400
 	add x1, x19, #1680
 	movz x22, #1, lsl #0
+	.cfi_undefined x22
 	movz x23, #2, lsl #0
+	.cfi_undefined x23
 20:
 	ldr x3, [x1, #0]
 	ldr x4, [x1, #8]
@@ -315,8 +322,10 @@ vg_mlkem_extra_pair_w16:
 	str x30, [x1, #128]
 	add x0, x19, #0
 	ldr x16, [sp, #0]
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	blr x16
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	ldr x6, [x19, #0]
 	ldr x7, [x19, #8]
 	str x6, [x20, #0]
@@ -610,6 +619,7 @@ vg_mlkem_extra_pair_w16:
 	add x6, x22, #0
 218:
 	and x24, x24, x6
+	.cfi_undefined x24
 	ldr x3, [x19, #1680]
 	ldr x4, [x19, #1688]
 	cbz x4, 236f
@@ -631,4 +641,5 @@ vg_mlkem_extra_pair_w16:
 	cbnz x4, 239b
 238:
 	ret
+	.cfi_endproc
 	.p2align 6

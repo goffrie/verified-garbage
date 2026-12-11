@@ -5,6 +5,8 @@
 // gives.
 
 vg_brainpoolp224r1_check_point:
+	.cfi_startproc
+	.cfi_same_value x0
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1120]
 	ldr x2, [x0, #64]
@@ -48,14 +50,20 @@ vg_brainpoolp224r1_check_point:
 	ldr x14, [x0, #64]
 	ldr x15, [x0, #72]
 	ldr x24, [x0, #80]
+	.cfi_undefined x24
 	ldr x25, [x0, #88]
+	.cfi_undefined x25
 	movz x6, #49409, lsl #0
 	movk x6, #57673, lsl #16
 	movk x6, #8554, lsl #32
 	movk x6, #57933, lsl #48
 	add x21, x0, #1152
+	.cfi_undefined x21
 	add x22, x0, #1120
+	.cfi_undefined x22
 	add x23, x0, #1312
+	.cfi_undefined x23
+	.cfi_undefined x30
 	bl {vg_brainpoolp224r1_prod}
 	add x21, x0, #1184
 	add x22, x0, #1216
@@ -90,11 +98,17 @@ vg_brainpoolp224r1_check_point:
 	add x23, x0, #1408
 	bl {vg_sub4_mod}
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	umov x21, v31.d[0]
+	.cfi_restore x21
 	umov x22, v30.d[0]
+	.cfi_restore x22
 	umov x23, v30.d[1]
+	.cfi_restore x23
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1376]
 	ldr x2, [x0, #1384]
@@ -159,4 +173,5 @@ vg_brainpoolp224r1_check_point:
 	eor x1, x1, x2
 	str x1, [x0, #1464]
 	ret
+	.cfi_endproc
 	.p2align 6

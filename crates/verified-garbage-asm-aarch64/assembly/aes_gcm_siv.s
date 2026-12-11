@@ -5,7 +5,9 @@
 // gives.
 
 vg_aes_gcm_siv_seal_aes_sha3:
+	.cfi_startproc
 	sub sp, sp, #2288
+	.cfi_def_cfa_offset 2288
 	add x16, sp, #0
 	add x17, sp, #16
 	str x17, [x16, #0]
@@ -17,15 +19,25 @@ vg_aes_gcm_siv_seal_aes_sha3:
 	stp x28, x30, [x9, #200]
 	str x19, [x9, #128]
 	add x19, x9, #0
+	.cfi_offset x19, -2144
 	add x20, x2, #0
+	.cfi_offset x20, -2136
 	add x21, x0, #0
+	.cfi_offset x21, -2128
 	add x22, x1, #0
+	.cfi_offset x22, -2120
 	add x23, x3, #0
+	.cfi_offset x23, -2112
 	add x24, x4, #0
+	.cfi_offset x24, -2104
 	add x25, x5, #0
+	.cfi_offset x25, -2096
 	add x26, x6, #0
+	.cfi_offset x26, -2088
 	str x7, [x19, #216]
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -2080
+	.cfi_offset x30, -2064
 20:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -82,6 +94,7 @@ vg_aes_gcm_siv_seal_aes_sha3:
 	str x9, [x19, #88]
 	add x27, x23, #0
 	add x28, x24, #0
+	.cfi_offset x28, -2072
 	lsr x9, x28, #4
 	cbz x9, 21f
 22:
@@ -496,12 +509,24 @@ vg_aes_gcm_siv_seal_aes_sha3:
 	ldr x10, [x19, #8]
 	str x10, [x9, #8]
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x22
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #2288
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -546,6 +571,7 @@ vg_aes_gcm_siv_seal_aes_sha3:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #2288
+	.cfi_def_cfa_offset 2288
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #35, lsl #0
@@ -561,11 +587,15 @@ vg_aes_gcm_siv_seal_aes_sha3:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #2288
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_gcm_siv_open_aes_sha3:
+	.cfi_startproc
 	sub sp, sp, #2288
+	.cfi_def_cfa_offset 2288
 	add x16, sp, #0
 	add x17, sp, #16
 	str x17, [x16, #0]
@@ -577,13 +607,21 @@ vg_aes_gcm_siv_open_aes_sha3:
 	stp x28, x30, [x9, #200]
 	str x19, [x9, #128]
 	add x19, x9, #0
+	.cfi_offset x19, -2144
 	add x20, x2, #0
+	.cfi_offset x20, -2136
 	add x21, x0, #0
+	.cfi_offset x21, -2128
 	add x22, x1, #0
+	.cfi_offset x22, -2120
 	add x23, x3, #0
+	.cfi_offset x23, -2112
 	add x24, x4, #0
+	.cfi_offset x24, -2104
 	add x25, x5, #0
+	.cfi_offset x25, -2096
 	add x26, x6, #0
+	.cfi_offset x26, -2088
 	str x7, [x19, #216]
 	ldr x9, [x19, #216]
 	ldr x10, [x9, #0]
@@ -591,6 +629,8 @@ vg_aes_gcm_siv_open_aes_sha3:
 	ldr x10, [x9, #8]
 	str x10, [x19, #8]
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -2080
+	.cfi_offset x30, -2064
 20:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -647,6 +687,7 @@ vg_aes_gcm_siv_open_aes_sha3:
 	str x9, [x19, #88]
 	add x27, x23, #0
 	add x28, x24, #0
+	.cfi_offset x28, -2072
 	lsr x9, x28, #4
 	cbz x9, 21f
 22:
@@ -2107,12 +2148,24 @@ vg_aes_gcm_siv_open_aes_sha3:
 239:
 	add x0, x27, #0
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x22
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #2288
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -2157,6 +2210,7 @@ vg_aes_gcm_siv_open_aes_sha3:
 	tst x1, x1
 	add w0, w0, #0
 	sub sp, sp, #2288
+	.cfi_def_cfa_offset 2288
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #35, lsl #0
@@ -2172,11 +2226,15 @@ vg_aes_gcm_siv_open_aes_sha3:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #2288
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_gcm_siv_seal_aes:
+	.cfi_startproc
 	sub sp, sp, #2288
+	.cfi_def_cfa_offset 2288
 	add x16, sp, #0
 	add x17, sp, #16
 	str x17, [x16, #0]
@@ -2188,15 +2246,25 @@ vg_aes_gcm_siv_seal_aes:
 	stp x28, x30, [x9, #200]
 	str x19, [x9, #128]
 	add x19, x9, #0
+	.cfi_offset x19, -2144
 	add x20, x2, #0
+	.cfi_offset x20, -2136
 	add x21, x0, #0
+	.cfi_offset x21, -2128
 	add x22, x1, #0
+	.cfi_offset x22, -2120
 	add x23, x3, #0
+	.cfi_offset x23, -2112
 	add x24, x4, #0
+	.cfi_offset x24, -2104
 	add x25, x5, #0
+	.cfi_offset x25, -2096
 	add x26, x6, #0
+	.cfi_offset x26, -2088
 	str x7, [x19, #216]
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -2080
+	.cfi_offset x30, -2064
 20:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -2253,6 +2321,7 @@ vg_aes_gcm_siv_seal_aes:
 	str x9, [x19, #88]
 	add x27, x23, #0
 	add x28, x24, #0
+	.cfi_offset x28, -2072
 	lsr x9, x28, #4
 	cbz x9, 21f
 22:
@@ -2679,12 +2748,24 @@ vg_aes_gcm_siv_seal_aes:
 	ldr x10, [x19, #8]
 	str x10, [x9, #8]
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x22
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #2288
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -2729,6 +2810,7 @@ vg_aes_gcm_siv_seal_aes:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #2288
+	.cfi_def_cfa_offset 2288
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #35, lsl #0
@@ -2744,11 +2826,15 @@ vg_aes_gcm_siv_seal_aes:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #2288
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_gcm_siv_open_aes:
+	.cfi_startproc
 	sub sp, sp, #2288
+	.cfi_def_cfa_offset 2288
 	add x16, sp, #0
 	add x17, sp, #16
 	str x17, [x16, #0]
@@ -2760,13 +2846,21 @@ vg_aes_gcm_siv_open_aes:
 	stp x28, x30, [x9, #200]
 	str x19, [x9, #128]
 	add x19, x9, #0
+	.cfi_offset x19, -2144
 	add x20, x2, #0
+	.cfi_offset x20, -2136
 	add x21, x0, #0
+	.cfi_offset x21, -2128
 	add x22, x1, #0
+	.cfi_offset x22, -2120
 	add x23, x3, #0
+	.cfi_offset x23, -2112
 	add x24, x4, #0
+	.cfi_offset x24, -2104
 	add x25, x5, #0
+	.cfi_offset x25, -2096
 	add x26, x6, #0
+	.cfi_offset x26, -2088
 	str x7, [x19, #216]
 	ldr x9, [x19, #216]
 	ldr x10, [x9, #0]
@@ -2774,6 +2868,8 @@ vg_aes_gcm_siv_open_aes:
 	ldr x10, [x9, #8]
 	str x10, [x19, #8]
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -2080
+	.cfi_offset x30, -2064
 20:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -2830,6 +2926,7 @@ vg_aes_gcm_siv_open_aes:
 	str x9, [x19, #88]
 	add x27, x23, #0
 	add x28, x24, #0
+	.cfi_offset x28, -2072
 	lsr x9, x28, #4
 	cbz x9, 21f
 22:
@@ -4362,12 +4459,24 @@ vg_aes_gcm_siv_open_aes:
 239:
 	add x0, x27, #0
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x22
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #2288
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -4412,6 +4521,7 @@ vg_aes_gcm_siv_open_aes:
 	tst x1, x1
 	add w0, w0, #0
 	sub sp, sp, #2288
+	.cfi_def_cfa_offset 2288
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #35, lsl #0
@@ -4427,11 +4537,15 @@ vg_aes_gcm_siv_open_aes:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #2288
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_gcm_siv_seal_neon:
+	.cfi_startproc
 	sub sp, sp, #3824
+	.cfi_def_cfa_offset 3824
 	add x16, sp, #0
 	add x17, sp, #16
 	str x17, [x16, #0]
@@ -4443,15 +4557,25 @@ vg_aes_gcm_siv_seal_neon:
 	stp x28, x30, [x9, #200]
 	str x19, [x9, #128]
 	add x19, x9, #0
+	.cfi_offset x19, -3680
 	add x20, x2, #0
+	.cfi_offset x20, -3672
 	add x21, x0, #0
+	.cfi_offset x21, -3664
 	add x22, x1, #0
+	.cfi_offset x22, -3656
 	add x23, x3, #0
+	.cfi_offset x23, -3648
 	add x24, x4, #0
+	.cfi_offset x24, -3640
 	add x25, x5, #0
+	.cfi_offset x25, -3632
 	add x26, x6, #0
+	.cfi_offset x26, -3624
 	str x7, [x19, #216]
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -3616
+	.cfi_offset x30, -3600
 20:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -4508,6 +4632,7 @@ vg_aes_gcm_siv_seal_neon:
 	str x9, [x19, #88]
 	add x27, x23, #0
 	add x28, x24, #0
+	.cfi_offset x28, -3608
 	lsr x9, x28, #4
 	cbz x9, 21f
 22:
@@ -4665,12 +4790,24 @@ vg_aes_gcm_siv_seal_neon:
 	ldr x10, [x19, #8]
 	str x10, [x9, #8]
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x22
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #3824
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -4715,6 +4852,7 @@ vg_aes_gcm_siv_seal_neon:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #3824
+	.cfi_def_cfa_offset 3824
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #59, lsl #0
@@ -4730,11 +4868,15 @@ vg_aes_gcm_siv_seal_neon:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #3824
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_gcm_siv_open_neon:
+	.cfi_startproc
 	sub sp, sp, #3824
+	.cfi_def_cfa_offset 3824
 	add x16, sp, #0
 	add x17, sp, #16
 	str x17, [x16, #0]
@@ -4746,13 +4888,21 @@ vg_aes_gcm_siv_open_neon:
 	stp x28, x30, [x9, #200]
 	str x19, [x9, #128]
 	add x19, x9, #0
+	.cfi_offset x19, -3680
 	add x20, x2, #0
+	.cfi_offset x20, -3672
 	add x21, x0, #0
+	.cfi_offset x21, -3664
 	add x22, x1, #0
+	.cfi_offset x22, -3656
 	add x23, x3, #0
+	.cfi_offset x23, -3648
 	add x24, x4, #0
+	.cfi_offset x24, -3640
 	add x25, x5, #0
+	.cfi_offset x25, -3632
 	add x26, x6, #0
+	.cfi_offset x26, -3624
 	str x7, [x19, #216]
 	ldr x9, [x19, #216]
 	ldr x10, [x9, #0]
@@ -4760,6 +4910,8 @@ vg_aes_gcm_siv_open_neon:
 	ldr x10, [x9, #8]
 	str x10, [x19, #8]
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -3616
+	.cfi_offset x30, -3600
 20:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -4822,6 +4974,7 @@ vg_aes_gcm_siv_open_neon:
 	str x9, [x19, #104]
 	add x27, x25, #0
 	add x28, x26, #0
+	.cfi_offset x28, -3608
 	lsr x9, x28, #4
 	cbz x9, 21f
 22:
@@ -5007,12 +5160,24 @@ vg_aes_gcm_siv_open_neon:
 215:
 	add x0, x27, #0
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x22
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #3824
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -5057,6 +5222,7 @@ vg_aes_gcm_siv_open_neon:
 	tst x1, x1
 	add w0, w0, #0
 	sub sp, sp, #3824
+	.cfi_def_cfa_offset 3824
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #59, lsl #0
@@ -5072,11 +5238,15 @@ vg_aes_gcm_siv_open_neon:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #3824
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_gcm_siv_seal:
+	.cfi_startproc
 	sub sp, sp, #3824
+	.cfi_def_cfa_offset 3824
 	add x16, sp, #0
 	add x17, sp, #16
 	str x17, [x16, #0]
@@ -5088,15 +5258,25 @@ vg_aes_gcm_siv_seal:
 	stp x28, x30, [x9, #200]
 	str x19, [x9, #128]
 	add x19, x9, #0
+	.cfi_offset x19, -3680
 	add x20, x2, #0
+	.cfi_offset x20, -3672
 	add x21, x0, #0
+	.cfi_offset x21, -3664
 	add x22, x1, #0
+	.cfi_offset x22, -3656
 	add x23, x3, #0
+	.cfi_offset x23, -3648
 	add x24, x4, #0
+	.cfi_offset x24, -3640
 	add x25, x5, #0
+	.cfi_offset x25, -3632
 	add x26, x6, #0
+	.cfi_offset x26, -3624
 	str x7, [x19, #216]
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -3616
+	.cfi_offset x30, -3600
 20:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -5153,6 +5333,7 @@ vg_aes_gcm_siv_seal:
 	str x9, [x19, #88]
 	add x27, x23, #0
 	add x28, x24, #0
+	.cfi_offset x28, -3608
 	lsr x9, x28, #4
 	cbz x9, 21f
 22:
@@ -5310,12 +5491,24 @@ vg_aes_gcm_siv_seal:
 	ldr x10, [x19, #8]
 	str x10, [x9, #8]
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x22
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #3824
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -5360,6 +5553,7 @@ vg_aes_gcm_siv_seal:
 	tst x1, x1
 	movz x0, #0, lsl #0
 	sub sp, sp, #3824
+	.cfi_def_cfa_offset 3824
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #59, lsl #0
@@ -5375,11 +5569,15 @@ vg_aes_gcm_siv_seal:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #3824
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_aes_gcm_siv_open:
+	.cfi_startproc
 	sub sp, sp, #3824
+	.cfi_def_cfa_offset 3824
 	add x16, sp, #0
 	add x17, sp, #16
 	str x17, [x16, #0]
@@ -5391,13 +5589,21 @@ vg_aes_gcm_siv_open:
 	stp x28, x30, [x9, #200]
 	str x19, [x9, #128]
 	add x19, x9, #0
+	.cfi_offset x19, -3680
 	add x20, x2, #0
+	.cfi_offset x20, -3672
 	add x21, x0, #0
+	.cfi_offset x21, -3664
 	add x22, x1, #0
+	.cfi_offset x22, -3656
 	add x23, x3, #0
+	.cfi_offset x23, -3648
 	add x24, x4, #0
+	.cfi_offset x24, -3640
 	add x25, x5, #0
+	.cfi_offset x25, -3632
 	add x26, x6, #0
+	.cfi_offset x26, -3624
 	str x7, [x19, #216]
 	ldr x9, [x19, #216]
 	ldr x10, [x9, #0]
@@ -5405,6 +5611,8 @@ vg_aes_gcm_siv_open:
 	ldr x10, [x9, #8]
 	str x10, [x19, #8]
 	movz x27, #0, lsl #0
+	.cfi_offset x27, -3616
+	.cfi_offset x30, -3600
 20:
 	ldr w9, [x20, #0]
 	ldr w10, [x20, #4]
@@ -5467,6 +5675,7 @@ vg_aes_gcm_siv_open:
 	str x9, [x19, #104]
 	add x27, x25, #0
 	add x28, x26, #0
+	.cfi_offset x28, -3608
 	lsr x9, x28, #4
 	cbz x9, 21f
 22:
@@ -5652,12 +5861,24 @@ vg_aes_gcm_siv_open:
 215:
 	add x0, x27, #0
 	ldp x20, x21, [x19, #136]
+	.cfi_restore x20
+	.cfi_restore x21
 	ldp x22, x23, [x19, #152]
+	.cfi_restore x22
+	.cfi_restore x23
 	ldp x24, x25, [x19, #168]
+	.cfi_restore x24
+	.cfi_restore x25
 	ldp x26, x27, [x19, #184]
+	.cfi_restore x26
+	.cfi_restore x27
 	ldp x28, x30, [x19, #200]
+	.cfi_restore x28
+	.cfi_restore x30
 	ldr x19, [x19, #128]
+	.cfi_restore x19
 	add sp, sp, #3824
+	.cfi_def_cfa_offset 0
 	movz x1, #0, lsl #0
 	movz x2, #0, lsl #0
 	movz x3, #0, lsl #0
@@ -5702,6 +5923,7 @@ vg_aes_gcm_siv_open:
 	tst x1, x1
 	add w0, w0, #0
 	sub sp, sp, #3824
+	.cfi_def_cfa_offset 3824
 	movi v31.2d, #0
 	add x9, sp, #0
 	movz x10, #59, lsl #0
@@ -5717,5 +5939,7 @@ vg_aes_gcm_siv_open:
 	str q31, [x9, #16]
 	str q31, [x9, #32]
 	add sp, sp, #3824
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

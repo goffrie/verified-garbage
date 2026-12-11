@@ -5,12 +5,18 @@
 // gives.
 
 vg_p384_plain_sqr:
+	.cfi_startproc
+	.cfi_same_value x0
 	movz x7, #0, lsl #0
 	ldp x8, x9, [x26, #0]
 	ldp x10, x16, [x26, #16]
 	ldp x24, x25, [x26, #32]
+	.cfi_undefined x24
+	.cfi_undefined x25
 	mul x22, x8, x9
+	.cfi_undefined x22
 	mul x23, x8, x10
+	.cfi_undefined x23
 	mul x11, x8, x16
 	mul x12, x8, x24
 	mul x13, x8, x25
@@ -48,6 +54,7 @@ vg_p384_plain_sqr:
 	mul x2, x10, x25
 	adcs x15, x15, x2
 	adc x21, x7, x7
+	.cfi_undefined x21
 	umulh x2, x10, x16
 	adds x14, x14, x2
 	umulh x2, x10, x24
@@ -180,4 +187,5 @@ vg_p384_plain_sqr:
 	stp x23, x11, [x28, #16]
 	stp x12, x13, [x28, #32]
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,7 @@
 // gives.
 
 vg_mldsa_rej_ntt_poly3:
+	.cfi_startproc
 	str x19, [x2, #7968]
 	str x20, [x2, #7976]
 	str x21, [x2, #7984]
@@ -32,8 +33,11 @@ vg_mldsa_rej_ntt_poly3:
 	umov x8, v15.d[0]
 	str x8, [x2, #8104]
 	add x19, x2, #0
+	.cfi_escape 0x10, 19, 3, 131, 160, 62
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 3, 131, 168, 62
 	add x21, x1, #0
+	.cfi_escape 0x10, 21, 3, 131, 176, 62
 	movi v0.2d, #0
 	str q0, [x19, #0]
 	str q0, [x19, #16]
@@ -148,14 +152,41 @@ vg_mldsa_rej_ntt_poly3:
 	str x4, [x19, #7912]
 	str x4, [x19, #7920]
 	add x24, x19, #840
+	.cfi_escape 0x10, 24, 3, 131, 200, 62
 	movz x28, #5, lsl #0
+	.cfi_escape 0x10, 25, 3, 131, 208, 62
+	.cfi_escape 0x10, 26, 3, 131, 216, 62
+	.cfi_escape 0x10, 28, 3, 131, 232, 62
 20:
 	add x2, x19, #3872
 	str x30, [x2, #128]
 	add x0, x19, #0
 	add x1, x19, #400
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_f1600_x3}
+	.cfi_escape 0x10, 19, 3, 131, 160, 62
+	.cfi_escape 0x10, 20, 3, 131, 168, 62
+	.cfi_escape 0x10, 21, 3, 131, 176, 62
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 3, 131, 200, 62
+	.cfi_escape 0x10, 25, 3, 131, 208, 62
+	.cfi_escape 0x10, 26, 3, 131, 216, 62
+	.cfi_restore x27
+	.cfi_escape 0x10, 28, 3, 131, 232, 62
+	.cfi_escape 0x10, 30, 3, 131, 160, 31
 	ldr x30, [x19, #4000]
+	.cfi_restore x30
 	ldr q0, [x19, #0]
 	ldr q1, [x19, #16]
 	ldr q2, [x19, #32]
@@ -257,6 +288,7 @@ vg_mldsa_rej_ntt_poly3:
 	add x26, x19, #3952
 	add x26, x26, #3952
 	movz x27, #3, lsl #0
+	.cfi_escape 0x10, 27, 3, 131, 224, 62
 21:
 	add x2, x24, #0
 	add x3, x25, #0
@@ -270,8 +302,10 @@ vg_mldsa_rej_ntt_poly3:
 	movk x9, #127, lsl #16
 	movz x10, #127, lsl #0
 	add x1, x30, #0
+	.cfi_register x30, x1
 	bl {vg_mldsa_rej_ntt_parse}
 	add x30, x1, #0
+	.cfi_restore x30
 	str x4, [x26, #0]
 	add x24, x24, #1008
 	add x25, x25, #1024
@@ -291,8 +325,31 @@ vg_mldsa_rej_ntt_poly3:
 	str x30, [x2, #128]
 	add x0, x19, #0
 	add x1, x19, #400
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_keccak_f1600_x3}
+	.cfi_escape 0x10, 19, 3, 131, 160, 62
+	.cfi_escape 0x10, 20, 3, 131, 168, 62
+	.cfi_escape 0x10, 21, 3, 131, 176, 62
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 3, 131, 200, 62
+	.cfi_escape 0x10, 25, 3, 131, 208, 62
+	.cfi_escape 0x10, 26, 3, 131, 216, 62
+	.cfi_escape 0x10, 27, 3, 131, 224, 62
+	.cfi_escape 0x10, 28, 3, 131, 232, 62
+	.cfi_escape 0x10, 30, 3, 131, 160, 31
 	ldr x30, [x19, #4000]
+	.cfi_restore x30
 	ldr q0, [x19, #0]
 	ldr q1, [x19, #16]
 	ldr q2, [x19, #32]
@@ -407,8 +464,10 @@ vg_mldsa_rej_ntt_poly3:
 	movk x9, #127, lsl #16
 	movz x10, #127, lsl #0
 	add x1, x30, #0
+	.cfi_register x30, x1
 	bl {vg_mldsa_rej_ntt_parse}
 	add x30, x1, #0
+	.cfi_restore x30
 	str x4, [x26, #0]
 	add x24, x24, #1008
 	add x25, x25, #1024
@@ -441,14 +500,23 @@ vg_mldsa_rej_ntt_poly3:
 	ldr x8, [x19, #8104]
 	mov v15.d[0], x8
 	ldr x20, [x19, #7976]
+	.cfi_restore x20
 	ldr x21, [x19, #7984]
+	.cfi_restore x21
 	ldr x22, [x19, #7992]
 	ldr x23, [x19, #8000]
 	ldr x24, [x19, #8008]
+	.cfi_restore x24
 	ldr x25, [x19, #8016]
+	.cfi_restore x25
 	ldr x26, [x19, #8024]
+	.cfi_restore x26
 	ldr x27, [x19, #8032]
+	.cfi_restore x27
 	ldr x28, [x19, #8040]
+	.cfi_restore x28
 	ldr x19, [x19, #7968]
+	.cfi_restore x19
 	ret
+	.cfi_endproc
 	.p2align 6

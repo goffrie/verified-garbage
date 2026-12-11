@@ -5,6 +5,8 @@
 // gives.
 
 vg_brainpoolp512r1_prod:
+	.cfi_startproc
+	.cfi_same_value x0
 	movz x7, #0, lsl #0
 	ldr x4, [x24, #0]
 	ldr x5, [x24, #8]
@@ -23,7 +25,9 @@ vg_brainpoolp512r1_prod:
 	movz x14, #0, lsl #0
 	movz x15, #0, lsl #0
 	movz x21, #0, lsl #0
+	.cfi_undefined x21
 	movz x22, #0, lsl #0
+	.cfi_undefined x22
 	ldr x1, [x25, #0]
 	mul x2, x1, x4
 	adds x8, x8, x2
@@ -792,6 +796,7 @@ vg_brainpoolp512r1_prod:
 	sbcs x17, x12, x2
 	ldr x2, [x0, #120]
 	sbcs x24, x13, x2
+	.cfi_undefined x24
 	sbcs x2, x14, x7
 	csel x21, x1, x21, hs
 	csel x22, x3, x22, hs
@@ -810,4 +815,5 @@ vg_brainpoolp512r1_prod:
 	str x12, [x23, #48]
 	str x13, [x23, #56]
 	ret
+	.cfi_endproc
 	.p2align 6

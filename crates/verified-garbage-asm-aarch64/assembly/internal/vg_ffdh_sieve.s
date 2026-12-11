@@ -5,6 +5,10 @@
 // gives.
 
 vg_ffdh_sieve:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x7
+	.cfi_same_value x8
 20:
 	ldr x17, [x9, #0]
 	add x9, x9, #8
@@ -241,4 +245,5 @@ vg_ffdh_sieve:
 	and x10, x10, x3
 	cbnz x10, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

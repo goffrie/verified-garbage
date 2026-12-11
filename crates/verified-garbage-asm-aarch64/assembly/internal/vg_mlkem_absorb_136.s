@@ -5,6 +5,21 @@
 // gives.
 
 vg_mlkem_absorb_136:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr x9, [x1, #0]
 	ldr x10, [x28, #0]
 	eor x9, x9, x10
@@ -74,4 +89,5 @@ vg_mlkem_absorb_136:
 	eor x9, x9, x10
 	str x9, [x28, #128]
 	ret
+	.cfi_endproc
 	.p2align 6

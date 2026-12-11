@@ -5,6 +5,7 @@
 // gives.
 
 vg_x25519:
+	.cfi_startproc
 	str x19, [x3, #0]
 	str x20, [x3, #8]
 	str x21, [x3, #16]
@@ -12,8 +13,10 @@ vg_x25519:
 	str x23, [x3, #32]
 	str x24, [x3, #40]
 	movz x20, #1, lsl #0
+	.cfi_escape 0x10, 20, 2, 115, 8
 	ldrb w17, [x1, #0]
 	lsr x19, x17, #0
+	.cfi_escape 0x10, 19, 2, 115, 0
 	and x19, x19, x20
 	strb w19, [x3, #1984]
 	lsr x19, x17, #1
@@ -888,6 +891,12 @@ vg_x25519:
 	str q15, [x0, #1296]
 	movz w10, #0, lsl #0
 	movz w19, #255, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
 20:
 	ldp x4, x5, [x0, #96]
 	ldp x6, x7, [x0, #112]
@@ -1889,8 +1898,10 @@ vg_x25519:
 	ldr q14, [x0, #1280]
 	ldr q15, [x0, #1296]
 	add x21, x30, #0
+	.cfi_register x30, x21
 	bl {vg_gf25519_r64_invert}
 	add x30, x21, #0
+	.cfi_restore x30
 	movz w10, #0, lsl #0
 	ldr x12, [x0, #544]
 	ldr x13, [x0, #552]
@@ -2029,10 +2040,17 @@ vg_x25519:
 	str x6, [x1, #16]
 	str x7, [x1, #24]
 	ldr x19, [x0, #0]
+	.cfi_restore x19
 	ldr x20, [x0, #8]
+	.cfi_restore x20
 	ldr x21, [x0, #16]
+	.cfi_restore x21
 	ldr x22, [x0, #24]
+	.cfi_restore x22
 	ldr x23, [x0, #32]
+	.cfi_restore x23
 	ldr x24, [x0, #40]
+	.cfi_restore x24
 	ret
+	.cfi_endproc
 	.p2align 6

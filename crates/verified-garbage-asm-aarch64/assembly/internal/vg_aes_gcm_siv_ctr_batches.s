@@ -5,6 +5,17 @@
 // gives.
 
 vg_aes_gcm_siv_ctr_batches:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x15
 	sub x13, x22, #10
 	sub x14, x22, #12
 	cbz x13, 20f
@@ -790,4 +801,5 @@ vg_aes_gcm_siv_ctr_batches:
 	cbnz x11, 26b
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

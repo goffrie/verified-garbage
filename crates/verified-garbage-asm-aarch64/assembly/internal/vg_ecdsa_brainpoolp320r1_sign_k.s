@@ -5,15 +5,20 @@
 // gives.
 
 vg_ecdsa_brainpoolp320r1_sign_k:
+	.cfi_startproc
 	stp x19, x20, [x4, #0]
 	stp x21, x22, [x4, #16]
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp320r1_setup}
 	ldr x30, [x0, #56]
+	.cfi_restore x30
 	movz x19, #40, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -123,6 +128,8 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	movz x7, #0, lsl #0
 	str x7, [x0, #2184]
 	movz x19, #46, lsl #0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 30, 2, 112, 56
 21:
 	sub x19, x19, #1
 	movz x16, #7, lsl #0
@@ -359,7 +366,17 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	movk x1, #33054, lsl #32
 	movk x1, #4839, lsl #48
 	str x1, [x0, #576]
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	bl {vg_brainpoolp320r1_verify_add}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
 	cbnz x19, 21b
 	ldr x1, [x0, #64]
 	str x1, [x0, #3192]
@@ -421,15 +438,34 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	mov v27.d[0], x24
 	mov v27.d[1], x25
 	add x21, x0, #1424
+	.cfi_escape 0x10, 21, 3, 133, 128, 117
 	add x22, x0, #624
+	.cfi_escape 0x10, 22, 3, 133, 136, 117
 	add x23, x0, #1224
+	.cfi_escape 0x10, 23, 3, 133, 144, 117
+	.cfi_escape 0x10, 24, 3, 133, 152, 117
+	.cfi_escape 0x10, 25, 3, 133, 160, 117
 	bl {vg_brainpoolp320r1_prod}
 	umov x30, v31.d[1]
 	umov x21, v31.d[0]
+	.cfi_restore x21
+	.cfi_escape 0x10, 22, 3, 134, 168, 123
+	.cfi_escape 0x10, 23, 3, 134, 176, 123
+	.cfi_escape 0x10, 24, 3, 134, 184, 123
+	.cfi_escape 0x10, 25, 3, 134, 192, 123
 	umov x22, v30.d[0]
+	.cfi_restore x22
+	.cfi_escape 0x10, 23, 3, 135, 216, 118
+	.cfi_escape 0x10, 24, 3, 135, 224, 118
+	.cfi_escape 0x10, 25, 3, 135, 232, 118
 	umov x23, v30.d[1]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	mov v31.d[1], x30
 	mov v31.d[0], x21
 	mov v30.d[0], x22
@@ -437,15 +473,34 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	mov v27.d[0], x24
 	mov v27.d[1], x25
 	add x21, x0, #1464
+	.cfi_escape 0x10, 21, 3, 133, 216, 116
 	add x22, x0, #1424
+	.cfi_escape 0x10, 22, 3, 133, 224, 116
 	add x23, x0, #224
+	.cfi_escape 0x10, 23, 3, 133, 232, 116
+	.cfi_escape 0x10, 24, 3, 133, 240, 116
+	.cfi_escape 0x10, 25, 3, 133, 248, 116
 	bl {vg_brainpoolp320r1_prod}
 	umov x30, v31.d[1]
 	umov x21, v31.d[0]
+	.cfi_restore x21
+	.cfi_escape 0x10, 22, 3, 134, 136, 117
+	.cfi_escape 0x10, 23, 3, 134, 144, 117
+	.cfi_escape 0x10, 24, 3, 134, 152, 117
+	.cfi_escape 0x10, 25, 3, 134, 160, 117
 	umov x22, v30.d[0]
+	.cfi_restore x22
+	.cfi_escape 0x10, 23, 3, 135, 192, 126
+	.cfi_escape 0x10, 24, 3, 135, 200, 126
+	.cfi_escape 0x10, 25, 3, 135, 208, 126
 	umov x23, v30.d[1]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	movz x7, #0, lsl #0
 	ldr x8, [x0, #1464]
 	ldr x9, [x0, #1472]
@@ -491,15 +546,34 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	mov v27.d[0], x24
 	mov v27.d[1], x25
 	add x21, x0, #1544
+	.cfi_escape 0x10, 21, 3, 133, 136, 116
 	add x22, x0, #1304
+	.cfi_escape 0x10, 22, 3, 133, 144, 116
 	add x23, x0, #464
+	.cfi_escape 0x10, 23, 3, 133, 152, 116
+	.cfi_escape 0x10, 24, 3, 133, 160, 116
+	.cfi_escape 0x10, 25, 3, 133, 168, 116
 	bl {vg_brainpoolp320r1_prod_n}
 	umov x30, v31.d[1]
 	umov x21, v31.d[0]
+	.cfi_restore x21
+	.cfi_escape 0x10, 22, 3, 134, 128, 118
+	.cfi_escape 0x10, 23, 3, 134, 136, 118
+	.cfi_escape 0x10, 24, 3, 134, 144, 118
+	.cfi_escape 0x10, 25, 3, 134, 152, 118
 	umov x22, v30.d[0]
+	.cfi_restore x22
+	.cfi_escape 0x10, 23, 3, 135, 208, 124
+	.cfi_escape 0x10, 24, 3, 135, 216, 124
+	.cfi_escape 0x10, 25, 3, 135, 224, 124
 	umov x23, v30.d[1]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1344]
 	ldr x2, [x0, #104]
@@ -643,15 +717,34 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	mov v27.d[0], x24
 	mov v27.d[1], x25
 	add x21, x0, #1584
+	.cfi_escape 0x10, 21, 3, 133, 224, 115
 	add x22, x0, #1504
+	.cfi_escape 0x10, 22, 3, 133, 232, 115
 	add x23, x0, #464
+	.cfi_escape 0x10, 23, 3, 133, 240, 115
+	.cfi_escape 0x10, 24, 3, 133, 248, 115
+	.cfi_escape 0x10, 25, 3, 133, 128, 116
 	bl {vg_brainpoolp320r1_prod_n}
 	umov x30, v31.d[1]
 	umov x21, v31.d[0]
+	.cfi_restore x21
+	.cfi_escape 0x10, 22, 3, 134, 184, 116
+	.cfi_escape 0x10, 23, 3, 134, 192, 116
+	.cfi_escape 0x10, 24, 3, 134, 200, 116
+	.cfi_escape 0x10, 25, 3, 134, 208, 116
 	umov x22, v30.d[0]
+	.cfi_restore x22
+	.cfi_escape 0x10, 23, 3, 135, 208, 124
+	.cfi_escape 0x10, 24, 3, 135, 216, 124
+	.cfi_escape 0x10, 25, 3, 135, 224, 124
 	umov x23, v30.d[1]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	mov v31.d[1], x30
 	mov v31.d[0], x21
 	mov v30.d[0], x22
@@ -659,15 +752,34 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	mov v27.d[0], x24
 	mov v27.d[1], x25
 	add x21, x0, #1624
+	.cfi_escape 0x10, 21, 3, 133, 184, 115
 	add x22, x0, #1344
+	.cfi_escape 0x10, 22, 3, 133, 192, 115
 	add x23, x0, #464
+	.cfi_escape 0x10, 23, 3, 133, 200, 115
+	.cfi_escape 0x10, 24, 3, 133, 208, 115
+	.cfi_escape 0x10, 25, 3, 133, 216, 115
 	bl {vg_brainpoolp320r1_prod_n}
 	umov x30, v31.d[1]
 	umov x21, v31.d[0]
+	.cfi_restore x21
+	.cfi_escape 0x10, 22, 3, 134, 216, 117
+	.cfi_escape 0x10, 23, 3, 134, 224, 117
+	.cfi_escape 0x10, 24, 3, 134, 232, 117
+	.cfi_escape 0x10, 25, 3, 134, 240, 117
 	umov x22, v30.d[0]
+	.cfi_restore x22
+	.cfi_escape 0x10, 23, 3, 135, 208, 124
+	.cfi_escape 0x10, 24, 3, 135, 216, 124
+	.cfi_escape 0x10, 25, 3, 135, 224, 124
 	umov x23, v30.d[1]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	mov v31.d[1], x30
 	mov v31.d[0], x21
 	mov v30.d[0], x22
@@ -675,15 +787,34 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	mov v27.d[0], x24
 	mov v27.d[1], x25
 	add x21, x0, #1664
+	.cfi_escape 0x10, 21, 3, 133, 144, 115
 	add x22, x0, #1384
+	.cfi_escape 0x10, 22, 3, 133, 152, 115
 	add x23, x0, #464
+	.cfi_escape 0x10, 23, 3, 133, 160, 115
+	.cfi_escape 0x10, 24, 3, 133, 168, 115
+	.cfi_escape 0x10, 25, 3, 133, 176, 115
 	bl {vg_brainpoolp320r1_prod_n}
 	umov x30, v31.d[1]
 	umov x21, v31.d[0]
+	.cfi_restore x21
+	.cfi_escape 0x10, 22, 3, 134, 176, 117
+	.cfi_escape 0x10, 23, 3, 134, 184, 117
+	.cfi_escape 0x10, 24, 3, 134, 192, 117
+	.cfi_escape 0x10, 25, 3, 134, 200, 117
 	umov x22, v30.d[0]
+	.cfi_restore x22
+	.cfi_escape 0x10, 23, 3, 135, 208, 124
+	.cfi_escape 0x10, 24, 3, 135, 216, 124
+	.cfi_escape 0x10, 25, 3, 135, 224, 124
 	umov x23, v30.d[1]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	mov v31.d[1], x30
 	mov v31.d[0], x21
 	mov v30.d[0], x22
@@ -691,15 +822,34 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	mov v27.d[0], x24
 	mov v27.d[1], x25
 	add x21, x0, #1704
+	.cfi_escape 0x10, 21, 3, 133, 232, 114
 	add x22, x0, #1584
+	.cfi_escape 0x10, 22, 3, 133, 240, 114
 	add x23, x0, #1624
+	.cfi_escape 0x10, 23, 3, 133, 248, 114
+	.cfi_escape 0x10, 24, 3, 133, 128, 115
+	.cfi_escape 0x10, 25, 3, 133, 136, 115
 	bl {vg_brainpoolp320r1_prod_n}
 	umov x30, v31.d[1]
 	umov x21, v31.d[0]
+	.cfi_restore x21
+	.cfi_escape 0x10, 22, 3, 134, 232, 115
+	.cfi_escape 0x10, 23, 3, 134, 240, 115
+	.cfi_escape 0x10, 24, 3, 134, 248, 115
+	.cfi_escape 0x10, 25, 3, 134, 128, 116
 	umov x22, v30.d[0]
+	.cfi_restore x22
+	.cfi_escape 0x10, 23, 3, 135, 200, 115
+	.cfi_escape 0x10, 24, 3, 135, 208, 115
+	.cfi_escape 0x10, 25, 3, 135, 216, 115
 	umov x23, v30.d[1]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	movz x7, #0, lsl #0
 	ldr x8, [x0, #1704]
 	ldr x9, [x0, #1712]
@@ -745,15 +895,34 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	mov v27.d[0], x24
 	mov v27.d[1], x25
 	add x21, x0, #1744
+	.cfi_escape 0x10, 21, 3, 133, 192, 114
 	add x22, x0, #1224
+	.cfi_escape 0x10, 22, 3, 133, 200, 114
 	add x23, x0, #1704
+	.cfi_escape 0x10, 23, 3, 133, 208, 114
+	.cfi_escape 0x10, 24, 3, 133, 216, 114
+	.cfi_escape 0x10, 25, 3, 133, 224, 114
 	bl {vg_brainpoolp320r1_prod_n}
 	umov x30, v31.d[1]
 	umov x21, v31.d[0]
+	.cfi_restore x21
+	.cfi_escape 0x10, 22, 3, 134, 208, 118
+	.cfi_escape 0x10, 23, 3, 134, 216, 118
+	.cfi_escape 0x10, 24, 3, 134, 224, 118
+	.cfi_escape 0x10, 25, 3, 134, 232, 118
 	umov x22, v30.d[0]
+	.cfi_restore x22
+	.cfi_escape 0x10, 23, 3, 135, 248, 114
+	.cfi_escape 0x10, 24, 3, 135, 128, 115
+	.cfi_escape 0x10, 25, 3, 135, 136, 115
 	umov x23, v30.d[1]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	mov v31.d[1], x30
 	mov v31.d[0], x21
 	mov v30.d[0], x22
@@ -761,15 +930,34 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	mov v27.d[0], x24
 	mov v27.d[1], x25
 	add x21, x0, #1784
+	.cfi_escape 0x10, 21, 3, 133, 152, 114
 	add x22, x0, #1744
+	.cfi_escape 0x10, 22, 3, 133, 160, 114
 	add x23, x0, #224
+	.cfi_escape 0x10, 23, 3, 133, 168, 114
+	.cfi_escape 0x10, 24, 3, 133, 176, 114
+	.cfi_escape 0x10, 25, 3, 133, 184, 114
 	bl {vg_brainpoolp320r1_prod_n}
 	umov x30, v31.d[1]
 	umov x21, v31.d[0]
+	.cfi_restore x21
+	.cfi_escape 0x10, 22, 3, 134, 200, 114
+	.cfi_escape 0x10, 23, 3, 134, 208, 114
+	.cfi_escape 0x10, 24, 3, 134, 216, 114
+	.cfi_escape 0x10, 25, 3, 134, 224, 114
 	umov x22, v30.d[0]
+	.cfi_restore x22
+	.cfi_escape 0x10, 23, 3, 135, 192, 126
+	.cfi_escape 0x10, 24, 3, 135, 200, 126
+	.cfi_escape 0x10, 25, 3, 135, 208, 126
 	umov x23, v30.d[1]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
 	umov x24, v27.d[0]
+	.cfi_restore x24
 	umov x25, v27.d[1]
+	.cfi_restore x25
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1784]
 	ldr x2, [x0, #1792]
@@ -827,10 +1015,14 @@ vg_ecdsa_brainpoolp320r1_sign_k:
 	rev x1, x1
 	str x1, [x20, #40]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x30
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	ret
+	.cfi_endproc
 	.p2align 6

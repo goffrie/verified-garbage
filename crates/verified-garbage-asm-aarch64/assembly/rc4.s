@@ -5,6 +5,12 @@
 // gives.
 
 vg_rc4_init:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x12
+	.cfi_same_value x13
 	sub x4, x1, #1
 	lsr x4, x4, #8
 	cbnz x4, 20f
@@ -1054,9 +1060,12 @@ vg_rc4_init:
 	mov v12.d[1], x9
 	mov v13.d[1], x9
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_rc4_apply:
+	.cfi_startproc
+	.cfi_same_value x0
 	cbz x2, 20f
 	umov x10, v8.d[0]
 	umov x11, v9.d[0]
@@ -2354,4 +2363,5 @@ vg_rc4_apply:
 	mov v11.d[1], x4
 	mov v14.d[1], x4
 	ret
+	.cfi_endproc
 	.p2align 6

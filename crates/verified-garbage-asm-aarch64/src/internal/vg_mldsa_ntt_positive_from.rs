@@ -11,7 +11,14 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_ntt_positive_from() {
     core::arch::naked_asm!(
-        r".inst 0x9100002b",
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x6
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x9100002b",
         concat!("adrp x1, ", vg_sym_page!("{VG_MLDSA_NTT_EXPANDED}")),
         concat!("add x1, x1, ", vg_sym_pageoff!("{VG_MLDSA_NTT_EXPANDED}")),
         r".inst 0x529c0029,0x72a00fe9,0x529bffea,0x72bf8fea,0x4e040d30,0x4e040d51,0x5280e029,0x72b00409
@@ -61,6 +68,7 @@ cbnz x5, 20b
 .inst 0xd100054a
 cbnz x10, 21b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_MLDSA_NTT_EXPANDED = sym crate::consts::VG_MLDSA_NTT_EXPANDED,
     )

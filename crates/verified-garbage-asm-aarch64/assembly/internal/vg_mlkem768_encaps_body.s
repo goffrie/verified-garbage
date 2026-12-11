@@ -5,7 +5,9 @@
 // gives.
 
 vg_mlkem768_encaps_body:
+	.cfi_startproc
 	sub sp, sp, #32
+	.cfi_def_cfa_offset 32
 	str x30, [sp, #16]
 	umov x16, v8.d[0]
 	str x16, [sp, #24]
@@ -18,10 +20,34 @@ vg_mlkem768_encaps_body:
 	adrp x16, {vg_keccak_f1600_x3}
 	add x16, x16, {vg_keccak_f1600_x3}
 	str x16, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_offset x30, -16
 	bl {vg_mlkem768_encaps_core}
+	.cfi_restore x19
+	.cfi_restore x20
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	ldr x16, [sp, #24]
 	mov v8.d[0], x16
 	ldr x30, [sp, #16]
+	.cfi_restore x30
 	add sp, sp, #32
+	.cfi_def_cfa_offset 0
 	ret
+	.cfi_endproc
 	.p2align 6

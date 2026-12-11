@@ -5,8 +5,11 @@
 // gives.
 
 vg_secp256k1_mul:
+	.cfi_startproc
+	.cfi_same_value x0
 	str x19, [x0, #1760]
 	movz x19, #32, lsl #0
+	.cfi_escape 0x10, 19, 3, 112, 224, 13
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -84,6 +87,7 @@ vg_secp256k1_mul:
 	mov v31.d[1], x30
 	add x14, x0, #544
 	add x15, x0, #544
+	.cfi_undefined x30
 	bl {vg_secp256k1_mul4_mod_p}
 	str x12, [x0, #800]
 	str x13, [x0, #808]
@@ -424,9 +428,11 @@ vg_secp256k1_mul:
 	str x10, [x0, #624]
 	str x11, [x0, #632]
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	mov v31.d[1], x30
 	add x14, x0, #608
 	add x15, x0, #992
+	.cfi_undefined x30
 	bl {vg_secp256k1_mul4_mod_p}
 	str x12, [x0, #800]
 	str x13, [x0, #808]
@@ -917,6 +923,7 @@ vg_secp256k1_mul:
 	str x10, [x0, #784]
 	str x11, [x0, #792]
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	movz x7, #0, lsl #0
 	add x16, x0, x19
 	ldrb w1, [x16, #1504]
@@ -995,5 +1002,7 @@ vg_secp256k1_mul:
 	str x1, [x0, #600]
 	cbnz x19, 21b
 	ldr x19, [x0, #1760]
+	.cfi_restore x19
 	ret
+	.cfi_endproc
 	.p2align 6

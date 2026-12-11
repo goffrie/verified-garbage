@@ -11,7 +11,20 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_high_pack6() {
     core::arch::naked_asm!(
-        r".inst 0xd2800029,0x4e040d30,0xd2804029,0xf2a0c0a9,0xf2c14129,0xf2e1c1a9,0x4e080d31,0xd2824229
+        r".cfi_startproc
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd2800029,0x4e040d30,0xd2804029,0xf2a0c0a9,0xf2c14129,0xf2e1c1a9,0x4e080d31,0xd2824229
 .inst 0xf2a2c2a9,0xf2c34329,0xf2e3c3a9,0x4e181d31,0xd28b02c9,0xf2ab02c9,0x4e040d32,0xd2806069
 .inst 0xf2a06069,0x4e040d33,0xd2800569,0xf2a04029,0xf2c08069,0xf2e0c0a9,0x4e080d34,0xd28100e9
 .inst 0xf2a14129,0xf2c18169,0xf2e1c1a9,0x4e181d34,0xd28201e9,0xf2a24229,0xf2c28269,0xf2e2c2a9
@@ -29,6 +42,7 @@ pub(crate) unsafe extern "C" fn vg_mldsa_high_pack6() {
 .inst 0x4e172080,0x4e1800a1,0x3d800020,0x4e083c29,0xf9000829,0x91020000,0x91006021,0xd100056b
 cbnz x11, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

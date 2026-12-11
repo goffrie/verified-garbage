@@ -11,9 +11,26 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_aes_gcm_stream_aad_core() {
     core::arch::naked_asm!(
-        r".inst 0xd12803ff,0x910003e5,0xa908d4b4,0xa909dcb6,0xa90ae4b8,0xa90becba,0xa90cf8bc,0xf90040b3
-.inst 0x910000b3,0x91000034,0x91000015,0x91000077,0x91000098,0xd28001e9,0x8a090059,0xd2800209
-.inst 0xcb190129,0xd344ff0a
+        r".cfi_startproc
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x15
+.inst 0xd12803ff
+.cfi_def_cfa_offset 2560
+.inst 0x910003e5,0xa908d4b4,0xa909dcb6,0xa90ae4b8,0xa90becba,0xa90cf8bc,0xf90040b3,0x910000b3
+.cfi_offset x19, -2432
+.inst 0x91000034
+.cfi_offset x20, -2424
+.inst 0x91000015
+.cfi_offset x21, -2416
+.inst 0x91000077
+.cfi_offset x23, -2400
+.inst 0x91000098
+.cfi_offset x24, -2392
+.inst 0xd28001e9,0x8a090059
+.cfi_offset x25, -2384
+.inst 0xd2800209,0xcb190129,0xd344ff0a
 cbnz x10, 20f
 .inst 0xcb18012b,0xd37ffd6b
 cbz x11, 22f
@@ -39,9 +56,10 @@ b 27f
 26:
 .inst 0xd2800023
 27:
-.inst 0x9103c2a0,0x91004281,0x91080264,0x91008282,0x4e083d10,0xd63f0200,0xd344ff03,0x910002e2
-.inst 0x9103c2a0,0x91004281,0x91080264,0xd37cec69,0x8b0902f7,0xcb090318,0x4e083d10,0xd63f0200
-.inst 0x9100828b,0x910002ec,0x9100030d
+.inst 0x9103c2a0,0x91004281,0x91080264,0x91008282,0x4e083d10
+.cfi_offset x30, -2352
+.inst 0xd63f0200,0xd344ff03,0x910002e2,0x9103c2a0,0x91004281,0x91080264,0xd37cec69,0x8b0902f7
+.inst 0xcb090318,0x4e083d10,0xd63f0200,0x9100828b,0x910002ec,0x9100030d
 cbz x13, 28f
 .inst 0xd342fdae
 cbz x14, 29f
@@ -67,7 +85,22 @@ b 210f
 cbnz x13, 216b
 210:
 28:
-.inst 0xa948d674,0xa949de76,0xa94ae678,0xa94bee7a,0xa94cfa7c,0xf9404273,0x912803ff,0xd65f03c0
+.inst 0xa948d674
+.cfi_restore x20
+.cfi_restore x21
+.inst 0xa949de76
+.cfi_restore x23
+.inst 0xa94ae678
+.cfi_restore x24
+.cfi_restore x25
+.inst 0xa94bee7a,0xa94cfa7c
+.cfi_restore x30
+.inst 0xf9404273
+.cfi_restore x19
+.inst 0x912803ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

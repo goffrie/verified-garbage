@@ -5,12 +5,16 @@
 // gives.
 
 vg_mlkem_jprf2:
+	.cfi_startproc
 	str x19, [x0, #1800]
 	str x20, [x0, #1808]
 	str x21, [x0, #1816]
 	add x19, x0, #0
+	.cfi_escape 0x10, 19, 3, 131, 136, 14
 	add x20, x4, #0
+	.cfi_escape 0x10, 20, 3, 131, 144, 14
 	add x21, x4, #168
+	.cfi_escape 0x10, 21, 3, 131, 152, 14
 	ldr x9, [x1, #0]
 	str x9, [x19, #0]
 	ldr x9, [x1, #8]
@@ -113,13 +117,26 @@ vg_mlkem_jprf2:
 	str x9, [x19, #392]
 	add x1, x3, #0
 	str x30, [x19, #1664]
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	bl {vg_mlkem_absorb_136}
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	add x2, x19, #1536
 	str x30, [x2, #128]
 	add x0, x19, #0
 	add x1, x28, #0
 	ldr x16, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	blr x16
 	ldr x30, [x19, #1664]
 	ldr x6, [x19, #0]
@@ -190,4 +207,5 @@ vg_mlkem_jprf2:
 	ldr x20, [x19, #1808]
 	ldr x19, [x19, #1800]
 	ret
+	.cfi_endproc
 	.p2align 6

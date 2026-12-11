@@ -5,6 +5,17 @@
 // gives.
 
 vg_chacha20_init:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr x9, [x1, #0]
 	ldr x10, [x1, #8]
 	ldr x11, [x1, #16]
@@ -38,9 +49,22 @@ vg_chacha20_init:
 	movz x11, #0, lsl #0
 	movz x13, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_set_nonce:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x14
+	.cfi_same_value x15
 	ldr x9, [x1, #0]
 	ldr x10, [x1, #8]
 	ldr w11, [x1, #0]
@@ -65,9 +89,11 @@ vg_chacha20_set_nonce:
 	movz x11, #0, lsl #0
 	movz x13, #0, lsl #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_apply_sve2:
+	.cfi_startproc
 	ldr x9, [x0, #128]
 	subs x13, x9, x2
 	movz x11, #0, lsl #0
@@ -83,8 +109,11 @@ vg_chacha20_apply_sve2:
 	str x23, [x0, #592]
 	str x30, [x0, #600]
 	add x21, x0, #0
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
 	add x22, x1, #0
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
 	add x23, x2, #0
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
 	sub x9, x9, x2
 	str x9, [x21, #608]
 	cbz x12, 22f
@@ -134,6 +163,7 @@ vg_chacha20_apply_sve2:
 	add x22, x22, x2
 	sub x23, x23, x2
 	add x4, x1, #0
+	.cfi_escape 0x10, 30, 3, 133, 216, 4
 	bl {vg_chacha20_xor_sve2}
 26:
 	cbz x23, 27f
@@ -161,9 +191,13 @@ vg_chacha20_apply_sve2:
 	ldr x9, [x21, #608]
 	str x9, [x21, #128]
 	ldr x30, [x21, #600]
+	.cfi_restore x30
 	ldr x22, [x21, #584]
+	.cfi_restore x22
 	ldr x23, [x21, #592]
+	.cfi_restore x23
 	ldr x21, [x21, #576]
+	.cfi_restore x21
 	movz x0, #1, lsl #0
 	b 21f
 20:
@@ -215,9 +249,11 @@ vg_chacha20_apply_sve2:
 	mov v9.d[1], x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_apply_neon:
+	.cfi_startproc
 	ldr x9, [x0, #128]
 	subs x13, x9, x2
 	movz x11, #0, lsl #0
@@ -233,8 +269,11 @@ vg_chacha20_apply_neon:
 	str x23, [x0, #592]
 	str x30, [x0, #600]
 	add x21, x0, #0
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
 	add x22, x1, #0
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
 	add x23, x2, #0
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
 	sub x9, x9, x2
 	str x9, [x21, #608]
 	cbz x12, 22f
@@ -284,6 +323,7 @@ vg_chacha20_apply_neon:
 	add x22, x22, x2
 	sub x23, x23, x2
 	add x4, x1, #0
+	.cfi_escape 0x10, 30, 3, 133, 216, 4
 	bl {vg_chacha20_xor_neon}
 26:
 	cbz x23, 27f
@@ -311,9 +351,13 @@ vg_chacha20_apply_neon:
 	ldr x9, [x21, #608]
 	str x9, [x21, #128]
 	ldr x30, [x21, #600]
+	.cfi_restore x30
 	ldr x22, [x21, #584]
+	.cfi_restore x22
 	ldr x23, [x21, #592]
+	.cfi_restore x23
 	ldr x21, [x21, #576]
+	.cfi_restore x21
 	movz x0, #1, lsl #0
 	b 21f
 20:
@@ -365,9 +409,11 @@ vg_chacha20_apply_neon:
 	mov v9.d[1], x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_chacha20_apply:
+	.cfi_startproc
 	ldr x9, [x0, #128]
 	subs x13, x9, x2
 	movz x11, #0, lsl #0
@@ -383,8 +429,11 @@ vg_chacha20_apply:
 	str x23, [x0, #592]
 	str x30, [x0, #600]
 	add x21, x0, #0
+	.cfi_escape 0x10, 21, 3, 133, 192, 4
 	add x22, x1, #0
+	.cfi_escape 0x10, 22, 3, 133, 200, 4
 	add x23, x2, #0
+	.cfi_escape 0x10, 23, 3, 133, 208, 4
 	sub x9, x9, x2
 	str x9, [x21, #608]
 	cbz x12, 22f
@@ -434,6 +483,7 @@ vg_chacha20_apply:
 	add x22, x22, x2
 	sub x23, x23, x2
 	add x4, x1, #0
+	.cfi_escape 0x10, 30, 3, 133, 216, 4
 	bl {vg_chacha20_xor}
 26:
 	cbz x23, 27f
@@ -461,9 +511,13 @@ vg_chacha20_apply:
 	ldr x9, [x21, #608]
 	str x9, [x21, #128]
 	ldr x30, [x21, #600]
+	.cfi_restore x30
 	ldr x22, [x21, #584]
+	.cfi_restore x22
 	ldr x23, [x21, #592]
+	.cfi_restore x23
 	ldr x21, [x21, #576]
+	.cfi_restore x21
 	movz x0, #1, lsl #0
 	b 21f
 20:
@@ -489,4 +543,5 @@ vg_chacha20_apply:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6

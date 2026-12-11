@@ -5,6 +5,12 @@
 // gives.
 
 vg_mldsa_montgomery_inv_ntt:
+	.cfi_startproc
+	.cfi_same_value x8
+	.cfi_same_value x10
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	adrp x1, {VG_MLDSA_INV_FOLDED}
 	add x1, x1, {VG_MLDSA_INV_FOLDED}
 	movz w9, #57345, lsl #0
@@ -367,4 +373,5 @@ vg_mldsa_montgomery_inv_ntt:
 	sub x12, x12, #1
 	cbnz x12, 21b
 	ret
+	.cfi_endproc
 	.p2align 6

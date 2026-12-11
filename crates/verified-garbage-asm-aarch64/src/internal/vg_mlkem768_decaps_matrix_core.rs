@@ -11,10 +11,25 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem768_decaps_matrix_core() {
     core::arch::naked_asm!(
-        r".inst 0xf94db009
+        r".cfi_startproc
+.inst 0xf94db009
 cbz x9, 20f
-.inst 0xf92a6c78,0xf92a707e,0xf92a7479,0xf92a787a,0xf92a7c7b,0xf92a807c,0x91000019,0x9100003a
-.inst 0x9100005b,0x9100007c,0xd2800038,0x91000340,0xd2802801,0xd2800142,0xd2891303,0x8b030383
+.inst 0xf92a6c78,0xf92a707e,0xf92a7479,0xf92a787a,0xf92a7c7b,0xf92a807c,0x91000019
+.cfi_escape 0x10, 25, 4, 115, 232, 169, 1
+.inst 0x9100003a
+.cfi_escape 0x10, 26, 4, 115, 240, 169, 1
+.inst 0x9100005b
+.cfi_escape 0x10, 27, 4, 115, 248, 169, 1
+.inst 0x9100007c
+.cfi_escape 0x10, 28, 4, 140, 128, 170, 1
+.inst 0xd2800038
+.cfi_escape 0x10, 24, 4, 140, 216, 169, 1
+.inst 0x91000340,0xd2802801,0xd2800142,0xd2891303
+.cfi_escape 0x10, 25, 4, 140, 232, 169, 1
+.cfi_escape 0x10, 26, 4, 140, 240, 169, 1
+.cfi_escape 0x10, 27, 4, 140, 248, 169, 1
+.inst 0x8b030383
+.cfi_escape 0x10, 30, 4, 140, 224, 169, 1
 bl {vg_mlkem_decode_decompress}
 .inst 0xd2891300,0x8b000380,0xd2869301,0x8b010381,0xd280040a
 22:
@@ -145,6 +160,17 @@ bl {vg_mlkem_compress_encode}
 .inst 0xf9420b49,0xf92a5789,0xf9420f49,0xf92a5b89,0xf9421349,0xf92a5f89,0xf9421749,0xf92a6389
 .inst 0xf9421b49,0xf92a6789,0xf9421f49,0xf92a6b89,0x91126380,0x910ec381,0xd283e002,0xd28a0f03
 .inst 0x8b030383,0xd2889304,0x8b040384
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_mlkem_jprf2}
 .inst 0x91126380,0x910ec381,0xd283e042,0xd28a2003,0x8b030383,0xd288bd04,0x8b040384
 bl {vg_mlkem_jprf2}
@@ -193,9 +219,34 @@ cbnz x2, 210b
 .inst 0xf96a7799,0xf96a7b9a,0xf96a7f9b,0xf96a839c
 21:
 .inst 0xd65f03c0
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_restore x25
+.cfi_restore x26
+.cfi_restore x27
+.cfi_restore x28
+.cfi_restore x30
 20:
-.inst 0xf92a6c78,0xf92a707e,0xf92a7479,0xf92a787a,0xf92a7c7b,0xf92a807c,0x91000019,0x9100003a
-.inst 0x9100005b,0x9100007c,0xd2800038,0x91000340,0xd2802801,0xd2800142,0xd2891303,0x8b030383
+.inst 0xf92a6c78,0xf92a707e,0xf92a7479,0xf92a787a,0xf92a7c7b,0xf92a807c,0x91000019
+.cfi_escape 0x10, 25, 4, 115, 232, 169, 1
+.inst 0x9100003a
+.cfi_escape 0x10, 26, 4, 115, 240, 169, 1
+.inst 0x9100005b
+.cfi_escape 0x10, 27, 4, 115, 248, 169, 1
+.inst 0x9100007c
+.cfi_escape 0x10, 28, 4, 140, 128, 170, 1
+.inst 0xd2800038
+.cfi_escape 0x10, 24, 4, 140, 216, 169, 1
+.inst 0x91000340,0xd2802801,0xd2800142,0xd2891303
+.cfi_escape 0x10, 25, 4, 140, 232, 169, 1
+.cfi_escape 0x10, 26, 4, 140, 240, 169, 1
+.cfi_escape 0x10, 27, 4, 140, 248, 169, 1
+.inst 0x8b030383
+.cfi_escape 0x10, 30, 4, 140, 224, 169, 1
 bl {vg_mlkem_decode_decompress}
 .inst 0xd2891300,0x8b000380,0xd2869301,0x8b010381,0xd280040a
 211:
@@ -325,12 +376,28 @@ bl {vg_mlkem_compress_encode}
 .inst 0xf941fb49,0xf92a4789,0xf941ff49,0xf92a4b89,0xf9420349,0xf92a4f89,0xf9420749,0xf92a5389
 .inst 0xf9420b49,0xf92a5789,0xf9420f49,0xf92a5b89,0xf9421349,0xf92a5f89,0xf9421749,0xf92a6389
 .inst 0xf9421b49,0xf92a6789,0xf9421f49,0xf92a6b89,0x91126382,0xf9038453,0xf9038854,0xf9038c55
-.inst 0xf9039056,0xf9039457,0xf903985e,0x91000053,0x910d2388,0xd2800009,0xd280002a,0xf903427e
+.inst 0xf9039056,0xf9039457,0xf903985e,0x91000053
+.cfi_escape 0x10, 19, 3, 131, 136, 14
+.inst 0x910d2388,0xd2800009,0xd280002a,0xf903427e
+.cfi_escape 0x10, 20, 3, 131, 144, 14
+.cfi_escape 0x10, 21, 3, 131, 152, 14
+.cfi_escape 0x10, 22, 3, 131, 160, 14
 bl {vg_mlkem_pair_init}
 .inst 0xf943427e,0xd28a0f01,0x8b010381,0xf903427e
 bl {vg_mlkem_absorb_136}
-.inst 0xf943427e,0x91180262,0xf900405e,0x91000260,0x91000381,0xf94007f0,0xd63f0200,0xf943427e
-.inst 0xf903427e
+.inst 0xf943427e,0x91180262,0xf900405e,0x91000260,0x91000381,0xf94007f0
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
+.inst 0xd63f0200,0xf943427e,0xf903427e
 bl {vg_mlkem_squeeze_pair}
 .inst 0xf943427e,0xd28a2001,0x8b010381,0xf903427e
 bl {vg_mlkem_absorb_136}
@@ -439,6 +506,7 @@ cbnz x2, 225b
 .inst 0xf9420b8d,0xca0d018c,0x8a0a018c,0xca0d018c,0xf9000f6c,0x91000300,0xf96a6f98,0xf96a739e
 .inst 0xf96a7799,0xf96a7b9a,0xf96a7f9b,0xf96a839c
 b 21b
+.cfi_endproc
 .p2align 6",
         vg_mlkem_decode_decompress = sym crate::mlkem1024::vg_mlkem_decode_decompress::vg_mlkem_decode_decompress,
         vg_mlkem16_ntt = sym crate::mlkem1024::vg_mlkem16_ntt::vg_mlkem16_ntt,

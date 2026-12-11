@@ -5,6 +5,7 @@
 // gives.
 
 vg_camellia_encrypt_prepared:
+	.cfi_startproc
 	add x5, x1, #0
 	add x1, x0, #0
 	ldr q16, [x5, #0]
@@ -359,4 +360,5 @@ vg_camellia_encrypt_prepared:
 	str x7, [x5, #768]
 	str x6, [x5, #776]
 	ret
+	.cfi_endproc
 	.p2align 6

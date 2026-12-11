@@ -11,7 +11,21 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha1_compress_sha2() {
     core::arch::naked_asm!(
-        r"cbz x2, 20f
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x3
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+cbz x2, 20f
 .inst 0x528f3324,0x72ab5044,0x4e040c92,0x529d7424,0x72addb24,0x4e040c93,0x52979b84,0x72b1e364
 .inst 0x4e040c94,0x52983ac4,0x72b94c44,0x4e040c95,0x3dc00000,0xb9401004,0x4e040c81,0x5e040421
 21:
@@ -35,6 +49,7 @@ pub(crate) unsafe extern "C" fn vg_sha1_compress_sha2() {
 cbnz x2, 21b
 20:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

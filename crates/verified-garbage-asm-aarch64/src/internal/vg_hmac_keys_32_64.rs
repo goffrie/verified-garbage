@@ -11,7 +11,16 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_hmac_keys_32_64() {
     core::arch::naked_asm!(
-        r".inst 0xd286c6ce,0xf2a6c6ce,0xf2c6c6ce,0xf2e6c6ce,0xf900126e,0xf900166e,0xf9001a6e,0xf9001e6e
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.inst 0xd286c6ce,0xf2a6c6ce,0xf2c6c6ce,0xf2e6c6ce,0xf900126e,0xf900166e,0xf9001a6e,0xf9001e6e
 .inst 0xf900226e,0xf900266e,0xf9002a6e,0xf9002e6e,0xd280000a
 cbz x24, 20f
 21:
@@ -22,6 +31,7 @@ cbnz x11, 21b
 .inst 0xca0f0129,0xf90016a9,0xf9401a69,0xca0f0129,0xf9001aa9,0xf9401e69,0xca0f0129,0xf9001ea9
 .inst 0xf9402269,0xca0f0129,0xf90022a9,0xf9402669,0xca0f0129,0xf90026a9,0xf9402a69,0xca0f0129
 .inst 0xf9002aa9,0xf9402e69,0xca0f0129,0xf9002ea9,0x91008261,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

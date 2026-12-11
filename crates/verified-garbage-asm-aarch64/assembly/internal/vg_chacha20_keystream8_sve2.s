@@ -5,8 +5,12 @@
 // gives.
 
 vg_chacha20_keystream8_sve2:
+	.cfi_startproc
+	.cfi_same_value x0
 	add x19, x2, #0
+	.cfi_undefined x19
 	add x26, x1, #0
+	.cfi_undefined x26
 	ldr q0, [x0, #0]
 	ldr q1, [x0, #16]
 	ldr q2, [x0, #32]
@@ -866,4 +870,5 @@ vg_chacha20_keystream8_sve2:
 	add w2, w3, w2
 	str w2, [x1, #0]
 	ret
+	.cfi_endproc
 	.p2align 6

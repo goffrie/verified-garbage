@@ -5,6 +5,7 @@
 // gives.
 
 vg_ec_brainpoolp512r1_public_key:
+	.cfi_startproc
 	add x4, x2, #0
 	add x3, x1, #0
 	add x2, x1, #0
@@ -13,10 +14,14 @@ vg_ec_brainpoolp512r1_public_key:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp512r1_setup}
 	ldr x30, [x0, #56]
+	.cfi_restore x30
 	movz x19, #64, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -121,8 +126,11 @@ vg_ec_brainpoolp512r1_public_key:
 	movk x1, #37890, lsl #48
 	str x1, [x0, #888]
 	mov v29.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_brainpoolp512r1_mul}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #64]
 	str x1, [x0, #5104]
 	ldr x1, [x0, #72]
@@ -201,56 +209,108 @@ vg_ec_brainpoolp512r1_public_key:
 	movk x1, #33691, lsl #48
 	str x1, [x0, #5296]
 	mov v29.d[0], x30
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_inv8}
 	umov x30, v29.d[0]
+	.cfi_restore x30
 	mov v31.d[1], x30
 	mov v31.d[0], x23
 	mov v30.d[0], x25
 	mov v30.d[1], x24
 	add x23, x0, #2240
+	.cfi_escape 0x10, 23, 3, 135, 224, 110
 	add x25, x0, #960
+	.cfi_escape 0x10, 25, 3, 135, 240, 110
 	add x24, x0, #1920
+	.cfi_escape 0x10, 21, 3, 135, 208, 110
+	.cfi_escape 0x10, 22, 3, 135, 216, 110
+	.cfi_escape 0x10, 24, 3, 135, 232, 110
+	.cfi_escape 0x10, 30, 3, 135, 248, 110
 	bl {vg_brainpoolp512r1_prod}
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	umov x23, v31.d[0]
+	.cfi_escape 0x10, 21, 3, 137, 208, 120
+	.cfi_escape 0x10, 22, 3, 137, 216, 120
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 3, 137, 232, 120
+	.cfi_escape 0x10, 25, 3, 137, 240, 120
 	umov x25, v30.d[0]
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_restore x25
 	umov x24, v30.d[1]
+	.cfi_restore x24
 	mov v31.d[1], x30
 	mov v31.d[0], x23
 	mov v30.d[0], x25
 	mov v30.d[1], x24
 	add x23, x0, #2304
+	.cfi_escape 0x10, 23, 3, 135, 160, 110
 	add x25, x0, #2240
+	.cfi_escape 0x10, 25, 3, 135, 176, 110
 	add x24, x0, #320
+	.cfi_escape 0x10, 24, 3, 135, 168, 110
+	.cfi_escape 0x10, 30, 3, 135, 184, 110
 	bl {vg_brainpoolp512r1_prod}
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	umov x23, v31.d[0]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 3, 137, 232, 110
+	.cfi_escape 0x10, 25, 3, 137, 240, 110
 	umov x25, v30.d[0]
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_restore x25
 	umov x24, v30.d[1]
+	.cfi_restore x24
 	mov v31.d[1], x30
 	mov v31.d[0], x23
 	mov v30.d[0], x25
 	mov v30.d[1], x24
 	add x23, x0, #2496
+	.cfi_escape 0x10, 23, 3, 135, 224, 108
 	add x25, x0, #1024
+	.cfi_escape 0x10, 25, 3, 135, 240, 108
 	add x24, x0, #1920
+	.cfi_escape 0x10, 24, 3, 135, 232, 108
+	.cfi_escape 0x10, 30, 3, 135, 248, 108
 	bl {vg_brainpoolp512r1_prod}
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	umov x23, v31.d[0]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 3, 137, 168, 120
+	.cfi_escape 0x10, 25, 3, 137, 176, 120
 	umov x25, v30.d[0]
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_restore x25
 	umov x24, v30.d[1]
+	.cfi_restore x24
 	mov v31.d[1], x30
 	mov v31.d[0], x23
 	mov v30.d[0], x25
 	mov v30.d[1], x24
 	add x23, x0, #2816
+	.cfi_escape 0x10, 23, 3, 135, 160, 106
 	add x25, x0, #2496
+	.cfi_escape 0x10, 25, 3, 135, 176, 106
 	add x24, x0, #320
+	.cfi_escape 0x10, 24, 3, 135, 168, 106
+	.cfi_escape 0x10, 30, 3, 135, 184, 106
 	bl {vg_brainpoolp512r1_prod}
 	umov x30, v31.d[1]
+	.cfi_restore x30
 	umov x23, v31.d[0]
+	.cfi_restore x23
+	.cfi_escape 0x10, 24, 3, 137, 232, 108
+	.cfi_escape 0x10, 25, 3, 137, 240, 108
 	umov x25, v30.d[0]
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_restore x25
 	umov x24, v30.d[1]
+	.cfi_restore x24
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #2112]
 	ldr x2, [x0, #128]
@@ -391,7 +451,11 @@ vg_ec_brainpoolp512r1_public_key:
 	rev x1, x1
 	str x1, [x6, #64]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
+	.cfi_restore x21
+	.cfi_restore x22
 	ldp x23, x24, [x0, #32]
 	ldp x25, x30, [x0, #48]
 	movz x1, #1, lsl #0
@@ -422,4 +486,5 @@ vg_ec_brainpoolp512r1_public_key:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6

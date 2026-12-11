@@ -5,6 +5,15 @@
 // gives.
 
 vg_mldsa_windows:
+	.cfi_startproc
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x2, #256, lsl #0
 	movz x3, #65535, lsl #0
 	movk x3, #65535, lsl #16
@@ -24,4 +33,5 @@ vg_mldsa_windows:
 	sub x2, x2, #1
 	cbnz x2, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

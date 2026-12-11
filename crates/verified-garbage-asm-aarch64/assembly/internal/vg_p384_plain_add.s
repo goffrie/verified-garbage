@@ -5,9 +5,16 @@
 // gives.
 
 vg_p384_plain_add:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
 	movz x7, #0, lsl #0
 	ldp x17, x22, [x26, #0]
+	.cfi_undefined x22
 	ldp x23, x11, [x26, #16]
+	.cfi_undefined x23
 	ldp x12, x13, [x26, #32]
 	ldp x1, x2, [x27, #0]
 	ldp x8, x9, [x27, #16]
@@ -20,9 +27,11 @@ vg_p384_plain_add:
 	adcs x13, x13, x16
 	adc x6, x7, x7
 	movn x24, #0, lsl #0
+	.cfi_undefined x24
 	lsr x14, x24, #32
 	lsl x15, x24, #32
 	add x21, x24, x24
+	.cfi_undefined x21
 	subs x1, x17, x14
 	sbcs x2, x22, x15
 	sbcs x8, x23, x21
@@ -40,4 +49,5 @@ vg_p384_plain_add:
 	stp x23, x11, [x28, #16]
 	stp x12, x13, [x28, #32]
 	ret
+	.cfi_endproc
 	.p2align 6

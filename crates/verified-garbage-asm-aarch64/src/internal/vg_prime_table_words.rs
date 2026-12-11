@@ -11,11 +11,24 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_prime_table_words() {
     core::arch::naked_asm!(
-        r".inst 0x8a070066,0xd344fc63,0x8b0800c6,0x9b0a7cc6,0xd370fccd,0x9b087dad,0x8b0600a6,0xf9000046
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x4
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x8a070066,0xd344fc63,0x8b0800c6,0x9b0a7cc6,0xd370fccd,0x9b087dad,0x8b0600a6,0xf9000046
 .inst 0x8b0d00a5,0x8a070066,0xd344fc63,0x8b0800c6,0x9b0a7cc6,0xd370fccd,0x9b087dad,0x8b0600a6
 .inst 0xf9000446,0x8b0d00a5,0x8a070066,0xd344fc63,0x8b0800c6,0x9b0a7cc6,0xd370fccd,0x9b087dad
 .inst 0x8b0600a6,0xf9000846,0x8b0d00a5,0x8a070066,0xd344fc63,0x8b0800c6,0x9b0a7cc6,0xd370fccd
 .inst 0x9b087dad,0x8b0600a6,0xf9000c46,0x8b0d00a5,0x91008042,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

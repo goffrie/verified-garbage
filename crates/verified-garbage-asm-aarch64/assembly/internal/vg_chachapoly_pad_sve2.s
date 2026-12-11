@@ -5,15 +5,20 @@
 // gives.
 
 vg_chachapoly_pad_sve2:
+	.cfi_startproc
+	.cfi_same_value x0
 	str x20, [x3, #256]
 	str x19, [x3, #264]
 	str x26, [x3, #272]
 	str x30, [x3, #280]
 	add x20, x3, #0
+	.cfi_escape 0x10, 20, 3, 132, 128, 2
 	str q8, [x3, #128]
 	str q9, [x3, #144]
 	add x19, x2, #0
+	.cfi_escape 0x10, 19, 3, 132, 136, 2
 	add x26, x1, #0
+	.cfi_escape 0x10, 26, 3, 132, 144, 2
 	ldr q0, [x0, #0]
 	ldr q1, [x0, #16]
 	ldr q2, [x0, #32]
@@ -70,6 +75,17 @@ vg_chachapoly_pad_sve2:
 	add w4, w4, #6
 	str w4, [x0, #48]
 	add x20, x27, #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_chachapoly_phase_sve2}
 	sub x27, x20, #256
 	add x20, x0, #64
@@ -847,4 +863,5 @@ vg_chachapoly_pad_sve2:
 	ldr x26, [x3, #272]
 	ldr x30, [x3, #280]
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,18 @@
 // gives.
 
 vg_zeroize:
+	.cfi_startproc
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x2, #0, lsl #0
 	lsr x3, x1, #7
 	movz x4, #127, lsl #0
@@ -43,4 +55,5 @@ vg_zeroize:
 	cbnz x3, 25b
 24:
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -11,7 +11,19 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_triple_des_batch() {
     core::arch::naked_asm!(
-        r"20:
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x6
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+20:
 .inst 0xd2800109
 21:
 .inst 0xd29fffea,0xf2bfffea,0xf2c0000a,0xf2e0000a,0x4e080d50,0xd29fffea,0xf2a0000a,0xf2dfffea
@@ -153,6 +165,7 @@ b 24f
 24:
 cbnz x9, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

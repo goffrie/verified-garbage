@@ -11,7 +11,14 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rsa_keygen_inverse_bits() {
     core::arch::naked_asm!(
-        r".inst 0xd379e186
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.inst 0xd379e186
 20:
 .inst 0xd2800007,0x9100018e,0x91040010,0x8b0b0210,0x8b0b0210,0xd2800071,0x9b0b0231,0x91040231
 .inst 0xf9400203,0xd2800024,0x8a040063,0xcb0300ef,0x910001e9,0xeb0700e3
@@ -65,6 +72,7 @@ cbnz x14, 29b
 .inst 0xd10004c6
 cbnz x6, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

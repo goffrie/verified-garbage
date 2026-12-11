@@ -5,11 +5,15 @@
 // gives.
 
 vg_blake2b_compress:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x5
 	str x25, [x5, #0]
 	str x26, [x5, #8]
 	str x27, [x5, #16]
 	str x3, [x5, #32]
 	movz x27, #0, lsl #0
+	.cfi_escape 0x10, 27, 2, 117, 16
 	str x27, [x5, #40]
 	orr w4, w4, w4
 	sub x3, x27, x4
@@ -18,6 +22,8 @@ vg_blake2b_compress:
 	sub x4, x27, x4
 	str x4, [x5, #48]
 	cbz x2, 20f
+	.cfi_escape 0x10, 25, 2, 117, 0
+	.cfi_escape 0x10, 26, 2, 117, 8
 21:
 	ldr x3, [x0, #0]
 	ldr x4, [x0, #8]
@@ -1647,7 +1653,11 @@ vg_blake2b_compress:
 	cbnz x2, 21b
 20:
 	ldr x25, [x5, #0]
+	.cfi_restore x25
 	ldr x26, [x5, #8]
+	.cfi_restore x26
 	ldr x27, [x5, #16]
+	.cfi_restore x27
 	ret
+	.cfi_endproc
 	.p2align 6

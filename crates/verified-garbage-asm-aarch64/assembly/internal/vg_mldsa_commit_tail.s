@@ -5,6 +5,7 @@
 // gives.
 
 vg_mldsa_commit_tail:
+	.cfi_startproc
 	str q8, [x3, #0]
 	str q9, [x3, #16]
 	str q10, [x3, #32]
@@ -18,8 +19,11 @@ vg_mldsa_commit_tail:
 	str x21, [x3, #144]
 	str x30, [x3, #152]
 	add x19, x3, #0
+	.cfi_escape 0x10, 19, 3, 131, 128, 1
 	add x20, x6, #0
+	.cfi_escape 0x10, 20, 3, 131, 136, 1
 	add x21, x2, #0
+	.cfi_escape 0x10, 21, 3, 131, 144, 1
 	add x11, x7, #0
 	sub x14, x7, #9
 	add x15, x19, #1024
@@ -808,8 +812,14 @@ vg_mldsa_commit_tail:
 	ldr q14, [x3, #96]
 	ldr q15, [x3, #112]
 	ldr x19, [x3, #128]
+	.cfi_restore x19
+	.cfi_escape 0x10, 20, 3, 115, 136, 1
+	.cfi_escape 0x10, 21, 3, 115, 144, 1
 	ldr x20, [x3, #136]
+	.cfi_restore x20
 	ldr x21, [x3, #144]
+	.cfi_restore x21
 	ldr x30, [x3, #152]
 	ret
+	.cfi_endproc
 	.p2align 6

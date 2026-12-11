@@ -11,7 +11,21 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm3_compress_sm3() {
     core::arch::naked_asm!(
-        r"cbz x2, 20f
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x3
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+cbz x2, 20f
 .inst 0x3dc00005,0x3dc00406,0x4ea008a5,0x6e0540a5,0x4ea008c6,0x6e0640c6
 21:
 .inst 0x3dc00020,0x3dc00421,0x3dc00822,0x3dc00c23,0x6e200800,0x6e200821,0x6e200842,0x6e200863
@@ -71,6 +85,7 @@ cbnz x2, 21b
 .inst 0x4ea008a5,0x6e0540a5,0x4ea008c6,0x6e0640c6,0x3d800005,0x3d800406
 20:
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

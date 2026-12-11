@@ -11,7 +11,21 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_blowfish_batch() {
     core::arch::naked_asm!(
-        r".inst 0x3dc00094,0x3dc00495,0x6e200a94,0x6e200ab5,0x4e951a84,0x4e955a88,0x3dc00894,0x3dc00c95
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x8
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0x3dc00094,0x3dc00495,0x6e200a94,0x6e200ab5,0x4e951a84,0x4e955a88,0x3dc00894,0x3dc00c95
 .inst 0x6e200a94,0x6e200ab5,0x4e951a85,0x4e955a89,0x3dc01094,0x3dc01495,0x6e200a94,0x6e200ab5
 .inst 0x4e951a86,0x4e955a8a,0x3dc01894,0x3dc01c95,0x6e200a94,0x6e200ab5,0x4e951a87,0x4e955a8b
 .inst 0x910000f1,0xd2800207
@@ -54,6 +68,7 @@ cbnz x7, 20b
 .inst 0x6e200ab5,0x3d800094,0x3d800495,0x4e853934,0x4e857935,0x6e200a94,0x6e200ab5,0x3d800894
 .inst 0x3d800c95,0x4e863954,0x4e867955,0x6e200a94,0x6e200ab5,0x3d801094,0x3d801495,0x4e873974
 .inst 0x4e877975,0x6e200a94,0x6e200ab5,0x3d801894,0x3d801c95,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

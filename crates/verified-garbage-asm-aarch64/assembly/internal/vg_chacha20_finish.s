@@ -5,6 +5,19 @@
 // gives.
 
 vg_chacha20_finish:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x5
+	.cfi_same_value x6
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	add x1, x26, #0
 	add x2, x19, #0
 	add x3, x20, #0
@@ -167,4 +180,5 @@ vg_chacha20_finish:
 	eor v31.16b, v31.16b, v30.16b
 	str q31, [x1, #496]
 	ret
+	.cfi_endproc
 	.p2align 6

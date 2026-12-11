@@ -5,6 +5,8 @@
 // gives.
 
 vg_brainpoolp512r1_mul_mod_n:
+	.cfi_startproc
+	.cfi_same_value x0
 	add w1, w1, #0
 	add w2, w2, #0
 	add w3, w3, #0
@@ -15,8 +17,11 @@ vg_brainpoolp512r1_mul_mod_n:
 	mov v18.d[0], x27
 	mov v18.d[1], x28
 	add x28, x0, x1
+	.cfi_undefined x28
 	add x26, x0, x2
+	.cfi_undefined x26
 	add x27, x0, x3
+	.cfi_undefined x27
 	movz x1, #105, lsl #0
 	movk x1, #40105, lsl #16
 	movk x1, #38530, lsl #32
@@ -75,7 +80,9 @@ vg_brainpoolp512r1_mul_mod_n:
 	movz x14, #0, lsl #0
 	movz x15, #0, lsl #0
 	movz x21, #0, lsl #0
+	.cfi_undefined x21
 	movz x22, #0, lsl #0
+	.cfi_undefined x22
 	ldr x1, [x26, #0]
 	mul x2, x1, x4
 	adds x8, x8, x2
@@ -844,6 +851,7 @@ vg_brainpoolp512r1_mul_mod_n:
 	sbcs x17, x12, x2
 	ldr x2, [x0, #4024]
 	sbcs x24, x13, x2
+	.cfi_undefined x24
 	sbcs x2, x14, x7
 	csel x21, x1, x21, hs
 	csel x22, x3, x22, hs
@@ -862,10 +870,17 @@ vg_brainpoolp512r1_mul_mod_n:
 	str x12, [x28, #48]
 	str x13, [x28, #56]
 	umov x21, v16.d[0]
+	.cfi_restore x21
 	umov x22, v16.d[1]
+	.cfi_restore x22
 	umov x24, v17.d[0]
+	.cfi_restore x24
 	umov x26, v17.d[1]
+	.cfi_restore x26
 	umov x27, v18.d[0]
+	.cfi_restore x27
 	umov x28, v18.d[1]
+	.cfi_restore x28
 	ret
+	.cfi_endproc
 	.p2align 6

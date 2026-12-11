@@ -11,7 +11,15 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_small_table4() {
     core::arch::naked_asm!(
-        r".inst 0xd29fffe2,0xf2dfffe2,0xd2801fe3,0xf2a01fe3,0xf2c01fe3,0xf2e01fe3,0xd281e1e4,0xf2a1e1e4
+        r".cfi_startproc
+.cfi_same_value x9
+.cfi_same_value x10
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd29fffe2,0xf2dfffe2,0xd2801fe3,0xf2a01fe3,0xf2c01fe3,0xf2e01fe3,0xd281e1e4,0xf2a1e1e4
 .inst 0xf2c1e1e4,0xf2e1e1e4,0xd280e0e5,0xf2a0e0e5,0xf2c0e0e5,0xf2e0e0e5,0xd2800406
 20:
 .inst 0xb9400007,0x91001000,0xd370bce8,0xaa0800e7,0x8a0200e7,0xd378dce8,0xaa0800e7,0x8a0300e7
@@ -19,6 +27,7 @@ pub(crate) unsafe extern "C" fn vg_mldsa_small_table4() {
 .inst 0xf9018028,0x91002021,0xd10004c6
 cbnz x6, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

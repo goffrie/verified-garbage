@@ -11,9 +11,30 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha256_finalize_scratch_sha2() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xf9003873,0xf9003c74,0xf9004075,0xf9004476,0xf9004877,0xf9004c78,0x91000013
-.inst 0x91000074,0x91000055,0x91000036,0xd28007e9,0x8a0902d7,0xd2801009,0x8b17026c,0x39008189
-.inst 0x910006f7,0x91001ef8,0xd346ff18
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xf9003873,0xf9003c74,0xf9004075,0xf9004476,0xf9004877,0xf9004c78,0x91000013
+.cfi_escape 0x10, 19, 3, 115, 240, 0
+.inst 0x91000074
+.cfi_escape 0x10, 20, 3, 132, 248, 0
+.inst 0x91000055
+.cfi_escape 0x10, 21, 3, 132, 128, 1
+.inst 0x91000036
+.cfi_escape 0x10, 22, 3, 132, 136, 1
+.inst 0xd28007e9,0x8a0902d7
+.cfi_escape 0x10, 23, 3, 132, 144, 1
+.inst 0xd2801009,0x8b17026c,0x39008189,0x910006f7,0x91001ef8
+.cfi_escape 0x10, 24, 3, 132, 152, 1
+.inst 0xd346ff18
+.cfi_offset x30, -16
 20:
 .inst 0xd280080b
 cbz x24, 21f
@@ -41,8 +62,23 @@ b 28f
 bl {vg_sha256_compress_sha2}
 .inst 0xd2800017,0xd1000718
 cbz x24, 20b
-.inst 0x3dc00260,0x3dc00661,0x6e200800,0x6e200821,0x3d8002a0,0x3d8006a1,0xf9403a93,0xf9404295
-.inst 0xf9404696,0xf9404a97,0xf9404e98,0xf9403e94,0xf84107fe,0xd65f03c0
+.inst 0x3dc00260,0x3dc00661,0x6e200800,0x6e200821,0x3d8002a0,0x3d8006a1,0xf9403a93
+.cfi_restore x19
+.inst 0xf9404295
+.cfi_restore x21
+.inst 0xf9404696
+.cfi_restore x22
+.inst 0xf9404a97
+.cfi_restore x23
+.inst 0xf9404e98
+.cfi_restore x24
+.inst 0xf9403e94
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha256_compress_sha2 = sym crate::sha256::vg_sha256_compress_sha2::vg_sha256_compress_sha2,
     )

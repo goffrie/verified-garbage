@@ -5,6 +5,7 @@
 // gives.
 
 vg_ed448_r56_point_add:
+	.cfi_startproc
 	add x3, x0, #0
 	movz x12, #65535, lsl #0
 	movk x12, #4095, lsl #16
@@ -20,6 +21,15 @@ vg_ed448_r56_point_add:
 	add x10, x3, #704
 	add x12, x3, #1088
 	add x1, x3, #1344
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	bl {vg_gf448_r56_prod}
 	add x10, x3, #1344
 	add x1, x3, #1472
@@ -377,13 +387,23 @@ vg_ed448_r56_point_add:
 	add x1, x3, #704
 	bl {vg_gf448_r56_prod}
 	umov x21, v16.d[0]
+	.cfi_restore x21
 	umov x22, v16.d[1]
+	.cfi_restore x22
 	umov x23, v17.d[0]
+	.cfi_restore x23
 	umov x24, v17.d[1]
+	.cfi_restore x24
 	umov x25, v18.d[0]
+	.cfi_restore x25
 	umov x26, v18.d[1]
+	.cfi_restore x26
 	umov x27, v19.d[0]
+	.cfi_restore x27
 	umov x28, v19.d[1]
+	.cfi_restore x28
 	umov x30, v20.d[1]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

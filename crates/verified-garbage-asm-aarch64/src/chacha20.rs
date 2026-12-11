@@ -19,11 +19,23 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_chacha20_init(state: *mut [u64; 96], key: *const [u8; 32], nonce: *const [u8; 16]) {
     core::arch::naked_asm!(
-        r".inst 0xf9400029,0xf940042a,0xf940082b,0xf9400c2c,0xf9000809,0xf9000c0a,0xf900100b,0xf900140c
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf9400029,0xf940042a,0xf940082b,0xf9400c2c,0xf9000809,0xf9000c0a,0xf900100b,0xf900140c
 .inst 0x91000041,0xf9400029,0xf940042a,0xb940002b,0xf9001809,0xf9001c0a,0xd28f0cac,0xf2ac2e0c
 .inst 0xf2cc8dcc,0xf2e6640c,0xf900000c,0xd285a64c,0xf2af2c4c,0xf2ccae8c,0xf2ed640c,0xf900040c
 .inst 0xd2c0002d,0xcb0b01ad,0xd37ae5ad,0xf900400d,0xd2800009,0xd280000a,0xd280000b,0xd280000d
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -43,9 +55,22 @@ pub(crate) unsafe extern "C" fn vg_chacha20_init(state: *mut [u64; 96], key: *co
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_chacha20_set_nonce(state: *mut [u64; 96], nonce: *const [u8; 16]) {
     core::arch::naked_asm!(
-        r".inst 0xf9400029,0xf940042a,0xb940002b,0xf9001809,0xf9001c0a,0xd28f0cac,0xf2ac2e0c,0xf2cc8dcc
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf9400029,0xf940042a,0xb940002b,0xf9001809,0xf9001c0a,0xd28f0cac,0xf2ac2e0c,0xf2cc8dcc
 .inst 0xf2e6640c,0xf900000c,0xd285a64c,0xf2af2c4c,0xf2ccae8c,0xf2ed640c,0xf900040c,0xd2c0002d
 .inst 0xcb0b01ad,0xd37ae5ad,0xf900400d,0xd2800009,0xd280000a,0xd280000b,0xd280000d,0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }
@@ -69,11 +94,17 @@ pub const VG_CHACHA20_APPLY_SVE2_FEATURES: verified_garbage_cpu::Features = veri
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_chacha20_apply_sve2(state: *mut [u64; 96], data: *mut u8, len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf9404009,0xeb02012d,0xd280000b,0xba0b016b,0xd346152a,0xd37afd4a,0xeb02014d,0xd280000c
+        r".cfi_startproc
+.inst 0xf9404009,0xeb02012d,0xd280000b,0xba0b016b,0xd346152a,0xd37afd4a,0xeb02014d,0xd280000c
 .inst 0xba0c018c
 cbz x11, 20f
-.inst 0xf9012015,0xf9012416,0xf9012817,0xf9012c1e,0x91000015,0x91000036,0x91000057,0xcb020129
-.inst 0xf90132a9
+.inst 0xf9012015,0xf9012416,0xf9012817,0xf9012c1e,0x91000015
+.cfi_escape 0x10, 21, 3, 133, 192, 4
+.inst 0x91000036
+.cfi_escape 0x10, 22, 3, 133, 200, 4
+.inst 0x91000057
+.cfi_escape 0x10, 23, 3, 133, 208, 4
+.inst 0xcb020129,0xf90132a9
 cbz x12, 22f
 b 23f
 22:
@@ -91,6 +122,7 @@ cbz x2, 26f
 .inst 0xf90062a9,0xf90066aa,0xf9006aab,0xf9006eac,0xf90072ad,0xf90076ae,0xf9007aaf,0xf9007eb0
 .inst 0xd346fc51,0x0b1101ef,0xb90032af,0x910302a0,0x910002c1,0x910402a3,0x8b0202d6,0xcb0202f7
 .inst 0x91000024
+.cfi_escape 0x10, 30, 3, 133, 216, 4
 bl {vg_chacha20_xor_sve2}
 26:
 cbz x23, 27f
@@ -103,7 +135,15 @@ cbz x2, 28f
 cbnz x2, 29b
 28:
 27:
-.inst 0xf94132a9,0xf90042a9,0xf9412ebe,0xf94126b6,0xf9412ab7,0xf94122b5,0xd2800020
+.inst 0xf94132a9,0xf90042a9,0xf9412ebe
+.cfi_restore x30
+.inst 0xf94126b6
+.cfi_restore x22
+.inst 0xf9412ab7
+.cfi_restore x23
+.inst 0xf94122b5
+.cfi_restore x21
+.inst 0xd2800020
 b 21f
 20:
 .inst 0xd2800000
@@ -114,6 +154,7 @@ b 21f
 .inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
 .inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
 .inst 0x6f00e41f,0xea01003f,0x4e181c28,0x4e181c29,0x11000000,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_chacha20_xor_sve2 = sym super::chacha20::vg_chacha20_xor_sve2::vg_chacha20_xor_sve2,
         vg_chacha20_block = sym super::chacha20::vg_chacha20_block::vg_chacha20_block,
@@ -135,11 +176,17 @@ b 21f
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_chacha20_apply_neon(state: *mut [u64; 96], data: *mut u8, len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf9404009,0xeb02012d,0xd280000b,0xba0b016b,0xd346152a,0xd37afd4a,0xeb02014d,0xd280000c
+        r".cfi_startproc
+.inst 0xf9404009,0xeb02012d,0xd280000b,0xba0b016b,0xd346152a,0xd37afd4a,0xeb02014d,0xd280000c
 .inst 0xba0c018c
 cbz x11, 20f
-.inst 0xf9012015,0xf9012416,0xf9012817,0xf9012c1e,0x91000015,0x91000036,0x91000057,0xcb020129
-.inst 0xf90132a9
+.inst 0xf9012015,0xf9012416,0xf9012817,0xf9012c1e,0x91000015
+.cfi_escape 0x10, 21, 3, 133, 192, 4
+.inst 0x91000036
+.cfi_escape 0x10, 22, 3, 133, 200, 4
+.inst 0x91000057
+.cfi_escape 0x10, 23, 3, 133, 208, 4
+.inst 0xcb020129,0xf90132a9
 cbz x12, 22f
 b 23f
 22:
@@ -157,6 +204,7 @@ cbz x2, 26f
 .inst 0xf90062a9,0xf90066aa,0xf9006aab,0xf9006eac,0xf90072ad,0xf90076ae,0xf9007aaf,0xf9007eb0
 .inst 0xd346fc51,0x0b1101ef,0xb90032af,0x910302a0,0x910002c1,0x910402a3,0x8b0202d6,0xcb0202f7
 .inst 0x91000024
+.cfi_escape 0x10, 30, 3, 133, 216, 4
 bl {vg_chacha20_xor_neon}
 26:
 cbz x23, 27f
@@ -169,7 +217,15 @@ cbz x2, 28f
 cbnz x2, 29b
 28:
 27:
-.inst 0xf94132a9,0xf90042a9,0xf9412ebe,0xf94126b6,0xf9412ab7,0xf94122b5,0xd2800020
+.inst 0xf94132a9,0xf90042a9,0xf9412ebe
+.cfi_restore x30
+.inst 0xf94126b6
+.cfi_restore x22
+.inst 0xf9412ab7
+.cfi_restore x23
+.inst 0xf94122b5
+.cfi_restore x21
+.inst 0xd2800020
 b 21f
 20:
 .inst 0xd2800000
@@ -180,6 +236,7 @@ b 21f
 .inst 0x6f00e407,0x6f00e410,0x6f00e411,0x6f00e412,0x6f00e413,0x6f00e414,0x6f00e415,0x6f00e416
 .inst 0x6f00e417,0x6f00e418,0x6f00e419,0x6f00e41a,0x6f00e41b,0x6f00e41c,0x6f00e41d,0x6f00e41e
 .inst 0x6f00e41f,0xea01003f,0x4e181c28,0x4e181c29,0x11000000,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_chacha20_xor_neon = sym super::chacha20::vg_chacha20_xor_neon::vg_chacha20_xor_neon,
         vg_chacha20_block = sym super::chacha20::vg_chacha20_block::vg_chacha20_block,
@@ -201,11 +258,17 @@ b 21f
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_chacha20_apply(state: *mut [u64; 96], data: *mut u8, len: usize) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xf9404009,0xeb02012d,0xd280000b,0xba0b016b,0xd346152a,0xd37afd4a,0xeb02014d,0xd280000c
+        r".cfi_startproc
+.inst 0xf9404009,0xeb02012d,0xd280000b,0xba0b016b,0xd346152a,0xd37afd4a,0xeb02014d,0xd280000c
 .inst 0xba0c018c
 cbz x11, 20f
-.inst 0xf9012015,0xf9012416,0xf9012817,0xf9012c1e,0x91000015,0x91000036,0x91000057,0xcb020129
-.inst 0xf90132a9
+.inst 0xf9012015,0xf9012416,0xf9012817,0xf9012c1e,0x91000015
+.cfi_escape 0x10, 21, 3, 133, 192, 4
+.inst 0x91000036
+.cfi_escape 0x10, 22, 3, 133, 200, 4
+.inst 0x91000057
+.cfi_escape 0x10, 23, 3, 133, 208, 4
+.inst 0xcb020129,0xf90132a9
 cbz x12, 22f
 b 23f
 22:
@@ -223,6 +286,7 @@ cbz x2, 26f
 .inst 0xf90062a9,0xf90066aa,0xf9006aab,0xf9006eac,0xf90072ad,0xf90076ae,0xf9007aaf,0xf9007eb0
 .inst 0xd346fc51,0x0b1101ef,0xb90032af,0x910302a0,0x910002c1,0x910402a3,0x8b0202d6,0xcb0202f7
 .inst 0x91000024
+.cfi_escape 0x10, 30, 3, 133, 216, 4
 bl {vg_chacha20_xor}
 26:
 cbz x23, 27f
@@ -235,7 +299,15 @@ cbz x2, 28f
 cbnz x2, 29b
 28:
 27:
-.inst 0xf94132a9,0xf90042a9,0xf9412ebe,0xf94126b6,0xf9412ab7,0xf94122b5,0xd2800020
+.inst 0xf94132a9,0xf90042a9,0xf9412ebe
+.cfi_restore x30
+.inst 0xf94126b6
+.cfi_restore x22
+.inst 0xf9412ab7
+.cfi_restore x23
+.inst 0xf94122b5
+.cfi_restore x21
+.inst 0xd2800020
 b 21f
 20:
 .inst 0xd2800000
@@ -243,6 +315,7 @@ b 21f
 .inst 0xd2800001,0xd2800002,0xd2800003,0xd2800004,0xd2800005,0xd2800006,0xd2800007,0xd2800008
 .inst 0xd2800009,0xd280000a,0xd280000b,0xd280000c,0xd280000d,0xd280000e,0xd280000f,0xd2800010
 .inst 0xd2800011,0xea01003f,0x11000000,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_chacha20_xor = sym super::chacha20::vg_chacha20_xor::vg_chacha20_xor,
         vg_chacha20_block = sym super::chacha20::vg_chacha20_block::vg_chacha20_block,

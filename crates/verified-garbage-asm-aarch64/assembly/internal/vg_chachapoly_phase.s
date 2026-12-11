@@ -5,6 +5,8 @@
 // gives.
 
 vg_chachapoly_phase:
+	.cfi_startproc
+	.cfi_same_value x0
 	mov v14.d[1], x30
 	ldr w2, [x0, #0]
 	ldr w3, [x0, #4]
@@ -23,16 +25,24 @@ vg_chachapoly_phase:
 	ldr w16, [x0, #56]
 	ldr w17, [x0, #60]
 	ldr x25, [x20, #0]
+	.cfi_undefined x25
 	ldr x27, [x20, #8]
+	.cfi_undefined x27
 	movz x28, #1, lsl #0
+	.cfi_undefined x28
 	adds x21, x21, x25
+	.cfi_undefined x21
 	adcs x22, x22, x27
+	.cfi_undefined x22
 	adc x23, x23, x28
+	.cfi_undefined x23
 	ldr x24, [x0, #224]
+	.cfi_undefined x24
 	mul x25, x21, x24
 	umulh x27, x21, x24
 	mul x28, x22, x24
 	umulh x30, x22, x24
+	.cfi_undefined x30
 	adds x27, x27, x28
 	mul x28, x23, x24
 	adc x28, x28, x30
@@ -60,6 +70,7 @@ vg_chachapoly_phase:
 	movz x25, #0, lsl #0
 	adc x23, x23, x25
 	add x20, x20, #16
+	.cfi_undefined x20
 	movz x1, #5, lsl #0
 20:
 	add v0.4s, v0.4s, v1.4s
@@ -575,5 +586,7 @@ vg_chachapoly_phase:
 	sub x1, x1, #1
 	cbnz x1, 20b
 	umov x30, v14.d[1]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

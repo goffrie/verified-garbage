@@ -5,10 +5,18 @@
 // gives.
 
 vg_camellia_prepare_key:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x14
 	ldr x6, [x0, #0]
 	movz x15, #0, lsl #0
 	movk x15, #65535, lsl #16
 	eor x21, x6, x6, ror #16
+	.cfi_undefined x21
 	and x21, x21, x15
 	eor x6, x6, x21
 	eor x6, x6, x21, ror #48
@@ -65,4 +73,5 @@ vg_camellia_prepare_key:
 	str x13, [x1, #56]
 	add x1, x1, #64
 	ret
+	.cfi_endproc
 	.p2align 6

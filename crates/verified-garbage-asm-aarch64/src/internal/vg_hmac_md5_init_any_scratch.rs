@@ -11,12 +11,24 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_hmac_md5_init_any_scratch() {
     core::arch::naked_asm!(
-        r".inst 0xf900c093,0xf900c494,0xf900c895,0xf900cc96,0xf900d098,0xf900d49e,0xf900d897,0x91000097
-.inst 0x91000053,0x91000074,0x91000015,0x91000036,0xd346fe89
+        r".cfi_startproc
+.cfi_same_value x8
+.inst 0xf900c093,0xf900c494,0xf900c895,0xf900cc96,0xf900d098,0xf900d49e,0xf900d897,0x91000097
+.cfi_escape 0x10, 23, 3, 135, 176, 3
+.inst 0x91000053
+.cfi_escape 0x10, 19, 3, 135, 128, 3
+.inst 0x91000074
+.cfi_escape 0x10, 20, 3, 135, 136, 3
+.inst 0x91000015
+.cfi_escape 0x10, 21, 3, 135, 144, 3
+.inst 0x91000036
+.cfi_escape 0x10, 22, 3, 135, 152, 3
+.inst 0xd346fe89
 cbz x9, 20f
 .inst 0xd1010289
 cbz x9, 22f
 .inst 0x910b02e0
+.cfi_escape 0x10, 30, 3, 135, 168, 3
 bl {vg_md5_init}
 .inst 0x910b02e0,0xd2800001,0x91000262,0x91000283,0x910002e4
 bl {vg_md5_update_scratch}
@@ -24,16 +36,33 @@ bl {vg_md5_update_scratch}
 bl {vg_md5_finalize_scratch}
 .inst 0x910cc2e2,0xd2800203
 b 23f
+.cfi_restore x30
 22:
 .inst 0x91000262,0x91000283
+.cfi_escape 0x10, 30, 3, 135, 168, 3
 23:
 b 21f
+.cfi_restore x30
 20:
 .inst 0x91000262,0x91000283
+.cfi_escape 0x10, 30, 3, 135, 168, 3
 21:
 .inst 0x910002a0,0x910002c1,0x910002e4
 bl {vg_hmac_md5_init_scratch}
-.inst 0xf940c2f3,0xf940c6f4,0xf940caf5,0xf940cef6,0xf940d2f8,0xf940d6fe,0xf940daf7,0xd65f03c0
+.inst 0xf940c2f3
+.cfi_restore x19
+.inst 0xf940c6f4
+.cfi_restore x20
+.inst 0xf940caf5
+.cfi_restore x21
+.inst 0xf940cef6
+.cfi_restore x22
+.inst 0xf940d2f8,0xf940d6fe
+.cfi_restore x30
+.inst 0xf940daf7
+.cfi_restore x23
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_md5_init = sym crate::md5::vg_md5_init,
         vg_md5_update_scratch = sym crate::md5::vg_md5_update_scratch::vg_md5_update_scratch,

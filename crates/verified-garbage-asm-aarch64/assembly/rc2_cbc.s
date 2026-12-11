@@ -5,16 +5,26 @@
 // gives.
 
 vg_rc2_cbc_encrypt_chained:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #512
+	.cfi_def_cfa_offset 512
 	add x4, sp, #0
 	str x23, [x4, #264]
 	str x24, [x4, #272]
 	str x30, [x4, #280]
 	add x23, x1, #0
+	.cfi_offset x23, -248
 	add x24, x3, #0
+	.cfi_offset x24, -240
 	add x1, x2, #0
 	add x2, x4, #0
 	cbz x24, 20f
+	.cfi_offset x30, -232
 21:
 	ldr x8, [x1, #0]
 	ldr x9, [x23, #0]
@@ -28,8 +38,11 @@ vg_rc2_cbc_encrypt_chained:
 	cbnz x24, 21b
 20:
 	ldr x23, [x2, #264]
+	.cfi_restore x23
 	ldr x24, [x2, #272]
+	.cfi_restore x24
 	ldr x30, [x2, #280]
+	.cfi_restore x30
 	movz x17, #0, lsl #0
 	add x16, sp, #0
 	stp x17, x17, [x16, #0]
@@ -65,6 +78,7 @@ vg_rc2_cbc_encrypt_chained:
 	stp x17, x17, [x16, #480]
 	stp x17, x17, [x16, #496]
 	add sp, sp, #512
+	.cfi_def_cfa_offset 0
 	movz x3, #0, lsl #0
 	movz x4, #0, lsl #0
 	movz x5, #0, lsl #0
@@ -82,16 +96,25 @@ vg_rc2_cbc_encrypt_chained:
 	movi v22.2d, #0
 	movi v23.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_rc2_cbc_decrypt_chained:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #512
+	.cfi_def_cfa_offset 512
 	add x4, sp, #0
 	str x23, [x4, #264]
 	str x24, [x4, #272]
 	str x30, [x4, #280]
 	add x23, x1, #0
+	.cfi_offset x23, -248
 	add x24, x3, #0
+	.cfi_offset x24, -240
 	add x1, x2, #0
 	add x2, x4, #0
 	lsr x10, x24, #3
@@ -396,6 +419,7 @@ vg_rc2_cbc_decrypt_chained:
 	lsl x24, x24, #61
 	lsr x24, x24, #61
 	cbz x24, 25f
+	.cfi_offset x30, -232
 26:
 	ldr x8, [x1, #0]
 	str x8, [x2, #256]
@@ -411,8 +435,11 @@ vg_rc2_cbc_decrypt_chained:
 	cbnz x24, 26b
 25:
 	ldr x23, [x2, #264]
+	.cfi_restore x23
 	ldr x24, [x2, #272]
+	.cfi_restore x24
 	ldr x30, [x2, #280]
+	.cfi_restore x30
 	movz x17, #0, lsl #0
 	add x16, sp, #0
 	stp x17, x17, [x16, #0]
@@ -448,6 +475,7 @@ vg_rc2_cbc_decrypt_chained:
 	stp x17, x17, [x16, #480]
 	stp x17, x17, [x16, #496]
 	add sp, sp, #512
+	.cfi_def_cfa_offset 0
 	movz x3, #0, lsl #0
 	movz x4, #0, lsl #0
 	movz x5, #0, lsl #0
@@ -480,4 +508,5 @@ vg_rc2_cbc_decrypt_chained:
 	movi v30.2d, #0
 	movi v31.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6

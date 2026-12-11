@@ -11,7 +11,8 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_ed448_r56_point_double() {
     core::arch::naked_asm!(
-        r".inst 0x91000003,0xd29fffec,0xf2a1ffec,0x4e081eb0,0x4e181ed0,0x4e081ef1,0x4e181f11,0x4e081f32
+        r".cfi_startproc
+.inst 0x91000003,0xd29fffec,0xf2a1ffec,0x4e081eb0,0x4e181ed0,0x4e081ef1,0x4e181f11,0x4e081f32
 .inst 0x4e181f52,0x4e081f73,0x4e181f93,0x4e181fd4,0xd29fffc0,0xf2bfffe0,0xf2dfffe0,0xf2e03fe0
 .inst 0xd29fff82,0xf2bfffe2,0xf2dfffe2,0xf2e03fe2,0xf9416064,0xf9416065,0x8b050086,0xf9042066
 .inst 0x8b000087,0xcb0500e7,0xf9046067,0xf9416464,0xf9416465,0x8b050086,0xf9042466,0x8b000087
@@ -21,6 +22,15 @@ pub(crate) unsafe extern "C" fn vg_ed448_r56_point_double() {
 .inst 0xf9417465,0x8b050086,0xf9043466,0x8b000087,0xcb0500e7,0xf9047467,0xf9417864,0xf9417865
 .inst 0x8b050086,0xf9043866,0x8b000087,0xcb0500e7,0xf9047867,0xf9417c64,0xf9417c65,0x8b050086
 .inst 0xf9043c66,0x8b000087,0xcb0500e7,0xf9047c67,0x9107006a,0x9109006c,0x91150061
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_gf448_r56_prod}
 .inst 0x9107006a,0x91170061
 bl {vg_gf448_r56_square}
@@ -58,8 +68,26 @@ bl {vg_gf448_r56_prod}
 bl {vg_gf448_r56_prod}
 .inst 0x911b006a,0x9123006c,0x910b0061
 bl {vg_gf448_r56_prod}
-.inst 0x4e083e15,0x4e183e16,0x4e083e37,0x4e183e38,0x4e083e59,0x4e183e5a,0x4e083e7b,0x4e183e7c
-.inst 0x4e183e9e,0xd65f03c0
+.inst 0x4e083e15
+.cfi_restore x21
+.inst 0x4e183e16
+.cfi_restore x22
+.inst 0x4e083e37
+.cfi_restore x23
+.inst 0x4e183e38
+.cfi_restore x24
+.inst 0x4e083e59
+.cfi_restore x25
+.inst 0x4e183e5a
+.cfi_restore x26
+.inst 0x4e083e7b
+.cfi_restore x27
+.inst 0x4e183e7c
+.cfi_restore x28
+.inst 0x4e183e9e
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_gf448_r56_prod = sym crate::ed448::vg_gf448_r56_prod::vg_gf448_r56_prod,
         vg_gf448_r56_square = sym crate::ed448::vg_gf448_r56_square::vg_gf448_r56_square,

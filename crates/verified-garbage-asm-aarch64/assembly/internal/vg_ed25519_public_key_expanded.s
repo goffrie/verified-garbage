@@ -5,8 +5,11 @@
 // gives.
 
 vg_ed25519_public_key_expanded:
+	.cfi_startproc
 	str x30, [sp, #-16]!
+	.cfi_def_cfa_offset 16
 	sub sp, sp, #320
+	.cfi_def_cfa_offset 336
 	add x15, sp, #256
 	str x0, [x15, #0]
 	add x15, sp, #264
@@ -67,6 +70,7 @@ vg_ed25519_public_key_expanded:
 	add x1, sp, #32
 	ldr x2, [sp, #272]
 	add x2, x2, #0
+	.cfi_offset x30, -16
 	bl {vg_ed25519_scalar_base}
 	add x15, sp, #0
 	movz x14, #0, lsl #0
@@ -153,6 +157,10 @@ vg_ed25519_public_key_expanded:
 	movz x14, #0, lsl #0
 	str x14, [x15, #248]
 	add sp, sp, #320
+	.cfi_def_cfa_offset 16
 	ldr x30, [sp], #16
+	.cfi_def_cfa_offset 0
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

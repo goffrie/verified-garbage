@@ -5,6 +5,7 @@
 // gives.
 
 vg_ecdh_p384:
+	.cfi_startproc
 	add x4, x3, #0
 	add x6, x2, #0
 	add x3, x1, #0
@@ -14,6 +15,7 @@ vg_ecdh_p384:
 	stp x23, x24, [x4, #32]
 	stp x25, x30, [x4, #48]
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 2, 116, 8
 	add x0, x4, #0
 	ldr x5, [x3, #40]
 	rev x5, x5
@@ -308,6 +310,7 @@ vg_ecdh_p384:
 	movn x1, #0, lsl #48
 	str x1, [x0, #2176]
 	movz x19, #48, lsl #0
+	.cfi_escape 0x10, 19, 2, 112, 0
 	movz x5, #1, lsl #0
 20:
 	sub x19, x19, #1
@@ -414,8 +417,27 @@ vg_ecdh_p384:
 	and x1, x1, x2
 	str x1, [x0, #2176]
 	mov v28.d[0], x30
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_escape 0x10, 30, 2, 112, 56
 	bl {vg_p384_check_point}
+	.cfi_restore x21
+	.cfi_restore x22
+	.cfi_restore x23
+	.cfi_restore x24
+	.cfi_restore x25
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v28.d[0]
+	.cfi_restore x30
 	ldr x1, [x0, #304]
 	str x1, [x0, #4720]
 	ldr x1, [x0, #312]
@@ -453,35 +475,88 @@ vg_ecdh_p384:
 	ldr x1, [x0, #2168]
 	str x1, [x0, #4856]
 	add x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 112
+	.cfi_escape 0x10, 20, 3, 112, 136, 112
 	add x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 96
+	.cfi_escape 0x10, 20, 3, 112, 136, 96
 	str x26, [x0, #3960]
 	str x27, [x0, #3968]
 	str x28, [x0, #3976]
 	mov v30.d[1], x20
 	add x26, x0, #624
+	.cfi_escape 0x10, 26, 3, 138, 136, 26
 	ldp x17, x22, [x26, #0]
+	.cfi_escape 0x10, 22, 3, 138, 168, 91
 	ldp x23, x11, [x26, #16]
+	.cfi_escape 0x10, 23, 3, 138, 176, 91
 	ldp x12, x13, [x26, #32]
 	add x28, x0, #96
+	.cfi_escape 0x10, 28, 3, 138, 152, 26
 	stp x17, x22, [x28, #0]
 	stp x23, x11, [x28, #16]
 	stp x12, x13, [x28, #32]
 	add x28, x0, #0
 	add x26, x0, #672
+	.cfi_escape 0x10, 22, 3, 138, 248, 90
+	.cfi_escape 0x10, 23, 3, 138, 128, 91
+	.cfi_escape 0x10, 26, 3, 138, 216, 25
+	.cfi_escape 0x10, 28, 3, 138, 232, 25
 	add x27, x0, #624
+	.cfi_escape 0x10, 21, 3, 138, 240, 90
+	.cfi_escape 0x10, 24, 3, 138, 136, 91
+	.cfi_escape 0x10, 25, 3, 138, 144, 91
+	.cfi_escape 0x10, 27, 3, 138, 224, 25
+	.cfi_escape 0x10, 30, 3, 138, 152, 91
 	bl {vg_p384_plain_mul}
 	add x28, x0, #48
 	add x26, x0, #720
+	.cfi_escape 0x10, 21, 3, 138, 192, 90
+	.cfi_escape 0x10, 22, 3, 138, 200, 90
+	.cfi_escape 0x10, 23, 3, 138, 208, 90
+	.cfi_escape 0x10, 24, 3, 138, 216, 90
+	.cfi_escape 0x10, 25, 3, 138, 224, 90
+	.cfi_escape 0x10, 26, 3, 138, 168, 25
+	.cfi_escape 0x10, 27, 3, 138, 176, 25
+	.cfi_escape 0x10, 28, 3, 138, 184, 25
+	.cfi_escape 0x10, 30, 3, 138, 232, 90
 	add x27, x0, #624
 	bl {vg_p384_plain_mul}
 	add x28, x0, #48
 	add x26, x0, #48
+	.cfi_escape 0x10, 21, 3, 138, 224, 95
+	.cfi_escape 0x10, 22, 3, 138, 232, 95
+	.cfi_escape 0x10, 23, 3, 138, 240, 95
+	.cfi_escape 0x10, 24, 3, 138, 248, 95
+	.cfi_escape 0x10, 25, 3, 138, 128, 96
+	.cfi_escape 0x10, 26, 3, 138, 200, 30
+	.cfi_escape 0x10, 27, 3, 138, 208, 30
+	.cfi_escape 0x10, 28, 3, 138, 216, 30
+	.cfi_escape 0x10, 30, 3, 138, 136, 96
 	add x27, x0, #624
 	bl {vg_p384_plain_mul}
 	add x28, x0, #1536
 	add x26, x0, #672
+	.cfi_escape 0x10, 21, 3, 138, 240, 90
+	.cfi_escape 0x10, 22, 3, 138, 248, 90
+	.cfi_escape 0x10, 23, 3, 138, 128, 91
+	.cfi_escape 0x10, 24, 3, 138, 136, 91
+	.cfi_escape 0x10, 25, 3, 138, 144, 91
+	.cfi_escape 0x10, 26, 3, 138, 216, 25
+	.cfi_escape 0x10, 27, 3, 138, 224, 25
+	.cfi_escape 0x10, 28, 3, 138, 232, 25
+	.cfi_escape 0x10, 30, 3, 138, 152, 91
 	add x27, x0, #624
 	bl {vg_p384_plain_mul}
+	.cfi_escape 0x10, 21, 3, 112, 144, 96
+	.cfi_escape 0x10, 22, 3, 112, 152, 96
+	.cfi_escape 0x10, 23, 3, 112, 160, 96
+	.cfi_escape 0x10, 24, 3, 112, 168, 96
+	.cfi_escape 0x10, 25, 3, 112, 176, 96
+	.cfi_escape 0x10, 26, 3, 112, 248, 30
+	.cfi_escape 0x10, 27, 3, 112, 128, 31
+	.cfi_escape 0x10, 28, 3, 112, 136, 31
+	.cfi_escape 0x10, 30, 3, 112, 184, 96
 	bl {vg_p384_plain_double}
 	add x28, x0, #1536
 	add x26, x0, #1536
@@ -1341,10 +1416,29 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_mul}
 	umov x20, v30.d[1]
 	ldr x26, [x0, #3960]
+	.cfi_restore x26
 	ldr x27, [x0, #3968]
+	.cfi_restore x27
 	ldr x28, [x0, #3976]
+	.cfi_restore x28
 	sub x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 112
+	.cfi_escape 0x10, 20, 3, 112, 136, 112
+	.cfi_escape 0x10, 21, 3, 112, 144, 112
+	.cfi_escape 0x10, 22, 3, 112, 152, 112
+	.cfi_escape 0x10, 23, 3, 112, 160, 112
+	.cfi_escape 0x10, 24, 3, 112, 168, 112
+	.cfi_escape 0x10, 25, 3, 112, 176, 112
+	.cfi_escape 0x10, 30, 3, 112, 184, 112
 	sub x0, x0, #2048
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_escape 0x10, 30, 2, 112, 56
 	ldr x1, [x0, #4672]
 	str x1, [x0, #832]
 	ldr x1, [x0, #4680]
@@ -1441,29 +1535,61 @@ vg_ecdh_p384:
 	ldr x1, [x0, #152]
 	str x1, [x0, #4664]
 	add x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 112
+	.cfi_escape 0x10, 20, 3, 112, 136, 112
+	.cfi_escape 0x10, 21, 3, 112, 144, 112
+	.cfi_escape 0x10, 22, 3, 112, 152, 112
+	.cfi_escape 0x10, 23, 3, 112, 160, 112
+	.cfi_escape 0x10, 24, 3, 112, 168, 112
+	.cfi_escape 0x10, 25, 3, 112, 176, 112
+	.cfi_escape 0x10, 30, 3, 112, 184, 112
 	add x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 96
+	.cfi_escape 0x10, 20, 3, 112, 136, 96
+	.cfi_escape 0x10, 21, 3, 112, 144, 96
+	.cfi_escape 0x10, 22, 3, 112, 152, 96
+	.cfi_escape 0x10, 23, 3, 112, 160, 96
+	.cfi_escape 0x10, 24, 3, 112, 168, 96
+	.cfi_escape 0x10, 25, 3, 112, 176, 96
+	.cfi_escape 0x10, 30, 3, 112, 184, 96
 	str x26, [x0, #3960]
 	str x27, [x0, #3968]
 	str x28, [x0, #3976]
 	mov v30.d[1], x20
 	add x28, x0, #144
+	.cfi_escape 0x10, 28, 3, 140, 248, 29
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
 	add x27, x0, #0
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #2976
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x26, x0, #2976
+	.cfi_escape 0x10, 26, 3, 138, 216, 7
+	.cfi_escape 0x10, 27, 3, 138, 224, 7
+	.cfi_escape 0x10, 28, 3, 138, 232, 7
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #3024
 	add x26, x0, #3024
+	.cfi_escape 0x10, 26, 3, 138, 168, 7
+	.cfi_escape 0x10, 27, 3, 138, 176, 7
+	.cfi_escape 0x10, 28, 3, 138, 184, 7
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #1488
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1472,18 +1598,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #2880
 	add x26, x0, #2880
+	.cfi_escape 0x10, 26, 3, 138, 184, 8
+	.cfi_escape 0x10, 27, 3, 138, 192, 8
+	.cfi_escape 0x10, 28, 3, 138, 200, 8
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #2928
 	add x26, x0, #2928
+	.cfi_escape 0x10, 26, 3, 138, 136, 8
+	.cfi_escape 0x10, 27, 3, 138, 144, 8
+	.cfi_escape 0x10, 28, 3, 138, 152, 8
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #1440
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1492,18 +1630,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #2784
 	add x26, x0, #2784
+	.cfi_escape 0x10, 26, 3, 138, 152, 9
+	.cfi_escape 0x10, 27, 3, 138, 160, 9
+	.cfi_escape 0x10, 28, 3, 138, 168, 9
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #2832
 	add x26, x0, #2832
+	.cfi_escape 0x10, 26, 3, 138, 232, 8
+	.cfi_escape 0x10, 27, 3, 138, 240, 8
+	.cfi_escape 0x10, 28, 3, 138, 248, 8
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #1392
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1512,18 +1662,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #2688
 	add x26, x0, #2688
+	.cfi_escape 0x10, 26, 3, 138, 248, 9
+	.cfi_escape 0x10, 27, 3, 138, 128, 10
+	.cfi_escape 0x10, 28, 3, 138, 136, 10
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #2736
 	add x26, x0, #2736
+	.cfi_escape 0x10, 26, 3, 138, 200, 9
+	.cfi_escape 0x10, 27, 3, 138, 208, 9
+	.cfi_escape 0x10, 28, 3, 138, 216, 9
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #1344
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1532,18 +1694,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #2592
 	add x26, x0, #2592
+	.cfi_escape 0x10, 26, 3, 138, 216, 10
+	.cfi_escape 0x10, 27, 3, 138, 224, 10
+	.cfi_escape 0x10, 28, 3, 138, 232, 10
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #2640
 	add x26, x0, #2640
+	.cfi_escape 0x10, 26, 3, 138, 168, 10
+	.cfi_escape 0x10, 27, 3, 138, 176, 10
+	.cfi_escape 0x10, 28, 3, 138, 184, 10
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #1296
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1552,18 +1726,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #2496
 	add x26, x0, #2496
+	.cfi_escape 0x10, 26, 3, 138, 184, 11
+	.cfi_escape 0x10, 27, 3, 138, 192, 11
+	.cfi_escape 0x10, 28, 3, 138, 200, 11
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #2544
 	add x26, x0, #2544
+	.cfi_escape 0x10, 26, 3, 138, 136, 11
+	.cfi_escape 0x10, 27, 3, 138, 144, 11
+	.cfi_escape 0x10, 28, 3, 138, 152, 11
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #1248
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1572,18 +1758,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #2400
 	add x26, x0, #2400
+	.cfi_escape 0x10, 26, 3, 138, 152, 12
+	.cfi_escape 0x10, 27, 3, 138, 160, 12
+	.cfi_escape 0x10, 28, 3, 138, 168, 12
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #2448
 	add x26, x0, #2448
+	.cfi_escape 0x10, 26, 3, 138, 232, 11
+	.cfi_escape 0x10, 27, 3, 138, 240, 11
+	.cfi_escape 0x10, 28, 3, 138, 248, 11
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #1200
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1592,18 +1790,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #2304
 	add x26, x0, #2304
+	.cfi_escape 0x10, 26, 3, 138, 248, 12
+	.cfi_escape 0x10, 27, 3, 138, 128, 13
+	.cfi_escape 0x10, 28, 3, 138, 136, 13
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #2352
 	add x26, x0, #2352
+	.cfi_escape 0x10, 26, 3, 138, 200, 12
+	.cfi_escape 0x10, 27, 3, 138, 208, 12
+	.cfi_escape 0x10, 28, 3, 138, 216, 12
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #1152
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1612,18 +1822,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #2208
 	add x26, x0, #2208
+	.cfi_escape 0x10, 26, 3, 138, 216, 13
+	.cfi_escape 0x10, 27, 3, 138, 224, 13
+	.cfi_escape 0x10, 28, 3, 138, 232, 13
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #2256
 	add x26, x0, #2256
+	.cfi_escape 0x10, 26, 3, 138, 168, 13
+	.cfi_escape 0x10, 27, 3, 138, 176, 13
+	.cfi_escape 0x10, 28, 3, 138, 184, 13
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #1104
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1632,18 +1854,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #2112
 	add x26, x0, #2112
+	.cfi_escape 0x10, 26, 3, 138, 184, 14
+	.cfi_escape 0x10, 27, 3, 138, 192, 14
+	.cfi_escape 0x10, 28, 3, 138, 200, 14
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #2160
 	add x26, x0, #2160
+	.cfi_escape 0x10, 26, 3, 138, 136, 14
+	.cfi_escape 0x10, 27, 3, 138, 144, 14
+	.cfi_escape 0x10, 28, 3, 138, 152, 14
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #1056
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1652,18 +1886,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #2016
 	add x26, x0, #2016
+	.cfi_escape 0x10, 26, 3, 138, 152, 15
+	.cfi_escape 0x10, 27, 3, 138, 160, 15
+	.cfi_escape 0x10, 28, 3, 138, 168, 15
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #2064
 	add x26, x0, #2064
+	.cfi_escape 0x10, 26, 3, 138, 232, 14
+	.cfi_escape 0x10, 27, 3, 138, 240, 14
+	.cfi_escape 0x10, 28, 3, 138, 248, 14
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #1008
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1672,18 +1918,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #1920
 	add x26, x0, #1920
+	.cfi_escape 0x10, 26, 3, 138, 248, 15
+	.cfi_escape 0x10, 27, 3, 138, 128, 16
+	.cfi_escape 0x10, 28, 3, 138, 136, 16
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #1968
 	add x26, x0, #1968
+	.cfi_escape 0x10, 26, 3, 138, 200, 15
+	.cfi_escape 0x10, 27, 3, 138, 208, 15
+	.cfi_escape 0x10, 28, 3, 138, 216, 15
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #960
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1692,18 +1950,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #1824
 	add x26, x0, #1824
+	.cfi_escape 0x10, 26, 3, 138, 216, 16
+	.cfi_escape 0x10, 27, 3, 138, 224, 16
+	.cfi_escape 0x10, 28, 3, 138, 232, 16
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #1872
 	add x26, x0, #1872
+	.cfi_escape 0x10, 26, 3, 138, 168, 16
+	.cfi_escape 0x10, 27, 3, 138, 176, 16
+	.cfi_escape 0x10, 28, 3, 138, 184, 16
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #912
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1712,18 +1982,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #1728
 	add x26, x0, #1728
+	.cfi_escape 0x10, 26, 3, 138, 184, 17
+	.cfi_escape 0x10, 27, 3, 138, 192, 17
+	.cfi_escape 0x10, 28, 3, 138, 200, 17
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #1776
 	add x26, x0, #1776
+	.cfi_escape 0x10, 26, 3, 138, 136, 17
+	.cfi_escape 0x10, 27, 3, 138, 144, 17
+	.cfi_escape 0x10, 28, 3, 138, 152, 17
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #864
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1732,18 +2014,30 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #1632
 	add x26, x0, #1632
+	.cfi_escape 0x10, 26, 3, 138, 152, 18
+	.cfi_escape 0x10, 27, 3, 138, 160, 18
+	.cfi_escape 0x10, 28, 3, 138, 168, 18
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #1680
 	add x26, x0, #1680
+	.cfi_escape 0x10, 26, 3, 138, 232, 17
+	.cfi_escape 0x10, 27, 3, 138, 240, 17
+	.cfi_escape 0x10, 28, 3, 138, 248, 17
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #576
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #816
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
@@ -1752,22 +2046,37 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	add x28, x0, #1536
 	add x26, x0, #1536
+	.cfi_escape 0x10, 26, 3, 138, 248, 18
+	.cfi_escape 0x10, 27, 3, 138, 128, 19
+	.cfi_escape 0x10, 28, 3, 138, 136, 19
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #144
 	add x26, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	add x28, x0, #1584
 	add x26, x0, #1584
+	.cfi_escape 0x10, 26, 3, 138, 200, 18
+	.cfi_escape 0x10, 27, 3, 138, 208, 18
+	.cfi_escape 0x10, 28, 3, 138, 216, 18
 	add x27, x0, #144
 	bl {vg_p384_plain_mul}
 	movz x7, #0, lsl #0
 	add x26, x0, #480
+	.cfi_escape 0x10, 26, 3, 138, 152, 27
+	.cfi_escape 0x10, 27, 3, 138, 160, 27
+	.cfi_escape 0x10, 28, 3, 138, 168, 27
 	ldp x17, x22, [x26, #0]
 	ldp x23, x11, [x26, #16]
 	ldp x12, x13, [x26, #32]
 	add x26, x0, #528
+	.cfi_escape 0x10, 26, 3, 138, 232, 26
+	.cfi_escape 0x10, 27, 3, 138, 240, 26
+	.cfi_escape 0x10, 28, 3, 138, 248, 26
 	ldp x1, x2, [x26, #0]
 	ldp x8, x9, [x26, #16]
 	ldp x10, x16, [x26, #32]
@@ -1807,6 +2116,9 @@ vg_ecdh_p384:
 	stp x16, x24, [x28, #32]
 	str x1, [x0, #768]
 	add x26, x0, #624
+	.cfi_escape 0x10, 26, 3, 138, 136, 26
+	.cfi_escape 0x10, 27, 3, 138, 144, 26
+	.cfi_escape 0x10, 28, 3, 138, 152, 26
 	ldp x17, x22, [x26, #0]
 	ldp x23, x11, [x26, #16]
 	ldp x12, x13, [x26, #32]
@@ -1816,18 +2128,30 @@ vg_ecdh_p384:
 	stp x12, x13, [x28, #32]
 	add x28, x0, #0
 	add x26, x0, #672
+	.cfi_escape 0x10, 26, 3, 138, 216, 25
+	.cfi_escape 0x10, 27, 3, 138, 224, 25
+	.cfi_escape 0x10, 28, 3, 138, 232, 25
 	add x27, x0, #624
 	bl {vg_p384_plain_mul}
 	add x28, x0, #48
 	add x26, x0, #720
+	.cfi_escape 0x10, 26, 3, 138, 168, 25
+	.cfi_escape 0x10, 27, 3, 138, 176, 25
+	.cfi_escape 0x10, 28, 3, 138, 184, 25
 	add x27, x0, #624
 	bl {vg_p384_plain_mul}
 	add x28, x0, #48
 	add x26, x0, #48
+	.cfi_escape 0x10, 26, 3, 138, 200, 30
+	.cfi_escape 0x10, 27, 3, 138, 208, 30
+	.cfi_escape 0x10, 28, 3, 138, 216, 30
 	add x27, x0, #624
 	bl {vg_p384_plain_mul}
 	movz x16, #77, lsl #0
 	mov v30.d[0], x16
+	.cfi_escape 0x10, 26, 3, 140, 200, 30
+	.cfi_escape 0x10, 27, 3, 140, 208, 30
+	.cfi_escape 0x10, 28, 3, 140, 216, 30
 21:
 	umov x4, v30.d[0]
 	umov x5, v30.d[1]
@@ -1846,6 +2170,9 @@ vg_ecdh_p384:
 	lsl x14, x6, #5
 	str x14, [x0, #768]
 	add x28, x0, #576
+	.cfi_escape 0x10, 26, 3, 138, 184, 26
+	.cfi_escape 0x10, 27, 3, 138, 192, 26
+	.cfi_escape 0x10, 28, 3, 138, 200, 26
 	stp x1, x2, [x28, #0]
 	stp x8, x9, [x28, #16]
 	stp x10, x16, [x28, #32]
@@ -2114,6 +2441,9 @@ vg_ecdh_p384:
 	str q4, [x16, #64]
 	str q5, [x16, #80]
 	add x26, x0, #528
+	.cfi_escape 0x10, 26, 3, 138, 232, 26
+	.cfi_escape 0x10, 27, 3, 138, 240, 26
+	.cfi_escape 0x10, 28, 3, 138, 248, 26
 	ldp x17, x22, [x26, #0]
 	ldp x23, x11, [x26, #16]
 	ldp x12, x13, [x26, #32]
@@ -2141,6 +2471,9 @@ vg_ecdh_p384:
 	stp x12, x13, [x28, #32]
 	mov v30.d[0], x4
 	mov v30.d[1], x5
+	.cfi_escape 0x10, 26, 3, 112, 248, 30
+	.cfi_escape 0x10, 27, 3, 112, 128, 31
+	.cfi_escape 0x10, 28, 3, 112, 136, 31
 	bl {vg_p384_plain_double}
 	bl {vg_p384_plain_double}
 	bl {vg_p384_plain_double}
@@ -2216,10 +2549,29 @@ vg_ecdh_p384:
 	bl {vg_p384_plain_sqr}
 	umov x20, v30.d[1]
 	ldr x26, [x0, #3960]
+	.cfi_restore x26
 	ldr x27, [x0, #3968]
+	.cfi_restore x27
 	ldr x28, [x0, #3976]
+	.cfi_restore x28
 	sub x0, x0, #2048
+	.cfi_escape 0x10, 19, 3, 112, 128, 112
+	.cfi_escape 0x10, 20, 3, 112, 136, 112
+	.cfi_escape 0x10, 21, 3, 112, 144, 112
+	.cfi_escape 0x10, 22, 3, 112, 152, 112
+	.cfi_escape 0x10, 23, 3, 112, 160, 112
+	.cfi_escape 0x10, 24, 3, 112, 168, 112
+	.cfi_escape 0x10, 25, 3, 112, 176, 112
+	.cfi_escape 0x10, 30, 3, 112, 184, 112
 	sub x0, x0, #2048
+	.cfi_escape 0x10, 19, 2, 112, 0
+	.cfi_escape 0x10, 20, 2, 112, 8
+	.cfi_escape 0x10, 21, 2, 112, 16
+	.cfi_escape 0x10, 22, 2, 112, 24
+	.cfi_escape 0x10, 23, 2, 112, 32
+	.cfi_escape 0x10, 24, 2, 112, 40
+	.cfi_escape 0x10, 25, 2, 112, 48
+	.cfi_escape 0x10, 30, 2, 112, 56
 	ldr x1, [x0, #4096]
 	str x1, [x0, #736]
 	ldr x1, [x0, #4104]
@@ -2295,13 +2647,25 @@ vg_ecdh_p384:
 	movz x1, #1696, lsl #0
 	movz x2, #736, lsl #0
 	movz x3, #1456, lsl #0
+	.cfi_escape 0x10, 26, 3, 112, 248, 62
+	.cfi_escape 0x10, 27, 3, 112, 128, 63
+	.cfi_escape 0x10, 28, 3, 112, 136, 63
 	bl {vg_p384_mul_mod_p}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	mov v29.d[0], x30
 	movz x1, #1744, lsl #0
 	movz x2, #1696, lsl #0
 	movz x3, #256, lsl #0
+	.cfi_escape 0x10, 26, 3, 112, 248, 62
+	.cfi_escape 0x10, 27, 3, 112, 128, 63
+	.cfi_escape 0x10, 28, 3, 112, 136, 63
 	bl {vg_p384_mul_mod_p}
+	.cfi_restore x26
+	.cfi_restore x27
+	.cfi_restore x28
 	umov x30, v29.d[0]
 	movz x7, #0, lsl #0
 	ldr x1, [x0, #1600]
@@ -2385,9 +2749,17 @@ vg_ecdh_p384:
 	rev x1, x1
 	str x1, [x20, #0]
 	ldp x19, x20, [x0, #0]
+	.cfi_restore x19
+	.cfi_restore x20
 	ldp x21, x22, [x0, #16]
+	.cfi_restore x21
+	.cfi_restore x22
 	ldp x23, x24, [x0, #32]
+	.cfi_restore x23
+	.cfi_restore x24
 	ldp x25, x30, [x0, #48]
+	.cfi_restore x25
+	.cfi_restore x30
 	movz x1, #1, lsl #0
 	and x0, x3, x1
 	movz x1, #0, lsl #0
@@ -2426,4 +2798,5 @@ vg_ecdh_p384:
 	tst x1, x1
 	add w0, w0, #0
 	ret
+	.cfi_endproc
 	.p2align 6

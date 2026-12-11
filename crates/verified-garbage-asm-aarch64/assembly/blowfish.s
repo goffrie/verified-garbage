@@ -5,6 +5,8 @@
 // gives.
 
 vg_blowfish_expand_key:
+	.cfi_startproc
+	.cfi_same_value x2
 	movz x6, #64, lsl #0
 	dup v2.16b, w6
 	movz x6, #128, lsl #0
@@ -421,10 +423,17 @@ vg_blowfish_expand_key:
 	movi v30.2d, #0
 	movi v31.2d, #0
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_blowfish_ecb_encrypt:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x9
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #256
+	.cfi_def_cfa_offset 256
 	add x3, sp, #0
 	str q8, [x3, #128]
 	str q9, [x3, #144]
@@ -445,8 +454,10 @@ vg_blowfish_ecb_encrypt:
 	add x5, x0, #0
 	movz x7, #4, lsl #0
 	dup v27.2d, x30
+	.cfi_undefined x30
 	bl {vg_blowfish_batch}
 	umov x30, v27.d[0]
+	.cfi_restore x30
 	add x1, x1, #128
 	sub x2, x2, #16
 	lsr x8, x2, #4
@@ -467,8 +478,10 @@ vg_blowfish_ecb_encrypt:
 	add x5, x0, #0
 	movz x7, #4, lsl #0
 	dup v27.2d, x30
+	.cfi_undefined x30
 	bl {vg_blowfish_batch}
 	umov x30, v27.d[0]
+	.cfi_restore x30
 	add x11, x3, #0
 	add x12, x1, #0
 	add x13, x2, #0
@@ -507,6 +520,7 @@ vg_blowfish_ecb_encrypt:
 	stp x17, x17, [x16, #224]
 	stp x17, x17, [x16, #240]
 	add sp, sp, #256
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x10, #0, lsl #0
 	movi v0.2d, #0
@@ -539,10 +553,17 @@ vg_blowfish_ecb_encrypt:
 	mov v14.d[1], x6
 	mov v15.d[1], x6
 	ret
+	.cfi_endproc
 	.p2align 6
 
 vg_blowfish_ecb_decrypt:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x9
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub sp, sp, #256
+	.cfi_def_cfa_offset 256
 	add x3, sp, #0
 	str q8, [x3, #128]
 	str q9, [x3, #144]
@@ -564,8 +585,10 @@ vg_blowfish_ecb_decrypt:
 	movz x7, #0, lsl #0
 	sub x7, x7, #4
 	dup v27.2d, x30
+	.cfi_undefined x30
 	bl {vg_blowfish_batch}
 	umov x30, v27.d[0]
+	.cfi_restore x30
 	add x1, x1, #128
 	sub x2, x2, #16
 	lsr x8, x2, #4
@@ -587,8 +610,10 @@ vg_blowfish_ecb_decrypt:
 	movz x7, #0, lsl #0
 	sub x7, x7, #4
 	dup v27.2d, x30
+	.cfi_undefined x30
 	bl {vg_blowfish_batch}
 	umov x30, v27.d[0]
+	.cfi_restore x30
 	add x11, x3, #0
 	add x12, x1, #0
 	add x13, x2, #0
@@ -627,6 +652,7 @@ vg_blowfish_ecb_decrypt:
 	stp x17, x17, [x16, #224]
 	stp x17, x17, [x16, #240]
 	add sp, sp, #256
+	.cfi_def_cfa_offset 0
 	movz x6, #0, lsl #0
 	movz x10, #0, lsl #0
 	movi v0.2d, #0
@@ -659,4 +685,5 @@ vg_blowfish_ecb_decrypt:
 	mov v14.d[1], x6
 	mov v15.d[1], x6
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,7 @@
 // gives.
 
 vg_mlkem768_last_g_6_0:
+	.cfi_startproc
 	add x2, x28, #1176
 	str x19, [x2, #1800]
 	str x20, [x2, #1808]
@@ -13,6 +14,7 @@ vg_mlkem768_last_g_6_0:
 	str x23, [x2, #1832]
 	str x30, [x2, #1840]
 	add x19, x2, #0
+	.cfi_escape 0x10, 19, 3, 131, 136, 14
 	movi v0.2d, #0
 	str q0, [x19, #0]
 	str q0, [x19, #16]
@@ -62,8 +64,11 @@ vg_mlkem768_last_g_6_0:
 	dup v0.2d, x6
 	str q0, [x19, #320]
 	add x20, x19, #400
+	.cfi_escape 0x10, 20, 3, 131, 144, 14
 	add x21, x19, #904
+	.cfi_escape 0x10, 21, 3, 131, 152, 14
 	movz x22, #3, lsl #0
+	.cfi_escape 0x10, 22, 3, 131, 160, 14
 	ldr x9, [x28, #0]
 	str x9, [x28, #880]
 	ldr x9, [x28, #8]
@@ -128,11 +133,15 @@ vg_mlkem768_last_g_6_0:
 	str x30, [x1, #128]
 	add x0, x19, #0
 	ldr x16, [sp, #0]
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	blr x16
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	str x30, [x19, #1664]
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	bl {vg_mlkem_squeeze_pair}
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	ldr x9, [x19, #904]
 	str x9, [x26, #0]
 	ldr x9, [x19, #912]
@@ -204,13 +213,26 @@ vg_mlkem768_last_g_6_0:
 	add x1, x28, #944
 	movz x2, #7936, lsl #0
 	str x30, [x19, #1664]
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	bl {vg_mlkem_prf_block}
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	add x2, x19, #1536
 	str x30, [x2, #128]
 	add x0, x19, #0
 	add x1, x28, #0
 	ldr x16, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	blr x16
 	ldr x30, [x19, #1664]
 	str x30, [x19, #1664]
@@ -805,4 +827,5 @@ vg_mlkem768_last_g_6_0:
 	ldr x20, [x19, #1808]
 	ldr x19, [x19, #1800]
 	ret
+	.cfi_endproc
 	.p2align 6

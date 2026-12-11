@@ -5,6 +5,17 @@
 // gives.
 
 vg_rsa_load_be:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x9
+	.cfi_same_value x10
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz x3, #0, lsl #0
 	movz x6, #7, lsl #0
 20:
@@ -23,4 +34,5 @@ vg_rsa_load_be:
 22:
 	cbnz x2, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

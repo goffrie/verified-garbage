@@ -20,15 +20,29 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_rc2_cbc_init(key: *const u8, key_len: usize, effective_bits: usize, iv: *const u8, iv_len: usize, ctx: *mut [u8; 144]) -> u32 {
     core::arch::naked_asm!(
-        r".inst 0xd10903ff,0x910003e6,0xd1000428,0xd347fd08
+        r".cfi_startproc
+.cfi_same_value x1
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd10903ff
+.cfi_def_cfa_offset 576
+.inst 0x910003e6,0xd1000428,0xd347fd08
 cbnz x8, 20f
 .inst 0xd1000448,0xd34afd08
 cbnz x8, 22f
 .inst 0xd1002088
 cbnz x8, 24f
-.inst 0xf81f0ffe,0xf9400068,0xf90040a8,0x910000a3,0x910000c4
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 592
+.inst 0xf9400068,0xf90040a8,0x910000a3,0x910000c4
+.cfi_offset x30, -592
 bl {vg_rc2_expand_key}
 .inst 0xd2800000,0xf84107fe
+.cfi_def_cfa_offset 576
+.cfi_restore x30
 b 25f
 24:
 .inst 0xd2800060
@@ -46,8 +60,13 @@ b 21f
 .inst 0xa90e4611,0xa90f4611,0xa9104611,0xa9114611,0xa9124611,0xa9134611,0xa9144611,0xa9154611
 .inst 0xa9164611,0xa9174611,0xa9184611,0xa9194611,0xa91a4611,0xa91b4611,0xa91c4611,0xa91d4611
 .inst 0xa91e4611,0xa91f4611,0x910803f0,0xa9004611,0xa9014611,0xa9024611,0xa9034611,0x910903ff
-.inst 0xd2800003,0xd2800008,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0xd10943ff,0x6f00e41f
-.inst 0x910003e9,0x3d80013f,0x910943ff,0xd65f03c0
+.cfi_def_cfa_offset 0
+.inst 0xd2800003,0xd2800008,0x6f00e400,0x6f00e401,0x6f00e402,0x6f00e403,0xd10943ff
+.cfi_def_cfa_offset 592
+.inst 0x6f00e41f,0x910003e9,0x3d80013f,0x910943ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_rc2_expand_key = sym super::rc2::vg_rc2_expand_key::vg_rc2_expand_key,
     )

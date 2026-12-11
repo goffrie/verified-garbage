@@ -11,9 +11,30 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sha512_finalize_scratch_sha512() {
     core::arch::naked_asm!(
-        r".inst 0xf81f0ffe,0xf9014073,0xf9014474,0xf9014875,0xf9014c76,0xf9015077,0xf9015478,0x91000013
-.inst 0x91000074,0x91000055,0x91000036,0xd2800fe9,0x8a0902d7,0xd2801009,0x8b17026c,0x39010189
-.inst 0x910006f7,0x91003ef8,0xd347ff18
+        r".cfi_startproc
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x10
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xf81f0ffe
+.cfi_def_cfa_offset 16
+.inst 0xf9014073,0xf9014474,0xf9014875,0xf9014c76,0xf9015077,0xf9015478,0x91000013
+.cfi_escape 0x10, 19, 3, 115, 128, 5
+.inst 0x91000074
+.cfi_escape 0x10, 20, 3, 132, 136, 5
+.inst 0x91000055
+.cfi_escape 0x10, 21, 3, 132, 144, 5
+.inst 0x91000036
+.cfi_escape 0x10, 22, 3, 132, 152, 5
+.inst 0xd2800fe9,0x8a0902d7
+.cfi_escape 0x10, 23, 3, 132, 160, 5
+.inst 0xd2801009,0x8b17026c,0x39010189,0x910006f7,0x91003ef8
+.cfi_escape 0x10, 24, 3, 132, 168, 5
+.inst 0xd347ff18
+.cfi_offset x30, -16
 20:
 .inst 0xd280100b
 cbz x24, 21f
@@ -44,7 +65,23 @@ cbz x24, 20b
 .inst 0xf9400269,0xdac00d29,0xf90002a9,0xf9400669,0xdac00d29,0xf90006a9,0xf9400a69,0xdac00d29
 .inst 0xf9000aa9,0xf9400e69,0xdac00d29,0xf9000ea9,0xf9401269,0xdac00d29,0xf90012a9,0xf9401669
 .inst 0xdac00d29,0xf90016a9,0xf9401a69,0xdac00d29,0xf9001aa9,0xf9401e69,0xdac00d29,0xf9001ea9
-.inst 0xf9414293,0xf9414a95,0xf9414e96,0xf9415297,0xf9415698,0xf9414694,0xf84107fe,0xd65f03c0
+.inst 0xf9414293
+.cfi_restore x19
+.inst 0xf9414a95
+.cfi_restore x21
+.inst 0xf9414e96
+.cfi_restore x22
+.inst 0xf9415297
+.cfi_restore x23
+.inst 0xf9415698
+.cfi_restore x24
+.inst 0xf9414694
+.cfi_restore x20
+.inst 0xf84107fe
+.cfi_def_cfa_offset 0
+.cfi_restore x30
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_sha512_compress_sha512 = sym crate::sha512::vg_sha512_compress_sha512::vg_sha512_compress_sha512,
     )

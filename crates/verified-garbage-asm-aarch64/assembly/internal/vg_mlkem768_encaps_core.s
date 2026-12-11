@@ -5,6 +5,7 @@
 // gives.
 
 vg_mlkem768_encaps_core:
+	.cfi_startproc
 	str x24, [x4, #21720]
 	str x30, [x4, #21728]
 	str x25, [x4, #21736]
@@ -12,10 +13,15 @@ vg_mlkem768_encaps_core:
 	str x27, [x4, #21752]
 	str x28, [x4, #21760]
 	add x25, x0, #0
+	.cfi_escape 0x10, 25, 4, 116, 232, 169, 1
 	add x26, x2, #0
+	.cfi_escape 0x10, 26, 4, 116, 240, 169, 1
 	add x27, x3, #0
+	.cfi_escape 0x10, 27, 4, 116, 248, 169, 1
 	add x28, x4, #0
+	.cfi_escape 0x10, 28, 4, 140, 128, 170, 1
 	movz x24, #1, lsl #0
+	.cfi_escape 0x10, 24, 4, 140, 216, 169, 1
 	ldr x9, [x1, #0]
 	str x9, [x28, #912]
 	ldr x9, [x1, #8]
@@ -55,21 +61,40 @@ vg_mlkem768_encaps_core:
 	str x23, [x2, #1832]
 	str x30, [x2, #1840]
 	add x19, x2, #0
+	.cfi_escape 0x10, 19, 3, 131, 136, 14
 	add x8, x28, #840
 	movz x9, #0, lsl #0
 	movz x10, #1, lsl #0
 	str x30, [x19, #1664]
+	.cfi_escape 0x10, 20, 3, 131, 144, 14
+	.cfi_escape 0x10, 21, 3, 131, 152, 14
+	.cfi_escape 0x10, 22, 3, 131, 160, 14
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	bl {vg_mlkem_pair_init}
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	add x1, x25, #0
 	str x30, [x19, #1664]
+	.cfi_escape 0x10, 30, 3, 131, 128, 13
 	bl {vg_mlkem_absorb_136}
 	ldr x30, [x19, #1664]
+	.cfi_restore x30
 	add x2, x19, #1536
 	str x30, [x2, #128]
 	add x0, x19, #0
 	add x1, x28, #0
 	ldr x16, [sp, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 	blr x16
 	ldr x30, [x19, #1664]
 	str x30, [x19, #1664]
@@ -343,4 +368,5 @@ vg_mlkem768_encaps_core:
 	ldr x27, [x28, #21752]
 	ldr x28, [x28, #21760]
 	ret
+	.cfi_endproc
 	.p2align 6

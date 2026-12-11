@@ -11,12 +11,26 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem_add() {
     core::arch::naked_asm!(
-        r".inst 0xd281a029,0x4e040d30,0xd280080a
+        r".cfi_startproc
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.cfi_same_value x6
+.cfi_same_value x7
+.cfi_same_value x8
+.cfi_same_value x11
+.cfi_same_value x12
+.cfi_same_value x13
+.cfi_same_value x14
+.cfi_same_value x15
+.inst 0xd281a029,0x4e040d30,0xd280080a
 20:
 .inst 0x3dc00000,0x3dc00021,0x4ea18402,0x6eb08443,0x6ea36c42,0x3d800002,0x91004000,0x91004021
 .inst 0xd100054a
 cbnz x10, 20b
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

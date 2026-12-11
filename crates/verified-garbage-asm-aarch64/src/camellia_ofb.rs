@@ -20,27 +20,68 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_camellia_ofb(schedule: *const [u8; 272], rounds: usize, iv: *mut [u8; 16], data: *mut [u8; 16], n: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd13443ff,0x910003e5,0x910000a5,0xf90628b3,0xf9062cb4,0xf90630b5,0xf90634b6,0xf90638b7
-.inst 0xf9063cb8,0xf90640b9,0xf90644ba,0xf90648bb,0xf9064cbc,0x91000053,0x91000077,0x91000098
-.inst 0x910003d4,0x910000b6,0x9100003a,0x910000a2,0xd2803443
+        r".cfi_startproc
+.inst 0xd13443ff
+.cfi_def_cfa_offset 3344
+.inst 0x910003e5,0x910000a5,0xf90628b3,0xf9062cb4,0xf90630b5,0xf90634b6,0xf90638b7,0xf9063cb8
+.inst 0xf90640b9,0xf90644ba,0xf90648bb,0xf9064cbc,0x91000053
+.cfi_offset x19, -192
+.inst 0x91000077
+.cfi_offset x23, -160
+.inst 0x91000098
+.cfi_offset x24, -152
+.inst 0x910003d4
+.cfi_offset x20, -184
+.inst 0x910000b6
+.cfi_offset x22, -168
+.inst 0x9100003a
+.cfi_offset x26, -136
+.inst 0x910000a2,0xd2803443
+.cfi_register x30, x20
 bl {vg_camellia_prepare_encrypt_keys}
-.inst 0x910002c5,0x9100029e,0xf9400266,0xf90180a6,0xf9400666,0xf90184a6
+.inst 0x910002c5,0x9100029e
+.cfi_restore x30
+.inst 0xf9400266,0xf90180a6,0xf9400666,0xf90184a6
 cbz x24, 20f
 21:
 .inst 0x910003d4,0x91000340,0x910000a1,0xd2803442
+.cfi_register x30, x20
 bl {vg_camellia_encrypt_prepared}
-.inst 0x910002c5,0x9100029e,0xf94002e6,0xf94180a7,0xca0700c6,0xf90002e6,0xf94006e6,0xf94184a7
-.inst 0xca0700c6,0xf90006e6,0x910042f7,0xd1000718
+.inst 0x910002c5,0x9100029e
+.cfi_restore x30
+.inst 0xf94002e6,0xf94180a7,0xca0700c6,0xf90002e6,0xf94006e6,0xf94184a7,0xca0700c6,0xf90006e6
+.inst 0x910042f7,0xd1000718
 cbnz x24, 21b
 20:
-.inst 0xf94180a6,0xf9000266,0xf94184a6,0xf9000666,0xf94628b3,0xf9462cb4,0xf94630b5,0xf94634b6
-.inst 0xf94638b7,0xf9463cb8,0xf94640b9,0xf94644ba,0xf94648bb,0xf9464cbc,0x913443ff,0x910003c9
+.inst 0xf94180a6,0xf9000266,0xf94184a6,0xf9000666,0xf94628b3
+.cfi_restore x19
+.inst 0xf9462cb4
+.cfi_restore x20
+.inst 0xf94630b5,0xf94634b6
+.cfi_restore x22
+.inst 0xf94638b7
+.cfi_restore x23
+.inst 0xf9463cb8
+.cfi_restore x24
+.inst 0xf94640b9,0xf94644ba
+.cfi_restore x26
+.inst 0xf94648bb,0xf9464cbc,0x913443ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13443ff,0x6f00e41f,0x910003e9,0xd280068a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13443ff
+.cfi_def_cfa_offset 3344
+.inst 0x6f00e41f,0x910003e9,0xd280068a
 22:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 22b
-.inst 0x3d80013f,0x913443ff,0xd65f03c0
+.inst 0x3d80013f,0x913443ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_camellia_prepare_encrypt_keys = sym super::camellia::vg_camellia_prepare_encrypt_keys::vg_camellia_prepare_encrypt_keys,
         vg_camellia_encrypt_prepared = sym super::camellia::vg_camellia_encrypt_prepared::vg_camellia_encrypt_prepared,
@@ -65,16 +106,36 @@ cbnz x10, 22b
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_camellia_ofb_final(schedule: *const [u8; 272], rounds: usize, iv: *mut [u8; 16], data: *mut u8, len: usize) {
     core::arch::naked_asm!(
-        r".inst 0xd13443ff,0x910003e5,0x910000a5,0xf90628b3,0xf9062cb4,0xf90630b5,0xf90634b6,0xf90638b7
-.inst 0xf9063cb8,0xf90640b9,0xf90644ba,0xf90648bb,0xf9064cbc,0x91000053,0x91000077,0x91000098
-.inst 0x910003d4,0x910000b6,0x9100003a,0x910000a2,0xd2803443
+        r".cfi_startproc
+.inst 0xd13443ff
+.cfi_def_cfa_offset 3344
+.inst 0x910003e5,0x910000a5,0xf90628b3,0xf9062cb4,0xf90630b5,0xf90634b6,0xf90638b7,0xf9063cb8
+.inst 0xf90640b9,0xf90644ba,0xf90648bb,0xf9064cbc,0x91000053
+.cfi_offset x19, -192
+.inst 0x91000077
+.cfi_offset x23, -160
+.inst 0x91000098
+.cfi_offset x24, -152
+.inst 0x910003d4
+.cfi_offset x20, -184
+.inst 0x910000b6
+.cfi_offset x22, -168
+.inst 0x9100003a
+.cfi_offset x26, -136
+.inst 0x910000a2,0xd2803443
+.cfi_register x30, x20
 bl {vg_camellia_prepare_encrypt_keys}
-.inst 0x910002c5,0x9100029e,0xf9400266,0xf90180a6,0xf9400666,0xf90184a6
+.inst 0x910002c5,0x9100029e
+.cfi_restore x30
+.inst 0xf9400266,0xf90180a6,0xf9400666,0xf90184a6
 cbz x24, 20f
 21:
 .inst 0x910003d4,0x91000340,0x910000a1,0xd2803442
+.cfi_register x30, x20
 bl {vg_camellia_encrypt_prepared}
-.inst 0x910002c5,0x9100029e,0xd344ff08
+.inst 0x910002c5,0x9100029e
+.cfi_restore x30
+.inst 0xd344ff08
 cbz x8, 22f
 .inst 0xf94002e6,0xf94180a7,0xca0700c6,0xf90002e6,0xf94006e6,0xf94184a7,0xca0700c6,0xf90006e6
 .inst 0x910042f7,0xd1004318
@@ -87,14 +148,35 @@ cbnz x24, 24b
 23:
 cbnz x24, 21b
 20:
-.inst 0xf94180a6,0xf9000266,0xf94184a6,0xf9000666,0xf94628b3,0xf9462cb4,0xf94630b5,0xf94634b6
-.inst 0xf94638b7,0xf9463cb8,0xf94640b9,0xf94644ba,0xf94648bb,0xf9464cbc,0x913443ff,0x910003c9
+.inst 0xf94180a6,0xf9000266,0xf94184a6,0xf9000666,0xf94628b3
+.cfi_restore x19
+.inst 0xf9462cb4
+.cfi_restore x20
+.inst 0xf94630b5,0xf94634b6
+.cfi_restore x22
+.inst 0xf94638b7
+.cfi_restore x23
+.inst 0xf9463cb8
+.cfi_restore x24
+.inst 0xf94640b9,0xf94644ba
+.cfi_restore x26
+.inst 0xf94648bb,0xf9464cbc,0x913443ff
+.cfi_def_cfa_offset 0
+.inst 0x910003c9
+.cfi_register x30, x9
 bl {vg_clear_regs}
-.inst 0x9100013e,0xd2800000,0xd13443ff,0x6f00e41f,0x910003e9,0xd280068a
+.inst 0x9100013e
+.cfi_restore x30
+.inst 0xd2800000,0xd13443ff
+.cfi_def_cfa_offset 3344
+.inst 0x6f00e41f,0x910003e9,0xd280068a
 25:
 .inst 0x3d80013f,0x3d80053f,0x3d80093f,0x3d800d3f,0x91010129,0xd100054a
 cbnz x10, 25b
-.inst 0x3d80013f,0x913443ff,0xd65f03c0
+.inst 0x3d80013f,0x913443ff
+.cfi_def_cfa_offset 0
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_camellia_prepare_encrypt_keys = sym super::camellia::vg_camellia_prepare_encrypt_keys::vg_camellia_prepare_encrypt_keys,
         vg_camellia_encrypt_prepared = sym super::camellia::vg_camellia_encrypt_prepared::vg_camellia_encrypt_prepared,

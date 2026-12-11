@@ -5,6 +5,7 @@
 // gives.
 
 vg_seed_blocks:
+	.cfi_startproc
 	dup v0.2d, x30
 	add x5, x3, #0
 	str x19, [x5, #896]
@@ -23,6 +24,17 @@ vg_seed_blocks:
 	movz x3, #8, lsl #0
 	sub x3, x3, x14
 	cbz x2, 20f
+	.cfi_escape 0x10, 19, 3, 117, 128, 7
+	.cfi_escape 0x10, 20, 3, 117, 136, 7
+	.cfi_escape 0x10, 21, 3, 117, 144, 7
+	.cfi_escape 0x10, 22, 3, 117, 152, 7
+	.cfi_escape 0x10, 23, 3, 117, 160, 7
+	.cfi_escape 0x10, 24, 3, 117, 168, 7
+	.cfi_escape 0x10, 25, 3, 117, 176, 7
+	.cfi_escape 0x10, 26, 3, 117, 184, 7
+	.cfi_escape 0x10, 27, 3, 117, 192, 7
+	.cfi_escape 0x10, 28, 3, 117, 200, 7
+	.cfi_undefined x30
 21:
 	lsr x15, x2, #4
 	cbnz x15, 22f
@@ -580,15 +592,27 @@ vg_seed_blocks:
 	cbnz x2, 21b
 20:
 	ldr x19, [x5, #896]
+	.cfi_restore x19
 	ldr x20, [x5, #904]
+	.cfi_restore x20
 	ldr x21, [x5, #912]
+	.cfi_restore x21
 	ldr x22, [x5, #920]
+	.cfi_restore x22
 	ldr x23, [x5, #928]
+	.cfi_restore x23
 	ldr x24, [x5, #936]
+	.cfi_restore x24
 	ldr x25, [x5, #944]
+	.cfi_restore x25
 	ldr x26, [x5, #952]
+	.cfi_restore x26
 	ldr x27, [x5, #960]
+	.cfi_restore x27
 	ldr x28, [x5, #968]
+	.cfi_restore x28
 	umov x30, v0.d[0]
+	.cfi_restore x30
 	ret
+	.cfi_endproc
 	.p2align 6

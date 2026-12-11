@@ -11,13 +11,17 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mlkem_reject_both_w16() {
     core::arch::naked_asm!(
-        r".inst 0xd2802009,0xf2a04029,0xf2c08069,0xf2e0a089,0x4e080d30,0xd280e0c9,0xf2a100e9,0xf2c14129
+        r".cfi_startproc
+.inst 0xd2802009,0xf2a04029,0xf2c08069,0xf2e0a089,0x4e080d30,0xd280e0c9,0xf2a100e9,0xf2c14129
 .inst 0xf2e16149,0x4e181d30,0xd281ffe9,0xf2c1ffe9,0x4e080d31,0xd281ffe9,0xf2c1ffe9,0x4e181d31
 .inst 0xd2802029,0xf2a02049,0xf2c02089,0xf2e02109,0x4e080d34,0xd2802209,0xf2a02409,0xf2c02809
 .inst 0xf2e03009,0x4e181d34,0xd281a029,0x4e020d33,0x6f00e415,0xd2800009,0xf902c269",
         concat!("adrp x16, ", vg_sym_page!("{VG_MLKEM_REJ_SHUFFLE}")),
         concat!("add x16, x16, ", vg_sym_pageoff!("{VG_MLKEM_REJ_SHUFFLE}")),
-        r"20:
+        r".cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+20:
 .inst 0x91000282,0x910002a3,0xd2802004,0xd2801505,0xd281a029,0xd28001ea
 21:
 .inst 0xd1002086,0xd37ffcc6
@@ -73,6 +77,7 @@ cbz x4, 214f
 .inst 0xcb130026,0xd11ac0c6
 cbnz x6, 20b
 .inst 0x910002c6,0xd65f03c0
+.cfi_endproc
 .p2align 6",
         VG_MLKEM_REJ_SHUFFLE = sym crate::consts::VG_MLKEM_REJ_SHUFFLE,
     )

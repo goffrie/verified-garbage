@@ -5,6 +5,13 @@
 // gives.
 
 vg_gf25519_r64_mul:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	movz w10, #0, lsl #0
 	mul x4, x3, x12
 	mul x5, x3, x13
@@ -18,6 +25,7 @@ vg_gf25519_r64_mul:
 	adcs x6, x6, x8
 	adcs x7, x7, x9
 	adc x21, x16, x10
+	.cfi_undefined x21
 	add x3, x11, #0
 	mul x2, x3, x12
 	mul x8, x3, x13
@@ -28,6 +36,7 @@ vg_gf25519_r64_mul:
 	adcs x7, x7, x9
 	adcs x21, x21, x16
 	adc x22, x10, x10
+	.cfi_undefined x22
 	umulh x2, x3, x12
 	umulh x8, x3, x13
 	umulh x9, x3, x14
@@ -46,6 +55,7 @@ vg_gf25519_r64_mul:
 	adcs x21, x21, x9
 	adcs x22, x22, x16
 	adc x23, x10, x10
+	.cfi_undefined x23
 	umulh x2, x3, x12
 	umulh x8, x3, x13
 	umulh x9, x3, x14
@@ -64,6 +74,7 @@ vg_gf25519_r64_mul:
 	adcs x22, x22, x9
 	adcs x23, x23, x16
 	adc x24, x10, x10
+	.cfi_register x24, x3
 	umulh x2, x3, x12
 	umulh x8, x3, x13
 	umulh x9, x3, x14
@@ -82,6 +93,7 @@ vg_gf25519_r64_mul:
 	mul x16, x11, x24
 	adcs x7, x7, x16
 	adc x20, x10, x10
+	.cfi_undefined x20
 	umulh x2, x11, x21
 	umulh x8, x11, x22
 	umulh x9, x11, x23
@@ -98,4 +110,5 @@ vg_gf25519_r64_mul:
 	adcs x6, x6, x8
 	adc x7, x7, x10
 	ret
+	.cfi_endproc
 	.p2align 6

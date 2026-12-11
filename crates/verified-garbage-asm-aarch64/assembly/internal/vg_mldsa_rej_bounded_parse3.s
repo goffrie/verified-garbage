@@ -5,6 +5,9 @@
 // gives.
 
 vg_mldsa_rej_bounded_parse3:
+	.cfi_startproc
+	.cfi_same_value x3
+	.cfi_same_value x4
 	adrp x5, {VG_MLDSA_SECRET_TABLES}
 	add x5, x5, {VG_MLDSA_SECRET_TABLES}
 	movi v22.2d, #0
@@ -136,4 +139,5 @@ vg_mldsa_rej_bounded_parse3:
 	cbnz x10, 22b
 	add x0, x12, #0
 	ret
+	.cfi_endproc
 	.p2align 6

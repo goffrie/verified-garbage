@@ -5,22 +5,39 @@
 // gives.
 
 vg_camellia_f:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
+	.cfi_same_value x2
+	.cfi_same_value x3
+	.cfi_same_value x4
+	.cfi_same_value x5
 	movz x28, #0, lsl #0
+	.cfi_undefined x28
 	sub x28, x28, #1
 	eor x14, x13, x7
 	eor x15, x11, x9
 	eor x16, x8, x14
 	eor x17, x12, x6
 	eor x19, x6, x15
+	.cfi_undefined x19
 	eor x20, x10, x7
+	.cfi_undefined x20
 	eor x21, x10, x16
+	.cfi_undefined x21
 	eor x22, x12, x15
+	.cfi_undefined x22
 	eor x23, x8, x17
+	.cfi_undefined x23
 	eor x24, x16, x17
+	.cfi_undefined x24
 	eor x25, x13, x12
+	.cfi_undefined x25
 	eor x26, x13, x17
+	.cfi_undefined x26
 	eor x26, x26, x28
 	eor x27, x12, x9
+	.cfi_undefined x27
 	str x26, [x5, #0]
 	eor x26, x11, x7
 	str x13, [x5, #8]
@@ -362,4 +379,5 @@ vg_camellia_f:
 	and x21, x21, x23
 	eor x13, x13, x21
 	ret
+	.cfi_endproc
 	.p2align 6

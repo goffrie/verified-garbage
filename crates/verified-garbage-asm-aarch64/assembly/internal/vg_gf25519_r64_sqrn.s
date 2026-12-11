@@ -5,7 +5,16 @@
 // gives.
 
 vg_gf25519_r64_sqrn:
+	.cfi_startproc
+	.cfi_same_value x0
+	.cfi_same_value x1
 	movz w10, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
 20:
 	mul x5, x12, x13
 	mul x6, x12, x14
@@ -83,4 +92,5 @@ vg_gf25519_r64_sqrn:
 	sub x19, x19, #1
 	cbnz x19, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

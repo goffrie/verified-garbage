@@ -11,15 +11,87 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_mldsa_rej_ntt_poly() {
     core::arch::naked_asm!(
-        r".inst 0xf903f059,0xf903f45a,0xf903f85b,0xf903fc5e,0x91000059,0x9100003a,0xd280001b,0x91000003
-.inst 0xd2800444,0xd2800009,0xa9002729,0xa9012729,0xa9022729,0xa9032729,0xa9042729,0xa9052729
-.inst 0xa9062729,0xa9072729,0xa9082729,0xa9092729,0xa90a2729,0xa90b2729,0xf9006329,0x91000320
-.inst 0xd2801501,0xd2800002,0x91032325
+        r".cfi_startproc
+.inst 0xf903f059,0xf903f45a,0xf903f85b,0xf903fc5e,0x91000059
+.cfi_escape 0x10, 25, 3, 137, 224, 15
+.inst 0x9100003a
+.cfi_escape 0x10, 26, 3, 137, 232, 15
+.inst 0xd280001b
+.cfi_escape 0x10, 27, 3, 137, 240, 15
+.inst 0x91000003,0xd2800444,0xd2800009,0xa9002729,0xa9012729,0xa9022729,0xa9032729,0xa9042729
+.inst 0xa9052729,0xa9062729,0xa9072729,0xa9082729,0xa9092729,0xa90a2729,0xa90b2729,0xf9006329
+.inst 0x91000320,0xd2801501,0xd2800002,0x91032325
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_keccak_absorb_scratch}
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_escape 0x10, 25, 3, 137, 224, 15
+.cfi_escape 0x10, 26, 3, 137, 232, 15
+.cfi_escape 0x10, 27, 3, 137, 240, 15
+.cfi_restore x28
+.cfi_escape 0x10, 30, 3, 137, 248, 15
 .inst 0x91000002,0x91000320,0xd2801501,0xd28003e3,0x91032324
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_keccak_pad_scratch}
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_escape 0x10, 25, 3, 137, 224, 15
+.cfi_escape 0x10, 26, 3, 137, 232, 15
+.cfi_escape 0x10, 27, 3, 137, 240, 15
+.cfi_restore x28
+.cfi_escape 0x10, 30, 3, 137, 248, 15
 .inst 0x91000320,0xd2801501,0xd2800002,0x910d2323,0xd2807e04,0x91032325
+.cfi_undefined x19
+.cfi_undefined x20
+.cfi_undefined x21
+.cfi_undefined x22
+.cfi_undefined x23
+.cfi_undefined x24
+.cfi_undefined x25
+.cfi_undefined x26
+.cfi_undefined x27
+.cfi_undefined x28
+.cfi_undefined x30
 bl {vg_keccak_squeeze_scratch}
+.cfi_restore x19
+.cfi_restore x20
+.cfi_restore x21
+.cfi_restore x22
+.cfi_restore x23
+.cfi_restore x24
+.cfi_escape 0x10, 25, 3, 137, 224, 15
+.cfi_escape 0x10, 26, 3, 137, 232, 15
+.cfi_escape 0x10, 27, 3, 137, 240, 15
+.cfi_restore x28
+.cfi_escape 0x10, 30, 3, 137, 248, 15
 .inst 0xd2800009,0x91000343,0xd2802004
 20:
 .inst 0xb9000069,0x91001063,0xd1000484
@@ -32,7 +104,16 @@ cbz x4, 22f
 .inst 0xcb09016d,0xd37ffdae,0xb900006b,0xd37ef5cf,0x8b0f0063,0xcb0e0084
 22:
 cbnz x5, 21b
-.inst 0xd1000480,0xd37ffc00,0xf943ff3e,0xf943f73a,0xf943fb3b,0xf943f339,0xd65f03c0
+.inst 0xd1000480,0xd37ffc00,0xf943ff3e
+.cfi_restore x30
+.inst 0xf943f73a
+.cfi_restore x26
+.inst 0xf943fb3b
+.cfi_restore x27
+.inst 0xf943f339
+.cfi_restore x25
+.inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
         vg_keccak_absorb_scratch = sym crate::ed448::vg_keccak_absorb_scratch::vg_keccak_absorb_scratch,
         vg_keccak_pad_scratch = sym crate::ed448::vg_keccak_pad_scratch::vg_keccak_pad_scratch,

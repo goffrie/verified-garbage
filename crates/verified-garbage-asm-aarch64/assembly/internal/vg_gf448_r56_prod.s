@@ -5,6 +5,9 @@
 // gives.
 
 vg_gf448_r56_prod:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x3
 	ldr x0, [x10, #0]
 	ldr x2, [x10, #8]
 	ldr x4, [x10, #16]
@@ -14,10 +17,12 @@ vg_gf448_r56_prod:
 	ldr x8, [x10, #48]
 	ldr x9, [x10, #56]
 	movz x25, #65535, lsl #0
+	.cfi_undefined x25
 	movk x25, #65535, lsl #16
 	movk x25, #65535, lsl #32
 	movk x25, #255, lsl #48
 	movz x26, #0, lsl #0
+	.cfi_undefined x26
 	add x13, x0, x6
 	str x13, [x3, #3584]
 	ldr x10, [x12, #0]
@@ -67,7 +72,9 @@ vg_gf448_r56_prod:
 	ldr x13, [x3, #3592]
 	ldr x11, [x3, #3640]
 	mul x27, x13, x11
+	.cfi_undefined x27
 	umulh x28, x13, x11
+	.cfi_undefined x28
 	ldr x13, [x3, #3600]
 	ldr x11, [x3, #3632]
 	mul x10, x13, x11
@@ -109,9 +116,11 @@ vg_gf448_r56_prod:
 	and x10, x14, x25
 	str x10, [x1, #0]
 	extr x23, x15, x14, #56
+	.cfi_undefined x23
 	and x10, x16, x25
 	str x10, [x1, #32]
 	extr x24, x17, x16, #56
+	.cfi_undefined x24
 	ldr x11, [x12, #40]
 	mul x14, x6, x11
 	umulh x15, x6, x11
@@ -156,7 +165,9 @@ vg_gf448_r56_prod:
 	adc x17, x17, x28
 	ldr x11, [x12, #8]
 	mul x21, x0, x11
+	.cfi_undefined x21
 	umulh x22, x0, x11
+	.cfi_undefined x22
 	ldr x11, [x12, #0]
 	mul x10, x2, x11
 	umulh x11, x2, x11
@@ -352,4 +363,5 @@ vg_gf448_r56_prod:
 	movz x12, #65535, lsl #0
 	movk x12, #4095, lsl #16
 	ret
+	.cfi_endproc
 	.p2align 6

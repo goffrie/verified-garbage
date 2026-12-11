@@ -5,6 +5,13 @@
 // gives.
 
 vg_mldsa_expand_mask_pair_sha3:
+	.cfi_startproc
+	.cfi_same_value x1
+	.cfi_same_value x5
+	.cfi_same_value x10
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
 	str x19, [x4, #7968]
 	str x20, [x4, #7976]
 	str x21, [x4, #7984]
@@ -33,9 +40,13 @@ vg_mldsa_expand_mask_pair_sha3:
 	str x8, [x4, #8104]
 	str w1, [x4, #7904]
 	add x19, x4, #0
+	.cfi_escape 0x10, 19, 3, 131, 160, 62
 	add x20, x0, #0
+	.cfi_escape 0x10, 20, 3, 131, 168, 62
 	add x21, x2, #0
+	.cfi_escape 0x10, 21, 3, 131, 176, 62
 	add x22, x3, #0
+	.cfi_escape 0x10, 22, 3, 131, 184, 62
 	movi v0.2d, #0
 	str q0, [x19, #0]
 	str q0, [x19, #16]
@@ -123,8 +134,11 @@ vg_mldsa_expand_mask_pair_sha3:
 	dup v0.2d, x9
 	str q0, [x2, #256]
 	add x23, x19, #0
+	.cfi_escape 0x10, 23, 3, 131, 192, 62
 	add x24, x19, #840
+	.cfi_escape 0x10, 24, 3, 131, 200, 62
 	add x25, x19, #1520
+	.cfi_escape 0x10, 25, 3, 131, 208, 62
 	ldr q0, [x23, #0]
 	ldr q1, [x23, #16]
 	ldr q2, [x23, #32]
@@ -151,6 +165,7 @@ vg_mldsa_expand_mask_pair_sha3:
 	ldr q23, [x23, #368]
 	ldr q24, [x23, #384]
 	movz x28, #5, lsl #0
+	.cfi_escape 0x10, 28, 3, 131, 232, 62
 	add x15, x19, #3648
 	add x15, x15, #3648
 	adrp x16, {VG_KECCAK_RC_PAIRS}
@@ -410,6 +425,7 @@ vg_mldsa_expand_mask_pair_sha3:
 	str q23, [x23, #368]
 	str q24, [x23, #384]
 	ldr w27, [x19, #7904]
+	.cfi_escape 0x10, 27, 3, 131, 224, 62
 	lsr x9, x27, #18
 	cbz x9, 22f
 	movz x9, #256, lsl #0
@@ -678,14 +694,24 @@ vg_mldsa_expand_mask_pair_sha3:
 	ldr x8, [x19, #8104]
 	mov v15.d[0], x8
 	ldr x20, [x19, #7976]
+	.cfi_restore x20
 	ldr x21, [x19, #7984]
+	.cfi_restore x21
 	ldr x22, [x19, #7992]
+	.cfi_restore x22
 	ldr x23, [x19, #8000]
+	.cfi_restore x23
 	ldr x24, [x19, #8008]
+	.cfi_restore x24
 	ldr x25, [x19, #8016]
+	.cfi_restore x25
 	ldr x26, [x19, #8024]
 	ldr x27, [x19, #8032]
+	.cfi_restore x27
 	ldr x28, [x19, #8040]
+	.cfi_restore x28
 	ldr x19, [x19, #7968]
+	.cfi_restore x19
 	ret
+	.cfi_endproc
 	.p2align 6

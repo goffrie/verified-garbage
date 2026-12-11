@@ -5,6 +5,16 @@
 // gives.
 
 vg_aes_encrypt_blocks:
+	.cfi_startproc
+	.cfi_same_value x4
+	.cfi_same_value x5
+	.cfi_same_value x7
+	.cfi_same_value x8
+	.cfi_same_value x11
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	cbz x3, 20f
 	add x9, x0, #0
 	add x10, x1, #0
@@ -104,4 +114,5 @@ vg_aes_encrypt_blocks:
 	cbnz x3, 21b
 20:
 	ret
+	.cfi_endproc
 	.p2align 6

@@ -5,6 +5,14 @@
 // gives.
 
 vg_aes_cfb128_decrypt_neon_core:
+	.cfi_startproc
+	.cfi_same_value x2
+	.cfi_same_value x5
+	.cfi_same_value x10
+	.cfi_same_value x12
+	.cfi_same_value x13
+	.cfi_same_value x14
+	.cfi_same_value x15
 	sub x6, x4, #1
 	cbz x6, 20f
 	cbz x4, 22f
@@ -178,8 +186,10 @@ vg_aes_cfb128_decrypt_neon_core:
 28:
 26:
 	add x11, x30, #0
+	.cfi_register x30, x11
 	bl {vg_aes_neon_encrypt8}
 	add x30, x11, #0
+	.cfi_restore x30
 	ldr q31, [x3, #0]
 	eor v16.16b, v16.16b, v31.16b
 	str q16, [x3, #0]
@@ -346,4 +356,5 @@ vg_aes_cfb128_decrypt_neon_core:
 	str q1, [x2, #0]
 21:
 	ret
+	.cfi_endproc
 	.p2align 6

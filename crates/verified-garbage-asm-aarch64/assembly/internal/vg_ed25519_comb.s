@@ -5,6 +5,8 @@
 // gives.
 
 vg_ed25519_comb:
+	.cfi_startproc
+	.cfi_same_value x0
 	movz x4, #19732, lsl #0
 	movk x4, #3704, lsl #16
 	movk x4, #12927, lsl #32
@@ -69,6 +71,12 @@ vg_ed25519_comb:
 	adrp x1, {VG_ED25519_COMB}
 	add x1, x1, {VG_ED25519_COMB}
 	movz w19, #0, lsl #0
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
 20:
 	add x8, x0, x19
 	ldrb w8, [x8, #768]
@@ -1038,4 +1046,5 @@ vg_ed25519_comb:
 	sub x8, x19, #64
 	cbnz x8, 20b
 	ret
+	.cfi_endproc
 	.p2align 6

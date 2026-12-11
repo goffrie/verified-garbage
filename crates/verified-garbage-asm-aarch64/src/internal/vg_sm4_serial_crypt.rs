@@ -11,7 +11,14 @@
 #[unsafe(naked)]
 pub(crate) unsafe extern "C" fn vg_sm4_serial_crypt() {
     core::arch::naked_asm!(
-        r".inst 0x3dc000b0,0x3dc004b1,0x3dc008b2,0x3dc00cb3,0x3dc010b4,0x3dc014b5,0x3dc018b6,0x3dc01cb7
+        r".cfi_startproc
+.cfi_same_value x0
+.cfi_same_value x1
+.cfi_same_value x2
+.cfi_same_value x3
+.cfi_same_value x4
+.cfi_same_value x5
+.inst 0x3dc000b0,0x3dc004b1,0x3dc008b2,0x3dc00cb3,0x3dc010b4,0x3dc014b5,0x3dc018b6,0x3dc01cb7
 .inst 0x3dc020b8,0x3dc024b9,0x3dc028ba,0x3dc02cbb,0x3dc030bc,0x3dc034bd,0x3dc038be,0x3dc03cbf
 .inst 0x5280080f,0x4e010de4,0x5280100f,0x4e010de5,0x5280180f,0x4e010de6,0xb94300a6,0x5ac008c6
 .inst 0xb94304a7,0x5ac008e7,0xb94308a8,0x5ac00908,0xb9430ca9,0x5ac00929,0xd2800110
@@ -31,6 +38,7 @@ pub(crate) unsafe extern "C" fn vg_sm4_serial_crypt() {
 cbnz x16, 20b
 .inst 0x5ac00929,0xb90300a9,0x5ac00908,0xb90304a8,0x5ac008e7,0xb90308a7,0x5ac008c6,0xb9030ca6
 .inst 0xd65f03c0
+.cfi_endproc
 .p2align 6",
     )
 }

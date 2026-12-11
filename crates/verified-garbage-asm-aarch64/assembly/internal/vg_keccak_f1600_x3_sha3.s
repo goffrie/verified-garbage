@@ -5,6 +5,7 @@
 // gives.
 
 vg_keccak_f1600_x3_sha3:
+	.cfi_startproc
 	str q8, [x2, #0]
 	str q9, [x2, #16]
 	str q10, [x2, #32]
@@ -80,7 +81,9 @@ vg_keccak_f1600_x3_sha3:
 	movz x16, #12, lsl #0
 	str x16, [x0, #24]
 	add x30, x0, #0
+	.cfi_escape 0x10, 30, 3, 112, 176, 2
 	ldr x0, [x1, #0]
+	.cfi_escape 0x10, 30, 3, 142, 176, 2
 	ldr x2, [x1, #16]
 	ldr x3, [x1, #24]
 	ldr x4, [x1, #32]
@@ -96,15 +99,35 @@ vg_keccak_f1600_x3_sha3:
 	ldr x14, [x1, #112]
 	ldr x15, [x1, #120]
 	ldr x19, [x1, #128]
+	.cfi_escape 0x10, 19, 3, 142, 224, 1
 	ldr x20, [x1, #136]
+	.cfi_escape 0x10, 20, 3, 142, 232, 1
 	ldr x21, [x1, #144]
+	.cfi_escape 0x10, 21, 3, 142, 240, 1
 	ldr x22, [x1, #152]
+	.cfi_escape 0x10, 22, 3, 142, 248, 1
 	ldr x23, [x1, #160]
+	.cfi_escape 0x10, 23, 3, 142, 128, 2
 	ldr x24, [x1, #168]
+	.cfi_escape 0x10, 24, 3, 142, 136, 2
 	ldr x25, [x1, #176]
+	.cfi_escape 0x10, 25, 3, 142, 144, 2
 	ldr x26, [x1, #184]
+	.cfi_escape 0x10, 26, 3, 142, 152, 2
 	ldr x27, [x1, #192]
+	.cfi_escape 0x10, 27, 3, 142, 160, 2
 	ldr x1, [x1, #8]
+	.cfi_undefined x19
+	.cfi_undefined x20
+	.cfi_undefined x21
+	.cfi_undefined x22
+	.cfi_undefined x23
+	.cfi_undefined x24
+	.cfi_undefined x25
+	.cfi_undefined x26
+	.cfi_undefined x27
+	.cfi_undefined x28
+	.cfi_undefined x30
 20:
 	eor v26.16b, v1.16b, v6.16b
 	eor x28, x1, x6
@@ -608,4 +631,5 @@ vg_keccak_f1600_x3_sha3:
 	ldr q14, [x2, #96]
 	ldr q15, [x2, #112]
 	ret
+	.cfi_endproc
 	.p2align 6
